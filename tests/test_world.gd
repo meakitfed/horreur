@@ -37,7 +37,8 @@ func run(tree: SceneTree) -> void:
 		var ctx2: GenContext = await GenPipeline.run(s, root2)
 		var placed2: String = _monster_signature(ctx2)
 		await tree.process_frame
-		check(_signature(ctx2, root2) == sig, "graine %d : deux générations différentes" % s)
+		var sig2: String = _signature(ctx2, root2)
+		check(sig2 == sig, "graine %d : deux générations différentes (%s)" % [s, _first_diff(sig, sig2)])
 		check(placed2 == placed, "graine %d : monstres placés différemment (%s / %s)" % [s, placed, placed2])
 		root2.queue_free()
 		await tree.process_frame
@@ -209,6 +210,9 @@ func _signature(ctx: GenContext, root: Node3D) -> String:
 	var instances: int = 0
 	var xsum := Vector3.ZERO
 	for node: Node in root.find_children("*", "MultiMeshInstance3D", true, false):
+		# Détail des maisons : streamé selon le temps disponible, hors de la signature du monde.
+		if _in_house(node):
+			continue
 		var mm: MultiMesh = (node as MultiMeshInstance3D).multimesh
 		instances += mm.instance_count
 		for i: int in mm.instance_count:
@@ -216,6 +220,25 @@ func _signature(ctx: GenContext, root: Node3D) -> String:
 	parts.append("%d/%s" % [instances, xsum])
 	parts.append(str(ctx.spawn))
 	return "|".join(parts)
+
+
+func _in_house(node: Node) -> bool:
+	var n: Node = node.get_parent()
+	while n != null:
+		if n is ProceduralHouse:
+			return true
+		n = n.get_parent()
+	return false
+
+
+## Première partie de signature qui diffère (diagnostic).
+func _first_diff(a: String, b: String) -> String:
+	var pa: PackedStringArray = a.split("|")
+	var pb: PackedStringArray = b.split("|")
+	for i: int in mini(pa.size(), pb.size()):
+		if pa[i] != pb[i]:
+			return "partie %d/%d : %s != %s" % [i, pa.size(), pa[i].left(80), pb[i].left(80)]
+	return "%d parties != %d" % [pa.size(), pb.size()]
 
 
 ## Point de sondage du plancher d'une pièce : son centre, ou, si un trou du plancher le couvre
