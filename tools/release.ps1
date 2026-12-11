@@ -32,7 +32,10 @@ $build = Join-Path $root "build"
 $out = Join-Path $build "Horreur-$tag"
 if (Test-Path $out) { Remove-Item -Recurse -Force $out }
 New-Item -ItemType Directory -Force $out | Out-Null
-& $godot --headless --path . --export-release "Windows Desktop" (Join-Path $out "Horreur.exe")
+# godot.exe est une application graphique : sans -Wait, PowerShell n'attendrait pas la fin de l'export.
+$exportArgs = @("--headless", "--path", ".", "--export-release", "Windows Desktop", (Join-Path $out "Horreur.exe"))
+$proc = Start-Process -FilePath $godot -ArgumentList ($exportArgs | ForEach-Object { if ($_ -match ' ') { '"' + $_ + '"' } else { $_ } }) -Wait -NoNewWindow -PassThru
+if ($proc.ExitCode -ne 0) { throw "Export raté (code $($proc.ExitCode))." }
 if (-not (Test-Path (Join-Path $out "Horreur.exe"))) { throw "Export raté : Horreur.exe absent." }
 if (-not (Test-Path (Join-Path $out "steam_api64.dll"))) {
     Copy-Item "addons/godotsteam/win64/steam_api64.dll" $out
