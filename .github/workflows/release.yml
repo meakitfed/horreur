@@ -47,14 +47,14 @@ jobs:
           base="https://github.com/godotengine/godot-builds/releases/download/$GODOT_TAG"
           curl -fsSL -o editor.zip "$base/Godot_v${GODOT_TAG}_win64.exe.zip"
           curl -fsSL -o templates.tpz "$base/Godot_v${GODOT_TAG}_export_templates.tpz"
-          unzip -q editor.zip && rm editor.zip
+          7z x -y editor.zip > /dev/null && rm editor.zip
 
       - name: Installer les modèles d'export
         run: |
           dest="$APPDATA/Godot/export_templates/$TEMPLATES_DIR_NAME"
           mkdir -p "$dest"
           cd "$RUNNER_TEMP/godot"
-          unzip -q -o templates.tpz -d tpl
+          7z x -y templates.tpz -otpl > /dev/null
           cp -r tpl/templates/* "$dest/"
           rm -rf tpl
           echo "GODOT=$RUNNER_TEMP/godot/Godot_v${GODOT_TAG}_win64_console.exe" >> "$GITHUB_ENV"
