@@ -1,10 +1,13 @@
 extends CharacterBody3D
-## Joueur 1re personne : déplacement, accroupi, head bob, lampe torche, bruits de pas.
-## Interaction (touche E) : nœud Head/Camera3D/InteractionRay de player.tscn (interaction/).
+## Joueur 1re personne : déplacement, course, saut, accroupi, head bob, lampe torche, bruits de pas,
+## salut (touche T). Corps et bras animés : PlayerAvatar (player/character/), personnage choisi
+## dans le menu (CharacterChoice).
+## Interaction (touche E) : nœud Head/Camera3D/InteractionRay de player.tscn (interaction/), qui
+## fait jouer le geste (begin_gesture) avant d'agir.
 ## Réseau : le joueur appartient au pair qui en a l'autorité (nom du nœud = id du pair).
 ## Le joueur local lit les entrées et envoie son état (_rpc_state) ; chez les autres, il est
 ## « distant » : pas de caméra ni d'entrées, position interpolée, pas sonores déduits du mouvement,
-## silhouette (Body) visible.
+## corps (Avatar) visible et animé d'après l'état reçu (CharacterAnimator.STATE_*) et les gestes.
 
 const STEP_SOUNDS: Dictionary[StringName, Array] = {
 	&"mud": [
@@ -29,6 +32,7 @@ const STEP_SOUNDS: Dictionary[StringName, Array] = {
 @export var crouch_speed: float = 1.3
 @export var acceleration: float = 10.0
 @export var air_control: float = 2.0
+@export var jump_velocity: float = 4.0
 @export var mouse_sensitivity: float = 0.0022
 
 @export_group("Accroupi")
@@ -63,6 +67,14 @@ var _net_yaw: float = 0.0
 var _net_pitch: float = 0.0
 var _net_height: float = 1.75
 var _has_net_state: bool = false
+var _net_anim: int = 0
+
+var _avatar: PlayerAvatar
+var _char_version: int = -1
+var _anim_state: int = CharacterAnimator.STATE_MOVE
+var _air_time: float = 0.0
+var _jumping: bool = false
+var _anim_speed: float = 0.0
 
 @onready var _collision: CollisionShape3D = $Collision
 @onready var _capsule: CapsuleShape3D = ($Collision as CollisionShape3D).shape
@@ -73,22 +85,28 @@ var _has_net_state: bool = false
 @onready var _footsteps: AudioStreamPlayer3D = $Footsteps
 @onready var _click: AudioStreamPlayer = $FlashlightClick
 @onready var _ground_ray: RayCast3D = $GroundRay
-@onready var _body_mesh: Node3D = $Body
 
 
 func _ready() -> void:
 	add_to_group(&"player")
+	_capsule = _capsule.duplicate()  # Chaque joueur s'accroupit seul (forme partagée par la scène).
+	_collision.shape = _capsule
 	_current_height = stand_height
 	_apply_height(stand_height)
 	_flashlight.global_transform = _flashlight_anchor.global_transform
 	_net_pos = global_position
+	_avatar = PlayerAvatar.new()
+	_avatar.name = "Avatar"
+	add_child(_avatar)
+	_avatar.setup(is_local_player(), _camera, Vector3(walk_speed, sprint_speed, crouch_speed))
+	_refresh_character()
 	if is_local_player():
 		_camera.current = true
-		_body_mesh.visible = false
 		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+		# La lampe du joueur local n'éclaire pas ses propres maillages (bras, ombre du corps).
+		_flashlight.light_cull_mask &= ~PlayerAvatar.LOCAL_LAYER
 	else:
 		_camera.current = false
-		_body_mesh.visible = true
 		var ray: Node = get_node_or_null(^"Head/Camera3D/InteractionRay")
 		if ray != null:
 			ray.queue_free()
@@ -101,6 +119,32 @@ func is_local_player() -> bool:
 
 func is_flashlight_on() -> bool:
 	return _flashlight.visible
+
+
+func is_crouching() -> bool:
+	return _crouching
+
+
+## Corps du joueur (modèle, animation, bras subjectifs).
+func avatar() -> PlayerAvatar:
+	return _avatar
+
+
+## État d'animation courant (CharacterAnimator.STATE_*), celui envoyé aux autres.
+func anim_state() -> int:
+	return _anim_state
+
+
+## Geste du personnage (wave, door, switch), montré à tous. Renvoie le délai (s) avant que la
+## main n'atteigne sa cible (InteractionRay attend ce délai pour agir).
+func begin_gesture(kind: StringName) -> float:
+	NetPeers.send(self, NetPeers.loaded, &"_rpc_gesture", [kind])
+	return _avatar.gesture(kind)
+
+
+func _refresh_character() -> void:
+	_char_version = CharacterChoice.version
+	_avatar.set_character(CharacterChoice.of(int(String(name)) if String(name).is_valid_int() else 0, is_local_player()))
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -127,6 +171,11 @@ func _physics_process(delta: float) -> void:
 
 	if not is_on_floor():
 		velocity.y -= _gravity * delta
+	elif input_enabled and not _crouching and Input.is_action_just_pressed(&"jump"):
+		velocity.y = jump_velocity
+		_jumping = true
+	if input_enabled and Input.is_action_just_pressed(&"wave"):
+		begin_gesture(&"wave")
 
 	var input_dir: Vector2 = Vector2.ZERO
 	if input_enabled:
@@ -154,16 +203,39 @@ func _physics_process(delta: float) -> void:
 	else:
 		_step_accum = minf(_step_accum, 0.3)
 	_update_head_bob(delta, moved > 0.0005 and is_on_floor())
+	_anim_state = _local_anim_state(delta)
 	_send_state(delta)
 
 
 func _process(delta: float) -> void:
-	# La lampe suit la caméra avec un léger retard, comme tenue à la main.
-	var target: Transform3D = _flashlight_anchor.global_transform
+	if _char_version != CharacterChoice.version:
+		_refresh_character()
+	var horizontal := Vector2(velocity.x, velocity.z).length()
+	_anim_speed = lerpf(_anim_speed, horizontal, clampf(10.0 * delta, 0.0, 1.0))
+	var state: int = _anim_state if is_local_player() else _net_anim
+	_avatar.update(delta, state, _anim_speed, _pitch, _flashlight_anchor.global_basis,
+			_bob_time * PI / step_distance_walk, _flashlight.visible)
+	# La lampe suit le regard avec un léger retard, depuis la main qui la tient.
+	var target := Transform3D(_flashlight_anchor.global_basis, _avatar.light_origin())
 	var weight: float = clampf(flashlight_lag * delta, 0.0, 1.0)
 	var current: Transform3D = _flashlight.global_transform
 	var rot: Quaternion = current.basis.get_rotation_quaternion().slerp(target.basis.get_rotation_quaternion(), weight)
 	_flashlight.global_transform = Transform3D(Basis(rot), target.origin)
+
+
+## État d'animation du joueur local d'après sa physique.
+func _local_anim_state(delta: float) -> int:
+	if is_on_floor():
+		_air_time = 0.0
+		_jumping = false
+		return CharacterAnimator.STATE_CROUCH if _crouching else CharacterAnimator.STATE_MOVE
+	_air_time += delta
+	if _jumping and velocity.y > 0.0:
+		return CharacterAnimator.STATE_JUMP
+	# Une marche d'escalier ne fait pas « tomber » le personnage.
+	if _air_time > 0.2 or _jumping:
+		return CharacterAnimator.STATE_FALL
+	return _anim_state
 
 
 func set_indoor(indoor: bool) -> void:
@@ -190,9 +262,6 @@ func _apply_height(h: float) -> void:
 	_capsule.height = h
 	_collision.position.y = h * 0.5
 	_head.position.y = h - 0.12
-	if _body_mesh != null:
-		_body_mesh.scale.y = h / stand_height
-		_body_mesh.position.y = h * 0.5
 
 
 func _update_head_bob(delta: float, moving: bool) -> void:
@@ -254,11 +323,12 @@ func _send_state(delta: float) -> void:
 	if _send_timer > 0.0 or NetPeers.loaded.is_empty():
 		return
 	_send_timer = 1.0 / NetConfig.STATE_RATE
-	NetPeers.send(self, NetPeers.loaded, &"_rpc_state", [global_position, rotation.y, _pitch, _current_height, _flashlight.visible])
+	NetPeers.send(self, NetPeers.loaded, &"_rpc_state", [global_position, rotation.y, _pitch, _current_height, _flashlight.visible, _anim_state])
 
 
+## Pose et état d'animation (anim : CharacterAnimator.STATE_*), sans aucun os.
 @rpc("authority", "unreliable_ordered")
-func _rpc_state(pos: Vector3, yaw: float, pitch: float, height: float, light_on: bool) -> void:
+func _rpc_state(pos: Vector3, yaw: float, pitch: float, height: float, light_on: bool, anim: int = 0) -> void:
 	if not _has_net_state or pos.distance_to(_net_pos) > 6.0:
 		global_position = pos  # Première position ou téléportation (nouveau monde).
 	_has_net_state = true
@@ -267,6 +337,13 @@ func _rpc_state(pos: Vector3, yaw: float, pitch: float, height: float, light_on:
 	_net_pitch = pitch
 	_net_height = height
 	_flashlight.visible = light_on
+	_net_anim = anim
+
+
+@rpc("authority", "reliable")
+func _rpc_gesture(kind: StringName) -> void:
+	if CharacterAnimator.GESTURES.has(kind):
+		_avatar.gesture(kind)
 
 
 ## Joueur distant : rejoint en douceur le dernier état reçu ; sa vitesse (déduite) sert aux portes,

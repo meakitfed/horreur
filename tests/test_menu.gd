@@ -13,12 +13,23 @@ func run(tree: SceneTree) -> void:
 	await tree.process_frame
 	check(_has_button(menu, "Jouer seul"), "bouton « Jouer seul » absent")
 	check(_button(menu, "Héberger une partie") != null and _button(menu, "Héberger une partie").disabled, "Héberger devrait être grisé sans Steam")
-	for page: StringName in [&"_show_join", &"_show_options", &"_show_lobby", &"_show_home"]:
+	for page: StringName in [&"_show_join", &"_show_options", &"_show_character", &"_show_lobby", &"_show_home"]:
 		menu.call(page)
 		await tree.process_frame
 		await tree.process_frame
 		check(menu.get_child_count() > 0, "page %s vide" % page)
 	check(_has_button(menu, "Options"), "retour à l'accueil raté")
+	# Choix du personnage : 4 boutons, le choix est retenu.
+	menu.call(&"_show_character")
+	await tree.process_frame
+	var picker: CharacterPicker = menu.find_children("*", "CharacterPicker", true, false)[0]
+	check(picker.find_children("*", "Button", true, false).size() == CharacterRoster.count(), "pas 4 personnages proposés")
+	picker.choose(3)
+	await tree.process_frame
+	check(CharacterChoice.mine == 3 and picker.selected() == 3, "choix de personnage non retenu")
+	picker.choose(0)
+	menu.call(&"_show_home")
+	await tree.process_frame
 	menu.queue_free()
 	await tree.process_frame
 

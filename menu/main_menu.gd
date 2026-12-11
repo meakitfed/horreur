@@ -1,6 +1,6 @@
 extends Control
-## Menu d'entrée (scène principale du jeu). Pages : accueil, rejoindre (lobbies des amis Steam),
-## lobby (joueurs, lancer la partie), options. Toute la session réseau est dans l'autoload Net.
+## Menu d'entrée (scène principale du jeu). Pages : accueil, personnage (CharacterPicker), rejoindre
+## (lobbies des amis Steam), lobby (joueurs, choix du personnage, lancer la partie), options. Toute la session réseau est dans l'autoload Net.
 
 var _net: Node
 var _page: Control
@@ -77,6 +77,8 @@ func _show_home() -> void:
 	join.disabled = not steam_ok
 	box.add_child(join)
 	box.add_child(MenuStyle.button("Jouer seul", func() -> void: _net.call(&"start_solo", randi() % 1000000)))
+	var who: String = CharacterRoster.get_def(CharacterChoice.mine)["name"]
+	box.add_child(MenuStyle.button("Personnage : %s" % who, _show_character))
 	if bool(_net.get(&"dev_enet")):
 		box.add_child(MenuStyle.button("[dev] Héberger en LAN", func() -> void: _net.call(&"host_enet")))
 		box.add_child(MenuStyle.button("[dev] Rejoindre 127.0.0.1", func() -> void: _net.call(&"join_enet", "127.0.0.1")))
@@ -84,6 +86,13 @@ func _show_home() -> void:
 	box.add_child(MenuStyle.button("Quitter", func() -> void: get_tree().quit()))
 	_add_status(box)
 	host.grab_focus.call_deferred()
+
+
+func _show_character() -> void:
+	var box: VBoxContainer = _new_page()
+	box.add_child(MenuStyle.title("Personnage", 34))
+	box.add_child(CharacterPicker.new())
+	box.add_child(MenuStyle.button("Retour", _show_home))
 
 
 func _show_options() -> void:
@@ -147,7 +156,7 @@ func _show_lobby() -> void:
 	_roster_box = VBoxContainer.new()
 	_roster_box.add_theme_constant_override(&"separation", 6)
 	box.add_child(_roster_box)
-	box.add_child(Control.new())
+	box.add_child(CharacterPicker.new())
 	var is_host: bool = _net.call(&"is_host")
 	if is_host:
 		if int(_net.get(&"lobby_id")) != 0:
