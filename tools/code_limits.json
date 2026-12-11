@@ -13,7 +13,7 @@
   "procgen/house/features/lighting/lighting_planner.gd": 410,
   "procgen/house/features/lighting/lighting_runtime.gd": 411,
   "procgen/house/features/openings/house_door.gd": 403,
-  "procgen/house/features/openings/openings_feature.gd": 867,
+  "procgen/house/features/openings/openings_feature.gd": 827,
   "procgen/house/floor_plan.gd": 826,
   "procgen/house/house_plan.gd": 851,
   "procgen/navigation/navigation_step.gd": 545

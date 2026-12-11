@@ -672,49 +672,9 @@ func build_detail(ctx: HouseContext, out: Node3D) -> void:
 	await _merge(ctx, dl, out)
 
 
-## Fusionne les maillages partagés de la liste en un maillage par plage de visibilité (une
-## surface par matériau) : quelques nœuds et draw calls par maison, au lieu d'un par variante.
+## Fusion des maillages partagés de la liste (OpeningMerge, sur les threads de travail).
 func _merge(ctx: HouseContext, dl: DrawList, out: Node3D) -> void:
-	var groups: Dictionary = {} ## "fin|ombres" -> [Dictionary Material -> SurfaceTool, Array[Material], fin, ombres]
-	var n: int = 0
-	for key: String in dl.items:
-		var it: Array = dl.items[key]
-		var mesh: Mesh = it[0]
-		var xfs: Array[Transform3D] = it[1]
-		var gk: String = "%.1f|%s" % [it[2], it[3]]
-		if not groups.has(gk):
-			groups[gk] = [{}, [] as Array[Material], it[2], it[3]]
-		var g: Array = groups[gk]
-		var tools: Dictionary = g[0]
-		for xf: Transform3D in xfs:
-			for si: int in mesh.get_surface_count():
-				var mat: Material = mesh.surface_get_material(si)
-				if not tools.has(mat):
-					var st := SurfaceTool.new()
-					st.begin(Mesh.PRIMITIVE_TRIANGLES)
-					tools[mat] = st
-					(g[1] as Array[Material]).append(mat)
-				(tools[mat] as SurfaceTool).append_from(mesh, si, xf)
-		n += 1
-		if n % 6 == 0:
-			await ctx.step()
-	var k: int = 0
-	for gk: String in groups:
-		var g: Array = groups[gk]
-		var tools: Dictionary = g[0]
-		var am := ArrayMesh.new()
-		for mat: Material in (g[1] as Array[Material]):
-			(tools[mat] as SurfaceTool).commit(am)
-			am.surface_set_material(am.get_surface_count() - 1, mat)
-		var mi := MeshInstance3D.new()
-		mi.name = "Merged%d" % k
-		mi.mesh = am
-		if not g[3]:
-			mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-		_range(mi, g[2], 0.0)
-		out.add_child(mi)
-		k += 1
-		await ctx.step()
+	await OpeningMerge.merge(ctx, dl.items, out, _range)
 
 
 func _detail_door(ctx: HouseContext, data: OpeningsData, info: OpeningsData.DoorInfo, dl: DrawList, pal: HousePalette) -> void:
