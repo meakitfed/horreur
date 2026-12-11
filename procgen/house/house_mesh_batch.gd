@@ -110,7 +110,7 @@ static func bake_many(batches: Array[HouseMeshBatch], ctx: HouseContext) -> void
 		return
 	var task: int = WorkerThreadPool.add_group_task(func(i: int) -> void: todo[i].bake(), todo.size(), -1, true, "Maison : maillages")
 	while ctx != null and ctx.is_async() and not WorkerThreadPool.is_group_task_completed(task):
-		await ctx.next_frame()
+		await ctx.wait_task()
 	WorkerThreadPool.wait_for_group_task_completion(task)
 
 

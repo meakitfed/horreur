@@ -145,7 +145,7 @@ func run(ctx: GenContext, out: Node3D) -> void:
 			out.add_child(link)
 	# Cuisson en tâche de fond : on rend la main jusqu'à ce que toutes les tuiles soient prêtes.
 	while ctx.tree != null and _baking(meshes):
-		await ctx.checkpoint()
+		await ctx.wait_task()
 	for k: int in regions.size():
 		# Tuile sans polygone (sol retenu trop petit) : rien à garder.
 		if meshes[k].get_polygon_count() == 0:
@@ -304,7 +304,7 @@ func _bake_islands(ctx: GenContext, template: NavigationMesh) -> Array[Navigatio
 				NavigationServer3D.bake_from_source_geometry_data(nm, sources[i])
 			round.append(nm)
 		while ctx.tree != null and _baking(round):
-			await ctx.checkpoint()
+			await ctx.wait_task()
 		var still: Array[int] = []
 		for k: int in pending.size():
 			var i: int = pending[k]

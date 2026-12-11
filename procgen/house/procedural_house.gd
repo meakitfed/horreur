@@ -77,19 +77,19 @@ func rebuild() -> void:
 
 
 ## Comme rebuild(), en rendant la main (await checkpoint.call()) dès qu'une tranche de
-## BUILD_BUDGET_MS est écoulée.
-func rebuild_async(checkpoint: Callable) -> void:
-	await _run(checkpoint)
+## budget_ms est écoulée.
+func rebuild_async(checkpoint: Callable, budget_ms: float = BUILD_BUDGET_MS) -> void:
+	await _run(checkpoint, budget_ms)
 
 
-func _run(checkpoint: Callable) -> void:
+func _run(checkpoint: Callable, budget_ms: float = BUILD_BUDGET_MS) -> void:
 	_rebuild_queued = false
 	_generation += 1
 	_clear()
 	ctx = HouseContext.new(house_seed)
 	ctx.max_basement_depth = max_basement_depth
 	ctx.furnish = furnish
-	ctx.set_budget(checkpoint, BUILD_BUDGET_MS)
+	ctx.set_budget(checkpoint, budget_ms)
 	_features.clear()
 	for f: HouseFeature in HouseFeatures.create():
 		if furnish or not f.furnishing():
@@ -111,7 +111,7 @@ func _run(checkpoint: Callable) -> void:
 		ctx.timings["%s/build" % f.id()] = (Time.get_ticks_usec() - t0) / 1000.0
 		await ctx.step()
 	if detail_mode == Detail.ALWAYS:
-		await load_detail(checkpoint)
+		await load_detail(checkpoint, budget_ms)
 	generated.emit(house_seed)
 
 

@@ -33,10 +33,15 @@ var nav_islands: Array[NavIsland] = []
 ## Rempli par monster : les monstres posés sur le navmesh (ceux de MonsterRegistry.DEFS, dans l'ordre).
 var monsters: Array[Monster] = []
 
+## Tranche de travail entre deux images pendant la génération (ms). C'est un chargement : de
+## longues images ne gênent pas, alors que chaque image rendue en plus coûte son temps d'affichage.
+const LOAD_BUDGET_MS := 40.0
+
 ## Durée de chaque étape (ms), renseignée par le pipeline.
 var timings: Dictionary = {}
 ## Arbre de scène pour étaler la génération sur plusieurs images (null = d'une traite).
 var tree: SceneTree
+var _slice_start: int = 0
 
 
 func _init(p_seed: int) -> void:
@@ -62,7 +67,24 @@ func all_lots() -> Array[Lot]:
 	return out
 
 
-## Rend la main au moteur pendant une image si possible (await ctx.checkpoint()).
+## À appeler dans les travaux longs : rend la main au moteur pendant une image (si possible)
+## quand la tranche de LOAD_BUDGET_MS est écoulée.
 func checkpoint() -> void:
+	if tree != null and Time.get_ticks_usec() - _slice_start >= int(LOAD_BUDGET_MS * 1000.0):
+		await next_frame()
+
+
+## Attente d'un travail en tâche de fond : rend une image seulement quand la tranche est écoulée,
+## sinon laisse un instant le processeur aux threads de travail.
+func wait_task() -> void:
+	if tree != null and Time.get_ticks_usec() - _slice_start >= int(LOAD_BUDGET_MS * 1000.0):
+		await next_frame()
+	else:
+		OS.delay_usec(200)
+
+
+## Rend la main une image (si possible), sans condition.
+func next_frame() -> void:
 	if tree != null:
 		await tree.process_frame
+		_slice_start = Time.get_ticks_usec()

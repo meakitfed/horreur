@@ -119,6 +119,15 @@ func next_frame() -> void:
 		_slice_start = Time.get_ticks_usec()
 
 
+## Attente d'une tâche de fond (threads de travail) : rend une image seulement quand la tranche
+## est écoulée, sinon laisse un instant le processeur aux threads (une image rendue coûte bien plus).
+func wait_task() -> void:
+	if Time.get_ticks_usec() - _slice_start >= _budget_usec:
+		await next_frame()
+	else:
+		OS.delay_usec(200)
+
+
 func is_async() -> bool:
 	return _yield.is_valid()
 

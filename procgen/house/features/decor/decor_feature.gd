@@ -79,7 +79,7 @@ static func _warm(ctx: HouseContext, dp: DecorPlan) -> void:
 	elif not DecorTextures.prepared():
 		var task: int = WorkerThreadPool.add_task(DecorTextures.prepare, true, "Décor : textures")
 		while not WorkerThreadPool.is_task_completed(task):
-			await ctx.next_frame()
+			await ctx.wait_task()
 		WorkerThreadPool.wait_for_task_completion(task)
 	var keys: Array[StringName] = []
 	var paths: PackedStringArray = []
@@ -110,7 +110,7 @@ static func _load_threaded(ctx: HouseContext, paths: PackedStringArray) -> void:
 			todo.append(path)
 	for path: String in todo:
 		while ResourceLoader.load_threaded_get_status(path) == ResourceLoader.THREAD_LOAD_IN_PROGRESS:
-			await ctx.next_frame()
+			await ctx.wait_task()
 		ResourceLoader.load_threaded_get(path)
 
 

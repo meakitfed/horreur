@@ -31,7 +31,10 @@ func run(ctx: GenContext, out: Node3D) -> void:
 		house.build_on_ready = false
 		streamer.add_house(house)
 		out.add_child(house)
-		await house.rebuild_async(ctx.checkpoint)
+		# Budget de chargement : la maison rend une vraie image quand sa tranche est écoulée
+		# (génération d'une traite sans arbre de scène : rien à rendre).
+		var yield_fn: Callable = ctx.next_frame if ctx.tree != null else Callable()
+		await house.rebuild_async(yield_fn, GenContext.LOAD_BUDGET_MS)
 		lot.footprint = house.plan.bounds()
 		for r: Rect2 in house.plan.ground_holes():
 			ctx.ground_holes.add_quad(PackedVector2Array([
