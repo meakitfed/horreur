@@ -32,7 +32,8 @@ func run(tree: SceneTree) -> void:
 
 func _wait_world(tree: SceneTree, world: World) -> int:
 	var frames: int = 0
-	while world.busy or world.ctx == null:
+	var main: Node = world.get_parent()
+	while world.busy or world.ctx == null or bool(main.call(&"in_van")):  # Intro : camionnette.
 		await tree.process_frame
 		frames += 1
 	await tree.process_frame

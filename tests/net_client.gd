@@ -47,6 +47,11 @@ func _run() -> void:
 		quit(2)
 		return
 	_say("monde %d prêt" % world.ctx.world_seed)
+	var out_of_van: bool = await NetTestUtil.wait_until(self, func() -> bool: return not bool(main.call(&"in_van")), 30.0)
+	_check(out_of_van, "le client ne descend pas de la camionnette (départ de l'hôte jamais reçu)")
+	# L'hôte descend en même temps : on lui laisse le temps de charger le détail des maisons proches
+	# (une interaction sur un détail qu'il n'a pas encore est ignorée chez lui).
+	await NetTestUtil.wait_until(self, func() -> bool: return false, 3.0)
 	var players: Node = main.get_node("Players")
 	_check(players.get_child_count() == 2, "%d joueurs au lieu de 2" % players.get_child_count())
 	var host_player: Node3D = players.get_node_or_null("1") as Node3D

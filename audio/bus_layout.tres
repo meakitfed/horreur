@@ -18,6 +18,20 @@ damping = 0.35
 spread = 0.8
 wet = 0.35
 
+[sub_resource type="AudioEffectHighPassFilter" id="RadioHighPass"]
+resource_name = "HighPass"
+cutoff_hz = 380.0
+
+[sub_resource type="AudioEffectLowPassFilter" id="RadioLowPass"]
+resource_name = "LowPass"
+cutoff_hz = 3200.0
+
+[sub_resource type="AudioEffectDistortion" id="RadioDistortion"]
+resource_name = "Distortion"
+mode = 3
+drive = 0.3
+post_gain = -4.0
+
 [resource]
 bus/1/name = &"Ambience"
 bus/1/solo = false
@@ -49,3 +63,15 @@ bus/4/mute = false
 bus/4/bypass_fx = false
 bus/4/volume_db = 0.0
 bus/4/send = &"Master"
+bus/5/name = &"Radio"
+bus/5/solo = false
+bus/5/mute = false
+bus/5/bypass_fx = false
+bus/5/volume_db = 0.0
+bus/5/send = &"Master"
+bus/5/effect/0/effect = SubResource("RadioHighPass")
+bus/5/effect/0/enabled = true
+bus/5/effect/1/effect = SubResource("RadioLowPass")
+bus/5/effect/1/enabled = true
+bus/5/effect/2/effect = SubResource("RadioDistortion")
+bus/5/effect/2/enabled = true

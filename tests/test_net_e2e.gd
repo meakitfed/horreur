@@ -42,6 +42,8 @@ func run(tree: SceneTree) -> void:
 		return NetPeers.world_ready.has(client_id), 240.0)
 	check(client_ready, "le client n'a jamais signalé son monde prêt")
 	print("hôte : graine %d, client %d prêt" % [int(main.get(&"world_seed")), client_id])
+	var out_of_van: bool = await NetTestUtil.wait_until(tree, func() -> bool: return not bool(main.call(&"in_van")), 30.0)
+	check(out_of_van, "l'hôte ne descend pas de la camionnette alors que les deux mondes sont prêts")
 
 	var players: Node = main.get_node("Players")
 	check(players.get_child_count() == 2, "%d joueurs chez l'hôte" % players.get_child_count())

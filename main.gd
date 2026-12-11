@@ -7,11 +7,18 @@ extends Node3D
 ## - l'hôte choisit la graine et l'envoie ; chaque machine génère le même monde chez elle, puis le
 ##   signale (NetPeers.world_ready) : l'hôte lui envoie alors l'état des monstres et la météo ;
 ## - les interactions passent par NetInteract (rejouées chez tous) ; la voix par VoiceCapture / VoicePlayback.
+## Début de partie : chacun attend dans la camionnette (intro/van, VanIntro) pendant la génération.
+## L'hôte donne le départ (_rpc_leave_van) quand son monde est prêt, celui de chaque client aussi
+## (NetPeers.world_ready) et que le message radio est fini ; chaque machine part quand elle a reçu le
+## départ et fini son propre monde : fondu au noir, puis point d'apparition.
 
 const PLAYER_SCENE: PackedScene = preload("res://player/player.tscn")
 const PAUSE_SCENE: PackedScene = preload("res://menu/pause_menu.tscn")
 ## Écart latéral entre les joueurs au point d'apparition (m).
 const SPAWN_SPACING: float = 1.3
+## Hôte : attente maximale des autres joueurs après son propre monde prêt (s), puis départ quand même
+## (un client en retard quitte la camionnette dès que son monde est prêt).
+const VAN_WAIT_MAX: float = 60.0
 
 @export var world_seed: int = 1
 
@@ -24,6 +31,12 @@ var _voice: VoiceCapture
 var _roster_ids: Array[int] = []
 ## Client : graine en attente ou en cours de génération (-1 : aucune).
 var _pending_seed: int = -1
+## Camionnette du début de partie (null une fois descendu).
+var _van: VanIntro
+## Monde local prêt pendant l'intro ; client : départ reçu de l'hôte ; hôte : départ donné / délai écoulé.
+var _van_world_ready: bool = false
+var _van_go: bool = false
+var _van_wait_over: bool = false
 
 @onready var _wind: AudioStreamPlayer = $Wind
 @onready var _world: World = $World
@@ -56,6 +69,7 @@ func _ready() -> void:
 			_roster_ids.sort()
 	for id: int in _roster_ids:
 		_spawn_player(id)
+	_board_van()
 	add_child(PAUSE_SCENE.instantiate())
 	_talk_label.visible = false
 
@@ -84,7 +98,7 @@ func _exit_tree() -> void:
 
 
 func _unhandled_input(event: InputEvent) -> void:
-	if event.is_action_pressed(&"regenerate_world") and not event.is_echo() and not _world.busy and multiplayer.is_server():
+	if event.is_action_pressed(&"regenerate_world") and not event.is_echo() and not _world.busy and _van == null and multiplayer.is_server():
 		_regenerate(randi() % 1000000)
 
 
@@ -143,6 +157,7 @@ func _rpc_world_ready(seed_value: int) -> void:
 	NetPeers.world_ready.append(id)
 	if WeatherController.active != null and WeatherController.active.target != null:
 		_rpc_weather.rpc_id(id, WeatherController.active.target.display_name)
+	_try_leave_van()
 
 
 ## Hôte : un client vient de charger la scène de partie, on lui donne la graine courante
@@ -150,11 +165,15 @@ func _rpc_world_ready(seed_value: int) -> void:
 func _on_peer_scene_loaded(id: int) -> void:
 	if multiplayer.is_server():
 		_rpc_generate.rpc_id(id, world_seed)
+		if _van_go:
+			_rpc_leave_van.rpc_id(id)  # Arrivé après le départ : il descend dès son monde prêt.
 
 
-## Génère le monde (étalé sur plusieurs images) puis place le joueur local au point d'apparition.
+## Génère le monde (étalé sur plusieurs images) puis place le joueur local au point d'apparition
+## (pendant l'intro : quand la camionnette s'arrête).
 func _generate_local(new_seed: int) -> void:
 	world_seed = new_seed
+	_van_world_ready = false
 	_seed_label.text = "graine %d  ·  génération…" % new_seed
 	# Nouveau monde pendant une capture : le monstre va disparaître avec l'ancien monde, on rend
 	# d'abord la vue et le contrôle au joueur (sinon caméra du monstre libérée, joueur figé).
@@ -162,8 +181,33 @@ func _generate_local(new_seed: int) -> void:
 		for monster: Monster in _world.ctx.monsters:
 			if is_instance_valid(monster) and monster.attack.active:
 				monster.attack.release()
-	local_player.process_mode = Node.PROCESS_MODE_DISABLED
+	if _van == null:
+		local_player.process_mode = Node.PROCESS_MODE_DISABLED
+	else:
+		# La camionnette s'affiche d'abord ; la génération (et son préchargement) vient ensuite.
+		await get_tree().process_frame
+		await get_tree().process_frame
 	await _world.generate(new_seed)
+	# player_caught : on garde le comportement par défaut du module (vue rendue au joueur).
+	for monster: Monster in _world.ctx.monsters:
+		monster.attack.auto_release = true
+	if multiplayer.is_server():
+		_seed_label.text = "graine %d  ·  G : nouveau monde" % new_seed
+	else:
+		_seed_label.text = "graine %d" % new_seed
+	if _van != null:
+		_van_world_ready = true
+		if multiplayer.is_server():
+			get_tree().create_timer(VAN_WAIT_MAX).timeout.connect(func() -> void:
+				_van_wait_over = true
+				_try_leave_van())
+		_try_leave_van()
+	else:
+		_place_at_spawn()
+
+
+## Place le joueur local au point d'apparition du monde courant et lui rend le contrôle.
+func _place_at_spawn() -> void:
 	var spawn: Transform3D = _world.ctx.spawn
 	var index: int = maxi(_roster_ids.find(multiplayer.get_unique_id()), 0)
 	var lateral: float = (index - (_roster_ids.size() - 1) * 0.5) * SPAWN_SPACING
@@ -173,13 +217,47 @@ func _generate_local(new_seed: int) -> void:
 	# L'ancienne zone intérieure a disparu avec l'ancien monde : ambiance extérieure.
 	IndoorAudio.set_player_indoor(local_player, false)
 	local_player.process_mode = Node.PROCESS_MODE_INHERIT
-	# player_caught : on garde le comportement par défaut du module (vue rendue au joueur).
-	for monster: Monster in _world.ctx.monsters:
-		monster.attack.auto_release = true
+
+
+# --------------------------------------------------------------------------- camionnette (intro)
+
+func _board_van() -> void:
+	_van = VanIntro.new()
+	_van.name = &"VanIntro"
+	add_child(_van)
+	_van.board(local_player, maxi(_roster_ids.find(multiplayer.get_unique_id()), 0))
+	_van.radio_finished.connect(_try_leave_van)
+
+
+## Vrai tant que les joueurs sont dans la camionnette du début de partie.
+func in_van() -> bool:
+	return _van != null
+
+
+## Départ de la camionnette si tout est prêt (appelé à chaque événement qui peut le débloquer).
+func _try_leave_van() -> void:
+	if _van == null or _van.leaving or not _van_world_ready or not _van.radio_done:
+		return
 	if multiplayer.is_server():
-		_seed_label.text = "graine %d  ·  G : nouveau monde" % new_seed
-	else:
-		_seed_label.text = "graine %d" % new_seed
+		if not _van_wait_over:
+			for id: int in _roster_ids:
+				if id != multiplayer.get_unique_id() and not NetPeers.world_ready.has(id):
+					return
+		_van_go = true
+		NetPeers.send(self, NetPeers.loaded, &"_rpc_leave_van")
+	elif not _van_go:
+		return
+	var van: VanIntro = _van
+	await van.leave(_place_at_spawn)
+	if _van == van:
+		_van = null
+
+
+## Hôte -> clients : la camionnette s'arrête (chacun descend quand son monde est prêt).
+@rpc("authority", "reliable")
+func _rpc_leave_van() -> void:
+	_van_go = true
+	_try_leave_van()
 
 
 # --------------------------------------------------------------------------- joueurs, voix, météo
@@ -189,6 +267,7 @@ func _on_peer_left(id: int) -> void:
 	if p != null:
 		p.queue_free()
 	_roster_ids.erase(id)
+	_try_leave_van()
 
 
 func _on_voice_received(peer_id: int, data: PackedByteArray) -> void:

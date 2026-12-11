@@ -6,7 +6,8 @@ Démo d'horreur à la 1re personne, de nuit, glaciale, en coop Steam (4 joueurs)
 ## Carte
 `core/` harnais de génération · `procgen/<concept>/` une étape par concept (`house/` : maisons) ·
 `monsters/` (`_base/` générique, `<nom>/`) · `net/` multijoueur · `weather/` · `player/` · `menu/` ·
-`main.tscn` scène de partie (G : nouvelle graine) · `interaction/` · `audio/` · `env/` · `assets/` (CC0, sources dans `assets/CREDITS.md`) · `tests/` · `tools/`.
+`main.tscn` scène de partie (G : nouvelle graine) · `intro/van/` camionnette d'attente du début de partie
+(message radio facultatif : `assets/audio/radio/mission.ogg`) · `interaction/` · `audio/` · `env/` · `assets/` (CC0, sources dans `assets/CREDITS.md`) · `tests/` · `tools/`.
 Le détail d'un domaine est dans `.claude/rules/<domaine>.md`, chargé quand on touche ses fichiers.
 
 ## Règles de code

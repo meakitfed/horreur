@@ -90,7 +90,8 @@ func _start_attack(tree: SceneTree, monster: Monster, player: CharacterBody3D) -
 
 
 func _wait_world(tree: SceneTree, world: World) -> void:
-	while world.busy or world.ctx == null:
+	var main: Node = world.get_parent()
+	while world.busy or world.ctx == null or bool(main.call(&"in_van")):  # Intro : camionnette.
 		await tree.process_frame
 	await tree.process_frame
 
