@@ -20,6 +20,9 @@ const STEPS: Array[Script] = [
 ## Génère le monde de graine world_seed sous root. Si tree est donné, la génération
 ## rend la main entre les étapes (et aux checkpoints des étapes).
 static func run(world_seed: int, root: Node3D, tree: SceneTree = null) -> GenContext:
+	# Ressources lancées depuis le menu (ou ici, en parallèle, si la partie démarre sans lui).
+	AssetPrewarm.start()
+	AssetPrewarm.collect()
 	var ctx := GenContext.new(world_seed)
 	ctx.tree = tree
 	for script: Script in STEPS:

@@ -14,6 +14,7 @@ var _on_lobby_page: bool = false
 func _ready() -> void:
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	Settings.ensure_loaded()
+	AssetPrewarm.start()
 	MenuStyle.background(self)
 	_net = get_node_or_null(^"/root/Net")
 	var version := MenuStyle.label("v" + NetConfig.version(), MenuStyle.DIM, 13)
