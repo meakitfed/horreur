@@ -3,12 +3,13 @@ extends RefCounted
 ## Budget global des lumières de toutes les maisons chargées : seules les MAX_ACTIVE sources
 ## allumées les plus proches de la caméra (à moins de ACTIVE_DISTANCE) sont actives ; parmi elles,
 ## au plus MAX_SHADOWS portent une ombre (SHADOWS_PER_HOUSE par maison, à moins de
-## SHADOW_DISTANCE), par priorité du luminaire puis distance. Réévalué tous les INTERVAL s par le
+## SHADOW_DISTANCE), les plus proches d'abord (une source proche sans ombre traverse les murs
+## sous les yeux du joueur), la priorité du luminaire départageant. Réévalué tous les INTERVAL s par le
 ## premier LightingRuntime qui tourne dans l'image, et tout de suite quand un circuit change.
 
 const MAX_ACTIVE := 16
-const MAX_SHADOWS := 4
-const SHADOWS_PER_HOUSE := 2
+const MAX_SHADOWS := 6
+const SHADOWS_PER_HOUSE := 4
 const ACTIVE_DISTANCE := 40.0
 const SHADOW_DISTANCE := 18.0
 const INTERVAL := 0.2
@@ -69,9 +70,12 @@ static func update(from: Node) -> void:
 			break
 		(c[3] as LightingRuntime.Rig).allowed[c[4]] = true
 		allowed.append(c)
-	# Ombres : priorité d'abord, puis distance.
+	# Ombres : distance d'abord (par tranches de 2 m), puis priorité.
 	var by_prio: Array[Array] = allowed.duplicate()
-	by_prio.sort_custom(func(a: Array, b: Array) -> bool: return float(a[1]) > float(b[1]) if float(a[1]) != float(b[1]) else float(a[0]) < float(b[0]))
+	by_prio.sort_custom(func(a: Array, b: Array) -> bool:
+		var ba: int = floori(float(a[0]) / 2.0)
+		var bb: int = floori(float(b[0]) / 2.0)
+		return ba < bb if ba != bb else float(a[1]) > float(b[1]))
 	var per_house: Dictionary = {}
 	var shadows: int = 0
 	for c: Array in by_prio:

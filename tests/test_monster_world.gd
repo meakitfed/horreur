@@ -25,7 +25,8 @@ func run(tree: SceneTree) -> void:
 	check(monster.is_inside_tree() and monster.scene_file_path == MonsterRegistry.DEFS[0].scene.resource_path,
 			"premier monstre inattendu : %s" % monster.scene_file_path)
 	var flat: float = Vector2(monster.global_position.x - player.global_position.x, monster.global_position.z - player.global_position.z).length()
-	check(flat >= 60.0, "créature à %.1f m du joueur" % flat)
+	var min_d: float = MonsterRegistry.DEFS[0].min_player_distance
+	check(flat >= min_d - 0.5, "créature à %.1f m du joueur (minimum de sa def : %.0f m)" % [flat, min_d])
 	# Mise à jour de la carte en tâche de fond : temps réel.
 	var ready: bool = await wait_real(tree, func() -> bool: return monster.nav_ready(), 20.0)
 	check(ready, "la créature ne trouve pas le navmesh")

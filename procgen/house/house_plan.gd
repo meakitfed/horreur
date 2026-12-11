@@ -44,6 +44,10 @@ const MAX_SIZE := Vector2(14.0, 12.0)
 const EXT_T := 0.25
 const INT_T := 0.12
 const MIN_ROOM := 2.4
+## Rapport long/court visé pour une pièce (hors couloir et escalier).
+const ASPECT_GOOD := 2.0
+## Largeur minimale des bandes de pièces le long du couloir d'entrée.
+const SIDE_MIN := 3.0
 const GRID := 0.25
 const EPS := 0.01
 const DOOR_W := 0.85
@@ -327,7 +331,14 @@ func _generate_level(fp: FloorPlan) -> bool:
 	var zones: Array[Rect2] = []
 	for r: Rect2 in fp.footprint:
 		if has_cage and r.encloses(cage):
-			zones.append_array(_carve(r, cage))
+			# Autour de la cage : bandes pleine largeur ou pleine profondeur, celles qui donnent
+			# les pièces les mieux proportionnées, puis qui en demandent le moins.
+			var by_x: Array[Rect2] = _carve(r, cage, true)
+			var by_z: Array[Rect2] = _carve(r, cage, false)
+			var wx: float = _zones_worst(by_x)
+			var wz: float = _zones_worst(by_z)
+			var take_x: bool = wx < wz - 0.05 or (absf(wx - wz) <= 0.05 and _total_needed(by_x) <= _total_needed(by_z))
+			zones.append_array(by_x if take_x else by_z)
 		else:
 			zones.append(r)
 	# Zone d'entrée (couloir possible) : la plus avancée vers +Z, à égalité la plus large.
@@ -341,12 +352,10 @@ func _generate_level(fp: FloorPlan) -> bool:
 				entry = i
 	_corridor = Rect2()
 	var rects: Array[Rect2] = []
-	var remaining: int = target
+	var counts: Array[int] = _distribute(zones, target)
 	for i: int in zones.size():
 		var b: Rect2 = zones[i]
-		var n: int = remaining if i == zones.size() - 1 else maxi(1, roundi(target * b.get_area() / area))
-		n = clampi(n, 1, maxi(1, remaining - (zones.size() - 1 - i)))
-		remaining -= n
+		var n: int = counts[i]
 		if i == entry and _wants_corridor(b, n):
 			rects.append_array(_split_with_corridor(b, n))
 		else:
@@ -407,7 +416,9 @@ func _wants_corridor(b: Rect2, n: int) -> bool:
 func _split_with_corridor(b: Rect2, n: int) -> Array[Rect2]:
 	var cw: float = _snap(_rng.randf_range(1.4, 1.65), 0.05)
 	var cx: float = _snap(b.position.x + b.size.x * _rng.randf_range(0.35, 0.65) - cw * 0.5, 0.25)
-	cx = clampf(cx, b.position.x + MIN_ROOM, b.end.x - MIN_ROOM - cw)
+	# Bandes latérales d'au moins SIDE_MIN : une bande de MIN_ROOM le long d'un long couloir
+	# ne se recoupe pas en travers et ferait un boyau.
+	cx = clampf(cx, b.position.x + SIDE_MIN, b.end.x - SIDE_MIN - cw)
 	var back_d: float = 0.0
 	if b.size.y >= 7.5 and n >= 5 and _rng.randf() < 0.55:
 		back_d = _snap(_rng.randf_range(2.8, minf(4.0, b.size.y - 4.0)), 0.25)
@@ -416,67 +427,140 @@ func _split_with_corridor(b: Rect2, n: int) -> Array[Rect2]:
 		return _split(b, n)
 	var left := Rect2(b.position.x, corridor.position.y, cx - b.position.x, corridor.size.y)
 	var right := Rect2(corridor.end.x, corridor.position.y, b.end.x - corridor.end.x, corridor.size.y)
-	var rest: int = n - 1
-	var n_back: int = 0
+	var sides: Array[Rect2] = [left, right]
 	if back_d > 0.0:
-		n_back = clampi(roundi(rest * b.size.x * back_d / (b.get_area() - corridor.get_area())), 1, 2)
-	var side_n: int = rest - n_back
-	var n_left: int = maxi(1, roundi(side_n * left.get_area() / (left.get_area() + right.get_area())))
-	var n_right: int = maxi(1, side_n - n_left)
+		sides.append(Rect2(b.position.x, b.position.y, b.size.x, back_d))
+	# Les bandes le long du couloir sont recoupées en travers si elles sont trop allongées.
+	var counts: Array[int] = _distribute(sides, n - 1)
 	var out: Array[Rect2] = [corridor]
-	out.append_array(_split(left, n_left))
-	out.append_array(_split(right, n_right))
-	if back_d > 0.0:
-		out.append_array(_split(Rect2(b.position.x, b.position.y, b.size.x, back_d), n_back))
+	for i: int in sides.size():
+		out.append_array(_split(sides[i], counts[i]))
 	_corridor = corridor
 	return out
 
 
-## Découpe récursive (guillotine) en n pièces, sans pièce plus étroite que MIN_ROOM.
+## Nombre de pièces par zone : chacune reçoit au moins ce qu'il faut pour que ses pièces restent
+## bien proportionnées (_rooms_needed), puis les pièces restantes jusqu'à total vont une à une
+## à la zone dont les pièces sont les plus grandes. La somme peut dépasser total.
+static func _distribute(zones: Array[Rect2], total: int) -> Array[int]:
+	var counts: Array[int] = []
+	var sum: int = 0
+	for z: Rect2 in zones:
+		var k: int = _rooms_needed(z)
+		counts.append(k)
+		sum += k
+	while sum < total:
+		var best: int = 0
+		for i: int in zones.size():
+			if zones[i].get_area() / counts[i] > zones[best].get_area() / counts[best]:
+				best = i
+		counts[best] += 1
+		sum += 1
+	return counts
+
+
+## Plus petit nombre de pièces dont la meilleure découpe de r reste sous ASPECT_GOOD
+## (ou le maximum possible si on n'y arrive pas).
+static func _rooms_needed(r: Rect2) -> int:
+	var most: int = maxi(1, floori(maxf(r.size.x, r.size.y) / MIN_ROOM))
+	for k: int in range(1, most + 1):
+		if _aspect_estimate(r.size.x, r.size.y, k) <= ASPECT_GOOD:
+			return k
+	return most
+
+
+## Pire rapport long/court attendu dans des zones découpées chacune en _rooms_needed pièces
+## (au moins ASPECT_GOOD : en dessous, les variantes se valent).
+static func _zones_worst(zones: Array[Rect2]) -> float:
+	var worst: float = ASPECT_GOOD
+	for z: Rect2 in zones:
+		worst = maxf(worst, _aspect_estimate(z.size.x, z.size.y, _rooms_needed(z)))
+	return worst
+
+
+static func _total_needed(zones: Array[Rect2]) -> int:
+	var sum: int = 0
+	for z: Rect2 in zones:
+		sum += _rooms_needed(z)
+	return sum
+
+
+## Rapport long/court de la pire pièce dans la meilleure découpe en guillotine de w × h
+## en k pièces (coupes proportionnelles au nombre de pièces de chaque côté).
+static func _aspect_estimate(w: float, h: float, k: int) -> float:
+	var own: float = maxf(w, h) / maxf(minf(w, h), EPS)
+	if k <= 1:
+		return own
+	var k1: int = floori(k / 2.0)
+	var f: float = float(k1) / float(k)
+	var best: float = INF
+	if w * f >= MIN_ROOM - EPS and w * (1.0 - f) >= MIN_ROOM - EPS:
+		best = maxf(_aspect_estimate(w * f, h, k1), _aspect_estimate(w * (1.0 - f), h, k - k1))
+	if h * f >= MIN_ROOM - EPS and h * (1.0 - f) >= MIN_ROOM - EPS:
+		best = minf(best, maxf(_aspect_estimate(w, h * f, k1), _aspect_estimate(w, h * (1.0 - f), k - k1)))
+	# Indivisible : _split rendra une seule pièce.
+	return own if best == INF else best
+
+
+## Découpe récursive (guillotine) en n pièces, sans pièce plus étroite que MIN_ROOM. À chaque
+## coupe, on essaie des candidats (axe, partage des pièces, position) et on garde celui dont les
+## deux moitiés se découpent en pièces les mieux proportionnées (_aspect_estimate), à un
+## facteur aléatoire près pour la variété.
 func _split(r: Rect2, n: int) -> Array[Rect2]:
 	if n <= 1:
 		return [r]
-	var can_x: bool = r.size.x >= MIN_ROOM * 2.0
-	var can_z: bool = r.size.y >= MIN_ROOM * 2.0
-	if not can_x and not can_z:
+	var best_score: float = INF
+	var best_a := Rect2()
+	var best_n1: int = 0
+	var best_x: bool = false
+	for cut_x: bool in [true, false]:
+		var length: float = r.size.x if cut_x else r.size.y
+		var start: float = r.position.x if cut_x else r.position.y
+		if length < MIN_ROOM * 2.0:
+			continue
+		for n1: int in range(1, n):
+			# Positions : au prorata des pièces, au milieu, au hasard.
+			for t: int in 3:
+				var ratio: float = float(n1) / float(n) if t == 0 else (0.5 if t == 1 else _rng.randf_range(0.25, 0.75))
+				ratio += _rng.randf_range(-0.08, 0.08)
+				var cut: float = clampf(_snap(start + length * ratio, GRID), start + MIN_ROOM, start + length - MIN_ROOM)
+				var a := Rect2(r.position, Vector2(cut - start, r.size.y) if cut_x else Vector2(r.size.x, cut - start))
+				var b_size: Vector2 = Vector2(start + length - cut, r.size.y) if cut_x else Vector2(r.size.x, start + length - cut)
+				var score: float = maxf(_aspect_estimate(a.size.x, a.size.y, n1), _aspect_estimate(b_size.x, b_size.y, n - n1))
+				score *= _rng.randf_range(1.0, 1.1)
+				if score < best_score:
+					best_score = score
+					best_a = a
+					best_n1 = n1
+					best_x = cut_x
+	if best_score == INF:
 		return [r]
-	var cut_x: bool = can_x
-	if can_x and can_z:
-		var longer_x: bool = r.size.x >= r.size.y
-		cut_x = longer_x if _rng.randf() < 0.8 else not longer_x
-	var n1: int = floori(n / 2.0)
-	if n % 2 == 1 and _rng.randf() < 0.5:
-		n1 += 1
-	var ratio: float = clampf(float(n1) / float(n) + _rng.randf_range(-0.2, 0.2), 0.15, 0.85)
-	var length: float = r.size.x if cut_x else r.size.y
-	var start: float = r.position.x if cut_x else r.position.y
-	var cut: float = _snap(start + length * ratio, GRID)
-	cut = clampf(cut, start + MIN_ROOM, start + length - MIN_ROOM)
-	var a := Rect2()
-	var b := Rect2()
-	if cut_x:
-		a = Rect2(r.position.x, r.position.y, cut - r.position.x, r.size.y)
-		b = Rect2(cut, r.position.y, r.end.x - cut, r.size.y)
-	else:
-		a = Rect2(r.position.x, r.position.y, r.size.x, cut - r.position.y)
-		b = Rect2(r.position.x, cut, r.size.x, r.end.y - cut)
-	var out: Array[Rect2] = _split(a, n1)
-	out.append_array(_split(b, n - n1))
+	var b := Rect2(r.position.x + best_a.size.x, r.position.y, r.size.x - best_a.size.x, r.size.y) if best_x \
+		else Rect2(r.position.x, r.position.y + best_a.size.y, r.size.x, r.size.y - best_a.size.y)
+	var out: Array[Rect2] = _split(best_a, best_n1)
+	out.append_array(_split(b, n - best_n1))
 	return out
 
 
-## Rectangle r privé de c (contenu dans r) : bandes arrière et avant sur toute la largeur,
-## puis morceaux à gauche et à droite de c.
-static func _carve(r: Rect2, c: Rect2) -> Array[Rect2]:
+## Rectangle r privé de c (contenu dans r) : bandes arrière et avant, puis morceaux à gauche
+## et à droite de c ; bands_x : les bandes avant/arrière prennent toute la largeur, sinon ce
+## sont les morceaux latéraux qui prennent toute la profondeur.
+static func _carve(r: Rect2, c: Rect2, bands_x: bool) -> Array[Rect2]:
 	var out: Array[Rect2] = []
+	# Bandes pleine largeur (bands_x) ou limitées à la largeur de c.
+	var bx: float = r.position.x if bands_x else c.position.x
+	var bw: float = r.size.x if bands_x else c.size.x
 	if c.position.y - r.position.y > EPS:
-		out.append(Rect2(r.position.x, r.position.y, r.size.x, c.position.y - r.position.y))
+		out.append(Rect2(bx, r.position.y, bw, c.position.y - r.position.y))
 	if r.end.y - c.end.y > EPS:
-		out.append(Rect2(r.position.x, c.end.y, r.size.x, r.end.y - c.end.y))
+		out.append(Rect2(bx, c.end.y, bw, r.end.y - c.end.y))
+	# Morceaux latéraux : hauteur de c, ou pleine profondeur.
+	var sz: float = c.position.y if bands_x else r.position.y
+	var sh: float = c.size.y if bands_x else r.size.y
 	if c.position.x - r.position.x > EPS:
-		out.append(Rect2(r.position.x, c.position.y, c.position.x - r.position.x, c.size.y))
+		out.append(Rect2(r.position.x, sz, c.position.x - r.position.x, sh))
 	if r.end.x - c.end.x > EPS:
-		out.append(Rect2(c.end.x, c.position.y, r.end.x - c.end.x, c.size.y))
+		out.append(Rect2(c.end.x, sz, r.end.x - c.end.x, sh))
 	return out
 
 

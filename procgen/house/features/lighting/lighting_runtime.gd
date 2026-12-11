@@ -14,6 +14,9 @@ const LEVER_VISIBLE := 14.0
 const FADE_BEGIN := 28.0
 const FADE_LENGTH := 10.0
 const SHADOW_FADE := 14.0
+## Source sans ombre : portée limitée à sa pièce (distance au coin le plus loin + marge), sinon
+## elle éclaire les pièces voisines et le dehors à travers les murs.
+const UNSHADOWED_MARGIN := 0.4
 ## Diffusion dans le brouillard volumétrique (légère).
 const VOLUMETRIC := 0.35
 ## Volume des indices sonores (dB).
@@ -31,6 +34,9 @@ class Rig:
 	var priority := PackedFloat32Array()
 	var allowed: Array[bool] = []
 	var shadow: Array[bool] = []
+	## Portée pleine (avec ombre) et portée bornée à la pièce (sans ombre).
+	var range_full := PackedFloat32Array()
+	var range_room := PackedFloat32Array()
 	var glow: Array[BaseMaterial3D] = []
 	var glow_k := PackedFloat32Array()
 	var incandescent: bool = true
@@ -79,7 +85,7 @@ func setup(ctx: HouseContext, circuits: Array[LightCircuit]) -> void:
 			var f: LightCircuit.Fixture = c.fixtures[fi]
 			if not f.placed:
 				continue
-			_build_fixture(c, rig, glow_map, merge, f, fi)
+			_build_fixture(ctx, c, rig, glow_map, merge, f, fi)
 			if first:
 				first = false
 				rig.sound_pos = f.light_pos
@@ -96,6 +102,9 @@ func setup(ctx: HouseContext, circuits: Array[LightCircuit]) -> void:
 		var mi := MeshInstance3D.new()
 		mi.name = "Fixtures"
 		mi.mesh = merge.commit()
+		# Abat-jour, coupelles, cages : autour de la source, ils projetteraient d'immenses ombres
+		# sur les murs dès qu'elle porte une ombre.
+		mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		_range(mi, FIXTURES_VISIBLE)
 		add_child(mi)
 	var any_on: bool = false
@@ -108,7 +117,7 @@ func setup(ctx: HouseContext, circuits: Array[LightCircuit]) -> void:
 		LightingBudget.update(self)
 
 
-func _build_fixture(c: LightCircuit, rig: Rig, glow_map: Dictionary, merge: LightingModels.Merge, f: LightCircuit.Fixture, fi: int) -> void:
+func _build_fixture(ctx: HouseContext, c: LightCircuit, rig: Rig, glow_map: Dictionary, merge: LightingModels.Merge, f: LightCircuit.Fixture, fi: int) -> void:
 	var fx: LightFixture = f.arch
 	if fx.model.begins_with("proc:"):
 		for piece: LightingModels.Piece in LightingModels.procedural(StringName(fx.model.substr(5)), f.drop):
@@ -133,8 +142,11 @@ func _build_fixture(c: LightCircuit, rig: Rig, glow_map: Dictionary, merge: Ligh
 	l.light_volumetric_fog_energy = VOLUMETRIC * (1.4 if fx.kind == &"chandelier" else 1.0)
 	l.light_specular = 0.6
 	l.shadow_enabled = false
-	l.shadow_blur = 1.5
-	l.shadow_normal_bias = 1.2
+	l.shadow_blur = 1.2
+	# Biais modérés : la structure projette ses deux faces (HouseMeshBatch), un gros biais
+	# décollerait l'ombre du pied des murs et laisserait filer la lumière dessous.
+	l.shadow_bias = 0.08
+	l.shadow_normal_bias = 0.6
 	l.distance_fade_enabled = true
 	l.distance_fade_begin = FADE_BEGIN
 	l.distance_fade_length = FADE_LENGTH
@@ -145,10 +157,26 @@ func _build_fixture(c: LightCircuit, rig: Rig, glow_map: Dictionary, merge: Ligh
 	rig.base_energy.append(f.energy)
 	rig.base_color.append(f.color)
 	rig.priority.append(fx.shadow_priority)
+	rig.range_full.append(fx.light_range)
+	rig.range_room.append(minf(fx.light_range, _room_reach(ctx, c, f.light_pos) + UNSHADOWED_MARGIN))
 	rig.allowed.append(false)
 	rig.shadow.append(false)
 	rig.incandescent = fx.incandescent
 	rig.buzzes = maxf(rig.buzzes, 0.18 if fx.kind == &"tube" else 0.0)
+
+
+## Distance de la source au coin le plus éloigné de sa pièce (plancher ou plafond).
+static func _room_reach(ctx: HouseContext, c: LightCircuit, p: Vector3) -> float:
+	if c.level < 0 or c.level >= ctx.plan.levels.size():
+		return INF
+	var fp: FloorPlan = ctx.plan.levels[c.level]
+	if c.room < 0 or c.room >= fp.rooms.size():
+		return INF
+	var r: Rect2 = fp.rooms[c.room].rect
+	var dx: float = maxf(absf(p.x - r.position.x), absf(p.x - r.end.x))
+	var dz: float = maxf(absf(p.z - r.position.y), absf(p.z - r.end.y))
+	var dy: float = maxf(absf(p.y - fp.floor_y), absf(p.y - fp.ceiling_y()))
+	return Vector3(dx, dy, dz).length()
 
 
 ## Modèle du catalogue : un MeshInstance3D par morceau (maillages partagés), surfaces lumineuses
@@ -166,6 +194,7 @@ func _catalog_model(rig: Rig, glow_map: Dictionary, id: StringName, xf: Transfor
 			var g: float = LightingModels.glow_factor(m)
 			if g > 0.0:
 				mi.set_surface_override_material(s, _glow(rig, glow_map, m, g))
+		mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		_range(mi, FIXTURES_VISIBLE)
 		add_child(mi)
 
@@ -317,6 +346,7 @@ func _apply(rig: Rig, level: float) -> void:
 			l.light_energy = rig.base_energy[i] * lvl * b.energy_scale
 			l.light_color = col
 			l.shadow_enabled = rig.shadow[i]
+			l.omni_range = rig.range_full[i] if rig.shadow[i] else rig.range_room[i]
 	for k: int in rig.glow.size():
 		var m: BaseMaterial3D = rig.glow[k]
 		m.emission_energy_multiplier = rig.glow_k[k] * lvl * b.energy_scale * LightingModels.GLOW_ENERGY

@@ -1,0 +1,6 @@
+# Fichiers ignorés par les recherches (ripgrep / Grep), pas par git : générés par Godot,
+# sans intérêt pour lire le code, et assez nombreux pour noyer un résultat.
+*.import
+*.uid
+addons/
+assets/library/

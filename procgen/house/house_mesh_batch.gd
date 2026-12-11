@@ -122,8 +122,9 @@ static func add_instance(parent: Node3D, node_name: String, batch: HouseMeshBatc
 	var mi := MeshInstance3D.new()
 	mi.name = node_name
 	mi.mesh = batch.to_mesh()
-	if not shadows:
-		mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	# Murs, sols, toits : les deux faces projettent (une face vue de dos ne bloquerait pas la
+	# lumière, qui passerait alors à travers une cloison, un plancher ou sous la maison).
+	mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_DOUBLE_SIDED if shadows else GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	if visible_end > 0.0:
 		mi.visibility_range_end = visible_end
 		mi.visibility_range_end_margin = 4.0

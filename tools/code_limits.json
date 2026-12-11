@@ -1,0 +1,21 @@
+{
+ "max_lines": 400,
+ "baseline": {
+  "monsters/_base/monster.gd": 477,
+  "monsters/grand_maigre/grand_maigre_locomotion.gd": 446,
+  "monsters/grand_maigre/grand_maigre_rig.gd": 579,
+  "net/net.gd": 412,
+  "procgen/house/features/damage/damage_geom.gd": 541,
+  "procgen/house/features/decor/decor_job.gd": 462,
+  "procgen/house/features/decor/decor_meshes.gd": 602,
+  "procgen/house/features/geometry/house_builder.gd": 654,
+  "procgen/house/features/lighting/lighting_models.gd": 450,
+  "procgen/house/features/lighting/lighting_planner.gd": 410,
+  "procgen/house/features/lighting/lighting_runtime.gd": 411,
+  "procgen/house/features/openings/house_door.gd": 403,
+  "procgen/house/features/openings/openings_feature.gd": 867,
+  "procgen/house/floor_plan.gd": 826,
+  "procgen/house/house_plan.gd": 851,
+  "procgen/navigation/navigation_step.gd": 545
+ }
+}

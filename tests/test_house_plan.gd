@@ -3,9 +3,15 @@ extends TestCase
 ## l'entrée (portes et escaliers), porte d'entrée, emprise dans HousePlan.MAX_SIZE, niveaux
 ## inscrits dans le rez-de-chaussée, cage d'escalier alignée, pente des volées, types de pièces
 ## par niveau, distribution des tirages (sous-sol, étages, selon les styles), style déterministe,
-## sous-sol refusé près de l'eau.
+## sous-sol refusé près de l'eau, proportions des pièces (hors couloir et escalier).
 
 const COUNT := 600
+## Rapport long/court maximal d'une pièce, et part maximale des pièces au-delà de 2.
+const ASPECT_MAX := 2.5
+const ELONGATED_SHARE := 0.1
+
+var _rooms: int = 0
+var _elongated: int = 0
 
 
 func run(_tree: SceneTree) -> void:
@@ -37,6 +43,7 @@ func run(_tree: SceneTree) -> void:
 		_check_stairs(plan, d)
 	print("styles %s ; formes [rect, L, T] = %s ; sous-sol [aucun, partiel, total] = %s ; étages [0, 1, 2] = %s (étage partiel : %d) ; %d essais au plus ; %d ms" % [
 		styles, shapes, basements, uppers, partial_upper, max_attempts, Time.get_ticks_msec() - t0])
+	check(_elongated <= _rooms * ELONGATED_SHARE, "trop de pièces allongées (rapport >= 2) : %d sur %d" % [_elongated, _rooms])
 	# Distribution : chaque tirage proche du mélange des poids des styles (marge large, 600 plans).
 	var eb: Array[float] = _mix(func(st: HouseStyle) -> Array[float]: return HousePlan._weights(st.basement_weights, HousePlan.BASEMENT_WEIGHTS))
 	var eu: Array[float] = _mix(func(st: HouseStyle) -> Array[float]: return HousePlan._weights(st.upper_weights, HousePlan.UPPER_WEIGHTS))
@@ -62,6 +69,12 @@ func _check_levels(plan: HousePlan, d: String) -> void:
 			for p: Vector2 in [r.position, r.end, Vector2(r.end.x, r.position.y), Vector2(r.position.x, r.end.y), r.get_center()]:
 				check(plan.is_inside(p), "%s : pièce %d hors de l'emprise : %s" % [FloorPlan.KIND_NAMES[fp.kind], room.id, d])
 			var t: int = room.type
+			if t != HousePlan.RoomType.CORRIDOR and t != HousePlan.RoomType.STAIRS:
+				var aspect: float = maxf(room.rect.size.x, room.rect.size.y) / minf(room.rect.size.x, room.rect.size.y)
+				check(aspect <= ASPECT_MAX, "pièce trop allongée (%.2f x %.2f) : %s" % [room.rect.size.x, room.rect.size.y, d])
+				_rooms += 1
+				if aspect >= 2.0:
+					_elongated += 1
 			match fp.kind:
 				FloorPlan.Kind.BASEMENT:
 					check(t in [HousePlan.RoomType.STAIRS, HousePlan.RoomType.CELLAR, HousePlan.RoomType.STORAGE], "type %s au sous-sol : %s" % [HousePlan.TYPE_NAMES[t], d])

@@ -1,0 +1,118 @@
+# Chaque push sur main : tests headless, puis export Windows et GitHub Release.
+# Version : celle de project.godot si elle dépasse le dernier tag vX.Y.Z, sinon dernier tag + 1 (patch).
+# Pour pousser sans publier : mettre [skip ci] dans le message du commit.
+name: release
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+env:
+  GODOT_VERSION: "4.7"
+  GODOT_TAG: "4.7-stable"
+  TEMPLATES_DIR_NAME: "4.7.stable"
+
+jobs:
+  release:
+    runs-on: windows-latest
+    timeout-minutes: 60
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Cache Godot + modèles d'export
+        id: godot-cache
+        uses: actions/cache@v4
+        with:
+          path: ${{ runner.temp }}/godot
+          key: godot-${{ env.GODOT_TAG }}-win64
+
+      - name: Télécharger Godot
+        if: steps.godot-cache.outputs.cache-hit != 'true'
+        run: |
+          mkdir -p "$RUNNER_TEMP/godot"
+          cd "$RUNNER_TEMP/godot"
+          base="https://github.com/godotengine/godot-builds/releases/download/$GODOT_TAG"
+          curl -fsSL -o editor.zip "$base/Godot_v${GODOT_TAG}_win64.exe.zip"
+          curl -fsSL -o templates.tpz "$base/Godot_v${GODOT_TAG}_export_templates.tpz"
+          unzip -q editor.zip && rm editor.zip
+
+      - name: Installer les modèles d'export
+        run: |
+          dest="$APPDATA/Godot/export_templates/$TEMPLATES_DIR_NAME"
+          mkdir -p "$dest"
+          cd "$RUNNER_TEMP/godot"
+          unzip -q -o templates.tpz -d tpl
+          cp -r tpl/templates/* "$dest/"
+          rm -rf tpl
+          echo "GODOT=$RUNNER_TEMP/godot/Godot_v${GODOT_TAG}_win64_console.exe" >> "$GITHUB_ENV"
+
+      - name: Cache des imports (.godot)
+        uses: actions/cache@v4
+        with:
+          path: .godot
+          key: import-${{ env.GODOT_TAG }}-${{ hashFiles('**/*.import') }}
+          restore-keys: import-${{ env.GODOT_TAG }}-
+
+      - name: Import
+        run: '"$GODOT" --headless --path . --import || true'
+
+      - name: Tests
+        run: '"$GODOT" --headless --path . --fixed-fps 120 -s res://tests/run_all.gd'
+
+      - name: Version
+        run: |
+          proj=$(sed -n 's/^config\/version="\(.*\)"/\1/p' project.godot)
+          last=$(git tag --list 'v*' --sort=-v:refname | head -n1 | sed 's/^v//')
+          if [ -z "$last" ]; then
+            ver="$proj"
+          else
+            newest=$(printf '%s\n%s\n' "$proj" "$last" | sort -V | tail -n1)
+            if [ "$newest" = "$proj" ] && [ "$proj" != "$last" ]; then
+              ver="$proj"
+            else
+              IFS=. read -r ma mi pa <<< "$last"
+              ver="$ma.$mi.$((pa + 1))"
+            fi
+          fi
+          sed -i "s/^config\/version=\".*\"/config\/version=\"$ver\"/" project.godot
+          echo "VERSION=$ver" >> "$GITHUB_ENV"
+          echo "Version publiée : $ver"
+
+      - name: Export Windows
+        run: |
+          out="build/Horreur-v$VERSION"
+          mkdir -p "$out"
+          "$GODOT" --headless --path . --export-release "Windows Desktop" "$out/Horreur.exe"
+          test -f "$out/Horreur.exe"
+          test -f "$out/steam_api64.dll" || cp addons/godotsteam/win64/steam_api64.dll "$out/"
+          cat > "$out/LISEZMOI.txt" <<EOF
+          Horreur v$VERSION
+          1. Lance Steam et connecte-toi.
+          2. Lance Horreur.exe.
+          3. Héberger une partie, puis inviter un ami (bouton du lobby ou Maj+Tab).
+             Ou : Rejoindre un ami / accepter l'invitation Steam.
+          Steam affiche « Spacewar » comme jeu en cours : c'est normal (App ID de test 480).
+          EOF
+          (cd "$out" && 7z a -tzip "../Horreur-v$VERSION-windows.zip" . > /dev/null)
+
+      - name: GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          notes=$(git log -1 --pretty=%B)
+          gh release create "v$VERSION" "build/Horreur-v$VERSION-windows.zip" \
+            --target "$GITHUB_SHA" --title "Horreur v$VERSION" \
+            --notes "$notes"$'\n\nDézipper, lancer Steam, puis Horreur.exe.'
