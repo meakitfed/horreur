@@ -15,5 +15,7 @@ Tous les assets tiers sont sous licence **CC0** : domaine public, aucune attribu
 | Ciel HDRI : `kloppenheim_07_puresky` | [Poly Haven](https://polyhaven.com) |
 | Bruits de pas : « Different steps on wood, stone, leaves, gravel and mud » | [OpenGameArt](https://opengameart.org/content/different-steps-on-wood-stone-leaves-gravel-and-mud) |
 | `wind_loop.wav`, `flashlight_click.wav` | Générés pour ce projet (synthèse de bruit) |
+| Personnages `assets/characters/models/` : `victor` (Suit), `leo` (Casual_Hoodie), `camille` (Casual, femme), `ines` (Worker, femme), avec leurs animations | « Ultimate Modular Men » et « Ultimate Modular Women » de [Quaternius](https://quaternius.com) (CC0) |
+| Animations `assets/characters/source/ual_standard.glb` (reciblées dans `assets/characters/anims/` par `tools/bake_character_anims.gd`) | « Universal Animation Library » (version gratuite Standard) de [Quaternius](https://quaternius.com/packs/universalanimationlibrary.html) (CC0) |
 
 Monstres (`monsters/`) : aucun asset tiers, tout est généré (CC0). Détails dans `monsters/grand_maigre/CREDITS.md`.
