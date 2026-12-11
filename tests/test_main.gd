@@ -7,7 +7,7 @@ func run(tree: SceneTree) -> void:
 	var main: Node3D = (load("res://main.tscn") as PackedScene).instantiate()
 	tree.root.add_child(main)
 	var world: World = main.get_node("World")
-	var player: CharacterBody3D = main.get_node("Player")
+	var player: CharacterBody3D = main.get("local_player")
 	var label: Label = main.get_node("HUD/SeedLabel")
 	var frames: int = await _wait_world(tree, world)
 	print("génération initiale étalée sur %d images" % frames)

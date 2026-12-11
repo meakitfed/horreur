@@ -1,6 +1,10 @@
 extends CharacterBody3D
 ## Joueur 1re personne : déplacement, accroupi, head bob, lampe torche, bruits de pas.
 ## Interaction (touche E) : nœud Head/Camera3D/InteractionRay de player.tscn (interaction/).
+## Réseau : le joueur appartient au pair qui en a l'autorité (nom du nœud = id du pair).
+## Le joueur local lit les entrées et envoie son état (_rpc_state) ; chez les autres, il est
+## « distant » : pas de caméra ni d'entrées, position interpolée, pas sonores déduits du mouvement,
+## silhouette (Body) visible.
 
 const STEP_SOUNDS: Dictionary[StringName, Array] = {
 	&"mud": [
@@ -50,6 +54,15 @@ var _current_height: float = 1.75
 var _bob_time: float = 0.0
 var _step_accum: float = 0.0
 var _last_step_index: int = -1
+## Faux pendant un menu (pause) : plus de déplacement ni de souris.
+var input_enabled: bool = true
+
+var _send_timer: float = 0.0
+var _net_pos: Vector3 = Vector3.ZERO
+var _net_yaw: float = 0.0
+var _net_pitch: float = 0.0
+var _net_height: float = 1.75
+var _has_net_state: bool = false
 
 @onready var _collision: CollisionShape3D = $Collision
 @onready var _capsule: CapsuleShape3D = ($Collision as CollisionShape3D).shape
@@ -60,24 +73,44 @@ var _last_step_index: int = -1
 @onready var _footsteps: AudioStreamPlayer3D = $Footsteps
 @onready var _click: AudioStreamPlayer = $FlashlightClick
 @onready var _ground_ray: RayCast3D = $GroundRay
+@onready var _body_mesh: Node3D = $Body
 
 
 func _ready() -> void:
 	add_to_group(&"player")
 	_current_height = stand_height
 	_apply_height(stand_height)
-	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 	_flashlight.global_transform = _flashlight_anchor.global_transform
+	_net_pos = global_position
+	if is_local_player():
+		_camera.current = true
+		_body_mesh.visible = false
+		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+	else:
+		_camera.current = false
+		_body_mesh.visible = true
+		var ray: Node = get_node_or_null(^"Head/Camera3D/InteractionRay")
+		if ray != null:
+			ray.queue_free()
+
+
+## Vrai pour le joueur contrôlé sur cette machine (toujours vrai en solo).
+func is_local_player() -> bool:
+	return not is_inside_tree() or is_multiplayer_authority()
+
+
+func is_flashlight_on() -> bool:
+	return _flashlight.visible
 
 
 func _unhandled_input(event: InputEvent) -> void:
+	if not is_local_player() or not input_enabled:
+		return
 	if event is InputEventMouseMotion and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
 		var motion: InputEventMouseMotion = event
 		rotate_y(-motion.screen_relative.x * mouse_sensitivity)
 		_pitch = clampf(_pitch - motion.screen_relative.y * mouse_sensitivity, deg_to_rad(-88.0), deg_to_rad(88.0))
 		_head.rotation.x = _pitch
-	elif event.is_action_pressed(&"ui_cancel"):
-		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	elif event is InputEventMouseButton and event.is_pressed() and Input.mouse_mode != Input.MOUSE_MODE_CAPTURED:
 		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 	elif event.is_action_pressed(&"flashlight"):
@@ -87,17 +120,22 @@ func _unhandled_input(event: InputEvent) -> void:
 
 
 func _physics_process(delta: float) -> void:
+	if not is_local_player():
+		_update_remote(delta)
+		return
 	_update_crouch(delta)
 
 	if not is_on_floor():
 		velocity.y -= _gravity * delta
 
-	var input_dir: Vector2 = Input.get_vector(&"move_left", &"move_right", &"move_forward", &"move_back")
+	var input_dir: Vector2 = Vector2.ZERO
+	if input_enabled:
+		input_dir = Input.get_vector(&"move_left", &"move_right", &"move_forward", &"move_back")
 	var wish_dir: Vector3 = (transform.basis * Vector3(input_dir.x, 0.0, input_dir.y)).normalized()
 	var target_speed: float = walk_speed
 	if _crouching:
 		target_speed = crouch_speed
-	elif Input.is_action_pressed(&"sprint") and input_dir.y < 0.0:
+	elif input_enabled and Input.is_action_pressed(&"sprint") and input_dir.y < 0.0:
 		target_speed = sprint_speed
 
 	var horizontal := Vector3(velocity.x, 0.0, velocity.z)
@@ -116,6 +154,7 @@ func _physics_process(delta: float) -> void:
 	else:
 		_step_accum = minf(_step_accum, 0.3)
 	_update_head_bob(delta, moved > 0.0005 and is_on_floor())
+	_send_state(delta)
 
 
 func _process(delta: float) -> void:
@@ -133,7 +172,7 @@ func set_indoor(indoor: bool) -> void:
 
 
 func _update_crouch(delta: float) -> void:
-	var wants_crouch: bool = Input.is_action_pressed(&"crouch")
+	var wants_crouch: bool = input_enabled and Input.is_action_pressed(&"crouch")
 	if wants_crouch:
 		_crouching = true
 	elif _crouching:
@@ -151,6 +190,9 @@ func _apply_height(h: float) -> void:
 	_capsule.height = h
 	_collision.position.y = h * 0.5
 	_head.position.y = h - 0.12
+	if _body_mesh != null:
+		_body_mesh.scale.y = h / stand_height
+		_body_mesh.position.y = h * 0.5
 
 
 func _update_head_bob(delta: float, moving: bool) -> void:
@@ -203,3 +245,47 @@ func _ground_surface() -> StringName:
 			return surface
 		node = node.get_parent()
 	return &"mud"
+
+
+# --------------------------------------------------------------------------- réseau
+
+func _send_state(delta: float) -> void:
+	_send_timer -= delta
+	if _send_timer > 0.0 or NetPeers.loaded.is_empty():
+		return
+	_send_timer = 1.0 / NetConfig.STATE_RATE
+	NetPeers.send(self, NetPeers.loaded, &"_rpc_state", [global_position, rotation.y, _pitch, _current_height, _flashlight.visible])
+
+
+@rpc("authority", "unreliable_ordered")
+func _rpc_state(pos: Vector3, yaw: float, pitch: float, height: float, light_on: bool) -> void:
+	if not _has_net_state or pos.distance_to(_net_pos) > 6.0:
+		global_position = pos  # Première position ou téléportation (nouveau monde).
+	_has_net_state = true
+	_net_pos = pos
+	_net_yaw = yaw
+	_net_pitch = pitch
+	_net_height = height
+	_flashlight.visible = light_on
+
+
+## Joueur distant : rejoint en douceur le dernier état reçu ; sa vitesse (déduite) sert aux portes,
+## à l'ouïe des monstres et aux bruits de pas.
+func _update_remote(delta: float) -> void:
+	if not _has_net_state:
+		return
+	var before: Vector3 = global_position
+	var w: float = 1.0 - exp(-14.0 * delta)
+	global_position = global_position.lerp(_net_pos, w)
+	rotation.y = lerp_angle(rotation.y, _net_yaw, w)
+	_pitch = lerpf(_pitch, _net_pitch, w)
+	_head.rotation.x = _pitch
+	if not is_equal_approx(_current_height, _net_height):
+		_current_height = lerpf(_current_height, _net_height, w)
+		_apply_height(_current_height)
+	_crouching = _net_height < stand_height - 0.2
+	velocity = (global_position - before) / maxf(delta, 0.0001)
+	var moved: float = Vector2(global_position.x - before.x, global_position.z - before.z).length()
+	if _ground_ray.is_colliding() and moved > 0.0005:
+		var speed: float = moved / maxf(delta, 0.0001)
+		_update_footsteps(moved, sprint_speed if speed > (walk_speed + sprint_speed) * 0.5 else walk_speed)

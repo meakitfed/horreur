@@ -6,6 +6,10 @@ extends CharacterBody3D
 ## Locomotion (MonsterLocomotion, dérivée par chaque monstre pour animer son modèle), Perception,
 ## Audio, Attack, LampFx. Un monstre réutilise les états de base ou en remplace / ajoute en
 ## surchargeant _state_scripts(). Le joueur est injecté par `player`, sinon pris dans le groupe "player".
+## Plusieurs joueurs : `player` est la cible courante, choisie par la Perception.
+## Réseau : le cerveau ne tourne que chez l'hôte (multiplayer.is_server(), toujours vrai en solo).
+## Chez les autres joueurs, le monstre est une marionnette : NetSync (MonsterNetSync) recopie
+## position, vitesse, état, cibles de la Locomotion et sons ; seule l'animation tourne localement.
 
 ## Le joueur a été attrapé : la séquence d'attaque est finie, l'écran est noir.
 signal player_caught(player: Node3D)
@@ -98,6 +102,9 @@ var perception: MonsterPerception
 var audio: MonsterAudio
 var attack: MonsterAttack
 var lamp_fx: MonsterLampFx
+var net_sync: MonsterNetSync
+## Dernière lueur des yeux demandée (recopiée chez les autres joueurs).
+var eye_glow: float = 0.0
 
 var _states: Dictionary[StringName, MonsterState] = {}
 var _current: MonsterState
@@ -111,6 +118,7 @@ var _stutter_mult: float = 1.0
 var _stuck_time: float = 0.0
 var _presence: float = 0.0
 var _started: bool = false
+var _local_player: Node3D
 
 
 func _ready() -> void:
@@ -126,12 +134,27 @@ func _ready() -> void:
 	audio.set_locomotion(locomotion)
 	attack.caught.connect(_on_attack_caught)
 	attack.released.connect(_on_attack_released)
+	perception.target_changed.connect(_bind_player)
+	if is_puppet():
+		perception.enabled = false
+		perception.set_physics_process(false)
 	if player != null:
 		_bind_player(player)
 
 
+## Vrai chez un client : le monstre est piloté par l'hôte (MonsterNetSync).
+func is_puppet() -> bool:
+	return is_inside_tree() and not multiplayer.is_server()
+
+
 func _physics_process(delta: float) -> void:
-	if player == null or not is_instance_valid(player):
+	if is_puppet():
+		_update_presence()
+		return
+	perception.locked = state == STALK or state == CHASE or state == ATTACK
+	if not is_instance_valid(player):
+		player = null  # Joueur parti (déconnexion) : on en reprend un autre.
+	if player == null:
 		var found: Node = get_tree().get_first_node_in_group(&"player")
 		if found is Node3D:
 			_bind_player(found as Node3D)
@@ -280,6 +303,7 @@ func distance_to_player() -> float:
 
 
 func set_eye_glow(value: float) -> void:
+	eye_glow = value
 	locomotion.set_eye_glow(value)
 
 
@@ -331,6 +355,9 @@ func _ensure_components() -> void:
 	lamp_fx = get_node_or_null(^"LampFx") as MonsterLampFx
 	if lamp_fx == null:
 		lamp_fx = _add_component(MonsterLampFx.new(), &"LampFx") as MonsterLampFx
+	net_sync = get_node_or_null(^"NetSync") as MonsterNetSync
+	if net_sync == null:
+		net_sync = _add_component(MonsterNetSync.new(), &"NetSync") as MonsterNetSync
 
 
 func _add_component(node: Node, node_name: StringName) -> Node:
@@ -341,10 +368,32 @@ func _add_component(node: Node, node_name: StringName) -> Node:
 
 func _bind_player(target: Node3D) -> void:
 	player = target
-	perception.set_player(target)
+	if perception.player != target:
+		perception.set_player(target)
 	if target is CollisionObject3D:
 		locomotion.exclude_from_ground((target as CollisionObject3D).get_rid())
-	lamp_fx.flashlight = perception.get_player_flashlight() if affect_player_flashlight else null
+
+
+## Joueur de cette machine (celui dont la lampe vacille) : is_local_player(), sinon la cible.
+func local_player() -> Node3D:
+	if _local_player != null and is_instance_valid(_local_player) and _local_player.is_inside_tree():
+		return _local_player
+	_local_player = null
+	for n: Node in get_tree().get_nodes_in_group(&"player"):
+		if n is Node3D and (not n.has_method(&"is_local_player") or bool(n.call(&"is_local_player"))):
+			_local_player = n as Node3D
+			break
+	if _local_player == null and player != null and is_instance_valid(player):
+		return player
+	if _local_player != null:
+		var light: SpotLight3D = null
+		for node: Node in _local_player.find_children("*", "SpotLight3D", true, false):
+			light = node as SpotLight3D
+			break
+		lamp_fx.flashlight = light if affect_player_flashlight else null
+		if _local_player is CollisionObject3D:
+			locomotion.exclude_from_ground((_local_player as CollisionObject3D).get_rid())
+	return _local_player
 
 
 func _update_motion(delta: float) -> void:
@@ -400,10 +449,12 @@ func _stutter_factor(delta: float) -> float:
 	return _stutter_mult
 
 
+## Proximité ressentie par le joueur de cette machine (sa lampe vacille), quelle que soit la cible.
 func _update_presence() -> void:
 	var value: float = 0.0
-	if player != null and is_instance_valid(player):
-		value = lamp_fx.intensity_for_distance(distance_to_player())
+	var me: Node3D = local_player()
+	if me != null:
+		value = lamp_fx.intensity_for_distance(global_position.distance_to(me.global_position))
 		if state == WANDER or state == LISTEN or state == RECOVER:
 			value *= 0.6
 	if absf(value - _presence) > 0.02 or (value == 0.0 and _presence != 0.0):

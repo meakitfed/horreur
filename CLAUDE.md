@@ -23,7 +23,10 @@ maisons meublées, végétation. Godot 4.7, Forward+.
   ajout d'un preset ou d'un effet = 1 fichier + 1 ligne dans `weather_registry.gd`. Matériau mouillé : `weather/shaders/weather_surface.gdshaderinc`.
 - `player/` : joueur. `audio/` : bus audio et bascule intérieur/extérieur. `env/` : environnement,
   matériaux `.tres`, eau. `assets/` : fichiers bruts (CC0, sources dans `assets/CREDITS.md`). `tests/` : tests headless.
-- `main.tscn` / `main.gd` : la scène lancée. G régénère tout le monde avec une nouvelle graine.
+- `menu/` : menus (scène principale `main_menu.tscn` : héberger, rejoindre, solo, options ; lobby ;
+  `pause_menu` sur Échap ; `OptionsPanel` ; `Settings` = réglages dans `user://settings.cfg`).
+- `net/` : multijoueur (voir « Réseau »). `addons/godotsteam/` : GodotSteam 4.24 GDExtension (Windows 64 bits).
+- `main.tscn` / `main.gd` : la scène de partie (chargée par le menu). G (hôte) régénère le monde avec une nouvelle graine.
 
 ## Règles de code
 - GDScript typé strict : toute déclaration est typée (`untyped_declaration` = erreur).
@@ -35,6 +38,26 @@ maisons meublées, végétation. Godot 4.7, Forward+.
 - Un travail long rend la main avec `await ctx.checkpoint()` (le jeu reste fluide pendant la génération).
 - Surfaces des pas : meta `surface` (`mud`, `wood`, `stone`) sur un corps, ou méthode `surface_at(point)`.
 - Les commentaires et textes sont en français.
+
+## Réseau (`net/`)
+Coop P2P Steam (App ID de test 480, `NetConfig`), jusqu'à 4 joueurs, vocal de proximité.
+- Autoload `Net` (`net/net.gd`) : lobby Steam amis seulement + `SteamMultiplayerPeer`, invitations (overlay),
+  liste des joueurs (`roster`), version (un client d'une autre version est refusé), lancement (`session_seed`).
+  ENet local pour le dev : lancer avec `--net-enet` (boutons [dev] du menu).
+- Le monde n'est jamais envoyé : chaque machine le génère avec la graine de l'hôte (d'où le déterminisme
+  strict et le refus des versions différentes). `NetPeers.loaded` / `world_ready` : à qui envoyer.
+- Hôte = autorité du monde : cerveau des monstres (`MonsterNetSync` ailleurs), graine, météo (preset).
+  Chaque joueur (`Players/<id>`) est piloté par sa machine (`_rpc_state`), interpolé ailleurs.
+- Interactions : `Interactable.request()` passe par `NetInteract`, qui les rejoue chez tous. Un objet dont
+  l'Interactable n'existe pas partout (détail streamé) fournit une adresse stable via un ancêtre
+  `net_route_interact(it) -> [nœud, &"net_méthode", args]` (ex. interrupteurs : `ProceduralHouse`).
+- Voix : `VoiceCapture` (micro ouvert ou push-to-talk V) -> `Net.send_voice` -> `VoicePlayback`
+  (AudioStreamPlayer3D sous la tête du joueur distant, bus `Voice`).
+- Règle : un nouvel état visible par tous doit être soit déterministe (graine), soit envoyé par l'hôte.
+
+## Publier une version
+`powershell -ExecutionPolicy Bypass -File tools/release.ps1 X.Y.Z` : version dans `project.godot`, commit,
+tag, export Windows, zip, GitHub Release (dépôt privé `meakitfed/horreur`). Les joueurs doivent avoir la même version.
 
 ## Ajouter un concept procédural
 1. Créer `procgen/<concept>/<concept>_step.gd` : `extends GenStep`, `id()` renvoie `"<concept>"`,
@@ -100,5 +123,6 @@ godot --headless --path . --import
 godot --headless --path . --fixed-fps 120 -s res://tests/run_all.gd            # tous les tests
 godot --headless --path . --fixed-fps 120 -s res://tests/run_all.gd -- world   # ceux dont le nom contient « world »
 ```
+`test_net_e2e` lance un second processus Godot (client ENet local, `tests/net_client.gd`).
 Un test : `tests/test_<nom>.gd`, `extends TestCase`, surcharger `run(tree)` et appeler `check(cond, message)`.
 Code de sortie 1 en cas d'échec. `--fixed-fps 120` fait avancer le temps simulé aussi vite que possible. Le message « ObjectDB instances were leaked » en fin de sortie est connu et sans effet.

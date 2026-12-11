@@ -14,6 +14,10 @@ extends Node
 ## Couche de physique (bit) des corps qui ne servent qu'à l'interaction (couche 6).
 const LAYER := 1 << 5
 
+## Aiguillage optionnel des interactions du joueur (le réseau le pose pour rejouer l'interaction
+## chez tous les joueurs) : func(it: Interactable, by: Node3D). Vide : interact() direct.
+static var router: Callable = Callable()
+
 ## Émis quand le joueur interagit (by : le joueur).
 signal interacted(by: Node3D)
 ## Le joueur commence (true) ou cesse (false) de viser cet objet.
@@ -46,6 +50,14 @@ func _exit_tree() -> void:
 func interact(by: Node3D) -> void:
 	if enabled:
 		interacted.emit(by)
+
+
+## Interaction voulue par le joueur (InteractionRay) : passe par `router` s'il est posé.
+static func request(it: Interactable, by: Node3D) -> void:
+	if router.is_valid():
+		router.call(it, by)
+	else:
+		it.interact(by)
 
 
 ## L'Interactable porté par un objet touché par un rayon (null si aucun ou inactif).

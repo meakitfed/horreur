@@ -5,10 +5,15 @@ extends Node
 ##   une lampe braquée sur la créature la trahit même hors du cône.
 ## - Ouïe : bruit estimé à partir de la vitesse du joueur (accroupi / marche / sprint), étouffé par les murs.
 ## - « awareness » (0..1) monte tant que le joueur est vu, redescend sinon : la détection n'est pas instantanée.
+## - Plusieurs joueurs (groupe "player") : la cible (`player`) est le joueur vu le plus proche, sinon on
+##   garde la cible ; tant que `locked` (traque, chasse, attaque), on ne change pas de cible. L'ouïe
+##   écoute tous les joueurs.
 
 signal noise_heard(world_position: Vector3, loudness: float)
 signal player_spotted(player: Node3D)
 signal player_lost_sight(last_known_position: Vector3)
+## La cible a changé (choix parmi plusieurs joueurs).
+signal target_changed(player: Node3D)
 
 @export var enabled: bool = true
 ## Couches qui bloquent la vue et étouffent le son.
@@ -51,16 +56,19 @@ var flashlight_on_me: bool = false
 var last_known_position: Vector3 = Vector3.ZERO
 var time_since_seen: float = INF
 var player_speed: float = 0.0
+## Ne pas changer de cible (posé par le Monster pendant la traque, la chasse et l'attaque).
+var locked: bool = false
 
 var _monster: CharacterBody3D
 var _locomotion: MonsterLocomotion
 var _flashlight: SpotLight3D
 var _player_camera: Camera3D
-var _last_player_pos: Vector3 = Vector3.ZERO
-var _has_last_pos: bool = false
 var _tick: float = 0.0
 var _hear_cooldown: float = 0.0
 var _was_seeing: bool = false
+var _candidates: Array[Node3D] = []
+var _last_pos: Dictionary[Node3D, Vector3] = {}
+var _speeds: Dictionary[Node3D, float] = {}
 
 
 func _ready() -> void:
@@ -73,7 +81,6 @@ func set_player(target: Node3D) -> void:
 	player = target
 	_flashlight = null
 	_player_camera = null
-	_has_last_pos = false
 	if player == null:
 		return
 	for node: Node in player.find_children("*", "SpotLight3D", true, false):
@@ -104,13 +111,13 @@ func get_player_flashlight() -> SpotLight3D:
 
 
 func _physics_process(delta: float) -> void:
-	if player == null or not is_instance_valid(player):
-		var found: Node = get_tree().get_first_node_in_group(&"player")
-		if found is Node3D:
-			set_player(found as Node3D)
-		else:
+	_refresh_candidates()
+	if player == null or not is_instance_valid(player) or not _candidates.has(player):
+		if _candidates.is_empty():
 			return
-	_update_player_speed(delta)
+		_switch_target(_nearest())
+	_update_speeds(delta)
+	player_speed = _speeds.get(player, 0.0)
 	time_since_seen += delta
 	_hear_cooldown -= delta
 	if not enabled:
@@ -129,20 +136,91 @@ func _physics_process(delta: float) -> void:
 		awareness = maxf(0.0, awareness - awareness_decay * delta)
 
 
-func _update_player_speed(delta: float) -> void:
-	var pos: Vector3 = player.global_position
-	if _has_last_pos and delta > 0.0:
-		var moved: Vector3 = pos - _last_player_pos
-		var speed: float = Vector2(moved.x, moved.z).length() / delta
-		# Une téléportation ne doit pas compter comme un sprint.
-		if speed > 20.0:
-			speed = 0.0
-		player_speed = lerpf(player_speed, speed, 1.0 - exp(-8.0 * delta))
-	_last_player_pos = pos
-	_has_last_pos = true
+func _refresh_candidates() -> void:
+	_candidates.clear()
+	if not is_instance_valid(player) or not player.is_inside_tree():
+		player = null
+	for n: Node in get_tree().get_nodes_in_group(&"player"):
+		if n is Node3D and n.is_inside_tree():
+			_candidates.append(n as Node3D)
+	if player != null and is_instance_valid(player) and not _candidates.has(player) and player.is_inside_tree():
+		_candidates.append(player)  # Cible injectée hors du groupe (tests).
+	# On ne garde que les joueurs présents (un dictionnaire typé n'accepte pas d'objet libéré).
+	var keep_pos: Dictionary[Node3D, Vector3] = {}
+	var keep_speed: Dictionary[Node3D, float] = {}
+	for c: Node3D in _candidates:
+		if _last_pos.has(c):
+			keep_pos[c] = _last_pos[c]
+			keep_speed[c] = _speeds.get(c, 0.0)
+	_last_pos = keep_pos
+	_speeds = keep_speed
+
+
+## Vitesse au sol estimée de chaque joueur (sert à l'ouïe).
+func _update_speeds(delta: float) -> void:
+	for c: Node3D in _candidates:
+		var pos: Vector3 = c.global_position
+		var speed: float = _speeds.get(c, 0.0)
+		if _last_pos.has(c) and delta > 0.0:
+			var moved: Vector3 = pos - _last_pos[c]
+			var now: float = Vector2(moved.x, moved.z).length() / delta
+			# Une téléportation ne doit pas compter comme un sprint.
+			if now > 20.0:
+				now = 0.0
+			speed = lerpf(speed, now, 1.0 - exp(-8.0 * delta))
+		_speeds[c] = speed
+		_last_pos[c] = pos
+
+
+func _nearest() -> Node3D:
+	var best: Node3D = null
+	var best_d: float = INF
+	for c: Node3D in _candidates:
+		var d: float = _monster.global_position.distance_to(c.global_position)
+		if d < best_d:
+			best = c
+			best_d = d
+	return best
+
+
+func _switch_target(target: Node3D) -> void:
+	if target == player or target == null:
+		return
+	set_player(target)
+	target_changed.emit(target)
+
+
+## Plusieurs joueurs : prend le plus proche de ceux qu'elle voit (sauf si la cible est verrouillée).
+func _retarget() -> void:
+	if _candidates.size() < 2 or (locked and player != null and is_instance_valid(player)):
+		return
+	var eye: Vector3 = _eye()
+	var best: Node3D = null
+	var best_d: float = INF
+	for c: Node3D in _candidates:
+		var target: Vector3 = c.global_position + Vector3.UP * 1.5
+		var d: float = eye.distance_to(target)
+		if d >= best_d:
+			continue
+		var light: SpotLight3D = _flashlight_of(c)
+		var lit: bool = light != null and light.is_visible_in_tree() and light.light_energy > 0.05
+		if d <= proximity_sense or (d <= (sight_range_flashlight if lit else sight_range) and _in_view_cone(target) and _line_clear(eye, target)):
+			best = c
+			best_d = d
+	if best != null:
+		_switch_target(best)
+
+
+func _flashlight_of(target: Node3D) -> SpotLight3D:
+	if target == player:
+		return _flashlight
+	for node: Node in target.find_children("*", "SpotLight3D", true, false):
+		return node as SpotLight3D
+	return null
 
 
 func _sense() -> void:
+	_retarget()
 	var eye: Vector3 = _eye()
 	var target: Vector3 = get_player_eye()
 	var dist: float = eye.distance_to(target)
@@ -181,22 +259,32 @@ func _sense() -> void:
 		player_lost_sight.emit(last_known_position)
 	_was_seeing = seen
 
-	# --- Ouïe
+	# --- Ouïe (tous les joueurs ; on garde le bruit le plus fort)
 	if _hear_cooldown <= 0.0 and not seen:
-		var radius: float = 0.0
-		if player_speed >= sprint_speed_threshold:
-			radius = hearing_sprint
-		elif player_speed >= walk_speed_threshold:
-			radius = hearing_walk
-		elif player_speed >= 0.25:
-			radius = hearing_crouch
-		if radius > 0.0:
-			var flat: float = _monster.global_position.distance_to(player.global_position)
-			if not _line_clear(eye, target):
+		var loudest: float = 0.0
+		var where: Vector3 = Vector3.ZERO
+		for c: Node3D in _candidates:
+			var speed: float = _speeds.get(c, 0.0)
+			var radius: float = 0.0
+			if speed >= sprint_speed_threshold:
+				radius = hearing_sprint
+			elif speed >= walk_speed_threshold:
+				radius = hearing_walk
+			elif speed >= 0.25:
+				radius = hearing_crouch
+			if radius <= 0.0:
+				continue
+			var flat: float = _monster.global_position.distance_to(c.global_position)
+			if flat >= radius:
+				continue
+			if not _line_clear(eye, c.global_position + Vector3.UP * 1.5):
 				radius *= wall_muffle
-			if flat < radius:
-				_hear_cooldown = 0.6
-				noise_heard.emit(player.global_position, 1.0 - flat / radius)
+			if flat < radius and 1.0 - flat / radius > loudest:
+				loudest = 1.0 - flat / radius
+				where = c.global_position
+		if loudest > 0.0:
+			_hear_cooldown = 0.6
+			noise_heard.emit(where, loudest)
 
 
 func _eye() -> Vector3:
@@ -235,7 +323,10 @@ func _light_points_at_me() -> bool:
 func _line_clear(from: Vector3, to: Vector3) -> bool:
 	var space: PhysicsDirectSpaceState3D = _monster.get_world_3d().direct_space_state
 	var exclude: Array[RID] = [_monster.get_rid()]
-	if player is CollisionObject3D:
+	if player is CollisionObject3D and not _candidates.has(player):
 		exclude.append((player as CollisionObject3D).get_rid())
+	for c: Node3D in _candidates:
+		if c is CollisionObject3D:
+			exclude.append((c as CollisionObject3D).get_rid())
 	var query := PhysicsRayQueryParameters3D.create(from, to, occlusion_mask, exclude)
 	return space.intersect_ray(query).is_empty()

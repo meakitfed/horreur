@@ -172,6 +172,35 @@ func is_loading_detail() -> bool:
 	return _loading
 
 
+## Réseau (NetInteract) : un interrupteur est adressé par la maison (toujours présente) et l'id de
+## son circuit, car le détail qui le porte n'est chargé que près des joueurs.
+func net_route_interact(it: Interactable) -> Array:
+	if it.has_meta(&"light_circuit"):
+		return [self, &"net_toggle_circuit", [int(it.get_meta(&"light_circuit"))]]
+	return []
+
+
+## Manœuvre l'interrupteur du circuit id, que le détail de la maison soit chargé ou non.
+func net_toggle_circuit(id: int) -> void:
+	if ctx == null:
+		return
+	if _detail != null and is_instance_valid(_detail):
+		for rt: Node in _detail.find_children("*", "", true, false):
+			var runtime: LightingRuntime = rt as LightingRuntime
+			if runtime == null:
+				continue
+			var rig: LightingRuntime.Rig = runtime.rig_of(id)
+			if rig != null:
+				runtime.toggle(rig)
+				return
+	var circuits: Variant = ctx.data(&"lighting/circuits")
+	if circuits is Array:
+		for c: LightCircuit in circuits as Array:
+			if c.id == id:
+				c.toggle()
+				return
+
+
 ## Point de réapparition devant la porte d'entrée, regard vers la porte (-Z).
 func get_entrance_transform() -> Transform3D:
 	var local := Vector3(0.0, 0.3, 2.0)

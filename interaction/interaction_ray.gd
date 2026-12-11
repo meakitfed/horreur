@@ -3,7 +3,7 @@ extends Node3D
 ## Rayon d'interaction du joueur : à placer comme enfant de sa caméra (il vise vers -Z de son
 ## parent). À chaque image de physique, il cherche l'Interactable visé à moins de reach mètres
 ## (les murs et meubles de la couche 1 arrêtent le rayon), tient à jour l'invite à l'écran, et
-## sur l'action « interact » appelle Interactable.interact(joueur).
+## sur l'action « interact » appelle Interactable.request(cible, joueur) (interact(), ou le réseau).
 ## Le joueur est le premier ancêtre CharacterBody3D (ou le parent du parent à défaut).
 
 ## L'objet visé a changé (null : plus rien).
@@ -36,8 +36,8 @@ func _ready() -> void:
 
 func _physics_process(_delta: float) -> void:
 	_set_target(probe())
-	if target != null and Input.is_action_just_pressed(&"interact"):
-		target.interact(_user)
+	if target != null and Input.is_action_just_pressed(&"interact") and _user.get(&"input_enabled") != false:
+		Interactable.request(target, _user)
 
 
 ## Interactable visé en ce moment (lancer le rayon sans rien changer).

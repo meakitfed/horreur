@@ -8,7 +8,7 @@ func run(tree: SceneTree) -> void:
 	var main: Node3D = (load("res://main.tscn") as PackedScene).instantiate()
 	tree.root.add_child(main)
 	var world: World = main.get_node("World")
-	var player: CharacterBody3D = main.get_node("Player")
+	var player: CharacterBody3D = main.get("local_player")
 	var camera: Camera3D = player.get_node("Head/Camera3D")
 	var t0: int = Time.get_ticks_msec()
 	await _wait_world(tree, world)

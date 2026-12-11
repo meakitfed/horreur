@@ -244,6 +244,8 @@ func _make_body(c: LightCircuit, rig: Rig, node_name: String, xf: Transform3D, s
 	var it := Interactable.new()
 	it.name = "Interactable"
 	it.prompt = _prompt(c)
+	# Adresse stable pour le réseau (ProceduralHouse.net_route_interact).
+	it.set_meta(&"light_circuit", c.id)
 	body.add_child(it)
 	it.interacted.connect(func(_by: Node3D) -> void: toggle(rig))
 	rig.interactable = it

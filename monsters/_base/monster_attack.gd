@@ -6,7 +6,12 @@ extends Node
 ## 3. secousse, cri, éclair rouge, fondu au noir ;
 ## 4. signal `caught` (le Monster le relaie en `player_caught`). L'écran reste noir.
 ## Avec `auto_release`, la vue est rendue au joueur après `release_delay` secondes (sinon appeler `release()`).
+## Réseau : la caméra, l'écran noir et le gel ne concernent que la victime sur sa machine
+## (joueur sans is_local_player(), ou qui répond vrai). Pour une victime distante, seule l'animation
+## de la créature est jouée ici ; MonsterNetSync rejoue la séquence complète chez la victime.
 
+## La saisie commence (victime : player).
+signal started(player: Node3D)
 signal caught(player: Node3D)
 signal released
 
@@ -36,6 +41,8 @@ var _start_xf: Transform3D
 var _start_fov: float = 72.0
 var _t: float = 0.0
 var _emitted: bool = false
+## Mise en scène (caméra, écran) : vrai si la victime est le joueur de cette machine.
+var _present: bool = true
 var _release_timer: float = 0.0
 var _frozen_physics: bool = false
 var _frozen_input: bool = false
@@ -70,6 +77,7 @@ func start(player: Node3D, eye_position: Vector3, locomotion: MonsterLocomotion,
 	_player = player
 	_locomotion = locomotion
 	_audio = audio
+	_present = not player.has_method(&"is_local_player") or bool(player.call(&"is_local_player"))
 	_previous_camera = get_viewport().get_camera_3d()
 	var head: Vector3 = locomotion.get_eye_position()
 	if _previous_camera != null:
@@ -81,17 +89,20 @@ func start(player: Node3D, eye_position: Vector3, locomotion: MonsterLocomotion,
 	_start_xf = _looking(_start_xf.origin, head, 0.0)
 	_camera.global_transform = _start_xf
 	_camera.fov = _start_fov
-	_camera.make_current()
-	if freeze_player:
-		_freeze(true)
+	if _present:
+		_camera.make_current()
+		if freeze_player:
+			_freeze(true)
 	locomotion.look_mode = MonsterLocomotion.Look.LOCK
 	locomotion.has_look_target = true
 	locomotion.jaw_target = 1.35
 	locomotion.tremble = 1.0
 	locomotion.twitch(1.0)
-	audio.play_attack()
+	if _present:
+		audio.play_attack()
 	audio.play_scream()
 	set_process(true)
+	started.emit(player)
 
 
 ## Rend la vue et le contrôle au joueur, puis fondu depuis le noir.
@@ -101,12 +112,13 @@ func release() -> void:
 	active = false
 	waiting_release = false
 	set_process(false)
-	if _previous_camera != null and is_instance_valid(_previous_camera):
-		_previous_camera.make_current()
-	else:
-		_camera.clear_current(true)
-	if freeze_player:
-		_freeze(false)
+	if _present:
+		if _previous_camera != null and is_instance_valid(_previous_camera):
+			_previous_camera.make_current()
+		else:
+			_camera.clear_current(true)
+		if freeze_player:
+			_freeze(false)
 	if _locomotion != null:
 		_locomotion.lunge_amount = 0.0
 		_locomotion.grab_amount = 0.0
@@ -137,12 +149,16 @@ func _process(delta: float) -> void:
 	_camera.global_transform = _looking(base_pos + jitter, head + jitter * 2.0, roll)
 	_camera.fov = lerpf(_start_fov, 48.0, smoothstep(0.1, 1.4, _t))
 
-	_red.color.a = 0.28 * maxf(0.0, sin(_t * 14.0)) * smoothstep(0.15, 0.4, _t) * (1.0 - smoothstep(1.2, 1.6, _t))
-	_black.color.a = smoothstep(FADE_START, CAUGHT_TIME - 0.05, _t)
+	if not _present:
+		_red.color.a = 0.0
+		_black.color.a = 0.0
+	else:
+		_red.color.a = 0.28 * maxf(0.0, sin(_t * 14.0)) * smoothstep(0.15, 0.4, _t) * (1.0 - smoothstep(1.2, 1.6, _t))
+		_black.color.a = smoothstep(FADE_START, CAUGHT_TIME - 0.05, _t)
 
 	if not _emitted and _t >= CAUGHT_TIME:
 		_emitted = true
-		_black.color.a = 1.0
+		_black.color.a = 1.0 if _present else 0.0
 		waiting_release = true
 		_release_timer = release_delay
 		caught.emit(_player)

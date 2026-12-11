@@ -18,6 +18,8 @@ enum Breath { CALM, HEAVY, SILENT }
 
 ## Cliquetis par seconde (moyenne), réglé par le cerveau selon l'état.
 var click_rate: float = 0.15
+## Nombre de cris poussés (MonsterNetSync le recopie pour rejouer les cris chez les autres joueurs).
+var scream_count: int = 0
 
 var _rng := RandomNumberGenerator.new()
 var _locomotion: MonsterLocomotion
@@ -89,7 +91,16 @@ func play_click() -> void:
 	_clicks.play()
 
 
+func get_breath() -> Breath:
+	return _breath_mode
+
+
+func is_staring() -> bool:
+	return _stare != null and _stare.playing
+
+
 func play_scream() -> void:
+	scream_count += 1
 	if scream_sound == null:
 		return
 	_voice.stream = scream_sound

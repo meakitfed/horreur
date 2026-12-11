@@ -21,7 +21,15 @@ remplace ou en ajoute en surchargeant `_state_scripts()`.
 - **Navmesh** : un `NavigationRegion3D` cuit (carte de navigation par défaut du monde). Rayon d'agent
   0,25 à 0,3 m pour passer les portes. Sans navmesh, le monstre reste sur place.
 - **Joueur** : groupe `"player"` (ou export `player`). Sa lampe = premier `SpotLight3D` trouvé sous lui,
-  ses yeux = premier `Camera3D`.
+  ses yeux = premier `Camera3D`. Plusieurs joueurs : la `Perception` choisit la cible (`player`) = le joueur
+  vu le plus proche, verrouillée pendant `STALK`/`CHASE`/`ATTACK` ; l'ouïe écoute tous les joueurs. Un joueur
+  peut exposer `is_local_player()` : seule la lampe du joueur local vacille, et la séquence de capture
+  (caméra, écran noir, gel) ne se joue que sur la machine de la victime.
+- **Réseau** : le cerveau ne tourne que si `multiplayer.is_server()` (vrai en solo). Ailleurs, le monstre est
+  une marionnette (`is_puppet()`) recopiée par le composant `NetSync` (`MonsterNetSync`) : position,
+  vitesse, état, cibles publiques de la `Locomotion`, respiration, cliquetis, regard fixe, lueur, cris.
+  Un nouveau réglage public de `Locomotion` ou d'`Audio` à voir chez les autres : l'ajouter à
+  `MonsterNetSync._snapshot()` / `_rpc_state()`.
 - **Collisions** : couche 1 pour le sol et les murs (`Perception.occlusion_mask`, `ground_mask` de la locomotion).
 - **Audio** : bus `"SFX"` (repli sur `"Master"`).
 
