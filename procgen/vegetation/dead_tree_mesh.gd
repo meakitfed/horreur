@@ -35,7 +35,12 @@ func _build(tree_seed: int, height: float, trunk_radius: float, depth: int) -> A
 		_branch(pos, _spread(dir, 30.0), height * 0.3, r * 0.8, depth)
 	_st.generate_normals()
 	_st.generate_tangents()
-	return _st.commit()
+	_st.index()
+	# Niveaux de détail automatiques (comme les modèles importés) : moins de sommets au loin.
+	var im := ImporterMesh.new()
+	im.add_surface(Mesh.PRIMITIVE_TRIANGLES, _st.commit_to_arrays())
+	im.generate_lods(60.0, 0.0, [])
+	return im.get_mesh()
 
 
 func _branch(from: Vector3, dir: Vector3, length: float, radius: float, level: int) -> void:

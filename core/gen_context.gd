@@ -39,6 +39,9 @@ const LOAD_BUDGET_MS := 40.0
 
 ## Durée de chaque étape (ms), renseignée par le pipeline.
 var timings: Dictionary = {}
+## Vrai quand toutes les étapes ont tourné (renseigné par le pipeline) : ce qui se streame en
+## jeu (collisions de la végétation) attend la fin de la génération.
+var finished: bool = false
 ## Arbre de scène pour étaler la génération sur plusieurs images (null = d'une traite).
 var tree: SceneTree
 var _slice_start: int = 0

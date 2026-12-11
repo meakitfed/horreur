@@ -34,4 +34,5 @@ static func run(world_seed: int, root: Node3D, tree: SceneTree = null) -> GenCon
 		await step.run(ctx, out)
 		ctx.timings[step.id()] = (Time.get_ticks_usec() - t0) / 1000.0
 		await ctx.checkpoint()
+	ctx.finished = true
 	return ctx

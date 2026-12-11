@@ -4,7 +4,9 @@ extends GenStep
 ## troncs peuvent tremper dans le marais. Rendu en MultiMesh par région, collisions simples.
 
 const CELL := 3.5 ## une tentative de pose par cellule (position tirée dans la cellule)
-const REGION := 32.0 ## regroupement pour le rendu et la distance d'affichage
+## Regroupement pour le rendu (un MultiMesh par variante et par région), la distance d'affichage
+## et le streaming des collisions (VegetationCollision).
+const REGION := 64.0
 const EDGE := 8.0 ## pas de pose dans les derniers mètres de la carte
 const TREE_VARIANTS := 10
 
@@ -94,7 +96,11 @@ func run(ctx: GenContext, out: Node3D) -> void:
 				placed[key] = []
 			(placed[key] as Array).append(xf)
 	await ctx.checkpoint()
-	_build(out, placed)
+	var streamer := VegetationCollision.new()
+	streamer.name = "CollisionStreamer"
+	streamer.ctx = ctx
+	out.add_child(streamer)
+	_build(out, placed, streamer)
 
 
 func _pick(ctx: GenContext, p: Vector2, roll: float) -> int:
@@ -122,7 +128,7 @@ func _free(ctx: GenContext, p: Vector2, clearance: float, lots: Array[Lot], boxe
 # Construction des nœuds
 # ---------------------------------------------------------------------------
 
-func _build(out: Node3D, placed: Dictionary) -> void:
+func _build(out: Node3D, placed: Dictionary, streamer: VegetationCollision) -> void:
 	var bodies: Dictionary = {} ## Vector3i(region, surface) -> StaticBody3D
 	var keys: Array = placed.keys()
 	keys.sort()
@@ -160,6 +166,7 @@ func _build(out: Node3D, placed: Dictionary) -> void:
 			body.set_meta(&"surface", surface)
 			out.add_child(body)
 			bodies[body_key] = body
+			streamer.add_body(body, Rect2(Vector2(key.x, key.y) * REGION, Vector2(REGION, REGION)))
 		for xf: Transform3D in xfs:
 			var col := CollisionShape3D.new()
 			col.shape = variant.shape
