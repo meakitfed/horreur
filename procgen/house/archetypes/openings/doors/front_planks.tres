@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="DoorArchetype" format=3]
+
+[ext_resource type="Script" path="res://procgen/house/archetypes/openings/door_archetype.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"front_planks"
+weight = 0.6
+roles = PackedStringArray("front", "back")
+leaf = &"planks"
+thickness = 0.05
+handle = &"thumb"
+lock = &"rim"
+hinges = &"strap"
+styles = PackedStringArray("rurale")
+woods = PackedStringArray("wooden_gate", "rough_pine_door")
+threshold = &"stone"
+state_weights = PackedFloat32Array(0.15, 0.25, 0.55, 0.02, 0.01, 0.02)

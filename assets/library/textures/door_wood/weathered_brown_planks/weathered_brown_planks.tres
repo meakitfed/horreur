@@ -1,0 +1,13 @@
+[gd_resource type="ORMMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/library/textures/door_wood/weathered_brown_planks/weathered_brown_planks_diff_2k.jpg" id="1_34qhc"]
+[ext_resource type="Texture2D" path="res://assets/library/textures/door_wood/weathered_brown_planks/weathered_brown_planks_nor_gl_2k.jpg" id="2_h367n"]
+[ext_resource type="Texture2D" path="res://assets/library/textures/door_wood/weathered_brown_planks/weathered_brown_planks_arm_2k.jpg" id="3_asjh7"]
+
+[resource]
+resource_name = "weathered_brown_planks"
+albedo_texture = ExtResource("1_34qhc")
+orm_texture = ExtResource("3_asjh7")
+normal_enabled = true
+normal_texture = ExtResource("2_h367n")
+texture_filter = 5

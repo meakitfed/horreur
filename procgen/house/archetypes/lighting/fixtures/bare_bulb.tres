@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="LightFixture" format=3]
+
+[ext_resource type="Script" path="res://procgen/house/archetypes/lighting/light_fixture.gd" id="1_fx"]
+
+[resource]
+script = ExtResource("1_fx")
+id = &"bare_bulb"
+weight = 2.0
+mount = 0
+kind = &"bulb"
+model = "proc:bare_bulb"
+bulb_model = "lightbulb_01"
+rooms = PackedStringArray("cellar", "attic", "kitchen", "bathroom", "hall", "bedroom", "living", "dining", "study")
+wealth = Vector2(0, 0.55)
+drop = Vector2(0.25, 0.7)
+color = Color(1, 0.74, 0.46, 1)
+energy = 2.0
+light_range = 6.5

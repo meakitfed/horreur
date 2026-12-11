@@ -1,0 +1,13 @@
+[gd_resource type="ORMMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/library/textures/cellar_masonry/castle_brick_01/castle_brick_01_diff_2k.jpg" id="1_r3ji6"]
+[ext_resource type="Texture2D" path="res://assets/library/textures/cellar_masonry/castle_brick_01/castle_brick_01_nor_gl_2k.jpg" id="2_f65j2"]
+[ext_resource type="Texture2D" path="res://assets/library/textures/cellar_masonry/castle_brick_01/castle_brick_01_arm_2k.jpg" id="3_5151j"]
+
+[resource]
+resource_name = "castle_brick_01"
+albedo_texture = ExtResource("1_r3ji6")
+orm_texture = ExtResource("3_5151j")
+normal_enabled = true
+normal_texture = ExtResource("2_f65j2")
+texture_filter = 5

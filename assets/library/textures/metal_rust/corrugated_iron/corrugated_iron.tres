@@ -1,0 +1,13 @@
+[gd_resource type="ORMMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/library/textures/metal_rust/corrugated_iron/corrugated_iron_diff_2k.jpg" id="1_qve6s"]
+[ext_resource type="Texture2D" path="res://assets/library/textures/metal_rust/corrugated_iron/corrugated_iron_nor_gl_2k.jpg" id="2_fm5sl"]
+[ext_resource type="Texture2D" path="res://assets/library/textures/metal_rust/corrugated_iron/corrugated_iron_arm_2k.jpg" id="3_vqdy5"]
+
+[resource]
+resource_name = "corrugated_iron"
+albedo_texture = ExtResource("1_qve6s")
+orm_texture = ExtResource("3_vqdy5")
+normal_enabled = true
+normal_texture = ExtResource("2_fm5sl")
+texture_filter = 5

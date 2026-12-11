@@ -1,0 +1,13 @@
+[gd_resource type="ORMMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/library/textures/metal_rust/rusty_painted_metal/rusty_painted_metal_diff_2k.jpg" id="1_37u8i"]
+[ext_resource type="Texture2D" path="res://assets/library/textures/metal_rust/rusty_painted_metal/rusty_painted_metal_nor_gl_2k.jpg" id="2_x2745"]
+[ext_resource type="Texture2D" path="res://assets/library/textures/metal_rust/rusty_painted_metal/rusty_painted_metal_arm_2k.jpg" id="3_x56pe"]
+
+[resource]
+resource_name = "rusty_painted_metal"
+albedo_texture = ExtResource("1_37u8i")
+orm_texture = ExtResource("3_x56pe")
+normal_enabled = true
+normal_texture = ExtResource("2_x2745")
+texture_filter = 5

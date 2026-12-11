@@ -1,0 +1,13 @@
+[gd_resource type="ORMMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/library/textures/floor_wood/wood_floor_worn/wood_floor_worn_diff_2k.jpg" id="1_ussru"]
+[ext_resource type="Texture2D" path="res://assets/library/textures/floor_wood/wood_floor_worn/wood_floor_worn_nor_gl_2k.jpg" id="2_tknjb"]
+[ext_resource type="Texture2D" path="res://assets/library/textures/floor_wood/wood_floor_worn/wood_floor_worn_arm_2k.jpg" id="3_lxcot"]
+
+[resource]
+resource_name = "wood_floor_worn"
+albedo_texture = ExtResource("1_ussru")
+orm_texture = ExtResource("3_lxcot")
+normal_enabled = true
+normal_texture = ExtResource("2_tknjb")
+texture_filter = 5

@@ -1,0 +1,13 @@
+[gd_resource type="ORMMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/library/textures/damage/weathered_planks/weathered_planks_diff_2k.jpg" id="1_ig5bk"]
+[ext_resource type="Texture2D" path="res://assets/library/textures/damage/weathered_planks/weathered_planks_nor_gl_2k.jpg" id="2_l2c3f"]
+[ext_resource type="Texture2D" path="res://assets/library/textures/damage/weathered_planks/weathered_planks_arm_2k.jpg" id="3_o4mwv"]
+
+[resource]
+resource_name = "weathered_planks"
+albedo_texture = ExtResource("1_ig5bk")
+orm_texture = ExtResource("3_o4mwv")
+normal_enabled = true
+normal_texture = ExtResource("2_l2c3f")
+texture_filter = 5

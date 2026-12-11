@@ -1,0 +1,13 @@
+[gd_resource type="ORMMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/library/textures/panelling/white_planks_clean/white_planks_clean_diff_2k.jpg" id="1_fcl08"]
+[ext_resource type="Texture2D" path="res://assets/library/textures/panelling/white_planks_clean/white_planks_clean_nor_gl_2k.jpg" id="2_8erwl"]
+[ext_resource type="Texture2D" path="res://assets/library/textures/panelling/white_planks_clean/white_planks_clean_arm_2k.jpg" id="3_ih3ip"]
+
+[resource]
+resource_name = "white_planks_clean"
+albedo_texture = ExtResource("1_fcl08")
+orm_texture = ExtResource("3_ih3ip")
+normal_enabled = true
+normal_texture = ExtResource("2_8erwl")
+texture_filter = 5

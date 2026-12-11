@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="HouseEvent" format=3]
+
+[ext_resource type="Script" path="res://procgen/house/archetypes/house_event.gd" id="1_idntm"]
+
+[resource]
+script = ExtResource("1_idntm")
+chance = 1.0
+requires = PackedStringArray()
+years = Vector2(3, 45)
+id = &"abandoned"
+tags = PackedStringArray()

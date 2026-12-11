@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="WindowArchetype" format=3]
+
+[ext_resource type="Script" path="res://procgen/house/archetypes/openings/window_archetype.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"french_transom"
+weight = 0.7
+kinds = PackedStringArray("window")
+leaves = 2
+grid = Vector2i(1, 2)
+transom = 0.24
+width_range = Vector2(0.9, 2)
+styles = PackedStringArray("bourgeoise")

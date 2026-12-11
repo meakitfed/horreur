@@ -1,0 +1,13 @@
+[gd_resource type="ORMMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/library/textures/wallpaper/Wallpaper002B/Wallpaper002B_diff_2k.jpg" id="1_6ml8r"]
+[ext_resource type="Texture2D" path="res://assets/library/textures/wallpaper/Wallpaper002B/Wallpaper002B_nor_gl_2k.jpg" id="2_hlsip"]
+[ext_resource type="Texture2D" path="res://assets/library/textures/wallpaper/Wallpaper002B/Wallpaper002B_arm_2k.jpg" id="3_8fsuo"]
+
+[resource]
+resource_name = "wallpaper002b"
+albedo_texture = ExtResource("1_6ml8r")
+orm_texture = ExtResource("3_8fsuo")
+normal_enabled = true
+normal_texture = ExtResource("2_hlsip")
+texture_filter = 5

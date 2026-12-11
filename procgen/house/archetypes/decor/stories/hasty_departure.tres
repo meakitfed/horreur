@@ -1,0 +1,98 @@
+[gd_resource type="Resource" script_class="DecorStory" format=3]
+
+[ext_resource type="Script" path="res://procgen/house/features/decor/decor_story.gd" id="1_s"]
+[ext_resource type="Script" path="res://procgen/house/features/decor/decor_rule.gd" id="2_s"]
+[ext_resource type="Script" path="res://procgen/house/features/decor/rules/table_setting.gd" id="3_s"]
+[ext_resource type="Script" path="res://procgen/house/features/decor/rules/same_surface.gd" id="4_s"]
+[ext_resource type="Script" path="res://core/rules/placement/on_floor.gd" id="5_s"]
+
+[sub_resource type="Resource" id="Res_1"]
+script = ExtResource("3_s")
+
+[sub_resource type="Resource" id="Res_2"]
+script = ExtResource("4_s")
+
+[sub_resource type="Resource" id="Res_3"]
+script = ExtResource("2_s")
+id = &"meal_side"
+layer = &"story"
+categories = PackedStringArray("tableware", "bottle")
+models = PackedStringArray()
+chance = 0.6
+count = Vector2i(1, 1)
+lying_chance = 0.0
+placement = SubResource("Res_2")
+
+[sub_resource type="Resource" id="Res_4"]
+script = ExtResource("2_s")
+id = &"meal"
+layer = &"story"
+categories = PackedStringArray("tableware")
+models = PackedStringArray()
+chance = 0.85
+count = Vector2i(3, 6)
+lying_chance = 0.0
+placement = SubResource("Res_1")
+children = Array[ExtResource("2_s")]([SubResource("Res_3")])
+
+[sub_resource type="Resource" id="Res_5"]
+script = ExtResource("3_s")
+
+[sub_resource type="Resource" id="Res_6"]
+script = ExtResource("2_s")
+id = &"wine"
+layer = &"story"
+categories = PackedStringArray("bottle")
+models = PackedStringArray()
+chance = 0.5
+count = Vector2i(1, 1)
+lying_chance = 0.0
+placement = SubResource("Res_5")
+
+[sub_resource type="Resource" id="Res_7"]
+script = ExtResource("5_s")
+margin = 0.3
+
+[sub_resource type="Resource" id="Res_8"]
+script = ExtResource("2_s")
+id = &"open_suitcase"
+layer = &"story"
+place = &"floor"
+categories = PackedStringArray()
+models = PackedStringArray("vintage_suitcase_01", "vintage_suitcase_02")
+chance = 0.5
+count = Vector2i(1, 1)
+lying_chance = 0.0
+placement = SubResource("Res_7")
+
+[sub_resource type="Resource" id="Res_9"]
+script = ExtResource("5_s")
+margin = 0.3
+
+[sub_resource type="Resource" id="Res_10"]
+script = ExtResource("2_s")
+id = &"dropped_clothes"
+layer = &"story"
+place = &"floor"
+categories = PackedStringArray()
+models = PackedStringArray("@cloth")
+chance = 0.6
+count = Vector2i(1, 3)
+lying_chance = 0.0
+placement = SubResource("Res_9")
+
+[resource]
+script = ExtResource("1_s")
+rules = Array[ExtResource("2_s")]([SubResource("Res_4"), SubResource("Res_6"), SubResource("Res_8"), SubResource("Res_10")])
+id = &"hasty_departure"
+weight = 1.0
+rooms = PackedStringArray("dining", "kitchen", "living", "bedroom", "hall")
+event_weights = {
+"looted": 0.3
+}
+multipliers = {
+"surface": 1.2
+}
+painting_states = {
+"straight": 1.5
+}

@@ -1,0 +1,10 @@
+* text=auto eol=lf
+*.jpg binary
+*.png binary
+*.bin binary
+*.ogg binary
+*.wav binary
+*.hdr binary
+*.glb binary
+*.dll binary
+*.exe binary

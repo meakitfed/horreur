@@ -1,0 +1,42 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://dh3v2tq6phkh1"]
+
+[ext_resource type="Shader" uid="uid://byqjwth461qj5" path="res://env/water.gdshader" id="1_water"]
+
+[sub_resource type="FastNoiseLite" id="WaterNoiseA"]
+frequency = 0.02
+fractal_octaves = 3
+
+[sub_resource type="NoiseTexture2D" id="WaterNormalA"]
+width = 256
+height = 256
+noise = SubResource("WaterNoiseA")
+seamless = true
+as_normal_map = true
+bump_strength = 6.0
+
+[sub_resource type="FastNoiseLite" id="WaterNoiseB"]
+seed = 9
+frequency = 0.035
+fractal_octaves = 2
+
+[sub_resource type="NoiseTexture2D" id="WaterNormalB"]
+width = 256
+height = 256
+noise = SubResource("WaterNoiseB")
+seamless = true
+as_normal_map = true
+bump_strength = 4.0
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_water")
+shader_parameter/shallow_color = Color(0.09, 0.11, 0.11, 1)
+shader_parameter/deep_color = Color(0.015, 0.025, 0.03, 1)
+shader_parameter/depth_fade = 0.9
+shader_parameter/edge_fade = 0.12
+shader_parameter/normal_a = SubResource("WaterNormalA")
+shader_parameter/normal_b = SubResource("WaterNormalB")
+shader_parameter/normal_scale = 0.08
+shader_parameter/normal_strength = 0.25
+shader_parameter/drift_a = Vector2(0.012, 0.006)
+shader_parameter/drift_b = Vector2(-0.008, 0.01)

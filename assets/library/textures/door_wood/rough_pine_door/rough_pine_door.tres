@@ -1,0 +1,13 @@
+[gd_resource type="ORMMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/library/textures/door_wood/rough_pine_door/rough_pine_door_diff_2k.jpg" id="1_myt1m"]
+[ext_resource type="Texture2D" path="res://assets/library/textures/door_wood/rough_pine_door/rough_pine_door_nor_gl_2k.jpg" id="2_kfnkv"]
+[ext_resource type="Texture2D" path="res://assets/library/textures/door_wood/rough_pine_door/rough_pine_door_arm_2k.jpg" id="3_qk3bc"]
+
+[resource]
+resource_name = "rough_pine_door"
+albedo_texture = ExtResource("1_myt1m")
+orm_texture = ExtResource("3_qk3bc")
+normal_enabled = true
+normal_texture = ExtResource("2_kfnkv")
+texture_filter = 5

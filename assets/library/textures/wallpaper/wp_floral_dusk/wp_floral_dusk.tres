@@ -1,0 +1,13 @@
+[gd_resource type="ORMMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/library/textures/wallpaper/wp_floral_dusk/wp_floral_dusk_diff_2k.jpg" id="1_pa2y0"]
+[ext_resource type="Texture2D" path="res://assets/library/textures/wallpaper/wp_floral_dusk/wp_floral_dusk_nor_gl_2k.jpg" id="2_4yqgm"]
+[ext_resource type="Texture2D" path="res://assets/library/textures/wallpaper/wp_floral_dusk/wp_floral_dusk_arm_2k.jpg" id="3_o05it"]
+
+[resource]
+resource_name = "wp_floral_dusk"
+albedo_texture = ExtResource("1_pa2y0")
+orm_texture = ExtResource("3_o05it")
+normal_enabled = true
+normal_texture = ExtResource("2_4yqgm")
+texture_filter = 5

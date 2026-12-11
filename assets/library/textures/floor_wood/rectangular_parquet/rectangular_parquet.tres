@@ -1,0 +1,13 @@
+[gd_resource type="ORMMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/library/textures/floor_wood/rectangular_parquet/rectangular_parquet_diff_2k.jpg" id="1_hbaqc"]
+[ext_resource type="Texture2D" path="res://assets/library/textures/floor_wood/rectangular_parquet/rectangular_parquet_nor_gl_2k.jpg" id="2_bo55y"]
+[ext_resource type="Texture2D" path="res://assets/library/textures/floor_wood/rectangular_parquet/rectangular_parquet_arm_2k.jpg" id="3_qgivf"]
+
+[resource]
+resource_name = "rectangular_parquet"
+albedo_texture = ExtResource("1_hbaqc")
+orm_texture = ExtResource("3_qgivf")
+normal_enabled = true
+normal_texture = ExtResource("2_bo55y")
+texture_filter = 5

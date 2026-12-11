@@ -1,0 +1,80 @@
+[gd_resource type="Resource" script_class="RoomDecor" format=3]
+
+[ext_resource type="Script" path="res://procgen/house/features/decor/room_decor.gd" id="1_s"]
+[ext_resource type="Script" path="res://procgen/house/features/decor/decor_rule.gd" id="2_s"]
+[ext_resource type="Script" path="res://procgen/house/features/decor/rules/surface_spot.gd" id="3_s"]
+[ext_resource type="Script" path="res://core/rules/placement/on_floor.gd" id="4_s"]
+
+[sub_resource type="Resource" id="Res_1"]
+script = ExtResource("3_s")
+
+[sub_resource type="Resource" id="Res_2"]
+script = ExtResource("2_s")
+id = &"flasks"
+layer = &"surface"
+categories = PackedStringArray("bottle")
+models = PackedStringArray("@flask")
+chance = 0.8
+count = Vector2i(2, 5)
+lying_chance = 0.2
+placement = SubResource("Res_1")
+
+[sub_resource type="Resource" id="Res_3"]
+script = ExtResource("4_s")
+margin = 0.3
+
+[sub_resource type="Resource" id="Res_4"]
+script = ExtResource("2_s")
+id = &"dropped_flasks"
+layer = &"floor"
+place = &"floor"
+categories = PackedStringArray()
+models = PackedStringArray("@flask")
+chance = 0.3
+count = Vector2i(1, 2)
+lying_chance = 0.8
+placement = SubResource("Res_3")
+
+[sub_resource type="Resource" id="Res_5"]
+script = ExtResource("4_s")
+margin = 0.3
+
+[sub_resource type="Resource" id="Res_6"]
+script = ExtResource("2_s")
+id = &"towel"
+layer = &"floor"
+place = &"floor"
+categories = PackedStringArray()
+models = PackedStringArray("@cloth")
+chance = 0.35
+count = Vector2i(1, 1)
+lying_chance = 0.0
+placement = SubResource("Res_5")
+
+[sub_resource type="Resource" id="Res_7"]
+script = ExtResource("3_s")
+
+[sub_resource type="Resource" id="Res_8"]
+script = ExtResource("2_s")
+id = &"duck"
+layer = &"surface"
+categories = PackedStringArray()
+models = PackedStringArray("rubber_duck_toy")
+chance = 0.08
+count = Vector2i(1, 1)
+lying_chance = 0.0
+placement = SubResource("Res_7")
+
+[resource]
+script = ExtResource("1_s")
+rooms = PackedStringArray("bathroom")
+rules = Array[ExtResource("2_s")]([SubResource("Res_2"), SubResource("Res_4"), SubResource("Res_6"), SubResource("Res_8")])
+painting_chance = 0.05
+paintings = Vector2i(1, 1)
+painting_art = PackedStringArray()
+rug_chance = 0.3
+curtain_chance = 0.4
+cobweb_chance = 0.5
+dust = 1.0
+id = &"bathroom"
+weight = 1.0

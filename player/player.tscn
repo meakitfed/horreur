@@ -1,0 +1,62 @@
+[gd_scene format=3 uid="uid://x6f6630oeg6k"]
+
+[ext_resource type="Script" uid="uid://x60w6gq8c88c" path="res://player/player.gd" id="1_player"]
+[ext_resource type="AudioStream" uid="uid://bsasoat8ls8m" path="res://assets/audio/flashlight_click.wav" id="2_click"]
+[ext_resource type="Script" uid="uid://csakrjsf27tnq" path="res://interaction/interaction_ray.gd" id="3_interact"]
+
+[sub_resource type="CapsuleShape3D" id="Capsule"]
+radius = 0.32
+height = 1.75
+
+[node name="Player" type="CharacterBody3D" unique_id=2113366737]
+floor_max_angle = 0.872665
+floor_snap_length = 0.3
+script = ExtResource("1_player")
+
+[node name="Collision" type="CollisionShape3D" parent="." unique_id=2145683330]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.875, 0)
+shape = SubResource("Capsule")
+
+[node name="Head" type="Node3D" parent="." unique_id=568646890]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.63, 0)
+
+[node name="Camera3D" type="Camera3D" parent="Head" unique_id=291960884]
+current = true
+fov = 72.0
+near = 0.04
+far = 300.0
+
+[node name="FlashlightAnchor" type="Node3D" parent="Head/Camera3D" unique_id=461989165]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.22, -0.22, -0.1)
+
+[node name="InteractionRay" type="Node3D" parent="Head/Camera3D" unique_id=1739204118]
+script = ExtResource("3_interact")
+
+[node name="Flashlight" type="SpotLight3D" parent="." unique_id=1024313607]
+top_level = true
+light_color = Color(1, 0.95, 0.86, 1)
+light_energy = 10.0
+light_volumetric_fog_energy = 1.2
+light_size = 0.04
+shadow_enabled = true
+shadow_bias = 0.05
+shadow_blur = 0.6
+spot_range = 30.0
+spot_attenuation = 1.2
+spot_angle = 26.0
+spot_angle_attenuation = 1.6
+
+[node name="Footsteps" type="AudioStreamPlayer3D" parent="." unique_id=1218306932]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, 0)
+unit_size = 4.0
+max_polyphony = 2
+bus = &"SFX"
+
+[node name="FlashlightClick" type="AudioStreamPlayer" parent="." unique_id=1897956867]
+stream = ExtResource("2_click")
+volume_db = -8.0
+bus = &"SFX"
+
+[node name="GroundRay" type="RayCast3D" parent="." unique_id=160504966]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.2, 0)
+target_position = Vector3(0, -0.6, 0)

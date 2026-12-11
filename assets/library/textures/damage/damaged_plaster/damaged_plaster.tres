@@ -1,0 +1,13 @@
+[gd_resource type="ORMMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/library/textures/damage/damaged_plaster/damaged_plaster_diff_2k.jpg" id="1_1cw72"]
+[ext_resource type="Texture2D" path="res://assets/library/textures/damage/damaged_plaster/damaged_plaster_nor_gl_2k.jpg" id="2_puob2"]
+[ext_resource type="Texture2D" path="res://assets/library/textures/damage/damaged_plaster/damaged_plaster_arm_2k.jpg" id="3_50hlw"]
+
+[resource]
+resource_name = "damaged_plaster"
+albedo_texture = ExtResource("1_1cw72")
+orm_texture = ExtResource("3_50hlw")
+normal_enabled = true
+normal_texture = ExtResource("2_puob2")
+texture_filter = 5

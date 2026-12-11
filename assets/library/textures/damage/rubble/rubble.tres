@@ -1,0 +1,13 @@
+[gd_resource type="ORMMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/library/textures/damage/rubble/rubble_diff_2k.jpg" id="1_mgcj7"]
+[ext_resource type="Texture2D" path="res://assets/library/textures/damage/rubble/rubble_nor_gl_2k.jpg" id="2_t303v"]
+[ext_resource type="Texture2D" path="res://assets/library/textures/damage/rubble/rubble_arm_2k.jpg" id="3_mjyv4"]
+
+[resource]
+resource_name = "rubble"
+albedo_texture = ExtResource("1_mgcj7")
+orm_texture = ExtResource("3_mjyv4")
+normal_enabled = true
+normal_texture = ExtResource("2_t303v")
+texture_filter = 5

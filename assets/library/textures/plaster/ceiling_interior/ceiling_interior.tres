@@ -1,0 +1,13 @@
+[gd_resource type="ORMMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/library/textures/plaster/ceiling_interior/ceiling_interior_diff_2k.jpg" id="1_dxoop"]
+[ext_resource type="Texture2D" path="res://assets/library/textures/plaster/ceiling_interior/ceiling_interior_nor_gl_2k.jpg" id="2_gaf7h"]
+[ext_resource type="Texture2D" path="res://assets/library/textures/plaster/ceiling_interior/ceiling_interior_arm_2k.jpg" id="3_gmsrx"]
+
+[resource]
+resource_name = "ceiling_interior"
+albedo_texture = ExtResource("1_dxoop")
+orm_texture = ExtResource("3_gmsrx")
+normal_enabled = true
+normal_texture = ExtResource("2_gaf7h")
+texture_filter = 5

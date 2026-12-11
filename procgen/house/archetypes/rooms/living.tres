@@ -1,0 +1,169 @@
+[gd_resource type="Resource" script_class="RoomArchetype" format=3]
+
+[ext_resource type="Script" path="res://procgen/house/archetypes/furniture_rule.gd" id="1_y5pwx"]
+[ext_resource type="Script" path="res://core/rules/placement/in_front_of.gd" id="2_boqfo"]
+[ext_resource type="Script" path="res://core/rules/placement/against_wall.gd" id="3_g3qy6"]
+[ext_resource type="Script" path="res://core/rules/placement/on_floor.gd" id="4_q5lud"]
+[ext_resource type="Script" path="res://core/rules/placement/wall_eye_level.gd" id="5_t8hf1"]
+[ext_resource type="Script" path="res://core/rules/placement/stacked.gd" id="6_a8r1m"]
+[ext_resource type="Script" path="res://procgen/house/archetypes/room_archetype.gd" id="7_lqj1b"]
+
+[sub_resource type="Resource" id="Resource_doffs"]
+script = ExtResource("2_boqfo")
+attempts = 1
+
+[sub_resource type="Resource" id="Resource_jnldm"]
+script = ExtResource("1_y5pwx")
+id = &"table"
+models = PackedStringArray("table")
+model_weights = PackedFloat32Array()
+catalog_tags = PackedStringArray()
+chance = 0.85
+placement = SubResource("Resource_doffs")
+
+[sub_resource type="Resource" id="Resource_ir82o"]
+script = ExtResource("3_g3qy6")
+side_mode = 1
+
+[sub_resource type="Resource" id="Resource_40n87"]
+script = ExtResource("1_y5pwx")
+id = &"sofa"
+models = PackedStringArray("sofa")
+model_weights = PackedFloat32Array()
+catalog_tags = PackedStringArray()
+chance = 0.85
+placement = SubResource("Resource_ir82o")
+children = Array[ExtResource("1_y5pwx")]([SubResource("Resource_jnldm")])
+
+[sub_resource type="Resource" id="Resource_ado6a"]
+script = ExtResource("4_q5lud")
+
+[sub_resource type="Resource" id="Resource_kdyal"]
+script = ExtResource("1_y5pwx")
+id = &"rocking"
+models = PackedStringArray("rocking")
+model_weights = PackedFloat32Array()
+catalog_tags = PackedStringArray()
+chance = 0.6
+placement = SubResource("Resource_ado6a")
+
+[sub_resource type="Resource" id="Resource_gr227"]
+script = ExtResource("3_g3qy6")
+
+[sub_resource type="Resource" id="Resource_fw364"]
+script = ExtResource("1_y5pwx")
+id = &"bookshelf"
+models = PackedStringArray("bookshelf")
+model_weights = PackedFloat32Array()
+catalog_tags = PackedStringArray()
+chance = 0.65
+placement = SubResource("Resource_gr227")
+
+[sub_resource type="Resource" id="Resource_2qn5n"]
+script = ExtResource("3_g3qy6")
+
+[sub_resource type="Resource" id="Resource_lqv5g"]
+script = ExtResource("1_y5pwx")
+id = &"cabinet"
+models = PackedStringArray("cabinet")
+model_weights = PackedFloat32Array()
+catalog_tags = PackedStringArray()
+chance = 0.4
+placement = SubResource("Resource_2qn5n")
+
+[sub_resource type="Resource" id="Resource_i7bc6"]
+script = ExtResource("3_g3qy6")
+
+[sub_resource type="Resource" id="Resource_1mgj5"]
+script = ExtResource("1_y5pwx")
+id = &"nightstand"
+models = PackedStringArray("nightstand")
+model_weights = PackedFloat32Array()
+catalog_tags = PackedStringArray()
+chance = 0.3
+placement = SubResource("Resource_i7bc6")
+
+[sub_resource type="Resource" id="Resource_63qdp"]
+script = ExtResource("4_q5lud")
+
+[sub_resource type="Resource" id="Resource_00hyn"]
+script = ExtResource("3_g3qy6")
+
+[sub_resource type="Resource" id="Resource_8fb8i"]
+script = ExtResource("1_y5pwx")
+id = &"chair"
+models = PackedStringArray("chair")
+model_weights = PackedFloat32Array()
+catalog_tags = PackedStringArray()
+count = Vector2i(0, 2)
+placement = SubResource("Resource_00hyn")
+alt_placement = SubResource("Resource_63qdp")
+alt_chance = 0.5
+topple_chance = 0.4
+
+[sub_resource type="Resource" id="Resource_lu6q6"]
+script = ExtResource("5_t8hf1")
+
+[sub_resource type="Resource" id="Resource_r2exk"]
+script = ExtResource("1_y5pwx")
+id = &"mirror"
+models = PackedStringArray("mirror")
+model_weights = PackedFloat32Array()
+catalog_tags = PackedStringArray()
+chance = 0.3
+placement = SubResource("Resource_lu6q6")
+
+[sub_resource type="Resource" id="Resource_ghm6j"]
+script = ExtResource("4_q5lud")
+
+[sub_resource type="Resource" id="Resource_n1h7e"]
+script = ExtResource("6_a8r1m")
+attempts = 1
+
+[sub_resource type="Resource" id="Resource_gm3iq"]
+script = ExtResource("1_y5pwx")
+id = &"crate1"
+models = PackedStringArray("crate1")
+model_weights = PackedFloat32Array()
+catalog_tags = PackedStringArray()
+count = Vector2i(0, 2)
+placement = SubResource("Resource_n1h7e")
+chain = true
+
+[sub_resource type="Resource" id="Resource_rthgd"]
+script = ExtResource("3_g3qy6")
+
+[sub_resource type="Resource" id="Resource_ujf7v"]
+script = ExtResource("1_y5pwx")
+id = &"crate1"
+models = PackedStringArray("crate1", "crate2")
+model_weights = PackedFloat32Array(0.65, 0.35)
+catalog_tags = PackedStringArray()
+chance = 0.2
+placement = SubResource("Resource_rthgd")
+alt_placement = SubResource("Resource_ghm6j")
+alt_chance = 0.4
+children = Array[ExtResource("1_y5pwx")]([SubResource("Resource_gm3iq")])
+
+[sub_resource type="Resource" id="Resource_pd2as"]
+script = ExtResource("3_g3qy6")
+
+[sub_resource type="Resource" id="Resource_bp6y3"]
+script = ExtResource("1_y5pwx")
+id = &"furniture_seat"
+models = PackedStringArray()
+model_weights = PackedFloat32Array()
+catalog_category = &"furniture_seat"
+catalog_tags = PackedStringArray("place:floor")
+chance = 0.4
+placement = SubResource("Resource_pd2as")
+
+[resource]
+script = ExtResource("7_lqj1b")
+room_type = 2
+catalog_room = &"living"
+furniture = Array[ExtResource("1_y5pwx")]([SubResource("Resource_40n87"), SubResource("Resource_kdyal"), SubResource("Resource_fw364"), SubResource("Resource_lqv5g"), SubResource("Resource_1mgj5"), SubResource("Resource_8fb8i"), SubResource("Resource_r2exk"), SubResource("Resource_ujf7v"), SubResource("Resource_bp6y3")])
+decor_tags = PackedStringArray()
+id = &"living"
+weight = 3.0
+tags = PackedStringArray()

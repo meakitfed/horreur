@@ -1,0 +1,13 @@
+[gd_resource type="ORMMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/library/textures/panelling/wooden_panels/wooden_panels_diff_2k.jpg" id="1_lulww"]
+[ext_resource type="Texture2D" path="res://assets/library/textures/panelling/wooden_panels/wooden_panels_nor_gl_2k.jpg" id="2_t38yq"]
+[ext_resource type="Texture2D" path="res://assets/library/textures/panelling/wooden_panels/wooden_panels_arm_2k.jpg" id="3_32hpa"]
+
+[resource]
+resource_name = "wooden_panels"
+albedo_texture = ExtResource("1_lulww")
+orm_texture = ExtResource("3_32hpa")
+normal_enabled = true
+normal_texture = ExtResource("2_t38yq")
+texture_filter = 5

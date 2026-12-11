@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="DoorArchetype" format=3]
+
+[ext_resource type="Script" path="res://procgen/house/archetypes/openings/door_archetype.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"closet"
+weight = 1.0
+roles = PackedStringArray("closet")
+thickness = 0.032
+panel_cols = 1
+panel_rows = PackedFloat32Array(0.5, 0.5)
+raised = false
+stile = 0.09
+top_rail = 0.09
+lock_rail = 0.1
+bottom_rail = 0.15
+handle = &"knob"
+lock = &"none"
+state_weights = PackedFloat32Array(0.25, 0.25, 0.42, 0.04, 0.02, 0.02)

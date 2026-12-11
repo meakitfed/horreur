@@ -1,0 +1,19 @@
+# Crédits des assets
+
+Tous les assets tiers sont sous licence **CC0** : domaine public, aucune attribution requise.
+
+| Asset | Source |
+|---|---|
+| Modèles : `dead_tree_trunk`, `dead_tree_trunk_02`, `tree_stump_01`, `dry_branches_medium_01`, `wooden_crate_01/02`, `wooden_bucket_01`, `rusted_wheel_rim_01`, `WoodenTable_01`, `WoodenChair_01`, `Rockingchair_01`, `wooden_bookshelf_worn` | [Poly Haven](https://polyhaven.com) |
+| Textures : `brown_mud_leaves_01`, `blue_plaster_weathered`, `beige_wall_002`, `brown_planks_05`, `clay_roof_tiles_02`, `concrete_floor_damaged_01`, `broken_brick_wall` | [Poly Haven](https://polyhaven.com) |
+| Modèles (maison procédurale) : `old_bed_frame`, `GothicBed_01`, `painted_wooden_nightstand`, `electric_stove`, `painted_wooden_cabinet`, `sofa_02`, `drawer_cabinet`, `ornate_mirror_01` | [Poly Haven](https://polyhaven.com) |
+| Textures (maison procédurale) : `dirty_tiles`, `floor_tiles_06`, `long_white_tiles`, `decrepit_wallpaper`, `dark_wooden_planks` | [Poly Haven](https://polyhaven.com) |
+| Decals `assets/decals/leak_0.png`, `leak_1.png` : dérivés (alpha recalculé, teinte) de `Leaking012A` et `Leaking019A` | [ambientCG](https://ambientcg.com) (CC0) |
+| Decals `assets/decals/stain_*.png`, `mold_*.png` | Générés pour ce projet (bruit procédural) |
+| Textures 2k (terrain procédural) : `forest_leaves_02` (forêt), `withered_grass` (champ), `mud_forest` (marais), `muddy_tracks` (route de terre), `gravel_road` (gravier), `road_damaged` (route pavée/béton) | [Poly Haven](https://polyhaven.com) |
+| Modèles (végétation et props) : `rock_moss_set_02`, `boulder_01`, `fern_02`, `tree_stump_02` | [Poly Haven](https://polyhaven.com) |
+| Ciel HDRI : `kloppenheim_07_puresky` | [Poly Haven](https://polyhaven.com) |
+| Bruits de pas : « Different steps on wood, stone, leaves, gravel and mud » | [OpenGameArt](https://opengameart.org/content/different-steps-on-wood-stone-leaves-gravel-and-mud) |
+| `wind_loop.wav`, `flashlight_click.wav` | Générés pour ce projet (synthèse de bruit) |
+
+Monstres (`monsters/`) : aucun asset tiers, tout est généré (CC0). Détails dans `monsters/grand_maigre/CREDITS.md`.

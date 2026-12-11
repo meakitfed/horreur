@@ -1,0 +1,13 @@
+[gd_resource type="ORMMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/library/textures/panelling/blue_painted_planks/blue_painted_planks_diff_2k.jpg" id="1_rhiuj"]
+[ext_resource type="Texture2D" path="res://assets/library/textures/panelling/blue_painted_planks/blue_painted_planks_nor_gl_2k.jpg" id="2_fsmsq"]
+[ext_resource type="Texture2D" path="res://assets/library/textures/panelling/blue_painted_planks/blue_painted_planks_arm_2k.jpg" id="3_50w1g"]
+
+[resource]
+resource_name = "blue_painted_planks"
+albedo_texture = ExtResource("1_rhiuj")
+orm_texture = ExtResource("3_50w1g")
+normal_enabled = true
+normal_texture = ExtResource("2_fsmsq")
+texture_filter = 5

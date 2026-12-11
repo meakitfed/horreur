@@ -1,0 +1,67 @@
+[gd_scene load_steps=23 format=3]
+
+[ext_resource type="Script" path="res://monsters/_base/monster.gd" id="1_brain"]
+[ext_resource type="Script" path="res://monsters/grand_maigre/grand_maigre_rig.gd" id="2_rig"]
+[ext_resource type="Script" path="res://monsters/grand_maigre/grand_maigre_locomotion.gd" id="3_loco"]
+[ext_resource type="Script" path="res://monsters/_base/monster_perception.gd" id="4_perc"]
+[ext_resource type="Script" path="res://monsters/_base/monster_audio.gd" id="5_audio"]
+[ext_resource type="Script" path="res://monsters/_base/monster_attack.gd" id="6_attack"]
+[ext_resource type="Script" path="res://monsters/_base/monster_lamp_fx.gd" id="7_lamp"]
+[ext_resource type="AudioStream" path="res://monsters/grand_maigre/audio/breath_loop.wav" id="10_breath"]
+[ext_resource type="AudioStream" path="res://monsters/grand_maigre/audio/stare_growl.wav" id="11_stare"]
+[ext_resource type="AudioStream" path="res://monsters/grand_maigre/audio/scream.wav" id="12_scream"]
+[ext_resource type="AudioStream" path="res://monsters/grand_maigre/audio/attack.wav" id="13_attack"]
+[ext_resource type="AudioStream" path="res://monsters/grand_maigre/audio/click_1.wav" id="14_c1"]
+[ext_resource type="AudioStream" path="res://monsters/grand_maigre/audio/click_2.wav" id="15_c2"]
+[ext_resource type="AudioStream" path="res://monsters/grand_maigre/audio/click_3.wav" id="16_c3"]
+[ext_resource type="AudioStream" path="res://monsters/grand_maigre/audio/click_4.wav" id="17_c4"]
+[ext_resource type="AudioStream" path="res://monsters/grand_maigre/audio/step_1.wav" id="18_s1"]
+[ext_resource type="AudioStream" path="res://monsters/grand_maigre/audio/step_2.wav" id="19_s2"]
+[ext_resource type="AudioStream" path="res://monsters/grand_maigre/audio/step_3.wav" id="20_s3"]
+[ext_resource type="AudioStream" path="res://monsters/grand_maigre/audio/step_4.wav" id="21_s4"]
+
+[sub_resource type="CapsuleShape3D" id="Capsule"]
+radius = 0.25
+height = 1.5
+
+[node name="Monster" type="CharacterBody3D"]
+floor_max_angle = 0.872665
+floor_snap_length = 0.4
+script = ExtResource("1_brain")
+
+[node name="Collision" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.75, 0)
+shape = SubResource("Capsule")
+
+[node name="NavAgent" type="NavigationAgent3D" parent="."]
+path_desired_distance = 0.35
+target_desired_distance = 0.9
+path_height_offset = 0.3
+height = 1.8
+radius = 0.45
+path_max_distance = 4.0
+
+[node name="Rig" type="Node3D" parent="."]
+script = ExtResource("2_rig")
+
+[node name="Locomotion" type="Node" parent="." node_paths=PackedStringArray("rig")]
+script = ExtResource("3_loco")
+rig = NodePath("../Rig")
+
+[node name="Perception" type="Node" parent="."]
+script = ExtResource("4_perc")
+
+[node name="Audio" type="Node3D" parent="."]
+script = ExtResource("5_audio")
+breath_sound = ExtResource("10_breath")
+stare_sound = ExtResource("11_stare")
+scream_sound = ExtResource("12_scream")
+attack_sound = ExtResource("13_attack")
+click_sounds = Array[AudioStream]([ExtResource("14_c1"), ExtResource("15_c2"), ExtResource("16_c3"), ExtResource("17_c4")])
+step_sounds = Array[AudioStream]([ExtResource("18_s1"), ExtResource("19_s2"), ExtResource("20_s3"), ExtResource("21_s4")])
+
+[node name="Attack" type="Node" parent="."]
+script = ExtResource("6_attack")
+
+[node name="LampFx" type="Node" parent="."]
+script = ExtResource("7_lamp")

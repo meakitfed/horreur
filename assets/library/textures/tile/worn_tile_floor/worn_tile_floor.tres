@@ -1,0 +1,13 @@
+[gd_resource type="ORMMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/library/textures/tile/worn_tile_floor/worn_tile_floor_diff_2k.jpg" id="1_vbbvj"]
+[ext_resource type="Texture2D" path="res://assets/library/textures/tile/worn_tile_floor/worn_tile_floor_nor_gl_2k.jpg" id="2_j6npt"]
+[ext_resource type="Texture2D" path="res://assets/library/textures/tile/worn_tile_floor/worn_tile_floor_arm_2k.jpg" id="3_kg66v"]
+
+[resource]
+resource_name = "worn_tile_floor"
+albedo_texture = ExtResource("1_vbbvj")
+orm_texture = ExtResource("3_kg66v")
+normal_enabled = true
+normal_texture = ExtResource("2_j6npt")
+texture_filter = 5

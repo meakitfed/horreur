@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="LightFixture" format=3]
+
+[ext_resource type="Script" path="res://procgen/house/archetypes/lighting/light_fixture.gd" id="1_fx"]
+
+[resource]
+script = ExtResource("1_fx")
+id = &"table_lamp"
+weight = 2.0
+mount = 2
+kind = &"lamp"
+model = "proc:table_lamp"
+own_switch = true
+rooms = PackedStringArray("bedroom", "living", "study", "hall")
+color = Color(1, 0.76, 0.5, 1)
+energy = 1.1
+light_range = 4.5
+shadow_priority = 0.4

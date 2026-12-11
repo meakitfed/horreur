@@ -1,0 +1,13 @@
+[gd_resource type="ORMMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/library/textures/floor_wood/diagonal_parquet/diagonal_parquet_diff_2k.jpg" id="1_xfa86"]
+[ext_resource type="Texture2D" path="res://assets/library/textures/floor_wood/diagonal_parquet/diagonal_parquet_nor_gl_2k.jpg" id="2_33eud"]
+[ext_resource type="Texture2D" path="res://assets/library/textures/floor_wood/diagonal_parquet/diagonal_parquet_arm_2k.jpg" id="3_fxuuu"]
+
+[resource]
+resource_name = "diagonal_parquet"
+albedo_texture = ExtResource("1_xfa86")
+orm_texture = ExtResource("3_fxuuu")
+normal_enabled = true
+normal_texture = ExtResource("2_33eud")
+texture_filter = 5

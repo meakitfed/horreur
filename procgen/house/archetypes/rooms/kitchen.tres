@@ -1,0 +1,141 @@
+[gd_resource type="Resource" script_class="RoomArchetype" format=3]
+
+[ext_resource type="Script" path="res://procgen/house/archetypes/furniture_rule.gd" id="1_ljwtv"]
+[ext_resource type="Script" path="res://core/rules/placement/against_wall.gd" id="2_jkw6q"]
+[ext_resource type="Script" path="res://core/rules/placement/around.gd" id="3_ogiyc"]
+[ext_resource type="Script" path="res://core/rules/placement/center.gd" id="4_hq3xg"]
+[ext_resource type="Script" path="res://core/rules/placement/on_floor.gd" id="5_4glxg"]
+[ext_resource type="Script" path="res://core/rules/placement/stacked.gd" id="6_t12s1"]
+[ext_resource type="Script" path="res://procgen/house/archetypes/room_archetype.gd" id="7_yg774"]
+
+[sub_resource type="Resource" id="Resource_dvbfb"]
+script = ExtResource("2_jkw6q")
+
+[sub_resource type="Resource" id="Resource_2ekh0"]
+script = ExtResource("1_ljwtv")
+id = &"stove"
+models = PackedStringArray("stove")
+model_weights = PackedFloat32Array()
+catalog_tags = PackedStringArray()
+chance = 0.95
+essential = true
+placement = SubResource("Resource_dvbfb")
+
+[sub_resource type="Resource" id="Resource_qa2vy"]
+script = ExtResource("2_jkw6q")
+
+[sub_resource type="Resource" id="Resource_u1b2u"]
+script = ExtResource("1_ljwtv")
+id = &"cabinet"
+models = PackedStringArray("cabinet")
+model_weights = PackedFloat32Array()
+catalog_tags = PackedStringArray()
+chance = 0.8
+placement = SubResource("Resource_qa2vy")
+
+[sub_resource type="Resource" id="Resource_y1ppi"]
+script = ExtResource("2_jkw6q")
+
+[sub_resource type="Resource" id="Resource_1o7de"]
+script = ExtResource("1_ljwtv")
+id = &"drawers"
+models = PackedStringArray("drawers")
+model_weights = PackedFloat32Array()
+catalog_tags = PackedStringArray()
+chance = 0.3
+placement = SubResource("Resource_y1ppi")
+
+[sub_resource type="Resource" id="Resource_o35gy"]
+script = ExtResource("3_ogiyc")
+attempts = 6
+
+[sub_resource type="Resource" id="Resource_2vk5t"]
+script = ExtResource("1_ljwtv")
+id = &"chair"
+models = PackedStringArray("chair")
+model_weights = PackedFloat32Array()
+catalog_tags = PackedStringArray()
+count = Vector2i(2, 4)
+placement = SubResource("Resource_o35gy")
+
+[sub_resource type="Resource" id="Resource_atx7e"]
+script = ExtResource("4_hq3xg")
+attempts = 16
+
+[sub_resource type="Resource" id="Resource_5vpxl"]
+script = ExtResource("1_ljwtv")
+id = &"table"
+models = PackedStringArray("table")
+model_weights = PackedFloat32Array()
+catalog_tags = PackedStringArray()
+chance = 0.75
+placement = SubResource("Resource_atx7e")
+children = Array[ExtResource("1_ljwtv")]([SubResource("Resource_2vk5t")])
+
+[sub_resource type="Resource" id="Resource_n46l4"]
+script = ExtResource("5_4glxg")
+random_yaw = false
+
+[sub_resource type="Resource" id="Resource_7a3nb"]
+script = ExtResource("1_ljwtv")
+id = &"bucket"
+models = PackedStringArray("bucket")
+model_weights = PackedFloat32Array()
+catalog_tags = PackedStringArray()
+chance = 0.55
+placement = SubResource("Resource_n46l4")
+
+[sub_resource type="Resource" id="Resource_1byts"]
+script = ExtResource("5_4glxg")
+
+[sub_resource type="Resource" id="Resource_enhok"]
+script = ExtResource("6_t12s1")
+attempts = 1
+
+[sub_resource type="Resource" id="Resource_kx20m"]
+script = ExtResource("1_ljwtv")
+id = &"crate1"
+models = PackedStringArray("crate1")
+model_weights = PackedFloat32Array()
+catalog_tags = PackedStringArray()
+count = Vector2i(0, 2)
+placement = SubResource("Resource_enhok")
+chain = true
+
+[sub_resource type="Resource" id="Resource_cpvk4"]
+script = ExtResource("2_jkw6q")
+
+[sub_resource type="Resource" id="Resource_t7k05"]
+script = ExtResource("1_ljwtv")
+id = &"crate1"
+models = PackedStringArray("crate1", "crate2")
+model_weights = PackedFloat32Array(0.65, 0.35)
+catalog_tags = PackedStringArray()
+chance = 0.3
+placement = SubResource("Resource_cpvk4")
+alt_placement = SubResource("Resource_1byts")
+alt_chance = 0.4
+children = Array[ExtResource("1_ljwtv")]([SubResource("Resource_kx20m")])
+
+[sub_resource type="Resource" id="Resource_2onoe"]
+script = ExtResource("2_jkw6q")
+
+[sub_resource type="Resource" id="Resource_w2je6"]
+script = ExtResource("1_ljwtv")
+id = &"furniture_storage"
+models = PackedStringArray()
+model_weights = PackedFloat32Array()
+catalog_category = &"furniture_storage"
+catalog_tags = PackedStringArray("place:floor")
+chance = 0.3
+placement = SubResource("Resource_2onoe")
+
+[resource]
+script = ExtResource("7_yg774")
+room_type = 3
+catalog_room = &"kitchen"
+wet = 0.3
+furniture = Array[ExtResource("1_ljwtv")]([SubResource("Resource_2ekh0"), SubResource("Resource_u1b2u"), SubResource("Resource_1o7de"), SubResource("Resource_5vpxl"), SubResource("Resource_7a3nb"), SubResource("Resource_t7k05"), SubResource("Resource_w2je6")])
+decor_tags = PackedStringArray()
+id = &"kitchen"
+tags = PackedStringArray()

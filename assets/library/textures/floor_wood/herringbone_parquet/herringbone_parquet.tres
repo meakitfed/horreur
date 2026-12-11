@@ -1,0 +1,13 @@
+[gd_resource type="ORMMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/library/textures/floor_wood/herringbone_parquet/herringbone_parquet_diff_2k.jpg" id="1_3v32j"]
+[ext_resource type="Texture2D" path="res://assets/library/textures/floor_wood/herringbone_parquet/herringbone_parquet_nor_gl_2k.jpg" id="2_ynnbf"]
+[ext_resource type="Texture2D" path="res://assets/library/textures/floor_wood/herringbone_parquet/herringbone_parquet_arm_2k.jpg" id="3_1lq31"]
+
+[resource]
+resource_name = "herringbone_parquet"
+albedo_texture = ExtResource("1_3v32j")
+orm_texture = ExtResource("3_1lq31")
+normal_enabled = true
+normal_texture = ExtResource("2_ynnbf")
+texture_filter = 5

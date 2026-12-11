@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="LightFixture" format=3]
+
+[ext_resource type="Script" path="res://procgen/house/archetypes/lighting/light_fixture.gd" id="1_fx"]
+
+[resource]
+script = ExtResource("1_fx")
+id = &"floor_lamp"
+weight = 1.0
+mount = 3
+kind = &"lamp"
+model = "proc:floor_lamp"
+own_switch = true
+rooms = PackedStringArray("living", "bedroom", "study")
+wealth = Vector2(0.25, 1)
+color = Color(1, 0.76, 0.5, 1)
+energy = 1.4
+light_range = 5.0
+shadow_priority = 0.6

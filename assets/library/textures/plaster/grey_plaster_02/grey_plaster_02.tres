@@ -1,0 +1,13 @@
+[gd_resource type="ORMMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/library/textures/plaster/grey_plaster_02/grey_plaster_02_diff_2k.jpg" id="1_qwtxm"]
+[ext_resource type="Texture2D" path="res://assets/library/textures/plaster/grey_plaster_02/grey_plaster_02_nor_gl_2k.jpg" id="2_b41na"]
+[ext_resource type="Texture2D" path="res://assets/library/textures/plaster/grey_plaster_02/grey_plaster_02_arm_2k.jpg" id="3_iblgb"]
+
+[resource]
+resource_name = "grey_plaster_02"
+albedo_texture = ExtResource("1_qwtxm")
+orm_texture = ExtResource("3_iblgb")
+normal_enabled = true
+normal_texture = ExtResource("2_b41na")
+texture_filter = 5

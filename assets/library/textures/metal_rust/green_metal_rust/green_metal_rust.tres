@@ -1,0 +1,13 @@
+[gd_resource type="ORMMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/library/textures/metal_rust/green_metal_rust/green_metal_rust_diff_2k.jpg" id="1_gxfd1"]
+[ext_resource type="Texture2D" path="res://assets/library/textures/metal_rust/green_metal_rust/green_metal_rust_nor_gl_2k.jpg" id="2_22g3m"]
+[ext_resource type="Texture2D" path="res://assets/library/textures/metal_rust/green_metal_rust/green_metal_rust_arm_2k.jpg" id="3_2qjgk"]
+
+[resource]
+resource_name = "green_metal_rust"
+albedo_texture = ExtResource("1_gxfd1")
+orm_texture = ExtResource("3_2qjgk")
+normal_enabled = true
+normal_texture = ExtResource("2_22g3m")
+texture_filter = 5

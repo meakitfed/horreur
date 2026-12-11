@@ -1,0 +1,13 @@
+[gd_resource type="ORMMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/library/textures/tile/marble_mosaic_tiles/marble_mosaic_tiles_diff_2k.jpg" id="1_t03ws"]
+[ext_resource type="Texture2D" path="res://assets/library/textures/tile/marble_mosaic_tiles/marble_mosaic_tiles_nor_gl_2k.jpg" id="2_yyxqw"]
+[ext_resource type="Texture2D" path="res://assets/library/textures/tile/marble_mosaic_tiles/marble_mosaic_tiles_arm_2k.jpg" id="3_k3xx4"]
+
+[resource]
+resource_name = "marble_mosaic_tiles"
+albedo_texture = ExtResource("1_t03ws")
+orm_texture = ExtResource("3_k3xx4")
+normal_enabled = true
+normal_texture = ExtResource("2_yyxqw")
+texture_filter = 5

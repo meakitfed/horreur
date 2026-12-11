@@ -1,0 +1,13 @@
+[gd_resource type="ORMMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/library/textures/damage/Plaster007/Plaster007_diff_2k.jpg" id="1_i2vln"]
+[ext_resource type="Texture2D" path="res://assets/library/textures/damage/Plaster007/Plaster007_nor_gl_2k.jpg" id="2_cwcmg"]
+[ext_resource type="Texture2D" path="res://assets/library/textures/damage/Plaster007/Plaster007_arm_2k.jpg" id="3_rydnh"]
+
+[resource]
+resource_name = "plaster007"
+albedo_texture = ExtResource("1_i2vln")
+orm_texture = ExtResource("3_rydnh")
+normal_enabled = true
+normal_texture = ExtResource("2_cwcmg")
+texture_filter = 5

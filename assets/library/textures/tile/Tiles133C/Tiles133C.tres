@@ -1,0 +1,13 @@
+[gd_resource type="ORMMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/library/textures/tile/Tiles133C/Tiles133C_diff_2k.jpg" id="1_n0c47"]
+[ext_resource type="Texture2D" path="res://assets/library/textures/tile/Tiles133C/Tiles133C_nor_gl_2k.jpg" id="2_4vdf6"]
+[ext_resource type="Texture2D" path="res://assets/library/textures/tile/Tiles133C/Tiles133C_arm_2k.jpg" id="3_8te1i"]
+
+[resource]
+resource_name = "tiles133c"
+albedo_texture = ExtResource("1_n0c47")
+orm_texture = ExtResource("3_8te1i")
+normal_enabled = true
+normal_texture = ExtResource("2_4vdf6")
+texture_filter = 5

@@ -1,0 +1,14 @@
+[gd_resource type="ORMMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/library/textures/fabric/quatrefoil_jacquard_fabric/quatrefoil_jacquard_fabric_diff_2k.jpg" id="1_tuaen"]
+[ext_resource type="Texture2D" path="res://assets/library/textures/fabric/quatrefoil_jacquard_fabric/quatrefoil_jacquard_fabric_nor_gl_2k.jpg" id="2_ym4py"]
+[ext_resource type="Texture2D" path="res://assets/library/textures/fabric/quatrefoil_jacquard_fabric/quatrefoil_jacquard_fabric_arm_2k.jpg" id="3_gc6oa"]
+
+[resource]
+resource_name = "quatrefoil_jacquard_fabric"
+cull_mode = 2
+albedo_texture = ExtResource("1_tuaen")
+orm_texture = ExtResource("3_gc6oa")
+normal_enabled = true
+normal_texture = ExtResource("2_ym4py")
+texture_filter = 5

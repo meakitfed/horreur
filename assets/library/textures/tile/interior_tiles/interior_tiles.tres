@@ -1,0 +1,13 @@
+[gd_resource type="ORMMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/library/textures/tile/interior_tiles/interior_tiles_diff_2k.jpg" id="1_xrmtr"]
+[ext_resource type="Texture2D" path="res://assets/library/textures/tile/interior_tiles/interior_tiles_nor_gl_2k.jpg" id="2_7om0f"]
+[ext_resource type="Texture2D" path="res://assets/library/textures/tile/interior_tiles/interior_tiles_arm_2k.jpg" id="3_3v8tu"]
+
+[resource]
+resource_name = "interior_tiles"
+albedo_texture = ExtResource("1_xrmtr")
+orm_texture = ExtResource("3_3v8tu")
+normal_enabled = true
+normal_texture = ExtResource("2_7om0f")
+texture_filter = 5

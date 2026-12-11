@@ -1,0 +1,13 @@
+[gd_resource type="ORMMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/library/textures/door_wood/stained_pine/stained_pine_diff_2k.jpg" id="1_p25b8"]
+[ext_resource type="Texture2D" path="res://assets/library/textures/door_wood/stained_pine/stained_pine_nor_gl_2k.jpg" id="2_d7dtd"]
+[ext_resource type="Texture2D" path="res://assets/library/textures/door_wood/stained_pine/stained_pine_arm_2k.jpg" id="3_8goqh"]
+
+[resource]
+resource_name = "stained_pine"
+albedo_texture = ExtResource("1_p25b8")
+orm_texture = ExtResource("3_8goqh")
+normal_enabled = true
+normal_texture = ExtResource("2_d7dtd")
+texture_filter = 5

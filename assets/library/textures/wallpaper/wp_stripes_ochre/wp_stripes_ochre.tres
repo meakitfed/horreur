@@ -1,0 +1,13 @@
+[gd_resource type="ORMMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/library/textures/wallpaper/wp_stripes_ochre/wp_stripes_ochre_diff_2k.jpg" id="1_0glvk"]
+[ext_resource type="Texture2D" path="res://assets/library/textures/wallpaper/wp_stripes_ochre/wp_stripes_ochre_nor_gl_2k.jpg" id="2_ouqkr"]
+[ext_resource type="Texture2D" path="res://assets/library/textures/wallpaper/wp_stripes_ochre/wp_stripes_ochre_arm_2k.jpg" id="3_6n815"]
+
+[resource]
+resource_name = "wp_stripes_ochre"
+albedo_texture = ExtResource("1_0glvk")
+orm_texture = ExtResource("3_6n815")
+normal_enabled = true
+normal_texture = ExtResource("2_ouqkr")
+texture_filter = 5

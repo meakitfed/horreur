@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="DoorArchetype" format=3]
+
+[ext_resource type="Script" path="res://procgen/house/archetypes/openings/door_archetype.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"panel_6"
+weight = 1.2
+roles = PackedStringArray("interior")
+panel_cols = 2
+panel_rows = PackedFloat32Array(0.2, 0.46, 0.34)
+styles = PackedStringArray("bourgeoise", "ouvriere")
+brass = true
+hinge_count = 3

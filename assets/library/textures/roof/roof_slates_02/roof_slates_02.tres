@@ -1,0 +1,13 @@
+[gd_resource type="ORMMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/library/textures/roof/roof_slates_02/roof_slates_02_diff_2k.jpg" id="1_xkdtx"]
+[ext_resource type="Texture2D" path="res://assets/library/textures/roof/roof_slates_02/roof_slates_02_nor_gl_2k.jpg" id="2_2s3yc"]
+[ext_resource type="Texture2D" path="res://assets/library/textures/roof/roof_slates_02/roof_slates_02_arm_2k.jpg" id="3_25fe8"]
+
+[resource]
+resource_name = "roof_slates_02"
+albedo_texture = ExtResource("1_xkdtx")
+orm_texture = ExtResource("3_25fe8")
+normal_enabled = true
+normal_texture = ExtResource("2_2s3yc")
+texture_filter = 5

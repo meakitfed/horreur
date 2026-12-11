@@ -1,0 +1,13 @@
+[gd_resource type="ORMMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/library/textures/damage/rough_plaster_broken/rough_plaster_broken_diff_2k.jpg" id="1_vda50"]
+[ext_resource type="Texture2D" path="res://assets/library/textures/damage/rough_plaster_broken/rough_plaster_broken_nor_gl_2k.jpg" id="2_0uh3i"]
+[ext_resource type="Texture2D" path="res://assets/library/textures/damage/rough_plaster_broken/rough_plaster_broken_arm_2k.jpg" id="3_y1q2x"]
+
+[resource]
+resource_name = "rough_plaster_broken"
+albedo_texture = ExtResource("1_vda50")
+orm_texture = ExtResource("3_y1q2x")
+normal_enabled = true
+normal_texture = ExtResource("2_0uh3i")
+texture_filter = 5

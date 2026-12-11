@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="LightFixture" format=3]
+
+[ext_resource type="Script" path="res://procgen/house/archetypes/lighting/light_fixture.gd" id="1_fx"]
+
+[resource]
+script = ExtResource("1_fx")
+id = &"tube_batten"
+weight = 1.0
+mount = 0
+kind = &"tube"
+model = "proc:tube"
+rooms = PackedStringArray("cellar", "kitchen", "attic", "bathroom")
+styles = PackedStringArray("ouvriere", "rurale")
+color = Color(0.86, 0.95, 1, 1)
+energy = 2.6
+light_range = 8.0
+incandescent = false

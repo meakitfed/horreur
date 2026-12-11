@@ -1,0 +1,13 @@
+[gd_resource type="ORMMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/library/textures/plaster/plastered_wall_04/plastered_wall_04_diff_2k.jpg" id="1_u3sc1"]
+[ext_resource type="Texture2D" path="res://assets/library/textures/plaster/plastered_wall_04/plastered_wall_04_nor_gl_2k.jpg" id="2_px53s"]
+[ext_resource type="Texture2D" path="res://assets/library/textures/plaster/plastered_wall_04/plastered_wall_04_arm_2k.jpg" id="3_apuhy"]
+
+[resource]
+resource_name = "plastered_wall_04"
+albedo_texture = ExtResource("1_u3sc1")
+orm_texture = ExtResource("3_apuhy")
+normal_enabled = true
+normal_texture = ExtResource("2_px53s")
+texture_filter = 5

@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="WeatherPreset" format=3 uid="uid://c5r7ar8jet5xx"]
+
+[ext_resource type="Script" uid="uid://ba5xeix0qbfx7" path="res://weather/weather_preset.gd" id="1_preset"]
+
+[resource]
+script = ExtResource("1_preset")
+display_name = "Neige légère"
+snow_intensity = 0.45
+snow_fall_speed = 0.9
+wind_speed = 1.5
+wind_volume_db = -9.0
+wetness = 0.2
+fog_density = 0.045
+fog_light_color = Color(0.2, 0.23, 0.28, 1)
+fog_sky_affect = 0.95
+volumetric_density = 0.09
+volumetric_albedo = Color(0.5, 0.54, 0.6, 1)
+moon_energy = 0.08
+sky_energy = 0.07
+ambient_energy = 0.2

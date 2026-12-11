@@ -1,0 +1,175 @@
+[gd_resource type="Resource" script_class="HouseStyle" format=3]
+
+[ext_resource type="Script" path="res://procgen/house/archetypes/house_style.gd" id="1_esgvx"]
+
+[resource]
+script = ExtResource("1_esgvx")
+era = &"19c"
+catalog_styles = PackedStringArray("bourgeois", "gothic")
+shape_weights = PackedFloat32Array(0.2, 0.4, 0.4)
+basement_weights = PackedFloat32Array(0.3, 0.3, 0.4)
+upper_weights = PackedFloat32Array(0.3, 0.45, 0.25)
+decay = Vector2(0.25, 0.7)
+wealth = Vector2(0.5, 0.95)
+exterior = Array[Dictionary]([{
+"jitter": 0.1,
+"m": "brick",
+"tint": Color(0.72, 0.72, 0.74, 1),
+"w": 1.5
+}, {
+"jitter": 0.12,
+"m": "plaster_exterior",
+"tint": Color(0.48, 0.52, 0.56, 1),
+"w": 1.0
+}, {
+"jitter": 0.08,
+"m": "plaster_interior",
+"tint": Color(0.55, 0.53, 0.5, 1),
+"w": 1.0
+}])
+roof = Array[Dictionary]([{
+"jitter": 0.12,
+"m": "roof",
+"tint": Color(0.62, 0.6, 0.62, 1),
+"w": 1.0
+}, {
+"jitter": 0.08,
+"m": "cat:roof_slates_02",
+"tint": Color(1, 1, 1, 1),
+"w": 2.0
+}])
+living_walls = Array[Dictionary]([{
+"jitter": 0.08,
+"m": "wallpaper_decrepit",
+"tint": Color(0.55, 0.62, 0.6, 1),
+"w": 1.0
+}, {
+"jitter": 0.05,
+"m": "cat:wp_damask_sage",
+"tint": Color(1, 1, 1, 1),
+"w": 1.5
+}, {
+"jitter": 0.05,
+"m": "cat:wp_damask_oxblood",
+"tint": Color(1, 1, 1, 1),
+"w": 1.0
+}, {
+"jitter": 0.05,
+"m": "cat:wp_medallion_gold",
+"tint": Color(1, 1, 1, 1),
+"w": 1.0
+}, {
+"jitter": 0.05,
+"m": "cat:wp_stripes_ochre",
+"tint": Color(1, 1, 1, 1),
+"w": 1.0
+}, {
+"jitter": 0.04,
+"m": "cat:white_stucco",
+"tint": Color(0.85, 0.83, 0.8, 1),
+"w": 1.0
+}, {
+"jitter": 0.05,
+"m": "cat:wooden_panels",
+"tint": Color(1, 1, 1, 1),
+"w": 0.6
+}])
+wood_floors = Array[Dictionary]([{
+"jitter": 0.05,
+"m": "cat:herringbone_parquet",
+"tint": Color(1, 1, 1, 1),
+"w": 1.5
+}, {
+"jitter": 0.05,
+"m": "cat:rectangular_parquet",
+"tint": Color(1, 1, 1, 1),
+"w": 1.0
+}, {
+"jitter": 0.05,
+"m": "cat:diagonal_parquet",
+"tint": Color(1, 1, 1, 1),
+"w": 1.0
+}, {
+"jitter": 0.0,
+"m": "planks_dark",
+"tint": Color(0.75, 0.72, 0.7, 1),
+"w": 0.6
+}])
+tiled_walls = Array[Dictionary]([{
+"jitter": 0.08,
+"m": "tiles_wall_white",
+"tint": Color(0.66, 0.66, 0.62, 1),
+"w": 2.0
+}, {
+"jitter": 0.05,
+"m": "cat:interior_tiles",
+"tint": Color(1, 1, 1, 1),
+"w": 1.0
+}, {
+"jitter": 0.05,
+"m": "cat:tiles133c",
+"tint": Color(1, 1, 1, 1),
+"w": 0.6
+}])
+kitchen_floors = Array[Dictionary]([{
+"jitter": 0.05,
+"m": "cat:patterned_terracotta_tiling",
+"tint": Color(1, 1, 1, 1),
+"w": 1.5
+}, {
+"jitter": 0.0,
+"m": "tiles_checker",
+"tint": Color(1, 1, 1, 1),
+"w": 1.0
+}])
+bath_floors = Array[Dictionary]([{
+"jitter": 0.05,
+"m": "cat:marble_mosaic_tiles",
+"tint": Color(1, 1, 1, 1),
+"w": 1.0
+}, {
+"jitter": 0.05,
+"m": "cat:marble_tiles",
+"tint": Color(1, 1, 1, 1),
+"w": 1.0
+}, {
+"jitter": 0.0,
+"m": "tiles_dirty",
+"tint": Color(1, 1, 1, 1),
+"w": 0.6
+}])
+cellar_walls = Array[Dictionary]([{
+"jitter": 0.08,
+"m": "concrete",
+"tint": Color(0.62, 0.6, 0.57, 1),
+"w": 2.0
+}, {
+"jitter": 0.0,
+"m": "brick",
+"tint": Color(1, 1, 1, 1),
+"w": 1.0
+}, {
+"jitter": 0.05,
+"m": "cat:old_stone_wall_02",
+"tint": Color(1, 1, 1, 1),
+"w": 1.0
+}, {
+"jitter": 0.05,
+"m": "cat:rustic_stone_wall_02",
+"tint": Color(1, 1, 1, 1),
+"w": 0.8
+}])
+ceilings = Array[Dictionary]([{
+"jitter": 0.04,
+"m": "cat:white_stucco",
+"tint": Color(0.8, 0.78, 0.75, 1),
+"w": 1.0
+}, {
+"jitter": 0.0,
+"m": "plaster_interior",
+"tint": Color(0.62, 0.6, 0.57, 1),
+"w": 1.0
+}])
+id = &"bourgeoise"
+weight = 0.2
+tags = PackedStringArray()

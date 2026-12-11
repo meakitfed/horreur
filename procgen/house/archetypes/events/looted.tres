@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="HouseEvent" format=3]
+
+[ext_resource type="Script" path="res://procgen/house/archetypes/house_event.gd" id="1_yptv6"]
+
+[resource]
+script = ExtResource("1_yptv6")
+chance = 0.35
+requires = PackedStringArray()
+modifiers = {
+"decor_keep": 0.5,
+"furniture_keep": 0.7,
+"light_working": 0.5,
+"topple": 1.8
+}
+id = &"looted"
+tags = PackedStringArray()

@@ -1,0 +1,13 @@
+[gd_resource type="ORMMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/library/textures/cellar_masonry/rustic_stone_wall_02/rustic_stone_wall_02_diff_2k.jpg" id="1_jr371"]
+[ext_resource type="Texture2D" path="res://assets/library/textures/cellar_masonry/rustic_stone_wall_02/rustic_stone_wall_02_nor_gl_2k.jpg" id="2_cjiub"]
+[ext_resource type="Texture2D" path="res://assets/library/textures/cellar_masonry/rustic_stone_wall_02/rustic_stone_wall_02_arm_2k.jpg" id="3_xiawe"]
+
+[resource]
+resource_name = "rustic_stone_wall_02"
+albedo_texture = ExtResource("1_jr371")
+orm_texture = ExtResource("3_xiawe")
+normal_enabled = true
+normal_texture = ExtResource("2_cjiub")
+texture_filter = 5

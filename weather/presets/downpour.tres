@@ -1,0 +1,28 @@
+[gd_resource type="Resource" script_class="WeatherPreset" format=3 uid="uid://720h8xv54uwe"]
+
+[ext_resource type="Script" uid="uid://ba5xeix0qbfx7" path="res://weather/weather_preset.gd" id="1_preset"]
+
+[resource]
+script = ExtResource("1_preset")
+display_name = "Averse"
+rain_intensity = 0.9
+rain_fall_speed = 10.0
+rain_drop_length = 0.6
+rain_drop_width = 0.011
+rain_opacity = 0.36
+splash_intensity = 0.9
+rain_curtain_opacity = 0.8
+wind_speed = 7.0
+wind_gustiness = 0.5
+wind_volume_db = -3.0
+wetness = 1.0
+puddles = 0.85
+fog_density = 0.06
+fog_sky_affect = 1.0
+fog_depth_end = 40.0
+volumetric_density = 0.12
+volumetric_albedo = Color(0.36, 0.4, 0.46, 1)
+moon_energy = 0.03
+sky_energy = 0.03
+ambient_energy = 0.12
+rain_volume_db = 0.0

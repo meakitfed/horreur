@@ -1,0 +1,13 @@
+[gd_resource type="ORMMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/library/textures/cellar_masonry/brick_wall_13/brick_wall_13_diff_2k.jpg" id="1_phpuo"]
+[ext_resource type="Texture2D" path="res://assets/library/textures/cellar_masonry/brick_wall_13/brick_wall_13_nor_gl_2k.jpg" id="2_o5mbg"]
+[ext_resource type="Texture2D" path="res://assets/library/textures/cellar_masonry/brick_wall_13/brick_wall_13_arm_2k.jpg" id="3_qd8g2"]
+
+[resource]
+resource_name = "brick_wall_13"
+albedo_texture = ExtResource("1_phpuo")
+orm_texture = ExtResource("3_qd8g2")
+normal_enabled = true
+normal_texture = ExtResource("2_o5mbg")
+texture_filter = 5

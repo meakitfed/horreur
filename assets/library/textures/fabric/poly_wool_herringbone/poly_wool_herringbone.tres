@@ -1,0 +1,14 @@
+[gd_resource type="ORMMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/library/textures/fabric/poly_wool_herringbone/poly_wool_herringbone_diff_2k.jpg" id="1_gvspa"]
+[ext_resource type="Texture2D" path="res://assets/library/textures/fabric/poly_wool_herringbone/poly_wool_herringbone_nor_gl_2k.jpg" id="2_o7sj5"]
+[ext_resource type="Texture2D" path="res://assets/library/textures/fabric/poly_wool_herringbone/poly_wool_herringbone_arm_2k.jpg" id="3_h2146"]
+
+[resource]
+resource_name = "poly_wool_herringbone"
+cull_mode = 2
+albedo_texture = ExtResource("1_gvspa")
+orm_texture = ExtResource("3_h2146")
+normal_enabled = true
+normal_texture = ExtResource("2_o7sj5")
+texture_filter = 5

@@ -1,0 +1,13 @@
+[gd_resource type="ORMMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/library/textures/concrete/damaged_concrete_floor_02/damaged_concrete_floor_02_diff_2k.jpg" id="1_kvcaj"]
+[ext_resource type="Texture2D" path="res://assets/library/textures/concrete/damaged_concrete_floor_02/damaged_concrete_floor_02_nor_gl_2k.jpg" id="2_r73i6"]
+[ext_resource type="Texture2D" path="res://assets/library/textures/concrete/damaged_concrete_floor_02/damaged_concrete_floor_02_arm_2k.jpg" id="3_bsibd"]
+
+[resource]
+resource_name = "damaged_concrete_floor_02"
+albedo_texture = ExtResource("1_kvcaj")
+orm_texture = ExtResource("3_bsibd")
+normal_enabled = true
+normal_texture = ExtResource("2_r73i6")
+texture_filter = 5

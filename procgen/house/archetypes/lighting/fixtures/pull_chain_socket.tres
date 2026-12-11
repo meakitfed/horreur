@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="LightFixture" format=3]
+
+[ext_resource type="Script" path="res://procgen/house/archetypes/lighting/light_fixture.gd" id="1_fx"]
+
+[resource]
+script = ExtResource("1_fx")
+id = &"pull_chain_socket"
+weight = 1.5
+mount = 0
+kind = &"bulb"
+model = "pull_chain_light_socket"
+bulb_model = "lightbulb_01"
+own_switch = true
+rooms = PackedStringArray("cellar", "attic", "bathroom")
+allow_pair = false
+color = Color(1, 0.74, 0.46, 1)
+energy = 1.8
+light_range = 6.0

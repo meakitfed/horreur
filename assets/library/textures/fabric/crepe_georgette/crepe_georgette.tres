@@ -1,0 +1,14 @@
+[gd_resource type="ORMMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/library/textures/fabric/crepe_georgette/crepe_georgette_diff_2k.jpg" id="1_ik0r8"]
+[ext_resource type="Texture2D" path="res://assets/library/textures/fabric/crepe_georgette/crepe_georgette_nor_gl_2k.jpg" id="2_866at"]
+[ext_resource type="Texture2D" path="res://assets/library/textures/fabric/crepe_georgette/crepe_georgette_arm_2k.jpg" id="3_escc5"]
+
+[resource]
+resource_name = "crepe_georgette"
+cull_mode = 2
+albedo_texture = ExtResource("1_ik0r8")
+orm_texture = ExtResource("3_escc5")
+normal_enabled = true
+normal_texture = ExtResource("2_866at")
+texture_filter = 5

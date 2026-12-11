@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="LightBehaviour" format=3]
+
+[ext_resource type="Script" path="res://procgen/house/archetypes/lighting/light_behaviour.gd" id="1_beh"]
+
+[resource]
+script = ExtResource("1_beh")
+id = &"slow_start"
+weight = 1.2
+weight_bad = 1.5
+exclude_kinds = PackedStringArray("tube")
+start_delay = Vector2(0.1, 0.6)
+warmup = Vector2(1.5, 4.0)
+warmup_from = 0.03

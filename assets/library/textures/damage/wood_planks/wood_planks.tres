@@ -1,0 +1,13 @@
+[gd_resource type="ORMMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/library/textures/damage/wood_planks/wood_planks_diff_2k.jpg" id="1_k8ilw"]
+[ext_resource type="Texture2D" path="res://assets/library/textures/damage/wood_planks/wood_planks_nor_gl_2k.jpg" id="2_7641c"]
+[ext_resource type="Texture2D" path="res://assets/library/textures/damage/wood_planks/wood_planks_arm_2k.jpg" id="3_m608x"]
+
+[resource]
+resource_name = "wood_planks"
+albedo_texture = ExtResource("1_k8ilw")
+orm_texture = ExtResource("3_m608x")
+normal_enabled = true
+normal_texture = ExtResource("2_7641c")
+texture_filter = 5

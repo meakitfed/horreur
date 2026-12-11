@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="LightFixture" format=3]
+
+[ext_resource type="Script" path="res://procgen/house/archetypes/lighting/light_fixture.gd" id="1_fx"]
+
+[resource]
+script = ExtResource("1_fx")
+id = &"bowl_flush"
+weight = 1.5
+mount = 0
+kind = &"bowl"
+model = "proc:bowl"
+rooms = PackedStringArray("bedroom", "hall", "bathroom", "kitchen", "study", "living")
+wealth = Vector2(0.15, 1)
+color = Color(1, 0.8, 0.58, 1)
+energy = 2.2
+light_range = 7.0

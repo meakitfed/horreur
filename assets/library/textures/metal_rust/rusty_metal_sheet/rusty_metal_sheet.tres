@@ -1,0 +1,13 @@
+[gd_resource type="ORMMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/library/textures/metal_rust/rusty_metal_sheet/rusty_metal_sheet_diff_2k.jpg" id="1_easdu"]
+[ext_resource type="Texture2D" path="res://assets/library/textures/metal_rust/rusty_metal_sheet/rusty_metal_sheet_nor_gl_2k.jpg" id="2_h7xg7"]
+[ext_resource type="Texture2D" path="res://assets/library/textures/metal_rust/rusty_metal_sheet/rusty_metal_sheet_arm_2k.jpg" id="3_mxs76"]
+
+[resource]
+resource_name = "rusty_metal_sheet"
+albedo_texture = ExtResource("1_easdu")
+orm_texture = ExtResource("3_mxs76")
+normal_enabled = true
+normal_texture = ExtResource("2_h7xg7")
+texture_filter = 5

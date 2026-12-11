@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="LightFixture" format=3]
+
+[ext_resource type="Script" path="res://procgen/house/archetypes/lighting/light_fixture.gd" id="1_fx"]
+
+[resource]
+script = ExtResource("1_fx")
+id = &"lantern_chandelier"
+weight = 1.0
+mount = 0
+kind = &"chandelier"
+model = "lantern_chandelier_01"
+rooms = PackedStringArray("hall", "kitchen", "dining")
+styles = PackedStringArray("rurale")
+wealth = Vector2(0.2, 1)
+allow_pair = false
+energy = 2.4
+light_range = 7.0
+shadow_priority = 1.5

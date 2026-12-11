@@ -1,0 +1,13 @@
+[gd_resource type="ORMMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/library/textures/damage/lath_exposed/lath_exposed_diff_2k.jpg" id="1_kar3x"]
+[ext_resource type="Texture2D" path="res://assets/library/textures/damage/lath_exposed/lath_exposed_nor_gl_2k.jpg" id="2_kvpq3"]
+[ext_resource type="Texture2D" path="res://assets/library/textures/damage/lath_exposed/lath_exposed_arm_2k.jpg" id="3_bsv3w"]
+
+[resource]
+resource_name = "lath_exposed"
+albedo_texture = ExtResource("1_kar3x")
+orm_texture = ExtResource("3_bsv3w")
+normal_enabled = true
+normal_texture = ExtResource("2_kvpq3")
+texture_filter = 5

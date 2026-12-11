@@ -1,0 +1,13 @@
+[gd_resource type="ORMMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/library/textures/door_wood/lacquered_cherry_wood/lacquered_cherry_wood_diff_2k.jpg" id="1_5xofg"]
+[ext_resource type="Texture2D" path="res://assets/library/textures/door_wood/lacquered_cherry_wood/lacquered_cherry_wood_nor_gl_2k.jpg" id="2_c8kmr"]
+[ext_resource type="Texture2D" path="res://assets/library/textures/door_wood/lacquered_cherry_wood/lacquered_cherry_wood_arm_2k.jpg" id="3_30pqk"]
+
+[resource]
+resource_name = "lacquered_cherry_wood"
+albedo_texture = ExtResource("1_5xofg")
+orm_texture = ExtResource("3_30pqk")
+normal_enabled = true
+normal_texture = ExtResource("2_c8kmr")
+texture_filter = 5

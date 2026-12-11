@@ -1,0 +1,28 @@
+[gd_resource type="Resource" script_class="WeatherPreset" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://weather/weather_preset.gd" id="1_preset"]
+
+[resource]
+script = ExtResource("1_preset")
+display_name = "Grésil"
+rain_intensity = 0.3
+snow_intensity = 0.4
+rain_fall_speed = 7.0
+rain_drop_length = 0.3
+rain_opacity = 0.25
+splash_intensity = 0.5
+rain_curtain_opacity = 0.35
+snow_fall_speed = 2.2
+snow_flake_size = 0.008
+wind_speed = 5.0
+wind_gustiness = 0.45
+wind_volume_db = -5.0
+wetness = 0.8
+puddles = 0.35
+fog_density = 0.05
+fog_sky_affect = 1.0
+volumetric_density = 0.1
+moon_energy = 0.05
+sky_energy = 0.04
+ambient_energy = 0.15
+rain_volume_db = -6.0

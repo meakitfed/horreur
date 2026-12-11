@@ -1,0 +1,29 @@
+[gd_resource type="Resource" script_class="DecorStory" format=3]
+
+[ext_resource type="Script" path="res://procgen/house/features/decor/decor_story.gd" id="1_s"]
+[ext_resource type="Script" path="res://procgen/house/features/decor/decor_rule.gd" id="2_s"]
+
+
+[resource]
+script = ExtResource("1_s")
+rules = Array[ExtResource("2_s")]([])
+id = &"sealed"
+weight = 0.35
+excluded_rooms = PackedStringArray("hall", "kitchen")
+min_decay = 0.3
+max_per_house = 1
+multipliers = {
+"cobweb": 3.0,
+"dust": 2.5,
+"topple": 0.0,
+"curtain": 1.5,
+"curtain_closed": 5.0,
+"floor": 0.3
+}
+painting_states = {
+"straight": 3.0,
+"fallen": 0.0,
+"leaning": 0.0,
+"missing": 0.0,
+"broken": 0.2
+}

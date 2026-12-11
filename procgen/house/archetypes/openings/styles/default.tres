@@ -1,0 +1,7 @@
+[gd_resource type="Resource" script_class="OpeningsStyle" format=3]
+
+[ext_resource type="Script" path="res://procgen/house/archetypes/openings/openings_style.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"default"

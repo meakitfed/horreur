@@ -1,0 +1,74 @@
+class_name InteractionRay
+extends Node3D
+## Rayon d'interaction du joueur : à placer comme enfant de sa caméra (il vise vers -Z de son
+## parent). À chaque image de physique, il cherche l'Interactable visé à moins de reach mètres
+## (les murs et meubles de la couche 1 arrêtent le rayon), tient à jour l'invite à l'écran, et
+## sur l'action « interact » appelle Interactable.interact(joueur).
+## Le joueur est le premier ancêtre CharacterBody3D (ou le parent du parent à défaut).
+
+## L'objet visé a changé (null : plus rien).
+signal target_changed(target: Interactable)
+
+@export var reach: float = 2.2
+## Couches touchées : le décor qui arrête le rayon (1) et les corps d'interaction.
+@export_flags_3d_physics var mask: int = 1 | Interactable.LAYER
+## Crée l'invite à l'écran.
+@export var show_prompt: bool = true
+
+var target: Interactable
+var prompt: InteractionPrompt
+var _user: Node3D
+var _exclude: Array[RID] = []
+
+
+func _ready() -> void:
+	var n: Node = get_parent()
+	while n != null and not n is CharacterBody3D:
+		n = n.get_parent()
+	_user = n as Node3D if n != null else get_parent().get_parent() as Node3D
+	if _user is CollisionObject3D:
+		_exclude.append((_user as CollisionObject3D).get_rid())
+	if show_prompt:
+		prompt = InteractionPrompt.new()
+		prompt.name = "InteractionPrompt"
+		add_child(prompt)
+
+
+func _physics_process(_delta: float) -> void:
+	_set_target(probe())
+	if target != null and Input.is_action_just_pressed(&"interact"):
+		target.interact(_user)
+
+
+## Interactable visé en ce moment (lancer le rayon sans rien changer).
+func probe() -> Interactable:
+	var space: PhysicsDirectSpaceState3D = get_world_3d().direct_space_state
+	var from: Vector3 = global_position
+	var dir: Vector3 = -global_transform.basis.z.normalized()
+	var q := PhysicsRayQueryParameters3D.create(from, from + dir * reach, mask, _exclude)
+	q.collide_with_areas = true
+	var hit: Dictionary = space.intersect_ray(q)
+	if hit.is_empty():
+		return null
+	var it: Interactable = Interactable.of(hit["collider"])
+	if it != null and it.max_distance > 0.0 and from.distance_to(hit["position"]) > it.max_distance:
+		return null
+	return it
+
+
+func _set_target(it: Interactable) -> void:
+	if it == target:
+		if prompt != null and it != null:
+			prompt.show_for(it.prompt)
+		return
+	if target != null and is_instance_valid(target):
+		target.focus_changed.emit(false)
+	target = it
+	if target != null:
+		target.focus_changed.emit(true)
+	if prompt != null:
+		if target != null:
+			prompt.show_for(target.prompt)
+		else:
+			prompt.hide_prompt()
+	target_changed.emit(target)

@@ -1,0 +1,13 @@
+[gd_resource type="ORMMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/library/textures/floor_wood/old_planks_02/old_planks_02_diff_2k.jpg" id="1_o1uop"]
+[ext_resource type="Texture2D" path="res://assets/library/textures/floor_wood/old_planks_02/old_planks_02_nor_gl_2k.jpg" id="2_ec10y"]
+[ext_resource type="Texture2D" path="res://assets/library/textures/floor_wood/old_planks_02/old_planks_02_arm_2k.jpg" id="3_ljsg1"]
+
+[resource]
+resource_name = "old_planks_02"
+albedo_texture = ExtResource("1_o1uop")
+orm_texture = ExtResource("3_ljsg1")
+normal_enabled = true
+normal_texture = ExtResource("2_ec10y")
+texture_filter = 5

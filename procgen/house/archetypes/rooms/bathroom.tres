@@ -1,0 +1,72 @@
+[gd_resource type="Resource" script_class="RoomArchetype" format=3]
+
+[ext_resource type="Script" path="res://procgen/house/archetypes/furniture_rule.gd" id="1_782a6"]
+[ext_resource type="Script" path="res://core/rules/placement/against_wall.gd" id="2_4fjwr"]
+[ext_resource type="Script" path="res://core/rules/placement/in_corner.gd" id="3_cmfgg"]
+[ext_resource type="Script" path="res://core/rules/placement/wall_eye_level.gd" id="4_5v8q2"]
+[ext_resource type="Script" path="res://core/rules/placement/on_floor.gd" id="5_nfllm"]
+[ext_resource type="Script" path="res://procgen/house/archetypes/room_archetype.gd" id="6_agaud"]
+
+[sub_resource type="Resource" id="Resource_1yv03"]
+script = ExtResource("2_4fjwr")
+
+[sub_resource type="Resource" id="Resource_4oibn"]
+script = ExtResource("3_cmfgg")
+attempts = 12
+
+[sub_resource type="Resource" id="Resource_tke83"]
+script = ExtResource("1_782a6")
+id = &"tub"
+models = PackedStringArray("tub")
+model_weights = PackedFloat32Array()
+catalog_tags = PackedStringArray()
+essential = true
+placement = SubResource("Resource_4oibn")
+fallback = SubResource("Resource_1yv03")
+
+[sub_resource type="Resource" id="Resource_futj1"]
+script = ExtResource("4_5v8q2")
+
+[sub_resource type="Resource" id="Resource_xfu4j"]
+script = ExtResource("1_782a6")
+id = &"mirror"
+models = PackedStringArray("mirror")
+model_weights = PackedFloat32Array()
+catalog_tags = PackedStringArray()
+chance = 0.85
+placement = SubResource("Resource_futj1")
+
+[sub_resource type="Resource" id="Resource_r2rkp"]
+script = ExtResource("2_4fjwr")
+
+[sub_resource type="Resource" id="Resource_hiqxm"]
+script = ExtResource("1_782a6")
+id = &"nightstand"
+models = PackedStringArray("nightstand")
+model_weights = PackedFloat32Array()
+catalog_tags = PackedStringArray()
+chance = 0.4
+placement = SubResource("Resource_r2rkp")
+
+[sub_resource type="Resource" id="Resource_m4qq6"]
+script = ExtResource("5_nfllm")
+random_yaw = false
+
+[sub_resource type="Resource" id="Resource_aeeix"]
+script = ExtResource("1_782a6")
+id = &"bucket"
+models = PackedStringArray("bucket")
+model_weights = PackedFloat32Array()
+catalog_tags = PackedStringArray()
+chance = 0.6
+placement = SubResource("Resource_m4qq6")
+
+[resource]
+script = ExtResource("6_agaud")
+room_type = 5
+catalog_room = &"bathroom"
+wet = 0.6
+furniture = Array[ExtResource("1_782a6")]([SubResource("Resource_tke83"), SubResource("Resource_xfu4j"), SubResource("Resource_hiqxm"), SubResource("Resource_aeeix")])
+decor_tags = PackedStringArray()
+id = &"bathroom"
+tags = PackedStringArray()

@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="LightFixture" format=3]
+
+[ext_resource type="Script" path="res://procgen/house/archetypes/lighting/light_fixture.gd" id="1_fx"]
+
+[resource]
+script = ExtResource("1_fx")
+id = &"desk_lamp_arm"
+weight = 1.0
+mount = 2
+kind = &"lamp"
+model = "desk_lamp_arm_01"
+own_switch = true
+rooms = PackedStringArray("study", "bedroom")
+styles = PackedStringArray("ouvriere")
+energy = 1.1
+light_range = 4.5
+shadow_priority = 0.4

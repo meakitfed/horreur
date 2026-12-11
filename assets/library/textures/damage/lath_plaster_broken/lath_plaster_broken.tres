@@ -1,0 +1,13 @@
+[gd_resource type="ORMMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/library/textures/damage/lath_plaster_broken/lath_plaster_broken_diff_2k.jpg" id="1_grdo0"]
+[ext_resource type="Texture2D" path="res://assets/library/textures/damage/lath_plaster_broken/lath_plaster_broken_nor_gl_2k.jpg" id="2_qdg0k"]
+[ext_resource type="Texture2D" path="res://assets/library/textures/damage/lath_plaster_broken/lath_plaster_broken_arm_2k.jpg" id="3_ssw4s"]
+
+[resource]
+resource_name = "lath_plaster_broken"
+albedo_texture = ExtResource("1_grdo0")
+orm_texture = ExtResource("3_ssw4s")
+normal_enabled = true
+normal_texture = ExtResource("2_qdg0k")
+texture_filter = 5

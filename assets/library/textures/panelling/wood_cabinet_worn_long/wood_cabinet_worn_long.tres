@@ -1,0 +1,13 @@
+[gd_resource type="ORMMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/library/textures/panelling/wood_cabinet_worn_long/wood_cabinet_worn_long_diff_2k.jpg" id="1_8ca13"]
+[ext_resource type="Texture2D" path="res://assets/library/textures/panelling/wood_cabinet_worn_long/wood_cabinet_worn_long_nor_gl_2k.jpg" id="2_kd3xo"]
+[ext_resource type="Texture2D" path="res://assets/library/textures/panelling/wood_cabinet_worn_long/wood_cabinet_worn_long_arm_2k.jpg" id="3_wxmt7"]
+
+[resource]
+resource_name = "wood_cabinet_worn_long"
+albedo_texture = ExtResource("1_8ca13")
+orm_texture = ExtResource("3_wxmt7")
+normal_enabled = true
+normal_texture = ExtResource("2_kd3xo")
+texture_filter = 5

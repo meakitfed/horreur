@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="LightBehaviour" format=3]
+
+[ext_resource type="Script" path="res://procgen/house/archetypes/lighting/light_behaviour.gd" id="1_beh"]
+
+[resource]
+script = ExtResource("1_beh")
+id = &"dead"
+weight = 0.3
+weight_bad = 2.5
+dead = true

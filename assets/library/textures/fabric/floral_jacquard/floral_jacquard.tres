@@ -1,0 +1,14 @@
+[gd_resource type="ORMMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/library/textures/fabric/floral_jacquard/floral_jacquard_diff_2k.jpg" id="1_1iq4o"]
+[ext_resource type="Texture2D" path="res://assets/library/textures/fabric/floral_jacquard/floral_jacquard_nor_gl_2k.jpg" id="2_uswcw"]
+[ext_resource type="Texture2D" path="res://assets/library/textures/fabric/floral_jacquard/floral_jacquard_arm_2k.jpg" id="3_jxyol"]
+
+[resource]
+resource_name = "floral_jacquard"
+cull_mode = 2
+albedo_texture = ExtResource("1_1iq4o")
+orm_texture = ExtResource("3_jxyol")
+normal_enabled = true
+normal_texture = ExtResource("2_uswcw")
+texture_filter = 5

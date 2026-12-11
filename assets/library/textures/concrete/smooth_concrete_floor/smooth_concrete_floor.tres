@@ -1,0 +1,13 @@
+[gd_resource type="ORMMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/library/textures/concrete/smooth_concrete_floor/smooth_concrete_floor_diff_2k.jpg" id="1_k2ao5"]
+[ext_resource type="Texture2D" path="res://assets/library/textures/concrete/smooth_concrete_floor/smooth_concrete_floor_nor_gl_2k.jpg" id="2_rwap0"]
+[ext_resource type="Texture2D" path="res://assets/library/textures/concrete/smooth_concrete_floor/smooth_concrete_floor_arm_2k.jpg" id="3_3ri18"]
+
+[resource]
+resource_name = "smooth_concrete_floor"
+albedo_texture = ExtResource("1_k2ao5")
+orm_texture = ExtResource("3_3ri18")
+normal_enabled = true
+normal_texture = ExtResource("2_rwap0")
+texture_filter = 5

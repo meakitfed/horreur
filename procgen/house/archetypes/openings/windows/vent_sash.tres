@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="WindowArchetype" format=3]
+
+[ext_resource type="Script" path="res://procgen/house/archetypes/openings/window_archetype.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"vent_sash"
+weight = 0.8
+kinds = PackedStringArray("vent")
+leaves = 1
+grid = Vector2i(2, 1)
+bars = 3
+shutter_mult = 0.0
+curtain_mult = 0.0
+interior_shutter_mult = 0.0
+casing = false
+inset = 0.06

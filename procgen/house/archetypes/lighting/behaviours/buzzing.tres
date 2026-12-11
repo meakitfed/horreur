@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="LightBehaviour" format=3]
+
+[ext_resource type="Script" path="res://procgen/house/archetypes/lighting/light_behaviour.gd" id="1_beh"]
+
+[resource]
+script = ExtResource("1_beh")
+id = &"buzzing"
+weight = 0.6
+weight_bad = 1.8
+flicker = 0.1
+buzz = 0.8
+crackle_rate = 0.6

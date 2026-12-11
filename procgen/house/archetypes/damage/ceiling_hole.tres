@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="DamageArchetype" format=3]
+
+[ext_resource type="Script" path="res://procgen/house/features/damage/damage_archetype.gd" id="1_arch"]
+[ext_resource type="Script" path="res://procgen/house/features/damage/kinds/ceiling_hole.gd" id="2_impl"]
+
+[resource]
+script = ExtResource("1_arch")
+implementation = ExtResource("2_impl")
+target = 2
+causes = PackedStringArray("age", "water")
+min_decay = 0.45
+max_count = 2
+levels = PackedStringArray()
+size_min = Vector2(0.4, 0.4)
+size_max = Vector2(1.2, 1.1)
+event_boost = {}
+materials = PackedStringArray()
+id = &"ceiling_hole"
+weight = 0.6
+params = {}

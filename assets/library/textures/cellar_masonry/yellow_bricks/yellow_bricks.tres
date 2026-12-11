@@ -1,0 +1,13 @@
+[gd_resource type="ORMMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/library/textures/cellar_masonry/yellow_bricks/yellow_bricks_diff_2k.jpg" id="1_lsr4j"]
+[ext_resource type="Texture2D" path="res://assets/library/textures/cellar_masonry/yellow_bricks/yellow_bricks_nor_gl_2k.jpg" id="2_g1nem"]
+[ext_resource type="Texture2D" path="res://assets/library/textures/cellar_masonry/yellow_bricks/yellow_bricks_arm_2k.jpg" id="3_uf6jl"]
+
+[resource]
+resource_name = "yellow_bricks"
+albedo_texture = ExtResource("1_lsr4j")
+orm_texture = ExtResource("3_uf6jl")
+normal_enabled = true
+normal_texture = ExtResource("2_g1nem")
+texture_filter = 5

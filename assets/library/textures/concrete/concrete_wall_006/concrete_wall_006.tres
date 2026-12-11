@@ -1,0 +1,13 @@
+[gd_resource type="ORMMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/library/textures/concrete/concrete_wall_006/concrete_wall_006_diff_2k.jpg" id="1_q2iw4"]
+[ext_resource type="Texture2D" path="res://assets/library/textures/concrete/concrete_wall_006/concrete_wall_006_nor_gl_2k.jpg" id="2_crfsg"]
+[ext_resource type="Texture2D" path="res://assets/library/textures/concrete/concrete_wall_006/concrete_wall_006_arm_2k.jpg" id="3_yqat6"]
+
+[resource]
+resource_name = "concrete_wall_006"
+albedo_texture = ExtResource("1_q2iw4")
+orm_texture = ExtResource("3_yqat6")
+normal_enabled = true
+normal_texture = ExtResource("2_crfsg")
+texture_filter = 5

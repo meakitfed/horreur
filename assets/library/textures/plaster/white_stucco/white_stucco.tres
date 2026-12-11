@@ -1,0 +1,13 @@
+[gd_resource type="ORMMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/library/textures/plaster/white_stucco/white_stucco_diff_2k.jpg" id="1_wg113"]
+[ext_resource type="Texture2D" path="res://assets/library/textures/plaster/white_stucco/white_stucco_nor_gl_2k.jpg" id="2_hv36e"]
+[ext_resource type="Texture2D" path="res://assets/library/textures/plaster/white_stucco/white_stucco_arm_2k.jpg" id="3_g7lxc"]
+
+[resource]
+resource_name = "white_stucco"
+albedo_texture = ExtResource("1_wg113")
+orm_texture = ExtResource("3_g7lxc")
+normal_enabled = true
+normal_texture = ExtResource("2_hv36e")
+texture_filter = 5

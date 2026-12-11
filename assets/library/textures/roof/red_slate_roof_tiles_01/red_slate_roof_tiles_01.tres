@@ -1,0 +1,13 @@
+[gd_resource type="ORMMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/library/textures/roof/red_slate_roof_tiles_01/red_slate_roof_tiles_01_diff_2k.jpg" id="1_eug8u"]
+[ext_resource type="Texture2D" path="res://assets/library/textures/roof/red_slate_roof_tiles_01/red_slate_roof_tiles_01_nor_gl_2k.jpg" id="2_w5sca"]
+[ext_resource type="Texture2D" path="res://assets/library/textures/roof/red_slate_roof_tiles_01/red_slate_roof_tiles_01_arm_2k.jpg" id="3_kcs8u"]
+
+[resource]
+resource_name = "red_slate_roof_tiles_01"
+albedo_texture = ExtResource("1_eug8u")
+orm_texture = ExtResource("3_kcs8u")
+normal_enabled = true
+normal_texture = ExtResource("2_w5sca")
+texture_filter = 5

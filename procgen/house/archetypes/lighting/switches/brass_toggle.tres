@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="LightSwitchStyle" format=3]
+
+[ext_resource type="Script" path="res://procgen/house/archetypes/lighting/light_switch_style.gd" id="1_sw"]
+
+[resource]
+script = ExtResource("1_sw")
+id = &"brass_toggle"
+model = 1
+eras = PackedStringArray("19c")
+styles = PackedStringArray("bourgeoise")
+plate_color = Color(0.72, 0.55, 0.3, 1)
+plate_metallic = 1.0
+plate_roughness = 0.38
+knob_color = Color(0.66, 0.5, 0.28, 1)
+knob_metallic = 1.0
+knob_roughness = 0.3
+click = &"click_toggle"

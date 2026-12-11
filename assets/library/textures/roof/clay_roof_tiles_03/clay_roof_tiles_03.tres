@@ -1,0 +1,13 @@
+[gd_resource type="ORMMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/library/textures/roof/clay_roof_tiles_03/clay_roof_tiles_03_diff_2k.jpg" id="1_l5f7v"]
+[ext_resource type="Texture2D" path="res://assets/library/textures/roof/clay_roof_tiles_03/clay_roof_tiles_03_nor_gl_2k.jpg" id="2_yihpo"]
+[ext_resource type="Texture2D" path="res://assets/library/textures/roof/clay_roof_tiles_03/clay_roof_tiles_03_arm_2k.jpg" id="3_rkntj"]
+
+[resource]
+resource_name = "clay_roof_tiles_03"
+albedo_texture = ExtResource("1_l5f7v")
+orm_texture = ExtResource("3_rkntj")
+normal_enabled = true
+normal_texture = ExtResource("2_yihpo")
+texture_filter = 5

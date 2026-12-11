@@ -1,0 +1,13 @@
+[gd_resource type="ORMMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/library/textures/panelling/wood_peeling_paint_weathered/wood_peeling_paint_weathered_diff_2k.jpg" id="1_bn3pn"]
+[ext_resource type="Texture2D" path="res://assets/library/textures/panelling/wood_peeling_paint_weathered/wood_peeling_paint_weathered_nor_gl_2k.jpg" id="2_qqxvw"]
+[ext_resource type="Texture2D" path="res://assets/library/textures/panelling/wood_peeling_paint_weathered/wood_peeling_paint_weathered_arm_2k.jpg" id="3_yjmft"]
+
+[resource]
+resource_name = "wood_peeling_paint_weathered"
+albedo_texture = ExtResource("1_bn3pn")
+orm_texture = ExtResource("3_yjmft")
+normal_enabled = true
+normal_texture = ExtResource("2_qqxvw")
+texture_filter = 5

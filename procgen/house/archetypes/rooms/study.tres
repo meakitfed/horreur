@@ -1,0 +1,120 @@
+[gd_resource type="Resource" script_class="RoomArchetype" format=3]
+
+[ext_resource type="Script" path="res://procgen/house/archetypes/furniture_rule.gd" id="1_70yoy"]
+[ext_resource type="Script" path="res://core/rules/placement/against_wall.gd" id="2_tcx4w"]
+[ext_resource type="Script" path="res://core/rules/placement/on_floor.gd" id="3_cxyoj"]
+[ext_resource type="Script" path="res://core/rules/placement/stacked.gd" id="4_pyw11"]
+[ext_resource type="Script" path="res://procgen/house/archetypes/room_archetype.gd" id="5_ube8v"]
+
+[sub_resource type="Resource" id="Resource_pyq5r"]
+script = ExtResource("2_tcx4w")
+side_mode = 1
+
+[sub_resource type="Resource" id="Resource_10gec"]
+script = ExtResource("1_70yoy")
+id = &"bookshelf"
+models = PackedStringArray("bookshelf")
+model_weights = PackedFloat32Array()
+catalog_tags = PackedStringArray()
+chance = 0.9
+placement = SubResource("Resource_pyq5r")
+
+[sub_resource type="Resource" id="Resource_lvvhy"]
+script = ExtResource("2_tcx4w")
+
+[sub_resource type="Resource" id="Resource_capav"]
+script = ExtResource("1_70yoy")
+id = &"bookshelf"
+models = PackedStringArray("bookshelf")
+model_weights = PackedFloat32Array()
+catalog_tags = PackedStringArray()
+chance = 0.5
+placement = SubResource("Resource_lvvhy")
+
+[sub_resource type="Resource" id="Resource_lvast"]
+script = ExtResource("2_tcx4w")
+
+[sub_resource type="Resource" id="Resource_fgvv0"]
+script = ExtResource("1_70yoy")
+id = &"furniture_table"
+models = PackedStringArray()
+model_weights = PackedFloat32Array()
+catalog_category = &"furniture_table"
+catalog_tags = PackedStringArray("place:floor")
+chance = 0.8
+placement = SubResource("Resource_lvast")
+
+[sub_resource type="Resource" id="Resource_p0yks"]
+script = ExtResource("3_cxyoj")
+
+[sub_resource type="Resource" id="Resource_najj0"]
+script = ExtResource("1_70yoy")
+id = &"furniture_seat"
+models = PackedStringArray()
+model_weights = PackedFloat32Array()
+catalog_category = &"furniture_seat"
+catalog_tags = PackedStringArray("place:floor")
+chance = 0.6
+placement = SubResource("Resource_p0yks")
+
+[sub_resource type="Resource" id="Resource_xgpcd"]
+script = ExtResource("3_cxyoj")
+
+[sub_resource type="Resource" id="Resource_1sh2l"]
+script = ExtResource("2_tcx4w")
+
+[sub_resource type="Resource" id="Resource_dfaf1"]
+script = ExtResource("1_70yoy")
+id = &"chair"
+models = PackedStringArray("chair")
+model_weights = PackedFloat32Array()
+catalog_tags = PackedStringArray()
+chance = 0.6
+placement = SubResource("Resource_1sh2l")
+alt_placement = SubResource("Resource_xgpcd")
+alt_chance = 0.5
+topple_chance = 0.3
+
+[sub_resource type="Resource" id="Resource_n56k8"]
+script = ExtResource("3_cxyoj")
+
+[sub_resource type="Resource" id="Resource_sol6r"]
+script = ExtResource("4_pyw11")
+attempts = 1
+
+[sub_resource type="Resource" id="Resource_70wba"]
+script = ExtResource("1_70yoy")
+id = &"crate1"
+models = PackedStringArray("crate1")
+model_weights = PackedFloat32Array()
+catalog_tags = PackedStringArray()
+count = Vector2i(0, 2)
+placement = SubResource("Resource_sol6r")
+chain = true
+
+[sub_resource type="Resource" id="Resource_tw0g2"]
+script = ExtResource("2_tcx4w")
+
+[sub_resource type="Resource" id="Resource_pumsp"]
+script = ExtResource("1_70yoy")
+id = &"crate1"
+models = PackedStringArray("crate1", "crate2")
+model_weights = PackedFloat32Array(0.65, 0.35)
+catalog_tags = PackedStringArray()
+chance = 0.2
+placement = SubResource("Resource_tw0g2")
+alt_placement = SubResource("Resource_n56k8")
+alt_chance = 0.4
+children = Array[ExtResource("1_70yoy")]([SubResource("Resource_70wba")])
+
+[resource]
+script = ExtResource("5_ube8v")
+room_type = 2
+max_area = 14.0
+styles = Array[StringName]([&"bourgeoise", &"ouvriere"])
+catalog_room = &"study"
+furniture = Array[ExtResource("1_70yoy")]([SubResource("Resource_10gec"), SubResource("Resource_capav"), SubResource("Resource_fgvv0"), SubResource("Resource_najj0"), SubResource("Resource_dfaf1"), SubResource("Resource_pumsp")])
+decor_tags = PackedStringArray()
+id = &"study"
+weight = 0.8
+tags = PackedStringArray()

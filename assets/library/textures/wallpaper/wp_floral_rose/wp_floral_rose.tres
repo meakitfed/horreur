@@ -1,0 +1,13 @@
+[gd_resource type="ORMMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/library/textures/wallpaper/wp_floral_rose/wp_floral_rose_diff_2k.jpg" id="1_myhfa"]
+[ext_resource type="Texture2D" path="res://assets/library/textures/wallpaper/wp_floral_rose/wp_floral_rose_nor_gl_2k.jpg" id="2_kv1pb"]
+[ext_resource type="Texture2D" path="res://assets/library/textures/wallpaper/wp_floral_rose/wp_floral_rose_arm_2k.jpg" id="3_s6r5t"]
+
+[resource]
+resource_name = "wp_floral_rose"
+albedo_texture = ExtResource("1_myhfa")
+orm_texture = ExtResource("3_s6r5t")
+normal_enabled = true
+normal_texture = ExtResource("2_kv1pb")
+texture_filter = 5

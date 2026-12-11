@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="RoomArchetype" format=3]
+
+[ext_resource type="Script" path="res://procgen/house/archetypes/furniture_rule.gd" id="1_vfasr"]
+[ext_resource type="Script" path="res://procgen/house/archetypes/room_archetype.gd" id="2_68qpf"]
+
+[resource]
+script = ExtResource("2_68qpf")
+room_type = 7
+catalog_room = &"hall"
+decor_tags = PackedStringArray()
+id = &"stairs"
+tags = PackedStringArray()

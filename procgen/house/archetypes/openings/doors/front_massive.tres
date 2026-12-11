@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="DoorArchetype" format=3]
+
+[ext_resource type="Script" path="res://procgen/house/archetypes/openings/door_archetype.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"front_massive"
+weight = 1.0
+roles = PackedStringArray("front")
+thickness = 0.055
+panel_cols = 2
+panel_rows = PackedFloat32Array(0.42, 0.18, 0.4)
+glazed_rows = PackedInt32Array(0)
+glass_grid = Vector2i(1, 1)
+grille = true
+stile = 0.13
+top_rail = 0.13
+bottom_rail = 0.24
+hinge_count = 3
+threshold = &"stone"
+brass = true
+state_weights = PackedFloat32Array(0.15, 0.25, 0.55, 0.02, 0.01, 0.02)

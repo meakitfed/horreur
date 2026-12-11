@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="DamageArchetype" format=3]
+
+[ext_resource type="Script" path="res://procgen/house/features/damage/damage_archetype.gd" id="1_arch"]
+[ext_resource type="Script" path="res://procgen/house/features/damage/kinds/roof_hole.gd" id="2_impl"]
+
+[resource]
+script = ExtResource("1_arch")
+implementation = ExtResource("2_impl")
+target = 3
+causes = PackedStringArray("age")
+min_decay = 0.55
+max_count = 1
+levels = PackedStringArray()
+size_min = Vector2(0.7, 0.6)
+size_max = Vector2(1.5, 1.3)
+event_boost = {}
+materials = PackedStringArray()
+id = &"roof_hole"
+weight = 0.5
+params = {
+"damage/open": true
+}

@@ -1,0 +1,13 @@
+[gd_resource type="ORMMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/library/textures/wallpaper/wp_trellis_green/wp_trellis_green_diff_2k.jpg" id="1_aihk2"]
+[ext_resource type="Texture2D" path="res://assets/library/textures/wallpaper/wp_trellis_green/wp_trellis_green_nor_gl_2k.jpg" id="2_cgcvk"]
+[ext_resource type="Texture2D" path="res://assets/library/textures/wallpaper/wp_trellis_green/wp_trellis_green_arm_2k.jpg" id="3_772pe"]
+
+[resource]
+resource_name = "wp_trellis_green"
+albedo_texture = ExtResource("1_aihk2")
+orm_texture = ExtResource("3_772pe")
+normal_enabled = true
+normal_texture = ExtResource("2_cgcvk")
+texture_filter = 5

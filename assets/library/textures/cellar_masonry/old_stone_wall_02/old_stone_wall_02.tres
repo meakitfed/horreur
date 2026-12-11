@@ -1,0 +1,13 @@
+[gd_resource type="ORMMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/library/textures/cellar_masonry/old_stone_wall_02/old_stone_wall_02_diff_2k.jpg" id="1_34a3c"]
+[ext_resource type="Texture2D" path="res://assets/library/textures/cellar_masonry/old_stone_wall_02/old_stone_wall_02_nor_gl_2k.jpg" id="2_u7b67"]
+[ext_resource type="Texture2D" path="res://assets/library/textures/cellar_masonry/old_stone_wall_02/old_stone_wall_02_arm_2k.jpg" id="3_h44ar"]
+
+[resource]
+resource_name = "old_stone_wall_02"
+albedo_texture = ExtResource("1_34a3c")
+orm_texture = ExtResource("3_h44ar")
+normal_enabled = true
+normal_texture = ExtResource("2_u7b67")
+texture_filter = 5

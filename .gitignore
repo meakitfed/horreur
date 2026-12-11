@@ -1,0 +1,10 @@
+# Godot
+.godot/
+*.tmp
+# Builds
+build/
+*.exe
+*.pck
+*.zip
+# Steam (généré par le jeu / le script de release)
+steam_appid.txt

@@ -1,0 +1,13 @@
+[gd_resource type="ORMMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/library/textures/floor_wood/plank_flooring/plank_flooring_diff_2k.jpg" id="1_dmb4w"]
+[ext_resource type="Texture2D" path="res://assets/library/textures/floor_wood/plank_flooring/plank_flooring_nor_gl_2k.jpg" id="2_gsivr"]
+[ext_resource type="Texture2D" path="res://assets/library/textures/floor_wood/plank_flooring/plank_flooring_arm_2k.jpg" id="3_efd5k"]
+
+[resource]
+resource_name = "plank_flooring"
+albedo_texture = ExtResource("1_dmb4w")
+orm_texture = ExtResource("3_efd5k")
+normal_enabled = true
+normal_texture = ExtResource("2_gsivr")
+texture_filter = 5

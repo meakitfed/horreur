@@ -1,0 +1,156 @@
+[gd_resource type="Resource" script_class="RoomDecor" format=3]
+
+[ext_resource type="Script" path="res://procgen/house/features/decor/room_decor.gd" id="1_s"]
+[ext_resource type="Script" path="res://procgen/house/features/decor/decor_rule.gd" id="2_s"]
+[ext_resource type="Script" path="res://procgen/house/features/decor/rules/surface_spot.gd" id="3_s"]
+[ext_resource type="Script" path="res://core/rules/placement/against_wall.gd" id="4_s"]
+[ext_resource type="Script" path="res://procgen/house/features/decor/rules/lean_wall.gd" id="5_s"]
+[ext_resource type="Script" path="res://core/rules/placement/on_floor.gd" id="6_s"]
+[ext_resource type="Script" path="res://core/rules/placement/wall_eye_level.gd" id="7_s"]
+
+[sub_resource type="Resource" id="Res_1"]
+script = ExtResource("3_s")
+
+[sub_resource type="Resource" id="Res_2"]
+script = ExtResource("2_s")
+id = &"vase"
+layer = &"surface"
+categories = PackedStringArray("vase")
+models = PackedStringArray()
+chance = 0.5
+count = Vector2i(1, 1)
+lying_chance = 0.0
+placement = SubResource("Res_1")
+
+[sub_resource type="Resource" id="Res_3"]
+script = ExtResource("3_s")
+
+[sub_resource type="Resource" id="Res_4"]
+script = ExtResource("2_s")
+id = &"clock"
+layer = &"surface"
+categories = PackedStringArray("clock")
+models = PackedStringArray()
+chance = 0.35
+count = Vector2i(1, 1)
+lying_chance = 0.0
+placement = SubResource("Res_3")
+
+[sub_resource type="Resource" id="Res_5"]
+script = ExtResource("3_s")
+
+[sub_resource type="Resource" id="Res_6"]
+script = ExtResource("2_s")
+id = &"candle"
+layer = &"surface"
+categories = PackedStringArray()
+models = PackedStringArray("@candle")
+chance = 0.3
+count = Vector2i(1, 1)
+lying_chance = 0.0
+placement = SubResource("Res_5")
+
+[sub_resource type="Resource" id="Res_7"]
+script = ExtResource("3_s")
+
+[sub_resource type="Resource" id="Res_8"]
+script = ExtResource("2_s")
+id = &"letters"
+layer = &"surface"
+categories = PackedStringArray()
+models = PackedStringArray("@paper")
+chance = 0.4
+count = Vector2i(1, 3)
+lying_chance = 0.0
+placement = SubResource("Res_7")
+
+[sub_resource type="Resource" id="Res_9"]
+script = ExtResource("4_s")
+
+[sub_resource type="Resource" id="Res_10"]
+script = ExtResource("2_s")
+id = &"luggage"
+layer = &"floor"
+place = &"floor"
+categories = PackedStringArray("box")
+models = PackedStringArray()
+chance = 0.15
+count = Vector2i(1, 1)
+lying_chance = 0.0
+placement = SubResource("Res_9")
+
+[sub_resource type="Resource" id="Res_11"]
+script = ExtResource("5_s")
+
+[sub_resource type="Resource" id="Res_12"]
+script = ExtResource("2_s")
+id = &"broom"
+layer = &"floor"
+place = &"floor"
+categories = PackedStringArray()
+models = PackedStringArray("wooden_broom")
+chance = 0.1
+count = Vector2i(1, 1)
+lying_chance = 0.0
+placement = SubResource("Res_11")
+
+[sub_resource type="Resource" id="Res_13"]
+script = ExtResource("5_s")
+
+[sub_resource type="Resource" id="Res_14"]
+script = ExtResource("2_s")
+id = &"crutches"
+layer = &"floor"
+place = &"floor"
+categories = PackedStringArray()
+models = PackedStringArray("vintage_crutches_01_01", "vintage_crutches_01_02")
+chance = 0.05
+count = Vector2i(1, 1)
+lying_chance = 0.0
+placement = SubResource("Res_13")
+
+[sub_resource type="Resource" id="Res_15"]
+script = ExtResource("6_s")
+margin = 0.3
+
+[sub_resource type="Resource" id="Res_16"]
+script = ExtResource("2_s")
+id = &"letters_floor"
+layer = &"floor"
+place = &"floor"
+categories = PackedStringArray()
+models = PackedStringArray("@paper")
+chance = 0.35
+count = Vector2i(1, 3)
+lying_chance = 0.0
+placement = SubResource("Res_15")
+
+[sub_resource type="Resource" id="Res_17"]
+script = ExtResource("7_s")
+height = Vector2(1.65, 1.95)
+tilt_chance = 0.3
+max_tilt = 0.08
+
+[sub_resource type="Resource" id="Res_18"]
+script = ExtResource("2_s")
+id = &"wall_clock"
+layer = &"wall"
+place = &"wall"
+categories = PackedStringArray("clock")
+models = PackedStringArray()
+chance = 0.25
+placement = SubResource("Res_17")
+
+[resource]
+script = ExtResource("1_s")
+rooms = PackedStringArray("hall")
+rules = Array[ExtResource("2_s")]([SubResource("Res_2"), SubResource("Res_4"), SubResource("Res_6"), SubResource("Res_8"), SubResource("Res_10"), SubResource("Res_12"), SubResource("Res_14"), SubResource("Res_16"), SubResource("Res_18")])
+painting_chance = 0.65
+paintings = Vector2i(1, 3)
+painting_art = PackedStringArray()
+rug_chance = 0.45
+curtain_chance = 0.3
+cobweb_chance = 0.4
+dust = 1.0
+id = &"hall"
+weight = 1.0

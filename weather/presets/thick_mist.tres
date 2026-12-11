@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="WeatherPreset" format=3 uid="uid://d3j6t0qq4vmrf"]
+
+[ext_resource type="Script" uid="uid://ba5xeix0qbfx7" path="res://weather/weather_preset.gd" id="1_preset"]
+
+[resource]
+script = ExtResource("1_preset")
+display_name = "Brume épaisse"
+wind_speed = 0.6
+wind_gustiness = 0.15
+wind_volume_db = -12.0
+wetness = 0.25
+fog_density = 0.09
+fog_light_color = Color(0.17, 0.2, 0.24, 1)
+fog_sky_affect = 1.0
+fog_depth_end = 30.0
+volumetric_density = 0.22
+volumetric_emission = Color(0.004, 0.005, 0.007, 1)
+volumetric_anisotropy = 0.2
+volumetric_length = 48.0
+moon_energy = 0.1
+sky_energy = 0.1
+ambient_energy = 0.16

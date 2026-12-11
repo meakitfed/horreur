@@ -1,0 +1,13 @@
+[gd_resource type="ORMMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/library/textures/plaster/painted_plaster_wall/painted_plaster_wall_diff_2k.jpg" id="1_n4bim"]
+[ext_resource type="Texture2D" path="res://assets/library/textures/plaster/painted_plaster_wall/painted_plaster_wall_nor_gl_2k.jpg" id="2_jbkn5"]
+[ext_resource type="Texture2D" path="res://assets/library/textures/plaster/painted_plaster_wall/painted_plaster_wall_arm_2k.jpg" id="3_kyycu"]
+
+[resource]
+resource_name = "painted_plaster_wall"
+albedo_texture = ExtResource("1_n4bim")
+orm_texture = ExtResource("3_kyycu")
+normal_enabled = true
+normal_texture = ExtResource("2_jbkn5")
+texture_filter = 5

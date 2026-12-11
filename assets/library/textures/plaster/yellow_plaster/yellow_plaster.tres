@@ -1,0 +1,13 @@
+[gd_resource type="ORMMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/library/textures/plaster/yellow_plaster/yellow_plaster_diff_2k.jpg" id="1_8gs55"]
+[ext_resource type="Texture2D" path="res://assets/library/textures/plaster/yellow_plaster/yellow_plaster_nor_gl_2k.jpg" id="2_8e76c"]
+[ext_resource type="Texture2D" path="res://assets/library/textures/plaster/yellow_plaster/yellow_plaster_arm_2k.jpg" id="3_b8rko"]
+
+[resource]
+resource_name = "yellow_plaster"
+albedo_texture = ExtResource("1_8gs55")
+orm_texture = ExtResource("3_b8rko")
+normal_enabled = true
+normal_texture = ExtResource("2_8e76c")
+texture_filter = 5

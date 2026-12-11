@@ -1,0 +1,13 @@
+[gd_resource type="ORMMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/library/textures/wallpaper/wp_damask_oxblood/wp_damask_oxblood_diff_2k.jpg" id="1_ua74m"]
+[ext_resource type="Texture2D" path="res://assets/library/textures/wallpaper/wp_damask_oxblood/wp_damask_oxblood_nor_gl_2k.jpg" id="2_cafww"]
+[ext_resource type="Texture2D" path="res://assets/library/textures/wallpaper/wp_damask_oxblood/wp_damask_oxblood_arm_2k.jpg" id="3_hckki"]
+
+[resource]
+resource_name = "wp_damask_oxblood"
+albedo_texture = ExtResource("1_ua74m")
+orm_texture = ExtResource("3_hckki")
+normal_enabled = true
+normal_texture = ExtResource("2_cafww")
+texture_filter = 5

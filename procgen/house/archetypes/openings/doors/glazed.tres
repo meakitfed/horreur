@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="DoorArchetype" format=3]
+
+[ext_resource type="Script" path="res://procgen/house/archetypes/openings/door_archetype.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"glazed"
+weight = 0.6
+roles = PackedStringArray("interior", "back")
+panel_cols = 1
+panel_rows = PackedFloat32Array(0.62, 0.38)
+glazed_rows = PackedInt32Array(0)
+glass_grid = Vector2i(2, 4)
+styles = PackedStringArray("bourgeoise", "ouvriere")
+state_weights = PackedFloat32Array(0.35, 0.25, 0.3, 0.04, 0.02, 0.04)

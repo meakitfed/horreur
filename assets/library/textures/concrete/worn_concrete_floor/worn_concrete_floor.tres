@@ -1,0 +1,13 @@
+[gd_resource type="ORMMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/library/textures/concrete/worn_concrete_floor/worn_concrete_floor_diff_2k.jpg" id="1_bpngf"]
+[ext_resource type="Texture2D" path="res://assets/library/textures/concrete/worn_concrete_floor/worn_concrete_floor_nor_gl_2k.jpg" id="2_uuuoc"]
+[ext_resource type="Texture2D" path="res://assets/library/textures/concrete/worn_concrete_floor/worn_concrete_floor_arm_2k.jpg" id="3_xgqfs"]
+
+[resource]
+resource_name = "worn_concrete_floor"
+albedo_texture = ExtResource("1_bpngf")
+orm_texture = ExtResource("3_xgqfs")
+normal_enabled = true
+normal_texture = ExtResource("2_uuuoc")
+texture_filter = 5

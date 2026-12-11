@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="LightFixture" format=3]
+
+[ext_resource type="Script" path="res://procgen/house/archetypes/lighting/light_fixture.gd" id="1_fx"]
+
+[resource]
+script = ExtResource("1_fx")
+id = &"caged_hanging_light"
+weight = 1.0
+mount = 0
+kind = &"pendant"
+model = "caged_hanging_light"
+rooms = PackedStringArray("cellar", "attic")
+styles = PackedStringArray("ouvriere", "rurale")
+allow_pair = false
+energy = 2.0
+light_range = 6.5

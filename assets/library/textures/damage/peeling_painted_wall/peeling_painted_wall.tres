@@ -1,0 +1,13 @@
+[gd_resource type="ORMMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/library/textures/damage/peeling_painted_wall/peeling_painted_wall_diff_2k.jpg" id="1_emf4h"]
+[ext_resource type="Texture2D" path="res://assets/library/textures/damage/peeling_painted_wall/peeling_painted_wall_nor_gl_2k.jpg" id="2_l3dun"]
+[ext_resource type="Texture2D" path="res://assets/library/textures/damage/peeling_painted_wall/peeling_painted_wall_arm_2k.jpg" id="3_ggcmq"]
+
+[resource]
+resource_name = "peeling_painted_wall"
+albedo_texture = ExtResource("1_emf4h")
+orm_texture = ExtResource("3_ggcmq")
+normal_enabled = true
+normal_texture = ExtResource("2_l3dun")
+texture_filter = 5

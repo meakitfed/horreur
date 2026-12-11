@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="OpeningsStyle" format=3]
+
+[ext_resource type="Script" path="res://procgen/house/archetypes/openings/openings_style.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"bourgeoise"
+woods = PackedStringArray("dark_wood", "lacquered_cherry_wood", "fine_grained_wood")
+paints = PackedColorArray(0.86, 0.84, 0.78, 1, 0.8, 0.79, 0.74, 1, 0.22, 0.3, 0.26, 1, 0.66, 0.68, 0.66, 1)
+paint_chance = 0.55
+casing_profiles = PackedStringArray("ogee", "bead")
+casing_width = Vector2(0.085, 0.11)
+stone_surround = 0.6
+shutter_chance = 0.7
+shutter_types = PackedStringArray("louvre", "panel")
+shutter_weights = PackedFloat32Array(3, 1)
+interior_shutter_chance = 0.35
+curtain_chance = 0.75
+fabrics = PackedStringArray("velour_velvet", "floral_jacquard", "quatrefoil_jacquard_fabric", "crepe_georgette")
+long_curtain_chance = 0.75

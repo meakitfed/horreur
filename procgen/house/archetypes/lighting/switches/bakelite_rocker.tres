@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="LightSwitchStyle" format=3]
+
+[ext_resource type="Script" path="res://procgen/house/archetypes/lighting/light_switch_style.gd" id="1_sw"]
+
+[resource]
+script = ExtResource("1_sw")
+id = &"bakelite_rocker"
+model = 2
+eras = PackedStringArray("early20c", "mid20c")
+plate_color = Color(0.83, 0.79, 0.68, 1)
+plate_roughness = 0.3
+knob_color = Color(0.8, 0.76, 0.66, 1)
+click = &"click_rocker"

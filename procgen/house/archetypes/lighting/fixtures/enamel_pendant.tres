@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="LightFixture" format=3]
+
+[ext_resource type="Script" path="res://procgen/house/archetypes/lighting/light_fixture.gd" id="1_fx"]
+
+[resource]
+script = ExtResource("1_fx")
+id = &"enamel_pendant"
+weight = 1.5
+mount = 0
+kind = &"pendant"
+model = "proc:enamel_pendant"
+rooms = PackedStringArray("kitchen", "dining", "study", "living", "hall", "attic")
+styles = PackedStringArray("rurale", "ouvriere")
+drop = Vector2(0.35, 0.6)
+color = Color(1, 0.76, 0.5, 1)
+energy = 2.4
+light_range = 7.0

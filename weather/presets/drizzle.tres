@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="WeatherPreset" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://weather/weather_preset.gd" id="1_preset"]
+
+[resource]
+script = ExtResource("1_preset")
+display_name = "Bruine"
+rain_intensity = 0.18
+rain_fall_speed = 6.5
+rain_drop_length = 0.22
+rain_drop_width = 0.006
+rain_opacity = 0.22
+splash_intensity = 0.3
+rain_curtain_opacity = 0.25
+wind_speed = 2.5
+wetness = 0.6
+puddles = 0.2
+fog_density = 0.05
+fog_sky_affect = 0.95
+fog_depth_end = 45.0
+volumetric_density = 0.11
+moon_energy = 0.08
+sky_energy = 0.08
+ambient_energy = 0.15
+rain_volume_db = -8.0

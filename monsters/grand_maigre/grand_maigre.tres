@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="MonsterDef" format=3 uid="uid://cwumu8squ56yk"]
+
+[ext_resource type="Script" uid="uid://bhrix3arb7fl3" path="res://monsters/_base/monster_def.gd" id="1_def"]
+[ext_resource type="PackedScene" path="res://monsters/grand_maigre/grand_maigre.tscn" id="2_scene"]
+
+[resource]
+script = ExtResource("1_def")
+id = &"grand_maigre"
+scene = ExtResource("2_scene")
+count = 4
+min_player_distance = 20.0
+min_spacing = 10.0

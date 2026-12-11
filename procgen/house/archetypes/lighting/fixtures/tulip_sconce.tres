@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="LightFixture" format=3]
+
+[ext_resource type="Script" path="res://procgen/house/archetypes/lighting/light_fixture.gd" id="1_fx"]
+
+[resource]
+script = ExtResource("1_fx")
+id = &"tulip_sconce"
+weight = 0.8
+mount = 1
+kind = &"sconce"
+model = "proc:tulip_sconce"
+rooms = PackedStringArray("living", "bedroom", "hall", "dining")
+styles = PackedStringArray("bourgeoise", "ouvriere")
+wealth = Vector2(0.3, 1)
+color = Color(1, 0.78, 0.54, 1)
+energy = 1.2
+light_range = 5.0
+shadow_priority = 0.5

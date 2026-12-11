@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="OpeningsStyle" format=3]
+
+[ext_resource type="Script" path="res://procgen/house/archetypes/openings/openings_style.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"rurale"
+woods = PackedStringArray("stained_pine", "rough_pine_door", "fine_grained_wood")
+wood_weights = PackedFloat32Array(2, 1, 1)
+paints = PackedColorArray(0.42, 0.5, 0.44, 1, 0.36, 0.44, 0.52, 1, 0.47, 0.2, 0.16, 1, 0.74, 0.71, 0.62, 1, 0.55, 0.58, 0.52, 1)
+paint_chance = 0.65
+casing_profiles = PackedStringArray("rustic", "flat")
+casing_width = Vector2(0.06, 0.08)
+shutter_chance = 0.8
+shutter_types = PackedStringArray("planks_z", "panel")
+shutter_weights = PackedFloat32Array(3, 1)
+curtain_chance = 0.55
+fabrics = PackedStringArray("rough_linen", "fabric001")
+long_curtain_chance = 0.15

@@ -1,0 +1,3305 @@
+[gd_resource type="Resource" script_class="AssetCatalog" format=3]
+
+[ext_resource type="Script" path="res://core/catalog/asset_entry.gd" id="1_jshr4"]
+[ext_resource type="Script" path="res://core/catalog/asset_catalog.gd" id="2_1usgd"]
+
+[sub_resource type="Resource" id="Resource_gv6jf"]
+script = ExtResource("1_jshr4")
+id = &"alarm_clock_01"
+path = "res://assets/library/models/clock/alarm_clock_01/alarm_clock_01.gltf"
+category = &"clock"
+tags = PackedStringArray("place:surface", "room:bedroom", "style:modest", "era:mid20c", "state:worn")
+size = Vector3(0.13165057, 0.17415538, 0.06674857)
+offset = Vector3(0, 0.0012277961, -0.00913159)
+parts = PackedStringArray()
+triangles = 8985
+
+[sub_resource type="Resource" id="Resource_b66wo"]
+script = ExtResource("1_jshr4")
+id = &"antique_ceramic_vase_01"
+path = "res://assets/library/models/vase/antique_ceramic_vase_01/antique_ceramic_vase_01.gltf"
+category = &"vase"
+tags = PackedStringArray("place:surface", "place:floor", "room:living", "room:hall", "style:bourgeois", "era:19c", "state:worn")
+size = Vector3(0.25502998, 0.43955305, 0.25502995)
+offset = Vector3(0, 0.00011807834, 0)
+parts = PackedStringArray()
+triangles = 9408
+
+[sub_resource type="Resource" id="Resource_dipi7"]
+script = ExtResource("1_jshr4")
+id = &"armchair_01"
+path = "res://assets/library/models/furniture_seat/ArmChair_01/ArmChair_01.gltf"
+category = &"furniture_seat"
+tags = PackedStringArray("place:floor", "room:living", "room:study", "style:bourgeois", "era:early20c", "state:worn")
+size = Vector3(0.8484309, 1.0650877, 0.7657603)
+offset = Vector3(0, 0.00043149674, 0.03442645)
+parts = PackedStringArray()
+collision = 2
+triangles = 5626
+
+[sub_resource type="Resource" id="Resource_aqh4f"]
+script = ExtResource("1_jshr4")
+id = &"barrel_01"
+path = "res://assets/library/models/box/Barrel_01/Barrel_01.gltf"
+category = &"box"
+tags = PackedStringArray("place:floor", "room:cellar", "style:rustic", "era:19c", "state:worn")
+size = Vector3(0.56303513, 0.88, 0.56303525)
+offset = Vector3(2.9802322e-08, 0.0066142776, -1.1920929e-07)
+parts = PackedStringArray()
+collision = 1
+triangles = 2682
+
+[sub_resource type="Resource" id="Resource_q7da2"]
+script = ExtResource("1_jshr4")
+id = &"binder_notebook"
+path = "res://assets/library/models/book/binder_notebook/binder_notebook.gltf"
+category = &"book"
+tags = PackedStringArray("place:surface", "room:study", "style:modest", "era:mid20c", "state:worn")
+size = Vector3(0.58402884, 0.025289427, 0.19995832)
+offset = Vector3(-0.1352027, 0.002094646, -0.0003651306)
+parts = PackedStringArray()
+triangles = 18077
+
+[sub_resource type="Resource" id="Resource_mngrk"]
+script = ExtResource("1_jshr4")
+id = &"blue_painted_planks"
+kind = 1
+path = "res://assets/library/textures/panelling/blue_painted_planks/blue_painted_planks.tres"
+category = &"panelling"
+tags = PackedStringArray("use:wall", "room:kitchen", "room:bathroom", "style:rural", "state:damaged", "tone:mid")
+size = Vector3(1, 1, 0)
+parts = PackedStringArray()
+
+[sub_resource type="Resource" id="Resource_d1pkx"]
+script = ExtResource("1_jshr4")
+id = &"book_encyclopedia_set_01"
+path = "res://assets/library/models/book/book_encyclopedia_set_01/book_encyclopedia_set_01.gltf"
+category = &"book"
+tags = PackedStringArray("place:surface", "room:study", "room:living", "style:bourgeois", "era:early20c", "state:worn", "budget:heavy")
+size = Vector3(0.5512974, 0.23741819, 0.16306233)
+offset = Vector3(-0.25633225, 1.1795664e-08, -0.019461282)
+parts = PackedStringArray()
+triangles = 67306
+
+[sub_resource type="Resource" id="Resource_uyjan"]
+script = ExtResource("1_jshr4")
+id = &"brass_candleholders_01"
+path = "res://assets/library/models/candle/brass_candleholders/brass_candleholders.gltf"
+category = &"candle"
+tags = PackedStringArray("place:surface", "room:dining", "room:living", "style:bourgeois", "era:19c", "state:worn", "light:emitter")
+size = Vector3(0.09740627, 0.36554435, 0.09740628)
+offset = Vector3(0.4, -0.00041017402, 0)
+parts = PackedStringArray("brass_candleholder_01")
+triangles = 2372
+
+[sub_resource type="Resource" id="Resource_nwk8t"]
+script = ExtResource("1_jshr4")
+id = &"brass_candleholders_02"
+path = "res://assets/library/models/candle/brass_candleholders/brass_candleholders.gltf"
+category = &"candle"
+tags = PackedStringArray("place:surface", "room:dining", "room:living", "style:bourgeois", "era:19c", "state:worn", "light:emitter")
+size = Vector3(0.26114303, 0.40085718, 0.09740628)
+parts = PackedStringArray("brass_candleholder_02")
+triangles = 7404
+
+[sub_resource type="Resource" id="Resource_yqvq5"]
+script = ExtResource("1_jshr4")
+id = &"brass_candleholders_03"
+path = "res://assets/library/models/candle/brass_candleholders/brass_candleholders.gltf"
+category = &"candle"
+tags = PackedStringArray("place:floor", "room:dining", "room:living", "style:bourgeois", "era:19c", "state:worn", "light:emitter")
+size = Vector3(0.40827674, 0.8352598, 0.36468235)
+offset = Vector3(-0.40009838, 0.00046524405, -7.161498e-05)
+parts = PackedStringArray("brass_candleholder_03")
+triangles = 32160
+
+[sub_resource type="Resource" id="Resource_gsec8"]
+script = ExtResource("1_jshr4")
+id = &"brass_goblets_01"
+path = "res://assets/library/models/tableware/brass_goblets/brass_goblets.gltf"
+category = &"tableware"
+tags = PackedStringArray("place:surface", "room:dining", "style:bourgeois", "era:19c", "state:worn")
+size = Vector3(0.14966187, 0.27198946, 0.14966185)
+offset = Vector3(0.00032767653, -0.0049205273, -0.120259784)
+parts = PackedStringArray("brass_goblet_01")
+triangles = 3072
+
+[sub_resource type="Resource" id="Resource_nsiy5"]
+script = ExtResource("1_jshr4")
+id = &"brass_goblets_02"
+path = "res://assets/library/models/tableware/brass_goblets/brass_goblets.gltf"
+category = &"tableware"
+tags = PackedStringArray("place:surface", "room:dining", "style:bourgeois", "era:19c", "state:worn")
+size = Vector3(0.14111029, 0.26577398, 0.1411103)
+offset = Vector3(0.14954445, -0.0058173314, 0.030846)
+parts = PackedStringArray("brass_goblet_02")
+triangles = 3264
+
+[sub_resource type="Resource" id="Resource_16kfs"]
+script = ExtResource("1_jshr4")
+id = &"brass_goblets_03"
+path = "res://assets/library/models/tableware/brass_goblets/brass_goblets.gltf"
+category = &"tableware"
+tags = PackedStringArray("place:surface", "room:dining", "style:bourgeois", "era:19c", "state:worn")
+size = Vector3(0.14925575, 0.2721052, 0.14925575)
+offset = Vector3(-0.15866719, -0.0061931964, 0.027895384)
+parts = PackedStringArray("brass_goblet_03")
+triangles = 3264
+
+[sub_resource type="Resource" id="Resource_2qe2m"]
+script = ExtResource("1_jshr4")
+id = &"brass_pan_01"
+path = "res://assets/library/models/tableware/brass_pan_01/brass_pan_01.gltf"
+category = &"tableware"
+tags = PackedStringArray("place:surface", "place:wall", "room:kitchen", "style:rustic", "era:19c", "state:worn")
+size = Vector3(0.19127035, 0.052509386, 0.44966462)
+offset = Vector3(-0.00050800294, -1.7589191e-06, 0.12735386)
+parts = PackedStringArray()
+triangles = 4340
+
+[sub_resource type="Resource" id="Resource_6tjpr"]
+script = ExtResource("1_jshr4")
+id = &"brass_pot_01"
+path = "res://assets/library/models/tableware/brass_pot_01/brass_pot_01.gltf"
+category = &"tableware"
+tags = PackedStringArray("place:surface", "room:kitchen", "style:rustic", "era:19c", "state:worn")
+size = Vector3(0.30194566, 0.29094765, 0.3016926)
+offset = Vector3(4.042685e-05, 0.0008529216, 4.450977e-05)
+parts = PackedStringArray()
+triangles = 3760
+
+[sub_resource type="Resource" id="Resource_fw0ps"]
+script = ExtResource("1_jshr4")
+id = &"brass_vase_01"
+path = "res://assets/library/models/vase/brass_vase_01/brass_vase_01.gltf"
+category = &"vase"
+tags = PackedStringArray("place:surface", "room:living", "room:dining", "style:bourgeois", "era:19c", "state:worn")
+size = Vector3(0.22731915, 0.692472, 0.22731918)
+offset = Vector3(5.9604645e-08, -0.0014527724, 0)
+parts = PackedStringArray()
+triangles = 21440
+
+[sub_resource type="Resource" id="Resource_r1pmi"]
+script = ExtResource("1_jshr4")
+id = &"brass_vase_02"
+path = "res://assets/library/models/vase/brass_vase_02/brass_vase_02.gltf"
+category = &"vase"
+tags = PackedStringArray("place:surface", "room:living", "room:study", "style:bourgeois", "era:19c", "state:worn")
+size = Vector3(0.21023856, 0.5286411, 0.21023756)
+offset = Vector3(-0.00054139644, -0.00039029773, 0)
+parts = PackedStringArray()
+triangles = 6890
+
+[sub_resource type="Resource" id="Resource_r2e6d"]
+script = ExtResource("1_jshr4")
+id = &"brick_wall_13"
+kind = 1
+path = "res://assets/library/textures/cellar_masonry/brick_wall_13/brick_wall_13.tres"
+category = &"cellar_masonry"
+tags = PackedStringArray("use:wall", "room:cellar", "room:kitchen", "style:rustic", "state:worn", "tone:mid")
+size = Vector3(2, 2, 0)
+parts = PackedStringArray()
+
+[sub_resource type="Resource" id="Resource_1hj65"]
+script = ExtResource("1_jshr4")
+id = &"caged_hanging_light"
+path = "res://assets/library/models/light_ceiling/caged_hanging_light/caged_hanging_light.gltf"
+category = &"light_ceiling"
+tags = PackedStringArray("place:ceiling_hung", "room:cellar", "room:attic", "style:industrial", "era:mid20c", "state:worn", "light:emitter")
+size = Vector3(1.161834, 0.7500966, 0.31489605)
+offset = Vector3(-0.0006211996, -5.9604645e-08, 2.3201108e-05)
+parts = PackedStringArray()
+triangles = 22893
+
+[sub_resource type="Resource" id="Resource_lrejm"]
+script = ExtResource("1_jshr4")
+id = &"can_rusted"
+path = "res://assets/library/models/bottle/can_rusted/can_rusted.gltf"
+category = &"bottle"
+tags = PackedStringArray("place:surface", "place:floor", "room:cellar", "room:kitchen", "style:industrial", "era:mid20c", "state:ruined")
+size = Vector3(0.12453292, 0.15137778, 0.12467572)
+offset = Vector3(-0.00024892762, 0.0012007832, -0.0009465292)
+parts = PackedStringArray()
+triangles = 3520
+
+[sub_resource type="Resource" id="Resource_rn8uh"]
+script = ExtResource("1_jshr4")
+id = &"cardboard_box_01"
+path = "res://assets/library/models/box/cardboard_box_01/cardboard_box_01.gltf"
+category = &"box"
+tags = PackedStringArray("place:floor", "place:surface", "room:attic", "room:cellar", "room:any", "style:modest", "era:mid20c", "state:damaged")
+size = Vector3(0.3870236, 0.34179956, 0.51587045)
+offset = Vector3(-0.0010061413, 0.006755933, -0.032851517)
+parts = PackedStringArray()
+collision = 1
+triangles = 16952
+
+[sub_resource type="Resource" id="Resource_1ejln"]
+script = ExtResource("1_jshr4")
+id = &"carpet004"
+kind = 1
+path = "res://assets/library/textures/carpet/Carpet004/Carpet004.tres"
+category = &"carpet"
+tags = PackedStringArray("use:floor", "room:hall", "room:living", "style:modest", "state:worn", "tone:dark")
+size = Vector3(1, 1, 0)
+parts = PackedStringArray()
+
+[sub_resource type="Resource" id="Resource_pixxm"]
+script = ExtResource("1_jshr4")
+id = &"carpet008"
+kind = 1
+path = "res://assets/library/textures/carpet/Carpet008/Carpet008.tres"
+category = &"carpet"
+tags = PackedStringArray("use:floor", "room:bedroom", "room:study", "style:bourgeois", "state:clean", "tone:light")
+size = Vector3(1, 1, 0)
+parts = PackedStringArray()
+
+[sub_resource type="Resource" id="Resource_h3p73"]
+script = ExtResource("1_jshr4")
+id = &"carpet012"
+kind = 1
+path = "res://assets/library/textures/carpet/Carpet012/Carpet012.tres"
+category = &"carpet"
+tags = PackedStringArray("use:floor", "room:bedroom", "room:study", "style:modest", "state:clean", "tone:dark")
+size = Vector3(1, 1, 0)
+parts = PackedStringArray()
+
+[sub_resource type="Resource" id="Resource_xtg2t"]
+script = ExtResource("1_jshr4")
+id = &"carpet015"
+kind = 1
+path = "res://assets/library/textures/carpet/Carpet015/Carpet015.tres"
+category = &"carpet"
+tags = PackedStringArray("use:floor", "room:living", "room:hall", "style:bourgeois", "state:worn", "tone:dark")
+size = Vector3(1, 1, 0)
+parts = PackedStringArray()
+
+[sub_resource type="Resource" id="Resource_ugy3q"]
+script = ExtResource("1_jshr4")
+id = &"carved_wooden_elephant"
+path = "res://assets/library/models/toy/carved_wooden_elephant/carved_wooden_elephant.gltf"
+category = &"toy"
+tags = PackedStringArray("place:surface", "place:floor", "room:bedroom", "room:living", "style:rural", "era:early20c", "state:worn")
+size = Vector3(0.10918297, 0.09615053, 0.057556506)
+offset = Vector3(0.0069784224, 0.00060557446, -0.0042585414)
+parts = PackedStringArray()
+triangles = 2752
+
+[sub_resource type="Resource" id="Resource_c4mwv"]
+script = ExtResource("1_jshr4")
+id = &"carved_wooden_plate"
+path = "res://assets/library/models/tableware/carved_wooden_plate/carved_wooden_plate.gltf"
+category = &"tableware"
+tags = PackedStringArray("place:surface", "room:kitchen", "room:dining", "style:rural", "era:19c", "state:worn")
+size = Vector3(0.27183092, 0.038110517, 0.26877952)
+offset = Vector3(0.0015681237, 0.0018553033, 0.0076919794)
+parts = PackedStringArray()
+triangles = 2112
+
+[sub_resource type="Resource" id="Resource_u5w3k"]
+script = ExtResource("1_jshr4")
+id = &"castle_brick_01"
+kind = 1
+path = "res://assets/library/textures/cellar_masonry/castle_brick_01/castle_brick_01.tres"
+category = &"cellar_masonry"
+tags = PackedStringArray("use:wall", "room:cellar", "style:rustic", "state:damaged", "tone:dark")
+size = Vector3(1.5, 1.5, 0)
+parts = PackedStringArray()
+
+[sub_resource type="Resource" id="Resource_vifxm"]
+script = ExtResource("1_jshr4")
+id = &"castle_brick_07"
+kind = 1
+path = "res://assets/library/textures/cellar_masonry/castle_brick_07/castle_brick_07.tres"
+category = &"cellar_masonry"
+tags = PackedStringArray("use:wall", "room:cellar", "style:rustic", "state:worn", "tone:mid")
+size = Vector3(2.5, 2.5, 0)
+parts = PackedStringArray()
+
+[sub_resource type="Resource" id="Resource_5ant5"]
+script = ExtResource("1_jshr4")
+id = &"ceiling_interior"
+kind = 1
+path = "res://assets/library/textures/plaster/ceiling_interior/ceiling_interior.tres"
+category = &"plaster"
+tags = PackedStringArray("use:ceiling", "room:any", "style:modest", "state:worn", "tone:light")
+size = Vector3(2, 2, 0)
+parts = PackedStringArray()
+
+[sub_resource type="Resource" id="Resource_n5ta3"]
+script = ExtResource("1_jshr4")
+id = &"ceramic_pot"
+path = "res://assets/library/models/tableware/ceramic_pot/ceramic_pot.gltf"
+category = &"tableware"
+tags = PackedStringArray("place:surface", "room:kitchen", "room:cellar", "style:rural", "era:19c", "state:worn")
+size = Vector3(0.6562503, 0.37166545, 0.5017524)
+offset = Vector3(2.9802322e-08, 0.00088176713, -0.0003578663)
+parts = PackedStringArray()
+triangles = 3592
+
+[sub_resource type="Resource" id="Resource_rofqi"]
+script = ExtResource("1_jshr4")
+id = &"ceramic_roof_01"
+kind = 1
+path = "res://assets/library/textures/roof/ceramic_roof_01/ceramic_roof_01.tres"
+category = &"roof"
+tags = PackedStringArray("use:roof", "room:exterior", "style:rural", "state:damaged", "tone:mid")
+size = Vector3(3.5, 3.5, 0)
+parts = PackedStringArray()
+
+[sub_resource type="Resource" id="Resource_4kbet"]
+script = ExtResource("1_jshr4")
+id = &"ceramic_vase_01"
+path = "res://assets/library/models/vase/ceramic_vase_01/ceramic_vase_01.gltf"
+category = &"vase"
+tags = PackedStringArray("place:surface", "room:living", "room:dining", "room:bedroom", "style:modest", "era:early20c", "state:worn")
+size = Vector3(0.20363447, 0.4002683, 0.20363633)
+offset = Vector3(0, -0.0012089879, 2.6077032e-07)
+parts = PackedStringArray()
+triangles = 10296
+
+[sub_resource type="Resource" id="Resource_k0ify"]
+script = ExtResource("1_jshr4")
+id = &"ceramic_vase_02"
+path = "res://assets/library/models/vase/ceramic_vase_02/ceramic_vase_02.gltf"
+category = &"vase"
+tags = PackedStringArray("place:surface", "room:living", "room:dining", "style:modest", "era:early20c", "state:worn")
+size = Vector3(0.21837974, 0.30918482, 0.21838172)
+offset = Vector3(-7.450581e-09, -0.0011435861, -1.4901161e-08)
+parts = PackedStringArray()
+triangles = 11128
+
+[sub_resource type="Resource" id="Resource_smsym"]
+script = ExtResource("1_jshr4")
+id = &"ceramic_vase_03"
+path = "res://assets/library/models/vase/ceramic_vase_03/ceramic_vase_03.gltf"
+category = &"vase"
+tags = PackedStringArray("place:surface", "room:living", "room:bedroom", "style:modest", "era:early20c", "state:worn")
+size = Vector3(0.112240516, 0.41437182, 0.112239614)
+offset = Vector3(5.401671e-07, -2.4558438e-05, 0)
+parts = PackedStringArray()
+triangles = 11136
+
+[sub_resource type="Resource" id="Resource_v60ik"]
+script = ExtResource("1_jshr4")
+id = &"ceramic_vase_04"
+path = "res://assets/library/models/vase/ceramic_vase_04/ceramic_vase_04.gltf"
+category = &"vase"
+tags = PackedStringArray("place:surface", "room:living", "room:hall", "style:modest", "era:early20c", "state:worn")
+size = Vector3(0.18112153, 0.34194422, 0.18111989)
+offset = Vector3(-2.2351742e-08, -0.00052595977, 2.2351742e-08)
+parts = PackedStringArray()
+triangles = 9000
+
+[sub_resource type="Resource" id="Resource_phwh1"]
+script = ExtResource("1_jshr4")
+id = &"chandelier_01"
+path = "res://assets/library/models/light_ceiling/Chandelier_01/Chandelier_01.gltf"
+category = &"light_ceiling"
+tags = PackedStringArray("place:ceiling_hung", "room:living", "room:dining", "room:hall", "style:bourgeois", "era:19c", "state:worn", "light:emitter")
+size = Vector3(0.74645567, 0.79827094, 0.8155497)
+offset = Vector3(-0.00026401877, -1.1920929e-07, -0.0055511)
+parts = PackedStringArray()
+triangles = 26860
+
+[sub_resource type="Resource" id="Resource_eoau5"]
+script = ExtResource("1_jshr4")
+id = &"chandelier_02"
+path = "res://assets/library/models/light_ceiling/Chandelier_02/Chandelier_02.gltf"
+category = &"light_ceiling"
+tags = PackedStringArray("place:ceiling_hung", "room:living", "room:dining", "style:bourgeois", "era:19c", "state:worn", "light:emitter")
+size = Vector3(0.67895633, 0.84807277, 0.61908317)
+offset = Vector3(0.0009447336, -0.9077612, -0.0038357377)
+parts = PackedStringArray()
+triangles = 21514
+
+[sub_resource type="Resource" id="Resource_b3va3"]
+script = ExtResource("1_jshr4")
+id = &"chandelier_03"
+path = "res://assets/library/models/light_ceiling/Chandelier_03/Chandelier_03.gltf"
+category = &"light_ceiling"
+tags = PackedStringArray("place:ceiling_hung", "room:dining", "room:hall", "style:gothic", "era:19c", "state:worn", "light:emitter")
+size = Vector3(0.7804271, 1.040646, 0.78546023)
+offset = Vector3(-0.001303792, -2.3841858e-07, -0.0037263334)
+parts = PackedStringArray()
+triangles = 29301
+
+[sub_resource type="Resource" id="Resource_x65bi"]
+script = ExtResource("1_jshr4")
+id = &"cheesebox_01"
+path = "res://assets/library/models/box/CheeseBox_01/CheeseBox_01.gltf"
+category = &"box"
+tags = PackedStringArray("place:surface", "room:kitchen", "room:cellar", "style:rural", "era:early20c", "state:worn")
+size = Vector3(0.24039558, 0.065970235, 0.10662542)
+offset = Vector3(-1.7955899e-06, -4.5516063e-06, -0.00011270493)
+parts = PackedStringArray()
+triangles = 884
+
+[sub_resource type="Resource" id="Resource_i084d"]
+script = ExtResource("1_jshr4")
+id = &"chess_set"
+path = "res://assets/library/models/toy/chess_set/chess_set.gltf"
+category = &"toy"
+tags = PackedStringArray("place:surface", "room:study", "room:living", "style:bourgeois", "era:19c", "state:worn", "budget:heavy")
+size = Vector3(0.553238, 0.11235295, 0.553238)
+offset = Vector3(0, -4.2891606e-05, 0)
+parts = PackedStringArray()
+triangles = 76920
+
+[sub_resource type="Resource" id="Resource_qjnca"]
+script = ExtResource("1_jshr4")
+id = &"classicconsole_01"
+path = "res://assets/library/models/furniture_table/ClassicConsole_01/ClassicConsole_01.gltf"
+category = &"furniture_table"
+tags = PackedStringArray("place:floor", "room:hall", "room:living", "style:bourgeois", "era:19c", "state:worn")
+size = Vector3(1.5430204, 0.9490714, 0.5892754)
+offset = Vector3(-0.0006906986, 5.1883803e-06, 0.043752164)
+parts = PackedStringArray()
+collision = 2
+triangles = 7566
+
+[sub_resource type="Resource" id="Resource_mvmcu"]
+script = ExtResource("1_jshr4")
+id = &"classicnightstand_01"
+path = "res://assets/library/models/furniture_table/ClassicNightstand_01/ClassicNightstand_01.gltf"
+category = &"furniture_table"
+tags = PackedStringArray("place:floor", "room:bedroom", "style:bourgeois", "era:19c", "state:worn")
+size = Vector3(0.56775224, 0.699965, 0.42419288)
+offset = Vector3(2.9802322e-08, 4.329826e-08, 0)
+parts = PackedStringArray()
+collision = 2
+triangles = 2002
+
+[sub_resource type="Resource" id="Resource_m1h6x"]
+script = ExtResource("1_jshr4")
+id = &"clay_roof_tiles_03"
+kind = 1
+path = "res://assets/library/textures/roof/clay_roof_tiles_03/clay_roof_tiles_03.tres"
+category = &"roof"
+tags = PackedStringArray("use:roof", "room:exterior", "style:rural", "state:worn", "tone:mid")
+size = Vector3(2.6, 2.6, 0)
+parts = PackedStringArray()
+
+[sub_resource type="Resource" id="Resource_pxxls"]
+script = ExtResource("1_jshr4")
+id = &"cma_1915_683"
+kind = 2
+path = "res://assets/library/paintings/cma_1915_683.jpg"
+category = &"painting"
+tags = PackedStringArray("art:genre", "format:portrait", "era:19c", "style:bourgeois", "state:worn", "tone:mid", "place:wall", "room:living", "room:study", "room:hall")
+size = Vector3(0.19, 0.235, 0)
+parts = PackedStringArray()
+credit = "« Boy Fishing », Eastman Johnson (American, 1824–1906), 1860s"
+source_url = "https://clevelandart.org/art/1915.683"
+
+[sub_resource type="Resource" id="Resource_dxy00"]
+script = ExtResource("1_jshr4")
+id = &"cma_1915_696"
+kind = 2
+path = "res://assets/library/paintings/cma_1915_696.jpg"
+category = &"painting"
+tags = PackedStringArray("art:portrait", "format:portrait", "era:19c", "style:bourgeois", "state:worn", "tone:dark", "place:wall", "room:living", "room:hall", "room:study", "room:dining")
+size = Vector3(0.769, 0.978, 0)
+parts = PackedStringArray()
+credit = "« Hinman B. Hurlbut », John Harrison Witt (American, 1840–1901), 1870s"
+source_url = "https://clevelandart.org/art/1915.696"
+
+[sub_resource type="Resource" id="Resource_8kqa7"]
+script = ExtResource("1_jshr4")
+id = &"cma_1916_1001"
+kind = 2
+path = "res://assets/library/paintings/cma_1916_1001.jpg"
+category = &"painting"
+tags = PackedStringArray("art:still_life", "format:landscape", "era:old", "style:bourgeois", "state:worn", "tone:mid", "place:wall", "room:dining", "room:kitchen", "room:living")
+size = Vector3(1.285, 0.995, 0)
+parts = PackedStringArray()
+credit = "« Hare, Spoonbill, and Fish », Anonyme, mid-1600s"
+source_url = "https://clevelandart.org/art/1916.1001"
+
+[sub_resource type="Resource" id="Resource_x0dny"]
+script = ExtResource("1_jshr4")
+id = &"cma_1916_2062"
+kind = 2
+path = "res://assets/library/paintings/cma_1916_2062.jpg"
+category = &"painting"
+tags = PackedStringArray("art:portrait", "format:portrait", "era:19c", "style:bourgeois", "state:worn", "tone:dark", "place:wall", "room:living", "room:hall", "room:study", "room:dining")
+size = Vector3(0.635, 0.76, 0)
+parts = PackedStringArray()
+credit = "« Tompkins Matteson », Charles Loring Elliott (American, 1812–1868), c. 1840"
+source_url = "https://clevelandart.org/art/1916.2062"
+
+[sub_resource type="Resource" id="Resource_mh88l"]
+script = ExtResource("1_jshr4")
+id = &"cma_1916_794"
+kind = 2
+path = "res://assets/library/paintings/cma_1916_794.jpg"
+category = &"painting"
+tags = PackedStringArray("art:portrait", "format:portrait", "era:old", "style:bourgeois", "state:worn", "tone:dark", "place:wall", "room:living", "room:hall", "room:study", "room:dining")
+size = Vector3(0.635, 0.924, 0)
+parts = PackedStringArray()
+credit = "« Portrait of an Old Man », Giulio Campi (Italian, c. 1500–1572), mid-1500s"
+source_url = "https://clevelandart.org/art/1916.794"
+
+[sub_resource type="Resource" id="Resource_5lq0h"]
+script = ExtResource("1_jshr4")
+id = &"cma_1916_803"
+kind = 2
+path = "res://assets/library/paintings/cma_1916_803.jpg"
+category = &"painting"
+tags = PackedStringArray("art:portrait", "format:portrait", "era:old", "style:bourgeois", "state:worn", "tone:dark", "place:wall", "room:living", "room:hall", "room:study", "room:dining")
+size = Vector3(0.775, 0.972, 0)
+parts = PackedStringArray()
+credit = "« Portrait of a Young Man », Dosso Dossi (Italian, c. 1490–after 1541), c. 1530"
+source_url = "https://clevelandart.org/art/1916.803"
+
+[sub_resource type="Resource" id="Resource_idr8c"]
+script = ExtResource("1_jshr4")
+id = &"cma_1916_804"
+kind = 2
+path = "res://assets/library/paintings/cma_1916_804.jpg"
+category = &"painting"
+tags = PackedStringArray("art:portrait", "format:portrait", "era:old", "style:bourgeois", "state:worn", "tone:dark", "place:wall", "room:living", "room:hall", "room:study", "room:dining")
+size = Vector3(0.987, 1.212, 0)
+parts = PackedStringArray()
+credit = "« Portrait of Roberto Castiglione », Anonyme, early 1600s"
+source_url = "https://clevelandart.org/art/1916.804"
+
+[sub_resource type="Resource" id="Resource_nmmaw"]
+script = ExtResource("1_jshr4")
+id = &"cma_1916_825"
+kind = 2
+path = "res://assets/library/paintings/cma_1916_825.jpg"
+category = &"painting"
+tags = PackedStringArray("art:portrait", "format:portrait", "era:old", "style:bourgeois", "state:worn", "tone:dark", "place:wall", "room:living", "room:hall", "room:study", "room:dining")
+size = Vector3(0.713, 0.95, 0)
+parts = PackedStringArray()
+credit = "« Portrait of a Woman as Saint Catherine », Pier Francesco Foschi (Italian, 1502–1567), c. 1560"
+source_url = "https://clevelandart.org/art/1916.825"
+
+[sub_resource type="Resource" id="Resource_5dhqq"]
+script = ExtResource("1_jshr4")
+id = &"cma_1916_997"
+kind = 2
+path = "res://assets/library/paintings/cma_1916_997.jpg"
+category = &"painting"
+tags = PackedStringArray("art:portrait", "format:portrait", "era:19c", "style:bourgeois", "state:worn", "tone:dark", "place:wall", "room:living", "room:hall", "room:study", "room:dining")
+size = Vector3(0.62, 0.74, 0)
+parts = PackedStringArray()
+credit = "« Mary Fairlie Cooper », William Dunlap (American, born the thirteen colonies, 1766–1839), probably 1810s"
+source_url = "https://clevelandart.org/art/1916.997"
+
+[sub_resource type="Resource" id="Resource_axn7g"]
+script = ExtResource("1_jshr4")
+id = &"cma_1922_220"
+kind = 2
+path = "res://assets/library/paintings/cma_1922_220.jpg"
+category = &"painting"
+tags = PackedStringArray("art:landscape", "format:portrait", "era:19c", "style:bourgeois", "state:worn", "tone:mid", "place:wall", "room:living", "room:dining", "room:bedroom", "room:hall")
+size = Vector3(0.318, 0.38, 0)
+parts = PackedStringArray()
+credit = "« Autumn, a Wood Path », Sanford Robinson Gifford (American, 1823–1880), 1876"
+source_url = "https://clevelandart.org/art/1922.220"
+
+[sub_resource type="Resource" id="Resource_hx7gr"]
+script = ExtResource("1_jshr4")
+id = &"cma_1925_78"
+kind = 2
+path = "res://assets/library/paintings/cma_1925_78.jpg"
+category = &"painting"
+tags = PackedStringArray("art:portrait", "format:portrait", "era:19c", "style:bourgeois", "state:worn", "tone:dark", "place:wall", "room:living", "room:hall", "room:study", "room:dining")
+size = Vector3(0.507, 0.61, 0)
+parts = PackedStringArray()
+credit = "« Head of a Boy », George Fuller (American, 1822–1884), before 1885"
+source_url = "https://clevelandart.org/art/1925.78"
+
+[sub_resource type="Resource" id="Resource_2c5dt"]
+script = ExtResource("1_jshr4")
+id = &"cma_1929_464"
+kind = 2
+path = "res://assets/library/paintings/cma_1929_464.jpg"
+category = &"painting"
+tags = PackedStringArray("art:landscape", "format:landscape", "era:19c", "style:bourgeois", "state:worn", "tone:mid", "place:wall", "room:living", "room:dining", "room:bedroom", "room:hall")
+size = Vector3(0.7, 0.562, 0)
+parts = PackedStringArray()
+credit = "« Landscape », George Inness (American, 1825–1894), 1888"
+source_url = "https://clevelandart.org/art/1929.464"
+
+[sub_resource type="Resource" id="Resource_q6bcb"]
+script = ExtResource("1_jshr4")
+id = &"cma_1938_40"
+kind = 2
+path = "res://assets/library/paintings/cma_1938_40.jpg"
+category = &"painting"
+tags = PackedStringArray("art:landscape", "format:portrait", "era:19c", "style:bourgeois", "state:worn", "tone:dark", "place:wall", "room:living", "room:dining", "room:bedroom", "room:hall")
+size = Vector3(0.222, 0.302, 0)
+parts = PackedStringArray()
+credit = "« In the Woods », George Inness (American, 1825–1894), 1866"
+source_url = "https://clevelandart.org/art/1938.40"
+
+[sub_resource type="Resource" id="Resource_gwe8w"]
+script = ExtResource("1_jshr4")
+id = &"cma_1942_644"
+kind = 2
+path = "res://assets/library/paintings/cma_1942_644.jpg"
+category = &"painting"
+tags = PackedStringArray("art:portrait", "format:portrait", "era:old", "style:bourgeois", "state:worn", "tone:dark", "place:wall", "room:living", "room:hall", "room:study", "room:dining")
+size = Vector3(0.438, 0.578, 0)
+parts = PackedStringArray()
+credit = "« A Young Man with a Chain », Rembrandt van Rijn (Dutch, 1606–1669), c. 1629 or 1632"
+source_url = "https://clevelandart.org/art/1942.644"
+
+[sub_resource type="Resource" id="Resource_lggj7"]
+script = ExtResource("1_jshr4")
+id = &"cma_1944_88"
+kind = 2
+path = "res://assets/library/paintings/cma_1944_88.jpg"
+category = &"painting"
+tags = PackedStringArray("art:portrait", "format:portrait", "era:old", "style:bourgeois", "state:worn", "tone:dark", "place:wall", "room:living", "room:hall", "room:study", "room:dining")
+size = Vector3(0.46, 0.614, 0)
+parts = PackedStringArray()
+credit = "« Portrait of Maria Kitscher, Frau von Freyberg », Hans Mielich (German, 1516–1573), 1545"
+source_url = "https://clevelandart.org/art/1944.88"
+
+[sub_resource type="Resource" id="Resource_p3t0n"]
+script = ExtResource("1_jshr4")
+id = &"cma_1946_161"
+kind = 2
+path = "res://assets/library/paintings/cma_1946_161.jpg"
+category = &"painting"
+tags = PackedStringArray("art:portrait", "format:portrait", "era:old", "style:bourgeois", "state:worn", "tone:dark", "place:wall", "room:living", "room:hall", "room:study", "room:dining")
+size = Vector3(0.998, 1.232, 0)
+parts = PackedStringArray()
+credit = "« Portrait of a Man », Anonyme, c. 1610"
+source_url = "https://clevelandart.org/art/1946.161"
+
+[sub_resource type="Resource" id="Resource_uuhxw"]
+script = ExtResource("1_jshr4")
+id = &"cma_1946_494"
+kind = 2
+path = "res://assets/library/paintings/cma_1946_494.jpg"
+category = &"painting"
+tags = PackedStringArray("art:landscape", "format:portrait", "era:19c", "style:bourgeois", "state:worn", "tone:mid", "place:wall", "room:living", "room:dining", "room:bedroom", "room:hall")
+size = Vector3(1.202, 1.52, 0)
+parts = PackedStringArray()
+credit = "« The Clove - A Storm Scene in the Catskill Mountains », Jasper F. Cropsey (American, 1823–1900), 1851"
+source_url = "https://clevelandart.org/art/1946.494"
+
+[sub_resource type="Resource" id="Resource_7ijjn"]
+script = ExtResource("1_jshr4")
+id = &"cma_1946_70"
+kind = 2
+path = "res://assets/library/paintings/cma_1946_70.jpg"
+category = &"painting"
+tags = PackedStringArray("art:portrait", "format:portrait", "era:19c", "style:bourgeois", "state:worn", "tone:dark", "place:wall", "room:living", "room:hall", "room:study", "room:dining")
+size = Vector3(0.368, 0.495, 0)
+parts = PackedStringArray()
+credit = "« Portrait of Mr. C. », Max Bohm (American, 1868–1923), early 1890s"
+source_url = "https://clevelandart.org/art/1946.70"
+
+[sub_resource type="Resource" id="Resource_murfo"]
+script = ExtResource("1_jshr4")
+id = &"cma_1949_541"
+kind = 2
+path = "res://assets/library/paintings/cma_1949_541.jpg"
+category = &"painting"
+tags = PackedStringArray("art:landscape", "format:landscape", "era:19c", "style:bourgeois", "state:worn", "tone:dark", "place:wall", "room:living", "room:dining", "room:bedroom", "room:hall")
+size = Vector3(0.607, 0.426, 0)
+parts = PackedStringArray()
+credit = "« Mount Vesuvius at Midnight », Albert Bierstadt (American, born Prussia [now Germany], 1830–1902), 1868"
+source_url = "https://clevelandart.org/art/1949.541"
+
+[sub_resource type="Resource" id="Resource_gdbs0"]
+script = ExtResource("1_jshr4")
+id = &"cma_1950_252"
+kind = 2
+path = "res://assets/library/paintings/cma_1950_252.jpg"
+category = &"painting"
+tags = PackedStringArray("art:portrait", "format:portrait", "era:old", "style:bourgeois", "state:worn", "tone:dark", "place:wall", "room:living", "room:hall", "room:study", "room:dining")
+size = Vector3(0.692, 0.845, 0)
+parts = PackedStringArray()
+credit = "« A Bearded Man Wearing a Hat », Rembrandt van Rijn (Dutch, 1606–1669), c. 1655–60"
+source_url = "https://clevelandart.org/art/1950.252"
+
+[sub_resource type="Resource" id="Resource_1yg7f"]
+script = ExtResource("1_jshr4")
+id = &"cma_1951_355"
+kind = 2
+path = "res://assets/library/paintings/cma_1951_355.jpg"
+category = &"painting"
+tags = PackedStringArray("art:portrait", "format:landscape", "era:old", "style:bourgeois", "state:worn", "tone:dark", "place:wall", "room:living", "room:hall", "room:study", "room:dining")
+size = Vector3(1.167, 0.987, 0)
+parts = PackedStringArray()
+credit = "« Portrait of a Family Playing Music », Pieter de Hooch (Dutch, 1629–1684), 1663"
+source_url = "https://clevelandart.org/art/1951.355"
+
+[sub_resource type="Resource" id="Resource_t7wv2"]
+script = ExtResource("1_jshr4")
+id = &"cma_1951_454"
+kind = 2
+path = "res://assets/library/paintings/cma_1951_454.jpg"
+category = &"painting"
+tags = PackedStringArray("art:religious", "format:portrait", "era:old", "style:bourgeois", "state:worn", "tone:dark", "place:wall", "room:bedroom", "room:hall")
+size = Vector3(0.95, 1.14, 0)
+parts = PackedStringArray()
+credit = "« Saint Peter Repentant », Georges de La Tour (French, 1593–1652), 1645"
+source_url = "https://clevelandart.org/art/1951.454"
+
+[sub_resource type="Resource" id="Resource_yqtgl"]
+script = ExtResource("1_jshr4")
+id = &"cma_1953_424"
+kind = 2
+path = "res://assets/library/paintings/cma_1953_424.jpg"
+category = &"painting"
+tags = PackedStringArray("art:portrait", "format:landscape", "era:old", "style:bourgeois", "state:worn", "tone:dark", "place:wall", "room:living", "room:hall", "room:study", "room:dining")
+size = Vector3(0.752, 0.5, 0)
+parts = PackedStringArray()
+credit = "« Head of Saint John the Baptist », Anonyme, c. 1550–1650"
+source_url = "https://clevelandart.org/art/1953.424"
+
+[sub_resource type="Resource" id="Resource_e1vf3"]
+script = ExtResource("1_jshr4")
+id = &"cma_1958_425"
+kind = 2
+path = "res://assets/library/paintings/cma_1958_425.jpg"
+category = &"painting"
+tags = PackedStringArray("art:landscape", "format:landscape", "era:old", "style:bourgeois", "state:worn", "tone:mid", "place:wall", "room:living", "room:dining", "room:bedroom", "room:hall")
+size = Vector3(1.702, 1.168, 0)
+parts = PackedStringArray()
+credit = "« Hunting near Hartenfels Castle », Lucas Cranach the Elder (German, 1472–1553), 1540"
+source_url = "https://clevelandart.org/art/1958.425"
+
+[sub_resource type="Resource" id="Resource_lccxw"]
+script = ExtResource("1_jshr4")
+id = &"cma_1958_472"
+kind = 2
+path = "res://assets/library/paintings/cma_1958_472.jpg"
+category = &"painting"
+tags = PackedStringArray("art:landscape", "format:landscape", "era:old", "style:bourgeois", "state:worn", "tone:mid", "place:wall", "room:living", "room:dining", "room:bedroom", "room:hall")
+size = Vector3(1.767, 1.44, 0)
+parts = PackedStringArray()
+credit = "« Ruins in a Rocky Landscape », Salvator Rosa (Italian, 1615–1673), c. 1640"
+source_url = "https://clevelandart.org/art/1958.472"
+
+[sub_resource type="Resource" id="Resource_oeehk"]
+script = ExtResource("1_jshr4")
+id = &"cma_1960_80"
+kind = 2
+path = "res://assets/library/paintings/cma_1960_80.jpg"
+category = &"painting"
+tags = PackedStringArray("art:still_life", "format:portrait", "era:old", "style:bourgeois", "state:worn", "tone:dark", "place:wall", "room:dining", "room:kitchen", "room:living")
+size = Vector3(0.826, 0.997, 0)
+parts = PackedStringArray()
+credit = "« Silver Wine Jug, Ham, and Fruit », Abraham van Beyeren (Dutch, 1620/21–1690), c. 1660–66"
+source_url = "https://clevelandart.org/art/1960.80"
+
+[sub_resource type="Resource" id="Resource_yh251"]
+script = ExtResource("1_jshr4")
+id = &"cma_1961_171"
+kind = 2
+path = "res://assets/library/paintings/cma_1961_171.jpg"
+category = &"painting"
+tags = PackedStringArray("art:portrait", "format:portrait", "era:19c", "style:bourgeois", "state:worn", "tone:dark", "place:wall", "room:living", "room:hall", "room:study", "room:dining")
+size = Vector3(0.736, 0.914, 0)
+parts = PackedStringArray()
+credit = "« Portrait of William Leete Stone », William Page (American, 1811–1885), 1839"
+source_url = "https://clevelandart.org/art/1961.171"
+
+[sub_resource type="Resource" id="Resource_1v43c"]
+script = ExtResource("1_jshr4")
+id = &"cma_1962_256"
+kind = 2
+path = "res://assets/library/paintings/cma_1962_256.jpg"
+category = &"painting"
+tags = PackedStringArray("art:landscape", "format:portrait", "era:old", "style:bourgeois", "state:worn", "tone:mid", "place:wall", "room:living", "room:dining", "room:bedroom", "room:hall")
+size = Vector3(0.552, 0.71, 0)
+parts = PackedStringArray()
+credit = "« Landscape with a Church by a Torrent », Jacob van Ruisdael (Dutch, 1628/29–1682), c. 1670"
+source_url = "https://clevelandart.org/art/1962.256"
+
+[sub_resource type="Resource" id="Resource_ddp2o"]
+script = ExtResource("1_jshr4")
+id = &"cma_1962_292"
+kind = 2
+path = "res://assets/library/paintings/cma_1962_292.jpg"
+category = &"painting"
+tags = PackedStringArray("art:still_life", "format:portrait", "era:old", "style:bourgeois", "state:worn", "tone:dark", "place:wall", "room:dining", "room:kitchen", "room:living")
+size = Vector3(0.502, 0.603, 0)
+parts = PackedStringArray()
+credit = "« Wineglass and a Bowl of Fruit », Willem Kalf (Dutch, 1619–1693), 1663"
+source_url = "https://clevelandart.org/art/1962.292"
+
+[sub_resource type="Resource" id="Resource_k1buy"]
+script = ExtResource("1_jshr4")
+id = &"cma_1964_153"
+kind = 2
+path = "res://assets/library/paintings/cma_1964_153.jpg"
+category = &"painting"
+tags = PackedStringArray("art:genre", "format:landscape", "era:old", "style:bourgeois", "state:worn", "tone:dark", "place:wall", "room:living", "room:study", "room:hall")
+size = Vector3(0.93, 0.7, 0)
+parts = PackedStringArray()
+credit = "« Esther, Ahasuerus, and Haman », Jan Steen (Dutch, 1626–1679), c. 1668"
+source_url = "https://clevelandart.org/art/1964.153"
+
+[sub_resource type="Resource" id="Resource_1qj0w"]
+script = ExtResource("1_jshr4")
+id = &"cma_1965_233"
+kind = 2
+path = "res://assets/library/paintings/cma_1965_233.jpg"
+category = &"painting"
+tags = PackedStringArray("art:landscape", "format:landscape", "era:19c", "style:bourgeois", "state:worn", "tone:mid", "place:wall", "room:living", "room:dining", "room:bedroom", "room:hall")
+size = Vector3(1.626, 1.016, 0)
+parts = PackedStringArray()
+credit = "« Twilight in the Wilderness », Frederic Edwin Church (American, 1826–1900), 1860"
+source_url = "https://clevelandart.org/art/1965.233"
+
+[sub_resource type="Resource" id="Resource_deilf"]
+script = ExtResource("1_jshr4")
+id = &"cma_1965_234"
+kind = 2
+path = "res://assets/library/paintings/cma_1965_234.jpg"
+category = &"painting"
+tags = PackedStringArray("art:landscape", "format:landscape", "era:19c", "style:bourgeois", "state:worn", "tone:mid", "place:wall", "room:living", "room:dining", "room:bedroom", "room:hall")
+size = Vector3(0.765, 0.46, 0)
+parts = PackedStringArray()
+credit = "« Labrador Coast », William Bradford (American, 1823–1892), c. 1860"
+source_url = "https://clevelandart.org/art/1965.234"
+
+[sub_resource type="Resource" id="Resource_0do8j"]
+script = ExtResource("1_jshr4")
+id = &"cma_1968_100"
+kind = 2
+path = "res://assets/library/paintings/cma_1968_100.jpg"
+category = &"painting"
+tags = PackedStringArray("art:genre", "format:landscape", "era:old", "style:bourgeois", "state:worn", "tone:dark", "place:wall", "room:living", "room:study", "room:hall")
+size = Vector3(1.483, 1.268, 0)
+parts = PackedStringArray()
+credit = "« Adoration of the Shepherds », Bernardo Cavallino (Italian, 1616–1656), c. 1650"
+source_url = "https://clevelandart.org/art/1968.100"
+
+[sub_resource type="Resource" id="Resource_sd8er"]
+script = ExtResource("1_jshr4")
+id = &"cma_1968_23"
+kind = 2
+path = "res://assets/library/paintings/cma_1968_23.jpg"
+category = &"painting"
+tags = PackedStringArray("art:genre", "format:portrait", "era:old", "style:bourgeois", "state:worn", "tone:dark", "place:wall", "room:living", "room:study", "room:hall")
+size = Vector3(0.94, 1.29, 0)
+parts = PackedStringArray()
+credit = "« Samson and Delilah », Gerrit van Honthorst (Dutch, 1592–1656), c. 1616"
+source_url = "https://clevelandart.org/art/1968.23"
+
+[sub_resource type="Resource" id="Resource_4mthd"]
+script = ExtResource("1_jshr4")
+id = &"cma_1969_109"
+kind = 2
+path = "res://assets/library/paintings/cma_1969_109.jpg"
+category = &"painting"
+tags = PackedStringArray("art:religious", "format:portrait", "era:old", "style:bourgeois", "state:worn", "tone:dark", "place:wall", "room:bedroom", "room:hall")
+size = Vector3(0.762, 1.03, 0)
+parts = PackedStringArray()
+credit = "« Saint Paul the Hermit », Mattia Preti (Italian, 1613–1699), c. 1662–64"
+source_url = "https://clevelandart.org/art/1969.109"
+
+[sub_resource type="Resource" id="Resource_f6nxh"]
+script = ExtResource("1_jshr4")
+id = &"cma_1969_52"
+kind = 2
+path = "res://assets/library/paintings/cma_1969_52.jpg"
+category = &"painting"
+tags = PackedStringArray("art:landscape", "format:portrait", "era:19c", "style:bourgeois", "state:worn", "tone:mid", "place:wall", "room:living", "room:dining", "room:bedroom", "room:hall")
+size = Vector3(0.628, 0.755, 0)
+parts = PackedStringArray()
+credit = "« Storm in the Mountains », Frederic Edwin Church (American, 1826–1900), 1847"
+source_url = "https://clevelandart.org/art/1969.52"
+
+[sub_resource type="Resource" id="Resource_h6na3"]
+script = ExtResource("1_jshr4")
+id = &"cma_1971_47"
+kind = 2
+path = "res://assets/library/paintings/cma_1971_47.jpg"
+category = &"painting"
+tags = PackedStringArray("art:still_life", "format:landscape", "era:old", "style:bourgeois", "state:worn", "tone:mid", "place:wall", "room:dining", "room:kitchen", "room:living")
+size = Vector3(0.462, 0.38, 0)
+parts = PackedStringArray()
+credit = "« Basket of Plums », Anne Vallayer-Coster (French, 1744–1818), 1769"
+source_url = "https://clevelandart.org/art/1971.47"
+
+[sub_resource type="Resource" id="Resource_g24cx"]
+script = ExtResource("1_jshr4")
+id = &"cma_1972_50"
+kind = 2
+path = "res://assets/library/paintings/cma_1972_50.jpg"
+category = &"painting"
+tags = PackedStringArray("art:genre", "format:portrait", "era:old", "style:bourgeois", "state:worn", "tone:dark", "place:wall", "room:living", "room:study", "room:hall")
+size = Vector3(1.028, 1.356, 0)
+parts = PackedStringArray()
+credit = "« Samson », Valentin de Boulogne (French, 1591–1632), 1630–31"
+source_url = "https://clevelandart.org/art/1972.50"
+
+[sub_resource type="Resource" id="Resource_bcm1k"]
+script = ExtResource("1_jshr4")
+id = &"cma_1973_236"
+kind = 2
+path = "res://assets/library/paintings/cma_1973_236.jpg"
+category = &"painting"
+tags = PackedStringArray("art:portrait", "format:portrait", "era:19c", "style:bourgeois", "state:worn", "tone:dark", "place:wall", "room:living", "room:hall", "room:study", "room:dining")
+size = Vector3(0.183, 0.25, 0)
+parts = PackedStringArray()
+credit = "« Portrait of Franklin H. Delano », Eastman Johnson (American, 1824–1906), c. 1881"
+source_url = "https://clevelandart.org/art/1973.236"
+
+[sub_resource type="Resource" id="Resource_g5kd2"]
+script = ExtResource("1_jshr4")
+id = &"cma_1974_108"
+kind = 2
+path = "res://assets/library/paintings/cma_1974_108.jpg"
+category = &"painting"
+tags = PackedStringArray("art:religious", "format:portrait", "era:old", "style:bourgeois", "state:worn", "tone:mid", "place:wall", "room:bedroom", "room:hall")
+size = Vector3(1.067, 1.58, 0)
+parts = PackedStringArray()
+credit = "« Presentation Sketch for \"The Holy Family with Saints Anne, Joachim, and John the Baptist\" (for Santa Maria in Via Lata, Roma) », Francesco Trevisani (Italian, 1656–1746), c. 1729"
+source_url = "https://clevelandart.org/art/1974.108"
+
+[sub_resource type="Resource" id="Resource_kg4as"]
+script = ExtResource("1_jshr4")
+id = &"cma_1977_118"
+kind = 2
+path = "res://assets/library/paintings/cma_1977_118.jpg"
+category = &"painting"
+tags = PackedStringArray("art:landscape", "format:portrait", "era:19c", "style:bourgeois", "state:worn", "tone:mid", "place:wall", "room:living", "room:dining", "room:bedroom", "room:hall")
+size = Vector3(0.239, 0.339, 0)
+parts = PackedStringArray()
+credit = "« Trees and a Stream on a Hillside », Jasper F. Cropsey (American, 1823–1900), 1853"
+source_url = "https://clevelandart.org/art/1977.118"
+
+[sub_resource type="Resource" id="Resource_mkkdi"]
+script = ExtResource("1_jshr4")
+id = &"cma_1980_6"
+kind = 2
+path = "res://assets/library/paintings/cma_1980_6.jpg"
+category = &"painting"
+tags = PackedStringArray("art:still_life", "format:landscape", "era:old", "style:bourgeois", "state:worn", "tone:mid", "place:wall", "room:dining", "room:kitchen", "room:living")
+size = Vector3(0.97, 0.58, 0)
+parts = PackedStringArray()
+credit = "« Still Life with Sweets », Juan van der Hamen y Léon (Spanish, 1596–1631), 1622"
+source_url = "https://clevelandart.org/art/1980.6"
+
+[sub_resource type="Resource" id="Resource_3sm4f"]
+script = ExtResource("1_jshr4")
+id = &"cma_1982_246"
+kind = 2
+path = "res://assets/library/paintings/cma_1982_246.jpg"
+category = &"painting"
+tags = PackedStringArray("art:still_life", "format:portrait", "era:old", "style:bourgeois", "state:worn", "tone:dark", "place:wall", "room:dining", "room:kitchen", "room:living")
+size = Vector3(0.226, 0.264, 0)
+parts = PackedStringArray()
+credit = "« Flowers in a Vase », Simon Verelst (Dutch, 1644–1721), c. 1669"
+source_url = "https://clevelandart.org/art/1982.246"
+
+[sub_resource type="Resource" id="Resource_3m4mk"]
+script = ExtResource("1_jshr4")
+id = &"cma_1982_37"
+kind = 2
+path = "res://assets/library/paintings/cma_1982_37.jpg"
+category = &"painting"
+tags = PackedStringArray("art:landscape", "format:landscape", "era:19c", "style:bourgeois", "state:worn", "tone:mid", "place:wall", "room:living", "room:dining", "room:bedroom", "room:hall")
+size = Vector3(0.47, 0.35, 0)
+parts = PackedStringArray()
+credit = "« Fir Trees and Storm Clouds », Albert Bierstadt (American, born Prussia [now Germany], 1830–1902), c. 1870"
+source_url = "https://clevelandart.org/art/1982.37"
+
+[sub_resource type="Resource" id="Resource_vou3r"]
+script = ExtResource("1_jshr4")
+id = &"cma_1983_97"
+kind = 2
+path = "res://assets/library/paintings/cma_1983_97.jpg"
+category = &"painting"
+tags = PackedStringArray("art:still_life", "format:landscape", "era:old", "style:bourgeois", "state:worn", "tone:dark", "place:wall", "room:dining", "room:kitchen", "room:living")
+size = Vector3(0.48, 0.34, 0)
+parts = PackedStringArray()
+credit = "« Still Life with Fish, Bread, and Kettle », Luis Meléndez (Spanish, 1716–1780), c. 1772"
+source_url = "https://clevelandart.org/art/1983.97"
+
+[sub_resource type="Resource" id="Resource_lfo8k"]
+script = ExtResource("1_jshr4")
+id = &"cma_1985_143"
+kind = 2
+path = "res://assets/library/paintings/cma_1985_143.jpg"
+category = &"painting"
+tags = PackedStringArray("art:portrait", "format:portrait", "era:old", "style:bourgeois", "state:worn", "tone:dark", "place:wall", "room:living", "room:hall", "room:study", "room:dining")
+size = Vector3(0.722, 0.978, 0)
+parts = PackedStringArray()
+credit = "« Portrait of a Man », Tanzio da Varallo (Italian, c. 1575/80–1635), c. 1620"
+source_url = "https://clevelandart.org/art/1985.143"
+
+[sub_resource type="Resource" id="Resource_ml4aq"]
+script = ExtResource("1_jshr4")
+id = &"cma_1999_173"
+kind = 2
+path = "res://assets/library/paintings/cma_1999_173.jpg"
+category = &"painting"
+tags = PackedStringArray("art:portrait", "format:portrait", "era:old", "style:bourgeois", "state:worn", "tone:dark", "place:wall", "room:living", "room:hall", "room:study", "room:dining")
+size = Vector3(0.87, 1.17, 0)
+parts = PackedStringArray()
+credit = "« Portrait of Tieleman Roosterman », Frans Hals (Dutch, c. 1581–1666), 1634"
+source_url = "https://clevelandart.org/art/1999.173"
+
+[sub_resource type="Resource" id="Resource_im148"]
+script = ExtResource("1_jshr4")
+id = &"cma_2011_48"
+kind = 2
+path = "res://assets/library/paintings/cma_2011_48.jpg"
+category = &"painting"
+tags = PackedStringArray("art:landscape", "format:landscape", "era:old", "style:bourgeois", "state:worn", "tone:mid", "place:wall", "room:living", "room:dining", "room:bedroom", "room:hall")
+size = Vector3(0.441, 0.368, 0)
+parts = PackedStringArray()
+credit = "« Landscape with Hunters », Jan Wijnants (Dutch, 1635–1684), c. 1660–80"
+source_url = "https://clevelandart.org/art/2011.48"
+
+[sub_resource type="Resource" id="Resource_1ywey"]
+script = ExtResource("1_jshr4")
+id = &"cma_2011_49"
+kind = 2
+path = "res://assets/library/paintings/cma_2011_49.jpg"
+category = &"painting"
+tags = PackedStringArray("art:portrait", "format:portrait", "era:old", "style:bourgeois", "state:worn", "tone:dark", "place:wall", "room:living", "room:hall", "room:study", "room:dining")
+size = Vector3(0.374, 0.441, 0)
+parts = PackedStringArray()
+credit = "« Portrait of Jean-Baptiste Lemoyne the Younger », Elisabeth Louise Vigée-LeBrun (French, 1755–1842), 1774"
+source_url = "https://clevelandart.org/art/2011.49"
+
+[sub_resource type="Resource" id="Resource_j3tq4"]
+script = ExtResource("1_jshr4")
+id = &"cma_2025_199"
+kind = 2
+path = "res://assets/library/paintings/cma_2025_199.jpg"
+category = &"painting"
+tags = PackedStringArray("art:landscape", "format:landscape", "era:19c", "style:bourgeois", "state:worn", "tone:mid", "place:wall", "room:living", "room:dining", "room:bedroom", "room:hall")
+size = Vector3(0.492, 0.295, 0)
+parts = PackedStringArray()
+credit = "« A Mountain Stream », Julie H. Beers (American, 1835–1913), 1870"
+source_url = "https://clevelandart.org/art/2025.199"
+
+[sub_resource type="Resource" id="Resource_ihmai"]
+script = ExtResource("1_jshr4")
+id = &"coffeetable_01"
+path = "res://assets/library/models/furniture_table/CoffeeTable_01/CoffeeTable_01.gltf"
+category = &"furniture_table"
+tags = PackedStringArray("place:floor", "room:living", "style:bourgeois", "era:early20c", "state:worn")
+size = Vector3(1.5400112, 0.52323735, 0.97284704)
+offset = Vector3(-2.0861626e-06, -0.0019255455, 2.9802322e-08)
+parts = PackedStringArray()
+collision = 2
+triangles = 10404
+
+[sub_resource type="Resource" id="Resource_bsy3v"]
+script = ExtResource("1_jshr4")
+id = &"concrete_wall_004"
+kind = 1
+path = "res://assets/library/textures/concrete/concrete_wall_004/concrete_wall_004.tres"
+category = &"concrete"
+tags = PackedStringArray("use:wall", "room:cellar", "style:industrial", "state:worn", "tone:light")
+size = Vector3(2, 2, 0)
+parts = PackedStringArray()
+
+[sub_resource type="Resource" id="Resource_g1hke"]
+script = ExtResource("1_jshr4")
+id = &"concrete_wall_006"
+kind = 1
+path = "res://assets/library/textures/concrete/concrete_wall_006/concrete_wall_006.tres"
+category = &"concrete"
+tags = PackedStringArray("use:wall", "room:cellar", "style:industrial", "state:damaged", "tone:mid")
+size = Vector3(2, 2, 0)
+parts = PackedStringArray()
+
+[sub_resource type="Resource" id="Resource_pghlg"]
+script = ExtResource("1_jshr4")
+id = &"corrugated_iron"
+kind = 1
+path = "res://assets/library/textures/metal_rust/corrugated_iron/corrugated_iron.tres"
+category = &"metal_rust"
+tags = PackedStringArray("use:roof", "use:metal", "room:exterior", "style:industrial", "state:damaged", "tone:mid")
+size = Vector3(1.12, 1.12, 0)
+parts = PackedStringArray()
+
+[sub_resource type="Resource" id="Resource_pnexm"]
+script = ExtResource("1_jshr4")
+id = &"crepe_georgette"
+kind = 1
+path = "res://assets/library/textures/fabric/crepe_georgette/crepe_georgette.tres"
+category = &"fabric"
+tags = PackedStringArray("use:curtain", "room:bedroom", "room:living", "style:bourgeois", "state:clean", "tone:mid")
+size = Vector3(0.261, 0.266, 0)
+parts = PackedStringArray()
+
+[sub_resource type="Resource" id="Resource_4m6fi"]
+script = ExtResource("1_jshr4")
+id = &"crowbar_01"
+path = "res://assets/library/models/tool/crowbar_01/crowbar_01.gltf"
+category = &"tool"
+tags = PackedStringArray("place:floor", "place:surface", "room:cellar", "room:attic", "style:industrial", "era:mid20c", "state:damaged")
+size = Vector3(0.04041172, 0.5553638, 0.12758863)
+offset = Vector3(-0.0047438405, 0.29590693, -0.030913144)
+parts = PackedStringArray()
+collision = 2
+triangles = 2300
+
+[sub_resource type="Resource" id="Resource_wyfm0"]
+script = ExtResource("1_jshr4")
+id = &"damaged_concrete_floor_02"
+kind = 1
+path = "res://assets/library/textures/concrete/damaged_concrete_floor_02/damaged_concrete_floor_02.tres"
+category = &"concrete"
+tags = PackedStringArray("use:floor", "room:cellar", "style:industrial", "state:damaged", "tone:mid")
+size = Vector3(3.5, 3.5, 0)
+parts = PackedStringArray()
+
+[sub_resource type="Resource" id="Resource_48mau"]
+script = ExtResource("1_jshr4")
+id = &"damaged_plaster"
+kind = 1
+path = "res://assets/library/textures/damage/damaged_plaster/damaged_plaster.tres"
+category = &"damage"
+tags = PackedStringArray("use:wall", "room:any", "style:modest", "state:ruined", "tone:mid", "damage:plaster")
+size = Vector3(1.85, 1.85, 0)
+parts = PackedStringArray()
+
+[sub_resource type="Resource" id="Resource_7c468"]
+script = ExtResource("1_jshr4")
+id = &"dark_paneled_wood"
+kind = 1
+path = "res://assets/library/textures/panelling/dark_paneled_wood/dark_paneled_wood.tres"
+category = &"panelling"
+tags = PackedStringArray("use:wall", "room:study", "room:dining", "room:hall", "style:bourgeois", "state:clean", "tone:dark")
+size = Vector3(1.4, 1.4, 0)
+parts = PackedStringArray()
+
+[sub_resource type="Resource" id="Resource_630pr"]
+script = ExtResource("1_jshr4")
+id = &"dark_wood"
+kind = 1
+path = "res://assets/library/textures/door_wood/dark_wood/dark_wood.tres"
+category = &"door_wood"
+tags = PackedStringArray("use:door", "use:trim", "room:any", "style:bourgeois", "state:clean", "tone:dark")
+size = Vector3(2, 2, 0)
+parts = PackedStringArray()
+
+[sub_resource type="Resource" id="Resource_y6qgh"]
+script = ExtResource("1_jshr4")
+id = &"desk_lamp_arm_01"
+path = "res://assets/library/models/light_table/desk_lamp_arm_01/desk_lamp_arm_01.gltf"
+category = &"light_table"
+tags = PackedStringArray("place:surface", "room:study", "room:bedroom", "style:industrial", "era:mid20c", "state:worn", "light:emitter")
+size = Vector3(0.20172933, 0.89261067, 0.6138726)
+offset = Vector3(0.017608508, 0.08799377, -0.010298789)
+parts = PackedStringArray()
+triangles = 24102
+
+[sub_resource type="Resource" id="Resource_t7sqj"]
+script = ExtResource("1_jshr4")
+id = &"diagonal_parquet"
+kind = 1
+path = "res://assets/library/textures/floor_wood/diagonal_parquet/diagonal_parquet.tres"
+category = &"floor_wood"
+tags = PackedStringArray("use:floor", "room:living", "room:dining", "room:study", "style:bourgeois", "state:worn", "tone:mid")
+size = Vector3(2.36, 2.36, 0)
+parts = PackedStringArray()
+
+[sub_resource type="Resource" id="Resource_n4tcn"]
+script = ExtResource("1_jshr4")
+id = &"dining_chair_02"
+path = "res://assets/library/models/furniture_seat/dining_chair_02/dining_chair_02.gltf"
+category = &"furniture_seat"
+tags = PackedStringArray("place:floor", "room:dining", "room:kitchen", "style:bourgeois", "era:19c", "state:worn")
+size = Vector3(0.43357077, 0.9733777, 0.5764201)
+offset = Vector3(0, -0.001285091, 0.042813748)
+parts = PackedStringArray()
+collision = 2
+triangles = 22013
+
+[sub_resource type="Resource" id="Resource_tw7k4"]
+script = ExtResource("1_jshr4")
+id = &"dirty_carpet"
+kind = 1
+path = "res://assets/library/textures/carpet/dirty_carpet/dirty_carpet.tres"
+category = &"carpet"
+tags = PackedStringArray("use:floor", "room:bedroom", "room:living", "style:modest", "state:damaged", "tone:mid")
+size = Vector3(0.6, 0.6, 0)
+parts = PackedStringArray()
+
+[sub_resource type="Resource" id="Resource_tprxt"]
+script = ExtResource("1_jshr4")
+id = &"distressed_painted_planks"
+kind = 1
+path = "res://assets/library/textures/panelling/distressed_painted_planks/distressed_painted_planks.tres"
+category = &"panelling"
+tags = PackedStringArray("use:wall", "room:bedroom", "room:attic", "style:rural", "state:worn", "tone:light")
+size = Vector3(1.6, 1.6, 0)
+parts = PackedStringArray()
+
+[sub_resource type="Resource" id="Resource_y8t0t"]
+script = ExtResource("1_jshr4")
+id = &"fabric001"
+kind = 1
+path = "res://assets/library/textures/fabric/Fabric001/Fabric001.tres"
+category = &"fabric"
+tags = PackedStringArray("use:curtain", "room:any", "style:modest", "state:worn", "tone:light")
+size = Vector3(0.5, 0.5, 0)
+parts = PackedStringArray()
+
+[sub_resource type="Resource" id="Resource_l7eey"]
+script = ExtResource("1_jshr4")
+id = &"fabric028"
+kind = 1
+path = "res://assets/library/textures/carpet/Fabric028/Fabric028.tres"
+category = &"carpet"
+tags = PackedStringArray("use:floor", "room:bedroom", "room:living", "room:study", "style:modest", "state:damaged", "tone:light")
+size = Vector3(1, 1, 0)
+parts = PackedStringArray()
+
+[sub_resource type="Resource" id="Resource_74vrf"]
+script = ExtResource("1_jshr4")
+id = &"fabric029"
+kind = 1
+path = "res://assets/library/textures/carpet/Fabric029/Fabric029.tres"
+category = &"carpet"
+tags = PackedStringArray("use:floor", "room:living", "room:hall", "style:modest", "state:damaged", "tone:dark")
+size = Vector3(1, 1, 0)
+parts = PackedStringArray()
+
+[sub_resource type="Resource" id="Resource_row0g"]
+script = ExtResource("1_jshr4")
+id = &"fancy_picture_frame_01"
+path = "res://assets/library/models/frame/fancy_picture_frame_01/fancy_picture_frame_01.gltf"
+category = &"frame"
+tags = PackedStringArray("place:wall", "room:living", "room:hall", "room:dining", "style:bourgeois", "era:19c", "state:worn")
+size = Vector3(0.60303026, 0.46412647, 0.019993074)
+offset = Vector3(0, 0, -0.0018990466)
+parts = PackedStringArray()
+triangles = 938
+
+[sub_resource type="Resource" id="Resource_nduya"]
+script = ExtResource("1_jshr4")
+id = &"fancy_picture_frame_02"
+path = "res://assets/library/models/frame/fancy_picture_frame_02/fancy_picture_frame_02.gltf"
+category = &"frame"
+tags = PackedStringArray("place:wall", "room:living", "room:study", "style:bourgeois", "era:19c", "state:worn")
+size = Vector3(0.66055906, 0.7710452, 0.089043155)
+offset = Vector3(0.0019450486, 0.005509615, -0.0013333752)
+parts = PackedStringArray()
+triangles = 35102
+
+[sub_resource type="Resource" id="Resource_vxtos"]
+script = ExtResource("1_jshr4")
+id = &"fine_grained_wood"
+kind = 1
+path = "res://assets/library/textures/door_wood/fine_grained_wood/fine_grained_wood.tres"
+category = &"door_wood"
+tags = PackedStringArray("use:door", "use:trim", "room:any", "style:modest", "state:worn", "tone:light")
+size = Vector3(0.6, 0.6, 0)
+parts = PackedStringArray()
+
+[sub_resource type="Resource" id="Resource_mnkl0"]
+script = ExtResource("1_jshr4")
+id = &"floral_jacquard"
+kind = 1
+path = "res://assets/library/textures/fabric/floral_jacquard/floral_jacquard.tres"
+category = &"fabric"
+tags = PackedStringArray("use:curtain", "use:upholstery", "room:living", "room:bedroom", "style:bourgeois", "state:worn", "tone:dark")
+size = Vector3(0.253, 0.384, 0)
+parts = PackedStringArray()
+
+[sub_resource type="Resource" id="Resource_mgxjb"]
+script = ExtResource("1_jshr4")
+id = &"folding_wooden_stool"
+path = "res://assets/library/models/furniture_seat/folding_wooden_stool/folding_wooden_stool.gltf"
+category = &"furniture_seat"
+tags = PackedStringArray("place:floor", "room:kitchen", "room:attic", "room:cellar", "style:modest", "era:mid20c", "state:worn")
+size = Vector3(0.5278338, 0.4419685, 0.5470838)
+offset = Vector3(-0.00084739923, -3.373623e-05, -0.0016770065)
+parts = PackedStringArray()
+collision = 2
+triangles = 6324
+
+[sub_resource type="Resource" id="Resource_wxd1h"]
+script = ExtResource("1_jshr4")
+id = &"garage_floor"
+kind = 1
+path = "res://assets/library/textures/concrete/garage_floor/garage_floor.tres"
+category = &"concrete"
+tags = PackedStringArray("use:floor", "room:cellar", "style:industrial", "state:damaged", "tone:mid")
+size = Vector3(1.886, 1.886, 0)
+parts = PackedStringArray()
+
+[sub_resource type="Resource" id="Resource_fyy82"]
+script = ExtResource("1_jshr4")
+id = &"gothic_coffee_table"
+path = "res://assets/library/models/furniture_table/gothic_coffee_table/gothic_coffee_table.gltf"
+category = &"furniture_table"
+tags = PackedStringArray("place:floor", "room:living", "room:study", "style:gothic", "era:19c", "state:worn")
+size = Vector3(1.4430902, 0.558773, 1.4430902)
+offset = Vector3(-0.0002708435, -0.0002775193, -0.00054997206)
+parts = PackedStringArray()
+collision = 2
+triangles = 23836
+
+[sub_resource type="Resource" id="Resource_vfy6o"]
+script = ExtResource("1_jshr4")
+id = &"gothiccabinet_01"
+path = "res://assets/library/models/furniture_storage/GothicCabinet_01/GothicCabinet_01.gltf"
+category = &"furniture_storage"
+tags = PackedStringArray("place:floor", "room:dining", "room:living", "room:study", "style:gothic", "era:19c", "state:worn")
+size = Vector3(1.7191437, 2.3609009, 1.1286652)
+offset = Vector3(-5.9604645e-08, 7.45048e-08, -0.10702503)
+parts = PackedStringArray()
+collision = 1
+triangles = 12170
+
+[sub_resource type="Resource" id="Resource_g6062"]
+script = ExtResource("1_jshr4")
+id = &"gothiccommode_01"
+path = "res://assets/library/models/furniture_storage/GothicCommode_01/GothicCommode_01.gltf"
+category = &"furniture_storage"
+tags = PackedStringArray("place:floor", "room:bedroom", "room:hall", "style:gothic", "era:19c", "state:worn")
+size = Vector3(1.2014027, 1.2120426, 0.58065945)
+offset = Vector3(0.0010757446, 2.5067353e-08, -0.0012294054)
+parts = PackedStringArray()
+collision = 1
+triangles = 3897
+
+[sub_resource type="Resource" id="Resource_cnlko"]
+script = ExtResource("1_jshr4")
+id = &"green_metal_rust"
+kind = 1
+path = "res://assets/library/textures/metal_rust/green_metal_rust/green_metal_rust.tres"
+category = &"metal_rust"
+tags = PackedStringArray("use:metal", "room:cellar", "room:exterior", "style:industrial", "state:damaged", "tone:mid")
+size = Vector3(1, 1, 0)
+parts = PackedStringArray()
+
+[sub_resource type="Resource" id="Resource_ewfbu"]
+script = ExtResource("1_jshr4")
+id = &"greenchair_01"
+path = "res://assets/library/models/furniture_seat/GreenChair_01/GreenChair_01.gltf"
+category = &"furniture_seat"
+tags = PackedStringArray("place:floor", "room:living", "room:bedroom", "style:modest", "era:mid20c", "state:worn")
+size = Vector3(0.67309445, 1.0585119, 0.66438735)
+offset = Vector3(0.0005348921, 0.0005302081, 0.045853555)
+parts = PackedStringArray()
+collision = 2
+triangles = 4213
+
+[sub_resource type="Resource" id="Resource_pywer"]
+script = ExtResource("1_jshr4")
+id = &"grey_plaster_02"
+kind = 1
+path = "res://assets/library/textures/plaster/grey_plaster_02/grey_plaster_02.tres"
+category = &"plaster"
+tags = PackedStringArray("use:wall", "room:cellar", "room:attic", "style:rural", "state:worn", "tone:mid")
+size = Vector3(1, 1, 0)
+parts = PackedStringArray()
+
+[sub_resource type="Resource" id="Resource_y7lio"]
+script = ExtResource("1_jshr4")
+id = &"grey_roof_tiles_02"
+kind = 1
+path = "res://assets/library/textures/roof/grey_roof_tiles_02/grey_roof_tiles_02.tres"
+category = &"roof"
+tags = PackedStringArray("use:roof", "room:exterior", "style:rural", "state:worn", "tone:mid")
+size = Vector3(1.5, 1.5, 0)
+parts = PackedStringArray()
+
+[sub_resource type="Resource" id="Resource_obp73"]
+script = ExtResource("1_jshr4")
+id = &"hand_plane_no4"
+path = "res://assets/library/models/tool/hand_plane_no4/hand_plane_no4.gltf"
+category = &"tool"
+tags = PackedStringArray("place:surface", "room:cellar", "room:attic", "style:rustic", "era:early20c", "state:worn")
+size = Vector3(0.3307979, 0.19780342, 0.08431769)
+offset = Vector3(-0.020272523, -0.0012358162, 0.008124117)
+parts = PackedStringArray()
+triangles = 8220
+
+[sub_resource type="Resource" id="Resource_jofd8"]
+script = ExtResource("1_jshr4")
+id = &"handsaw_wood"
+path = "res://assets/library/models/tool/handsaw_wood/handsaw_wood.gltf"
+category = &"tool"
+tags = PackedStringArray("place:surface", "place:wall", "room:cellar", "room:attic", "style:rustic", "era:early20c", "state:worn")
+size = Vector3(0.040833745, 0.16652003, 0.63297915)
+offset = Vector3(0.000118572265, 0.08493, -0.2297428)
+parts = PackedStringArray()
+collision = 2
+triangles = 2548
+
+[sub_resource type="Resource" id="Resource_0iyob"]
+script = ExtResource("1_jshr4")
+id = &"hanging_industrial_lamp"
+path = "res://assets/library/models/light_ceiling/hanging_industrial_lamp/hanging_industrial_lamp.gltf"
+category = &"light_ceiling"
+tags = PackedStringArray("place:ceiling_hung", "room:kitchen", "room:cellar", "room:attic", "style:industrial", "era:mid20c", "state:worn", "light:emitter")
+size = Vector3(0.5496065, 1.3553501, 0.54960644)
+offset = Vector3(-5.9604645e-08, -0.015337229, 1.4901161e-07)
+parts = PackedStringArray()
+triangles = 9530
+
+[sub_resource type="Resource" id="Resource_a3f6b"]
+script = ExtResource("1_jshr4")
+id = &"hanging_picture_frame_01"
+path = "res://assets/library/models/frame/hanging_picture_frame_01/hanging_picture_frame_01.gltf"
+category = &"frame"
+tags = PackedStringArray("place:wall", "room:any", "style:modest", "era:early20c", "state:worn")
+size = Vector3(0.594, 0.84099996, 0.015749315)
+offset = Vector3(0, 0, -0.00010530756)
+parts = PackedStringArray()
+triangles = 2586
+
+[sub_resource type="Resource" id="Resource_lto7h"]
+script = ExtResource("1_jshr4")
+id = &"hanging_picture_frame_02"
+path = "res://assets/library/models/frame/hanging_picture_frame_02/hanging_picture_frame_02.gltf"
+category = &"frame"
+tags = PackedStringArray("place:wall", "room:any", "style:modest", "era:early20c", "state:worn")
+size = Vector3(0.7518134, 0.49999997, 0.033075143)
+offset = Vector3(-0.0003001392, 0.028646454, -0.0020347151)
+parts = PackedStringArray()
+triangles = 3678
+
+[sub_resource type="Resource" id="Resource_6pp80"]
+script = ExtResource("1_jshr4")
+id = &"hanging_picture_frame_03"
+path = "res://assets/library/models/frame/hanging_picture_frame_03/hanging_picture_frame_03.gltf"
+category = &"frame"
+tags = PackedStringArray("place:wall", "room:living", "room:hall", "style:bourgeois", "era:19c", "state:worn")
+size = Vector3(0.38500404, 0.5023953, 0.03175735)
+offset = Vector3(-0.00014097989, 0.0037267804, -0.00042842218)
+parts = PackedStringArray()
+triangles = 24348
+
+[sub_resource type="Resource" id="Resource_tr4af"]
+script = ExtResource("1_jshr4")
+id = &"hatchet"
+path = "res://assets/library/models/tool/hatchet/hatchet.gltf"
+category = &"tool"
+tags = PackedStringArray("place:floor", "place:surface", "room:cellar", "room:kitchen", "style:rustic", "era:early20c", "state:worn")
+size = Vector3(0.026022235, 0.28872928, 0.10427017)
+offset = Vector3(0.00020658784, 0.0618305, -0.02499024)
+parts = PackedStringArray()
+triangles = 5250
+
+[sub_resource type="Resource" id="Resource_dyrpp"]
+script = ExtResource("1_jshr4")
+id = &"herringbone_parquet"
+kind = 1
+path = "res://assets/library/textures/floor_wood/herringbone_parquet/herringbone_parquet.tres"
+category = &"floor_wood"
+tags = PackedStringArray("use:floor", "room:living", "room:dining", "room:hall", "style:bourgeois", "state:worn", "tone:mid")
+size = Vector3(3.4, 3.4, 0)
+parts = PackedStringArray()
+
+[sub_resource type="Resource" id="Resource_3ohx8"]
+script = ExtResource("1_jshr4")
+id = &"horse_statue_01"
+path = "res://assets/library/models/toy/horse_statue_01/horse_statue_01.gltf"
+category = &"toy"
+tags = PackedStringArray("place:surface", "room:living", "room:study", "room:bedroom", "style:bourgeois", "era:19c", "state:worn")
+size = Vector3(0.16380367, 0.21997893, 0.107790865)
+offset = Vector3(0.0040684864, -1.8302755e-05, 1.4744699e-05)
+parts = PackedStringArray()
+triangles = 22388
+
+[sub_resource type="Resource" id="Resource_1jhtc"]
+script = ExtResource("1_jshr4")
+id = &"industrial_wall_lamp"
+path = "res://assets/library/models/light_wall/industrial_wall_lamp/industrial_wall_lamp.gltf"
+category = &"light_wall"
+tags = PackedStringArray("place:wall", "room:cellar", "room:kitchen", "style:industrial", "era:mid20c", "state:worn", "light:emitter")
+size = Vector3(0.2734608, 0.4299066, 0.14037845)
+offset = Vector3(-6.183982e-06, 0, -1.7029556e-08)
+parts = PackedStringArray()
+triangles = 4446
+
+[sub_resource type="Resource" id="Resource_wlu6l"]
+script = ExtResource("1_jshr4")
+id = &"industrial_wall_sconce"
+path = "res://assets/library/models/light_wall/industrial_wall_sconce/industrial_wall_sconce.gltf"
+category = &"light_wall"
+tags = PackedStringArray("place:wall", "room:hall", "room:living", "room:bedroom", "style:industrial", "era:early20c", "state:worn", "light:emitter")
+size = Vector3(0.15034801, 0.34178185, 0.25157586)
+offset = Vector3(-0.0015050843, -0.15138285, -0.0069666374)
+parts = PackedStringArray()
+triangles = 9826
+
+[sub_resource type="Resource" id="Resource_f0wxh"]
+script = ExtResource("1_jshr4")
+id = &"interior_tiles"
+kind = 1
+path = "res://assets/library/textures/tile/interior_tiles/interior_tiles.tres"
+category = &"tile"
+tags = PackedStringArray("use:floor", "use:wall", "room:bathroom", "room:kitchen", "style:modest", "state:clean", "tone:light")
+size = Vector3(1.9, 1.9, 0)
+parts = PackedStringArray()
+
+[sub_resource type="Resource" id="Resource_l2wey"]
+script = ExtResource("1_jshr4")
+id = &"jug_01"
+path = "res://assets/library/models/bottle/jug_01/jug_01.gltf"
+category = &"bottle"
+tags = PackedStringArray("place:surface", "room:kitchen", "room:dining", "style:rural", "era:19c", "state:worn")
+size = Vector3(0.27532166, 0.21131346, 0.16752623)
+offset = Vector3(0.014664531, -0.00024109069, 0)
+parts = PackedStringArray()
+triangles = 5770
+
+[sub_resource type="Resource" id="Resource_m5drd"]
+script = ExtResource("1_jshr4")
+id = &"lacquered_cherry_wood"
+kind = 1
+path = "res://assets/library/textures/door_wood/lacquered_cherry_wood/lacquered_cherry_wood.tres"
+category = &"door_wood"
+tags = PackedStringArray("use:door", "use:trim", "room:living", "room:dining", "style:bourgeois", "state:clean", "tone:dark")
+size = Vector3(1, 1, 0)
+parts = PackedStringArray()
+
+[sub_resource type="Resource" id="Resource_37vy7"]
+script = ExtResource("1_jshr4")
+id = &"lantern_01"
+path = "res://assets/library/models/light_table/Lantern_01/Lantern_01.gltf"
+category = &"light_table"
+tags = PackedStringArray("place:surface", "place:floor", "room:cellar", "room:attic", "room:kitchen", "style:rustic", "era:19c", "state:worn", "light:emitter")
+size = Vector3(0.12208569, 0.2942466, 0.09718311)
+offset = Vector3(-2.9768795e-05, 0, 1.1175871e-08)
+parts = PackedStringArray()
+triangles = 33902
+
+[sub_resource type="Resource" id="Resource_krp8t"]
+script = ExtResource("1_jshr4")
+id = &"lantern_chandelier_01"
+path = "res://assets/library/models/light_ceiling/lantern_chandelier_01/lantern_chandelier_01.gltf"
+category = &"light_ceiling"
+tags = PackedStringArray("place:ceiling_hung", "room:hall", "room:kitchen", "room:dining", "style:rustic", "era:19c", "state:worn", "light:emitter")
+size = Vector3(0.5791703, 0.87758785, 0.5746367)
+offset = Vector3(-0.0042125285, -0.012329221, -3.349781e-05)
+parts = PackedStringArray()
+triangles = 5971
+
+[sub_resource type="Resource" id="Resource_i1ugj"]
+script = ExtResource("1_jshr4")
+id = &"lath_exposed"
+kind = 1
+path = "res://assets/library/textures/damage/lath_exposed/lath_exposed.tres"
+category = &"damage"
+tags = PackedStringArray("use:wall", "use:ceiling", "room:any", "style:modest", "state:ruined", "tone:mid", "damage:lath")
+size = Vector3(0.5, 0.5, 0)
+parts = PackedStringArray()
+
+[sub_resource type="Resource" id="Resource_iqk1o"]
+script = ExtResource("1_jshr4")
+id = &"lath_plaster_broken"
+kind = 1
+path = "res://assets/library/textures/damage/lath_plaster_broken/lath_plaster_broken.tres"
+category = &"damage"
+tags = PackedStringArray("use:wall", "use:ceiling", "room:any", "style:modest", "state:ruined", "tone:light", "damage:lath", "damage:plaster")
+size = Vector3(0.5, 0.5, 0)
+parts = PackedStringArray()
+
+[sub_resource type="Resource" id="Resource_rn3xn"]
+script = ExtResource("1_jshr4")
+id = &"lightbulb_01"
+path = "res://assets/library/models/light_bulb/lightbulb_01/lightbulb_01.gltf"
+category = &"light_bulb"
+tags = PackedStringArray("place:surface", "room:any", "style:modest", "era:early20c", "state:clean", "light:emitter")
+size = Vector3(0.05999, 0.10028897, 0.059990007)
+offset = Vector3(5.5879354e-09, 0.016851794, -1.8626451e-09)
+parts = PackedStringArray()
+triangles = 4372
+
+[sub_resource type="Resource" id="Resource_g44ph"]
+script = ExtResource("1_jshr4")
+id = &"magnifying_glass_01"
+path = "res://assets/library/models/decor/magnifying_glass_01/magnifying_glass_01.gltf"
+category = &"decor"
+tags = PackedStringArray("place:surface", "room:study", "style:bourgeois", "era:19c", "state:worn")
+size = Vector3(0.1321375, 0.27157182, 0.026717989)
+offset = Vector3(-9.909272e-06, 2.2023701e-10, -8.381903e-09)
+parts = PackedStringArray()
+triangles = 7240
+
+[sub_resource type="Resource" id="Resource_bxv48"]
+script = ExtResource("1_jshr4")
+id = &"mantel_clock_01"
+path = "res://assets/library/models/clock/mantel_clock_01/mantel_clock_01.gltf"
+category = &"clock"
+tags = PackedStringArray("place:surface", "room:living", "room:dining", "room:study", "style:bourgeois", "era:19c", "state:worn")
+size = Vector3(0.34234005, 0.16047941, 0.1261686)
+offset = Vector3(0, -0.00047052762, 0)
+parts = PackedStringArray()
+triangles = 25721
+
+[sub_resource type="Resource" id="Resource_oofsv"]
+script = ExtResource("1_jshr4")
+id = &"marble_bust_01"
+path = "res://assets/library/models/decor/marble_bust_01/marble_bust_01.gltf"
+category = &"decor"
+tags = PackedStringArray("place:surface", "place:floor", "room:study", "room:hall", "style:bourgeois", "era:19c", "state:worn")
+size = Vector3(0.27174962, 0.5149432, 0.29971367)
+offset = Vector3(-0.012994617, -7.6293945e-05, -0.005260408)
+parts = PackedStringArray()
+collision = 2
+triangles = 17456
+
+[sub_resource type="Resource" id="Resource_nfwoh"]
+script = ExtResource("1_jshr4")
+id = &"marble_mosaic_tiles"
+kind = 1
+path = "res://assets/library/textures/tile/marble_mosaic_tiles/marble_mosaic_tiles.tres"
+category = &"tile"
+tags = PackedStringArray("use:floor", "room:bathroom", "room:hall", "style:bourgeois", "state:clean", "tone:light")
+size = Vector3(2, 2, 0)
+parts = PackedStringArray()
+
+[sub_resource type="Resource" id="Resource_hus65"]
+script = ExtResource("1_jshr4")
+id = &"marble_tiles"
+kind = 1
+path = "res://assets/library/textures/tile/marble_tiles/marble_tiles.tres"
+category = &"tile"
+tags = PackedStringArray("use:floor", "room:hall", "room:bathroom", "style:bourgeois", "state:worn", "tone:light")
+size = Vector3(2, 2, 0)
+parts = PackedStringArray()
+
+[sub_resource type="Resource" id="Resource_yrqku"]
+script = ExtResource("1_jshr4")
+id = &"metal_jug"
+path = "res://assets/library/models/bottle/metal_jug/metal_jug.gltf"
+category = &"bottle"
+tags = PackedStringArray("place:surface", "room:kitchen", "room:bathroom", "style:rustic", "era:early20c", "state:worn")
+size = Vector3(0.19682172, 0.28754973, 0.19545443)
+offset = Vector3(-0.00040964037, 0.00012543857, 2.9802322e-08)
+parts = PackedStringArray()
+triangles = 6040
+
+[sub_resource type="Resource" id="Resource_u6d5v"]
+script = ExtResource("1_jshr4")
+id = &"mousetrap"
+path = "res://assets/library/models/decor/mousetrap/mousetrap.gltf"
+category = &"decor"
+tags = PackedStringArray("place:floor", "room:kitchen", "room:cellar", "room:attic", "style:modest", "era:early20c", "state:worn")
+size = Vector3(0.05498757, 0.01793418, 0.100443564)
+offset = Vector3(5.5879354e-09, 7.949335e-09, 0)
+parts = PackedStringArray()
+triangles = 5136
+
+[sub_resource type="Resource" id="Resource_2v5wu"]
+script = ExtResource("1_jshr4")
+id = &"office_notepads_a4_stack"
+path = "res://assets/library/models/book/office_notepads/office_notepads.gltf"
+category = &"book"
+tags = PackedStringArray("place:surface", "room:study", "room:kitchen", "style:modest", "era:mid20c", "state:worn")
+size = Vector3(0.20999998, 0.01, 0.29)
+offset = Vector3(0.45000002, 0, 0.175)
+parts = PackedStringArray("office_notepads_a4_stack")
+triangles = 12
+
+[sub_resource type="Resource" id="Resource_miccg"]
+script = ExtResource("1_jshr4")
+id = &"office_notepads_note_stack"
+path = "res://assets/library/models/book/office_notepads/office_notepads.gltf"
+category = &"book"
+tags = PackedStringArray("place:surface", "room:study", "room:kitchen", "style:modest", "era:mid20c", "state:worn")
+size = Vector3(0.19558, 0.01, 0.11233497)
+offset = Vector3(-0.45, 0, 0.27499998)
+parts = PackedStringArray("office_notepads_note_stack")
+triangles = 12
+
+[sub_resource type="Resource" id="Resource_u7uht"]
+script = ExtResource("1_jshr4")
+id = &"office_notepads_sticky_stack"
+path = "res://assets/library/models/book/office_notepads/office_notepads.gltf"
+category = &"book"
+tags = PackedStringArray("place:surface", "room:study", "room:kitchen", "style:modest", "era:mid20c", "state:worn")
+size = Vector3(0.07177067, 0.022, 0.0717707)
+offset = Vector3(-0.45, 0, -0.08499999)
+parts = PackedStringArray("office_notepads_sticky_stack")
+triangles = 12
+
+[sub_resource type="Resource" id="Resource_7pr4o"]
+script = ExtResource("1_jshr4")
+id = &"office_notepads_yellow_pad"
+path = "res://assets/library/models/book/office_notepads/office_notepads.gltf"
+category = &"book"
+tags = PackedStringArray("place:surface", "room:study", "room:kitchen", "style:modest", "era:mid20c", "state:worn")
+size = Vector3(0.22333772, 0.01, 0.30734)
+offset = Vector3(-0.15, 0, 0.175)
+parts = PackedStringArray("office_notepads_yellow_pad")
+triangles = 12
+
+[sub_resource type="Resource" id="Resource_wadl0"]
+script = ExtResource("1_jshr4")
+id = &"old_gas_mask"
+path = "res://assets/library/models/decor/old_gas_mask/old_gas_mask.gltf"
+category = &"decor"
+tags = PackedStringArray("place:surface", "place:floor", "room:attic", "room:cellar", "style:industrial", "era:mid20c", "state:damaged")
+size = Vector3(0.21052554, 1.1256647, 0.30872726)
+offset = Vector3(0, 1.0046875, -0.032055058)
+parts = PackedStringArray()
+collision = 2
+triangles = 18900
+
+[sub_resource type="Resource" id="Resource_fni6o"]
+script = ExtResource("1_jshr4")
+id = &"old_planks_02"
+kind = 1
+path = "res://assets/library/textures/floor_wood/old_planks_02/old_planks_02.tres"
+category = &"floor_wood"
+tags = PackedStringArray("use:floor", "room:attic", "room:cellar", "style:rustic", "state:damaged", "tone:dark")
+size = Vector3(2, 2, 0)
+parts = PackedStringArray()
+
+[sub_resource type="Resource" id="Resource_fcl2k"]
+script = ExtResource("1_jshr4")
+id = &"old_stone_wall_02"
+kind = 1
+path = "res://assets/library/textures/cellar_masonry/old_stone_wall_02/old_stone_wall_02.tres"
+category = &"cellar_masonry"
+tags = PackedStringArray("use:wall", "room:cellar", "style:rural", "state:worn", "tone:mid")
+size = Vector3(2.085, 2.085, 0)
+parts = PackedStringArray()
+
+[sub_resource type="Resource" id="Resource_iwapg"]
+script = ExtResource("1_jshr4")
+id = &"ottoman_01"
+path = "res://assets/library/models/furniture_seat/Ottoman_01/Ottoman_01.gltf"
+category = &"furniture_seat"
+tags = PackedStringArray("place:floor", "room:living", "room:bedroom", "style:bourgeois", "era:early20c", "state:worn")
+size = Vector3(0.8845578, 0.6243239, 0.62114847)
+offset = Vector3(-0.0020796657, 3.309562e-05, -0.00092053413)
+parts = PackedStringArray()
+collision = 2
+triangles = 4240
+
+[sub_resource type="Resource" id="Resource_2ckfx"]
+script = ExtResource("1_jshr4")
+id = &"painted_concrete"
+kind = 1
+path = "res://assets/library/textures/concrete/painted_concrete/painted_concrete.tres"
+category = &"concrete"
+tags = PackedStringArray("use:floor", "room:cellar", "room:kitchen", "style:industrial", "state:worn", "tone:mid")
+size = Vector3(2, 2, 0)
+parts = PackedStringArray()
+
+[sub_resource type="Resource" id="Resource_tu1k6"]
+script = ExtResource("1_jshr4")
+id = &"painted_plaster_wall"
+kind = 1
+path = "res://assets/library/textures/plaster/painted_plaster_wall/painted_plaster_wall.tres"
+category = &"plaster"
+tags = PackedStringArray("use:wall", "room:any", "style:rural", "state:worn", "tone:mid")
+size = Vector3(2, 2, 0)
+parts = PackedStringArray()
+
+[sub_resource type="Resource" id="Resource_6lpv3"]
+script = ExtResource("1_jshr4")
+id = &"painted_wooden_bench"
+path = "res://assets/library/models/furniture_seat/painted_wooden_bench/painted_wooden_bench.gltf"
+category = &"furniture_seat"
+tags = PackedStringArray("place:floor", "room:hall", "room:kitchen", "style:rural", "era:early20c", "state:worn")
+size = Vector3(1.1649436, 0.88929147, 0.4965431)
+offset = Vector3(-0.006410718, 0.0004994967, 0.0054272413)
+parts = PackedStringArray()
+collision = 2
+triangles = 630
+
+[sub_resource type="Resource" id="Resource_l521t"]
+script = ExtResource("1_jshr4")
+id = &"painted_wooden_cabinet_02"
+path = "res://assets/library/models/furniture_storage/painted_wooden_cabinet_02/painted_wooden_cabinet_02.gltf"
+category = &"furniture_storage"
+tags = PackedStringArray("place:floor", "room:kitchen", "room:bedroom", "style:rural", "era:early20c", "state:worn")
+size = Vector3(0.99693346, 2.5685725, 0.7294297)
+offset = Vector3(2.9802322e-08, 0.0010216403, -0.042530596)
+parts = PackedStringArray()
+collision = 1
+triangles = 966
+
+[sub_resource type="Resource" id="Resource_j82uc"]
+script = ExtResource("1_jshr4")
+id = &"painted_wooden_chair_01"
+path = "res://assets/library/models/furniture_seat/painted_wooden_chair_01/painted_wooden_chair_01.gltf"
+category = &"furniture_seat"
+tags = PackedStringArray("place:floor", "room:kitchen", "room:bedroom", "style:rural", "era:early20c", "state:worn")
+size = Vector3(0.43175143, 0.9564821, 0.5398242)
+offset = Vector3(0.0015244484, 0.00074156455, 0.030687153)
+parts = PackedStringArray()
+collision = 2
+triangles = 724
+
+[sub_resource type="Resource" id="Resource_sqked"]
+script = ExtResource("1_jshr4")
+id = &"painted_wooden_chair_02"
+path = "res://assets/library/models/furniture_seat/painted_wooden_chair_02/painted_wooden_chair_02.gltf"
+category = &"furniture_seat"
+tags = PackedStringArray("place:floor", "room:kitchen", "room:dining", "style:rural", "era:early20c", "state:worn")
+size = Vector3(0.6393895, 1.263771, 0.6620977)
+offset = Vector3(0.015172124, 3.3275537e-08, 0.03222707)
+parts = PackedStringArray()
+collision = 2
+triangles = 1246
+
+[sub_resource type="Resource" id="Resource_rfxnt"]
+script = ExtResource("1_jshr4")
+id = &"painted_wooden_shelves"
+path = "res://assets/library/models/furniture_storage/painted_wooden_shelves/painted_wooden_shelves.gltf"
+category = &"furniture_storage"
+tags = PackedStringArray("place:floor", "room:kitchen", "room:cellar", "style:rural", "era:early20c", "state:worn")
+size = Vector3(0.5111157, 1.1250721, 0.3670949)
+offset = Vector3(5.054474e-05, 0.0009630641, -0.18354744)
+parts = PackedStringArray()
+collision = 1
+triangles = 524
+
+[sub_resource type="Resource" id="Resource_nxher"]
+script = ExtResource("1_jshr4")
+id = &"painted_wooden_sofa"
+path = "res://assets/library/models/furniture_seat/painted_wooden_sofa/painted_wooden_sofa.gltf"
+category = &"furniture_seat"
+tags = PackedStringArray("place:floor", "room:living", "style:rural", "era:early20c", "state:worn")
+size = Vector3(2.4517107, 1.2810335, 0.7873162)
+offset = Vector3(0, 0, 0.021426171)
+parts = PackedStringArray()
+collision = 2
+triangles = 5826
+
+[sub_resource type="Resource" id="Resource_s1wuo"]
+script = ExtResource("1_jshr4")
+id = &"painted_wooden_stool"
+path = "res://assets/library/models/furniture_seat/painted_wooden_stool/painted_wooden_stool.gltf"
+category = &"furniture_seat"
+tags = PackedStringArray("place:floor", "room:kitchen", "room:cellar", "style:rural", "era:early20c", "state:worn")
+size = Vector3(0.38483745, 0.57891506, 0.4060743)
+offset = Vector3(-0.004939154, 0.000989403, -0.013231888)
+parts = PackedStringArray()
+collision = 2
+triangles = 676
+
+[sub_resource type="Resource" id="Resource_6tecd"]
+script = ExtResource("1_jshr4")
+id = &"painted_wooden_table"
+path = "res://assets/library/models/furniture_table/painted_wooden_table/painted_wooden_table.gltf"
+category = &"furniture_table"
+tags = PackedStringArray("place:floor", "room:kitchen", "style:rural", "era:early20c", "state:worn")
+size = Vector3(2.405604, 0.9586371, 1.136984)
+offset = Vector3(0.0005207062, 0.0004928112, 0.0026955605)
+parts = PackedStringArray()
+collision = 2
+triangles = 600
+
+[sub_resource type="Resource" id="Resource_eev1t"]
+script = ExtResource("1_jshr4")
+id = &"paintedplaster012"
+kind = 1
+path = "res://assets/library/textures/damage/PaintedPlaster012/PaintedPlaster012.tres"
+category = &"damage"
+tags = PackedStringArray("use:wall", "room:any", "style:modest", "state:ruined", "tone:light", "damage:paint")
+size = Vector3(2, 2, 0)
+parts = PackedStringArray()
+
+[sub_resource type="Resource" id="Resource_h4ay8"]
+script = ExtResource("1_jshr4")
+id = &"patterned_terracotta_tiling"
+kind = 1
+path = "res://assets/library/textures/tile/patterned_terracotta_tiling/patterned_terracotta_tiling.tres"
+category = &"tile"
+tags = PackedStringArray("use:floor", "room:kitchen", "room:hall", "style:bourgeois", "state:clean", "tone:mid")
+size = Vector3(2.152, 2.152, 0)
+parts = PackedStringArray()
+
+[sub_resource type="Resource" id="Resource_rxweq"]
+script = ExtResource("1_jshr4")
+id = &"peeling_painted_wall"
+kind = 1
+path = "res://assets/library/textures/damage/peeling_painted_wall/peeling_painted_wall.tres"
+category = &"damage"
+tags = PackedStringArray("use:wall", "room:any", "style:modest", "state:ruined", "tone:light", "damage:paint")
+size = Vector3(1.8, 1.8, 0)
+parts = PackedStringArray()
+
+[sub_resource type="Resource" id="Resource_xcfyt"]
+script = ExtResource("1_jshr4")
+id = &"plank_flooring"
+kind = 1
+path = "res://assets/library/textures/floor_wood/plank_flooring/plank_flooring.tres"
+category = &"floor_wood"
+tags = PackedStringArray("use:floor", "room:bedroom", "room:hall", "room:attic", "style:modest", "state:worn", "tone:mid")
+size = Vector3(1.34, 1.34, 0)
+parts = PackedStringArray()
+
+[sub_resource type="Resource" id="Resource_g13tu"]
+script = ExtResource("1_jshr4")
+id = &"plank_flooring_03"
+kind = 1
+path = "res://assets/library/textures/floor_wood/plank_flooring_03/plank_flooring_03.tres"
+category = &"floor_wood"
+tags = PackedStringArray("use:floor", "room:attic", "room:kitchen", "style:rustic", "state:worn", "tone:light")
+size = Vector3(2.25, 2.25, 0)
+parts = PackedStringArray()
+
+[sub_resource type="Resource" id="Resource_wvkxn"]
+script = ExtResource("1_jshr4")
+id = &"planter_pot_clay"
+path = "res://assets/library/models/vase/planter_pot_clay/planter_pot_clay.gltf"
+category = &"vase"
+tags = PackedStringArray("place:floor", "place:surface", "room:kitchen", "room:exterior", "room:cellar", "style:rural", "era:early20c", "state:damaged")
+size = Vector3(0.26599672, 0.22187035, 0.26346305)
+offset = Vector3(0.0010077953, -0.00040199398, -0.011448711)
+parts = PackedStringArray()
+triangles = 3080
+
+[sub_resource type="Resource" id="Resource_6mdwk"]
+script = ExtResource("1_jshr4")
+id = &"plaster007"
+kind = 1
+path = "res://assets/library/textures/damage/Plaster007/Plaster007.tres"
+category = &"damage"
+tags = PackedStringArray("use:wall", "use:ceiling", "room:any", "style:modest", "state:ruined", "tone:light", "damage:plaster")
+size = Vector3(2, 2, 0)
+parts = PackedStringArray()
+
+[sub_resource type="Resource" id="Resource_5qm60"]
+script = ExtResource("1_jshr4")
+id = &"plastered_wall_04"
+kind = 1
+path = "res://assets/library/textures/plaster/plastered_wall_04/plastered_wall_04.tres"
+category = &"plaster"
+tags = PackedStringArray("use:wall", "use:ceiling", "room:any", "style:modest", "state:worn", "tone:light")
+size = Vector3(3.2, 3.2, 0)
+parts = PackedStringArray()
+
+[sub_resource type="Resource" id="Resource_i0pjw"]
+script = ExtResource("1_jshr4")
+id = &"pocket_watch"
+path = "res://assets/library/models/clock/pocket_watch/pocket_watch.gltf"
+category = &"clock"
+tags = PackedStringArray("place:surface", "room:bedroom", "room:study", "style:bourgeois", "era:19c", "state:worn")
+size = Vector3(0.057678163, 0.07559483, 0.01562669)
+offset = Vector3(-1.8626451e-09, 0.028975034, 1.0977499e-05)
+parts = PackedStringArray()
+triangles = 15615
+
+[sub_resource type="Resource" id="Resource_80ppa"]
+script = ExtResource("1_jshr4")
+id = &"poly_wool_herringbone"
+kind = 1
+path = "res://assets/library/textures/fabric/poly_wool_herringbone/poly_wool_herringbone.tres"
+category = &"fabric"
+tags = PackedStringArray("use:curtain", "use:upholstery", "room:study", "room:living", "style:modest", "state:clean", "tone:mid")
+size = Vector3(0.27, 0.276, 0)
+parts = PackedStringArray()
+
+[sub_resource type="Resource" id="Resource_u8dnp"]
+script = ExtResource("1_jshr4")
+id = &"postcard_set_01"
+path = "res://assets/library/models/book/postcard_set_01/postcard_set_01.gltf"
+category = &"book"
+tags = PackedStringArray("place:surface", "room:study", "room:bedroom", "style:modest", "era:early20c", "state:worn")
+size = Vector3(0.67667866, 0.54499996, 0.00013643503)
+offset = Vector3(-0.255, 0.27249998, -0.22000001)
+parts = PackedStringArray()
+triangles = 2720
+
+[sub_resource type="Resource" id="Resource_14tpd"]
+script = ExtResource("1_jshr4")
+id = &"pot_enamel_01"
+path = "res://assets/library/models/tableware/pot_enamel_01/pot_enamel_01.gltf"
+category = &"tableware"
+tags = PackedStringArray("place:surface", "room:kitchen", "style:modest", "era:early20c", "state:worn")
+size = Vector3(0.26293012, 0.17826279, 0.18047442)
+offset = Vector3(0, -0.00014360249, 0)
+parts = PackedStringArray()
+triangles = 11416
+
+[sub_resource type="Resource" id="Resource_lho7u"]
+script = ExtResource("1_jshr4")
+id = &"pull_chain_light_socket"
+path = "res://assets/library/models/light_ceiling/pull_chain_light_socket/pull_chain_light_socket.gltf"
+category = &"light_ceiling"
+tags = PackedStringArray("place:ceiling", "room:cellar", "room:attic", "room:bathroom", "style:modest", "era:early20c", "state:worn", "light:emitter")
+size = Vector3(0.11026339, 0.16541572, 0.110263385)
+offset = Vector3(0, -1.4901161e-08, 0)
+parts = PackedStringArray()
+triangles = 10902
+
+[sub_resource type="Resource" id="Resource_6u5y8"]
+script = ExtResource("1_jshr4")
+id = &"quatrefoil_jacquard_fabric"
+kind = 1
+path = "res://assets/library/textures/fabric/quatrefoil_jacquard_fabric/quatrefoil_jacquard_fabric.tres"
+category = &"fabric"
+tags = PackedStringArray("use:curtain", "use:upholstery", "room:living", "room:dining", "style:bourgeois", "state:clean", "tone:dark")
+size = Vector3(0.28, 0.284, 0)
+parts = PackedStringArray()
+
+[sub_resource type="Resource" id="Resource_vy0yj"]
+script = ExtResource("1_jshr4")
+id = &"raw_wooden_floor_01"
+kind = 1
+path = "res://assets/library/textures/floor_wood/raw_wooden_floor_01/raw_wooden_floor_01.tres"
+category = &"floor_wood"
+tags = PackedStringArray("use:floor", "room:attic", "style:rustic", "state:worn", "tone:light")
+size = Vector3(2, 2, 0)
+parts = PackedStringArray()
+
+[sub_resource type="Resource" id="Resource_vvd4g"]
+script = ExtResource("1_jshr4")
+id = &"rectangular_parquet"
+kind = 1
+path = "res://assets/library/textures/floor_wood/rectangular_parquet/rectangular_parquet.tres"
+category = &"floor_wood"
+tags = PackedStringArray("use:floor", "room:living", "room:bedroom", "room:study", "style:bourgeois", "state:clean", "tone:light")
+size = Vector3(2.25, 2.25, 0)
+parts = PackedStringArray()
+
+[sub_resource type="Resource" id="Resource_oh7s6"]
+script = ExtResource("1_jshr4")
+id = &"red_slate_roof_tiles_01"
+kind = 1
+path = "res://assets/library/textures/roof/red_slate_roof_tiles_01/red_slate_roof_tiles_01.tres"
+category = &"roof"
+tags = PackedStringArray("use:roof", "room:exterior", "style:rustic", "state:damaged", "tone:mid")
+size = Vector3(2.5, 2.5, 0)
+parts = PackedStringArray()
+
+[sub_resource type="Resource" id="Resource_g5gec"]
+script = ExtResource("1_jshr4")
+id = &"roof_slates_02"
+kind = 1
+path = "res://assets/library/textures/roof/roof_slates_02/roof_slates_02.tres"
+category = &"roof"
+tags = PackedStringArray("use:roof", "room:exterior", "style:rural", "state:worn", "tone:dark")
+size = Vector3(3, 3, 0)
+parts = PackedStringArray()
+
+[sub_resource type="Resource" id="Resource_svojr"]
+script = ExtResource("1_jshr4")
+id = &"roof_tiles_14"
+kind = 1
+path = "res://assets/library/textures/roof/roof_tiles_14/roof_tiles_14.tres"
+category = &"roof"
+tags = PackedStringArray("use:roof", "room:exterior", "style:rustic", "state:worn", "tone:mid")
+size = Vector3(1.5, 1.5, 0)
+parts = PackedStringArray()
+
+[sub_resource type="Resource" id="Resource_hcpp2"]
+script = ExtResource("1_jshr4")
+id = &"rough_linen"
+kind = 1
+path = "res://assets/library/textures/fabric/rough_linen/rough_linen.tres"
+category = &"fabric"
+tags = PackedStringArray("use:curtain", "room:bedroom", "room:kitchen", "style:rural", "state:clean", "tone:mid")
+size = Vector3(0.271, 0.271, 0)
+parts = PackedStringArray()
+
+[sub_resource type="Resource" id="Resource_yfpo5"]
+script = ExtResource("1_jshr4")
+id = &"rough_pine_door"
+kind = 1
+path = "res://assets/library/textures/door_wood/rough_pine_door/rough_pine_door.tres"
+category = &"door_wood"
+tags = PackedStringArray("use:door", "room:cellar", "room:attic", "style:rustic", "state:worn", "tone:mid")
+size = Vector3(2, 2, 0)
+parts = PackedStringArray()
+
+[sub_resource type="Resource" id="Resource_ftq1p"]
+script = ExtResource("1_jshr4")
+id = &"rough_plaster_broken"
+kind = 1
+path = "res://assets/library/textures/damage/rough_plaster_broken/rough_plaster_broken.tres"
+category = &"damage"
+tags = PackedStringArray("use:wall", "room:any", "style:rural", "state:ruined", "tone:mid", "damage:plaster")
+size = Vector3(1.5, 1.5, 0)
+parts = PackedStringArray()
+
+[sub_resource type="Resource" id="Resource_61tsq"]
+script = ExtResource("1_jshr4")
+id = &"round_spectacles"
+path = "res://assets/library/models/decor/round_spectacles/round_spectacles.gltf"
+category = &"decor"
+tags = PackedStringArray("place:surface", "room:study", "room:bedroom", "style:modest", "era:early20c", "state:worn")
+size = Vector3(0.15781423, 0.04626243, 0.1490312)
+offset = Vector3(0, 0.023141209, 0.07363071)
+parts = PackedStringArray()
+triangles = 11810
+
+[sub_resource type="Resource" id="Resource_krotn"]
+script = ExtResource("1_jshr4")
+id = &"round_wooden_table_01"
+path = "res://assets/library/models/furniture_table/round_wooden_table_01/round_wooden_table_01.gltf"
+category = &"furniture_table"
+tags = PackedStringArray("place:floor", "room:dining", "room:kitchen", "style:modest", "era:early20c", "state:worn")
+size = Vector3(1.399349, 1.0050213, 1.399349)
+offset = Vector3(0, 0.0013183951, -5.9604645e-08)
+parts = PackedStringArray()
+collision = 2
+triangles = 8640
+
+[sub_resource type="Resource" id="Resource_85356"]
+script = ExtResource("1_jshr4")
+id = &"round_wooden_table_02"
+path = "res://assets/library/models/furniture_table/round_wooden_table_02/round_wooden_table_02.gltf"
+category = &"furniture_table"
+tags = PackedStringArray("place:floor", "room:living", "room:bedroom", "style:modest", "era:early20c", "state:worn")
+size = Vector3(0.79617804, 0.74602664, 0.79617804)
+offset = Vector3(0, 4.383679e-09, 0)
+parts = PackedStringArray()
+collision = 2
+triangles = 4254
+
+[sub_resource type="Resource" id="Resource_ia6xg"]
+script = ExtResource("1_jshr4")
+id = &"rubber_duck_toy"
+path = "res://assets/library/models/toy/rubber_duck_toy/rubber_duck_toy.gltf"
+category = &"toy"
+tags = PackedStringArray("place:surface", "place:floor", "room:bathroom", "room:bedroom", "style:modest", "era:mid20c", "state:worn")
+size = Vector3(0.21350482, 0.28552288, 0.3000022)
+offset = Vector3(0, 4.453957e-05, -0.003907323)
+parts = PackedStringArray()
+triangles = 4288
+
+[sub_resource type="Resource" id="Resource_12t5h"]
+script = ExtResource("1_jshr4")
+id = &"rubble"
+kind = 1
+path = "res://assets/library/textures/damage/rubble/rubble.tres"
+category = &"damage"
+tags = PackedStringArray("use:floor", "room:any", "style:modest", "state:ruined", "tone:mid", "damage:debris")
+size = Vector3(2, 2, 0)
+parts = PackedStringArray()
+
+[sub_resource type="Resource" id="Resource_hfpcy"]
+script = ExtResource("1_jshr4")
+id = &"rust_coarse_01"
+kind = 1
+path = "res://assets/library/textures/metal_rust/rust_coarse_01/rust_coarse_01.tres"
+category = &"metal_rust"
+tags = PackedStringArray("use:metal", "room:cellar", "style:industrial", "state:ruined", "tone:mid")
+size = Vector3(2.2, 2.2, 0)
+parts = PackedStringArray()
+
+[sub_resource type="Resource" id="Resource_cfl37"]
+script = ExtResource("1_jshr4")
+id = &"rusted_hacksaw"
+path = "res://assets/library/models/tool/rusted_hacksaw/rusted_hacksaw.gltf"
+category = &"tool"
+tags = PackedStringArray("place:surface", "place:wall", "room:cellar", "style:industrial", "era:mid20c", "state:ruined")
+size = Vector3(0.49637127, 0.10938196, 0.032825913)
+offset = Vector3(-0.0050520897, 0.042466905, 4.9360096e-07)
+parts = PackedStringArray()
+collision = 2
+triangles = 6546
+
+[sub_resource type="Resource" id="Resource_7yw7o"]
+script = ExtResource("1_jshr4")
+id = &"rusted_spade_01"
+path = "res://assets/library/models/tool/rusted_spade_01/rusted_spade_01.gltf"
+category = &"tool"
+tags = PackedStringArray("place:floor", "place:wall", "room:cellar", "room:exterior", "style:rustic", "era:early20c", "state:ruined")
+size = Vector3(0.16811481, 1.1009047, 0.045564264)
+offset = Vector3(-1.4901161e-08, 0.5032017, 0.00021367148)
+parts = PackedStringArray()
+collision = 2
+triangles = 11436
+
+[sub_resource type="Resource" id="Resource_rv3k3"]
+script = ExtResource("1_jshr4")
+id = &"rustic_stone_wall_02"
+kind = 1
+path = "res://assets/library/textures/cellar_masonry/rustic_stone_wall_02/rustic_stone_wall_02.tres"
+category = &"cellar_masonry"
+tags = PackedStringArray("use:wall", "room:cellar", "style:rural", "state:worn", "tone:mid")
+size = Vector3(1.5, 1.5, 0)
+parts = PackedStringArray()
+
+[sub_resource type="Resource" id="Resource_qa8s0"]
+script = ExtResource("1_jshr4")
+id = &"rusty_metal_02"
+kind = 1
+path = "res://assets/library/textures/metal_rust/rusty_metal_02/rusty_metal_02.tres"
+category = &"metal_rust"
+tags = PackedStringArray("use:metal", "room:cellar", "room:exterior", "style:industrial", "state:damaged", "tone:mid")
+size = Vector3(1, 1, 0)
+parts = PackedStringArray()
+
+[sub_resource type="Resource" id="Resource_i06pf"]
+script = ExtResource("1_jshr4")
+id = &"rusty_metal_03"
+kind = 1
+path = "res://assets/library/textures/metal_rust/rusty_metal_03/rusty_metal_03.tres"
+category = &"metal_rust"
+tags = PackedStringArray("use:metal", "room:cellar", "room:exterior", "style:industrial", "state:ruined", "tone:dark")
+size = Vector3(1.35, 1.35, 0)
+parts = PackedStringArray()
+
+[sub_resource type="Resource" id="Resource_j8u7j"]
+script = ExtResource("1_jshr4")
+id = &"rusty_metal_sheet"
+kind = 1
+path = "res://assets/library/textures/metal_rust/rusty_metal_sheet/rusty_metal_sheet.tres"
+category = &"metal_rust"
+tags = PackedStringArray("use:metal", "use:roof", "room:exterior", "style:industrial", "state:damaged", "tone:mid")
+size = Vector3(2, 2, 0)
+parts = PackedStringArray()
+
+[sub_resource type="Resource" id="Resource_mrdks"]
+script = ExtResource("1_jshr4")
+id = &"rusty_painted_metal"
+kind = 1
+path = "res://assets/library/textures/metal_rust/rusty_painted_metal/rusty_painted_metal.tres"
+category = &"metal_rust"
+tags = PackedStringArray("use:metal", "room:cellar", "room:kitchen", "style:industrial", "state:damaged", "tone:light")
+size = Vector3(2.2, 2.2, 0)
+parts = PackedStringArray()
+
+[sub_resource type="Resource" id="Resource_7q0wi"]
+script = ExtResource("1_jshr4")
+id = &"scandinavian_masonry_heater"
+path = "res://assets/library/models/appliance/scandinavian_masonry_heater/scandinavian_masonry_heater.gltf"
+category = &"appliance"
+tags = PackedStringArray("place:floor", "room:living", "room:kitchen", "style:rural", "era:19c", "state:worn")
+size = Vector3(1.167697, 2.3604822, 1.3352789)
+offset = Vector3(0.12882769, 0.00037441452, -0.19104043)
+parts = PackedStringArray()
+collision = 1
+triangles = 9350
+
+[sub_resource type="Resource" id="Resource_64q34"]
+script = ExtResource("1_jshr4")
+id = &"shelf_01"
+path = "res://assets/library/models/furniture_storage/Shelf_01/Shelf_01.gltf"
+category = &"furniture_storage"
+tags = PackedStringArray("place:wall", "room:kitchen", "room:cellar", "room:any", "style:modest", "era:early20c", "state:worn")
+size = Vector3(1.0034437, 2.0803103, 0.2569795)
+offset = Vector3(0, -1.0401552, 3.389256e-07)
+parts = PackedStringArray()
+triangles = 182
+
+[sub_resource type="Resource" id="Resource_qqfsw"]
+script = ExtResource("1_jshr4")
+id = &"side_table_01"
+path = "res://assets/library/models/furniture_table/side_table_01/side_table_01.gltf"
+category = &"furniture_table"
+tags = PackedStringArray("place:floor", "room:living", "room:bedroom", "room:hall", "style:modest", "era:early20c", "state:worn")
+size = Vector3(0.5500001, 0.5506623, 0.45000002)
+offset = Vector3(0, 0.0023564722, 0)
+parts = PackedStringArray()
+collision = 2
+triangles = 2756
+
+[sub_resource type="Resource" id="Resource_pdfs5"]
+script = ExtResource("1_jshr4")
+id = &"side_table_tall_01"
+path = "res://assets/library/models/furniture_table/side_table_tall_01/side_table_tall_01.gltf"
+category = &"furniture_table"
+tags = PackedStringArray("place:floor", "room:hall", "room:living", "style:bourgeois", "era:early20c", "state:worn")
+size = Vector3(0.38398272, 0.7611515, 0.38398272)
+offset = Vector3(0, 2.1163985e-05, -1.4901161e-08)
+parts = PackedStringArray()
+collision = 2
+triangles = 6408
+
+[sub_resource type="Resource" id="Resource_sovc4"]
+script = ExtResource("1_jshr4")
+id = &"sledgehammer_01"
+path = "res://assets/library/models/tool/sledgehammer_01/sledgehammer_01.gltf"
+category = &"tool"
+tags = PackedStringArray("place:floor", "room:cellar", "style:industrial", "era:mid20c", "state:worn")
+size = Vector3(0.208487, 1.0056212, 0.090477146)
+offset = Vector3(1.3947487e-05, 0.74655724, -1.6018748e-07)
+parts = PackedStringArray()
+collision = 2
+triangles = 2596
+
+[sub_resource type="Resource" id="Resource_frhkl"]
+script = ExtResource("1_jshr4")
+id = &"small_oil_can_01"
+path = "res://assets/library/models/bottle/small_oil_can_01/small_oil_can_01.gltf"
+category = &"bottle"
+tags = PackedStringArray("place:surface", "place:floor", "room:cellar", "room:attic", "style:industrial", "era:mid20c", "state:damaged")
+size = Vector3(0.26609442, 0.2367931, 0.10384923)
+offset = Vector3(-0.042320587, -4.23193e-06, 4.8428774e-08)
+parts = PackedStringArray()
+triangles = 16746
+
+[sub_resource type="Resource" id="Resource_q2w27"]
+script = ExtResource("1_jshr4")
+id = &"small_wooden_table_01"
+path = "res://assets/library/models/furniture_table/small_wooden_table_01/small_wooden_table_01.gltf"
+category = &"furniture_table"
+tags = PackedStringArray("place:floor", "room:bedroom", "room:kitchen", "style:rural", "era:early20c", "state:worn")
+size = Vector3(0.9161878, 0.53308576, 0.43996263)
+offset = Vector3(0, 3.7252903e-09, 7.6919794e-05)
+parts = PackedStringArray()
+collision = 2
+triangles = 3410
+
+[sub_resource type="Resource" id="Resource_boiqu"]
+script = ExtResource("1_jshr4")
+id = &"smooth_concrete_floor"
+kind = 1
+path = "res://assets/library/textures/concrete/smooth_concrete_floor/smooth_concrete_floor.tres"
+category = &"concrete"
+tags = PackedStringArray("use:floor", "room:cellar", "style:industrial", "state:worn", "tone:mid")
+size = Vector3(2, 2, 0)
+parts = PackedStringArray()
+
+[sub_resource type="Resource" id="Resource_rqcjx"]
+script = ExtResource("1_jshr4")
+id = &"sofa_01"
+path = "res://assets/library/models/furniture_seat/Sofa_01/Sofa_01.gltf"
+category = &"furniture_seat"
+tags = PackedStringArray("place:floor", "room:living", "style:bourgeois", "era:early20c", "state:worn")
+size = Vector3(1.5714676, 0.79651505, 0.65801454)
+offset = Vector3(-0.007622242, 0.0005869904, 0.032196373)
+parts = PackedStringArray()
+collision = 2
+triangles = 4101
+
+[sub_resource type="Resource" id="Resource_tkucn"]
+script = ExtResource("1_jshr4")
+id = &"sofa_03"
+path = "res://assets/library/models/furniture_seat/sofa_03/sofa_03.gltf"
+category = &"furniture_seat"
+tags = PackedStringArray("place:floor", "room:living", "style:modest", "era:mid20c", "state:worn")
+size = Vector3(2.7311773, 1.1182641, 0.92508423)
+offset = Vector3(0, -0.0006283946, 0.0013414323)
+parts = PackedStringArray()
+collision = 2
+triangles = 8004
+
+[sub_resource type="Resource" id="Resource_mo8po"]
+script = ExtResource("1_jshr4")
+id = &"spinning_wheel_01"
+path = "res://assets/library/models/decor/spinning_wheel_01/spinning_wheel_01.gltf"
+category = &"decor"
+tags = PackedStringArray("place:floor", "room:attic", "room:living", "style:rural", "era:19c", "state:worn", "budget:heavy")
+size = Vector3(0.4893998, 0.9662212, 1.024857)
+offset = Vector3(-0.024586663, -0.00010898223, -0.037832886)
+parts = PackedStringArray()
+collision = 2
+triangles = 52023
+
+[sub_resource type="Resource" id="Resource_qa7wa"]
+script = ExtResource("1_jshr4")
+id = &"stained_pine"
+kind = 1
+path = "res://assets/library/textures/door_wood/stained_pine/stained_pine.tres"
+category = &"door_wood"
+tags = PackedStringArray("use:door", "use:trim", "room:any", "style:modest", "state:worn", "tone:mid")
+size = Vector3(0.9, 0.9, 0)
+parts = PackedStringArray()
+
+[sub_resource type="Resource" id="Resource_icowq"]
+script = ExtResource("1_jshr4")
+id = &"standing_picture_frame_01"
+path = "res://assets/library/models/frame/standing_picture_frame_01/standing_picture_frame_01.gltf"
+category = &"frame"
+tags = PackedStringArray("place:surface", "room:bedroom", "room:living", "style:modest", "era:early20c", "state:worn")
+size = Vector3(0.10027687, 0.24965811, 0.20079985)
+offset = Vector3(0.011483982, 0.00047437102, 0)
+parts = PackedStringArray()
+triangles = 1634
+
+[sub_resource type="Resource" id="Resource_r14m4"]
+script = ExtResource("1_jshr4")
+id = &"standing_picture_frame_02"
+path = "res://assets/library/models/frame/standing_picture_frame_02/standing_picture_frame_02.gltf"
+category = &"frame"
+tags = PackedStringArray("place:surface", "room:bedroom", "room:study", "style:modest", "era:early20c", "state:worn")
+size = Vector3(0.10228872, 0.26639253, 0.21689215)
+offset = Vector3(0.007976852, 2.4318695e-05, -0.00028765202)
+parts = PackedStringArray()
+triangles = 2986
+
+[sub_resource type="Resource" id="Resource_rwrxi"]
+script = ExtResource("1_jshr4")
+id = &"steel_frame_shelves_01"
+path = "res://assets/library/models/furniture_storage/steel_frame_shelves_01/steel_frame_shelves_01.gltf"
+category = &"furniture_storage"
+tags = PackedStringArray("place:floor", "room:cellar", "style:industrial", "era:mid20c", "state:worn")
+size = Vector3(1.0971577, 2.1399996, 0.502)
+scale = 0.09997659144659421
+offset = Vector3(-0.00020885468, 0.010678904, 0)
+parts = PackedStringArray()
+collision = 1
+triangles = 4348
+
+[sub_resource type="Resource" id="Resource_i23pv"]
+script = ExtResource("1_jshr4")
+id = &"stone_brick_wall_001"
+kind = 1
+path = "res://assets/library/textures/cellar_masonry/stone_brick_wall_001/stone_brick_wall_001.tres"
+category = &"cellar_masonry"
+tags = PackedStringArray("use:wall", "room:cellar", "style:gothic", "state:worn", "tone:dark")
+size = Vector3(2.5, 2.5, 0)
+parts = PackedStringArray()
+
+[sub_resource type="Resource" id="Resource_ckulm"]
+script = ExtResource("1_jshr4")
+id = &"tea_set_01_cup_01"
+path = "res://assets/library/models/tableware/tea_set_01/tea_set_01.gltf"
+category = &"tableware"
+tags = PackedStringArray("place:surface", "room:dining", "room:living", "room:kitchen", "style:bourgeois", "era:early20c", "state:clean")
+size = Vector3(0.106918365, 0.06735047, 0.13296533)
+offset = Vector3(-0.15337244, -0.0023856026, -0.048322946)
+parts = PackedStringArray("tea_set_01_cup_small_01")
+triangles = 4156
+
+[sub_resource type="Resource" id="Resource_psaal"]
+script = ExtResource("1_jshr4")
+id = &"tea_set_01_cup_02"
+path = "res://assets/library/models/tableware/tea_set_01/tea_set_01.gltf"
+category = &"tableware"
+tags = PackedStringArray("place:surface", "room:dining", "room:living", "room:kitchen", "style:bourgeois", "era:early20c", "state:clean")
+size = Vector3(0.106918395, 0.06735047, 0.13296533)
+offset = Vector3(-0.40337247, -0.0023856026, -0.04832293)
+parts = PackedStringArray("tea_set_01_cup_small_02")
+triangles = 4156
+
+[sub_resource type="Resource" id="Resource_3co3v"]
+script = ExtResource("1_jshr4")
+id = &"tea_set_01_plate_round"
+path = "res://assets/library/models/tableware/tea_set_01/tea_set_01.gltf"
+category = &"tableware"
+tags = PackedStringArray("place:surface", "room:dining", "room:living", "room:kitchen", "style:bourgeois", "era:early20c", "state:clean")
+size = Vector3(0.18751913, 0.017721198, 0.18751915)
+offset = Vector3(0.09662759, 0.0008325649, 0.18865359)
+parts = PackedStringArray("tea_set_01_plate_large_circular_03")
+triangles = 3168
+
+[sub_resource type="Resource" id="Resource_2ktbe"]
+script = ExtResource("1_jshr4")
+id = &"tea_set_01_plate_square"
+path = "res://assets/library/models/tableware/tea_set_01/tea_set_01.gltf"
+category = &"tableware"
+tags = PackedStringArray("place:surface", "room:dining", "room:living", "room:kitchen", "style:bourgeois", "era:early20c", "state:clean")
+size = Vector3(0.18801218, 0.017721198, 0.18991858)
+offset = Vector3(0.34662756, 0.00083257357, 0.18865356)
+parts = PackedStringArray("tea_set_01_plate_large_square_01")
+triangles = 3168
+
+[sub_resource type="Resource" id="Resource_cprys"]
+script = ExtResource("1_jshr4")
+id = &"tea_set_01_saucer_03"
+path = "res://assets/library/models/tableware/tea_set_01/tea_set_01.gltf"
+category = &"tableware"
+tags = PackedStringArray("place:surface", "room:dining", "room:living", "room:kitchen", "style:bourgeois", "era:early20c", "state:clean")
+size = Vector3(0.14895236, 0.015911136, 0.14895242)
+offset = Vector3(-0.4033724, 0.00070065353, 0.18865362)
+parts = PackedStringArray("tea_set_01_saucer_circular_03")
+triangles = 2880
+
+[sub_resource type="Resource" id="Resource_2hicn"]
+script = ExtResource("1_jshr4")
+id = &"tea_set_01_sugar_cup"
+path = "res://assets/library/models/tableware/tea_set_01/tea_set_01.gltf"
+category = &"tableware"
+tags = PackedStringArray("place:surface", "room:dining", "room:living", "room:kitchen", "style:bourgeois", "era:early20c", "state:clean")
+size = Vector3(0.10166083, 0.10023625, 0.14183414)
+offset = Vector3(0.09662757, -0.0023856026, -0.061346427)
+parts = PackedStringArray("tea_set_01_sugar_cup_01")
+triangles = 7744
+
+[sub_resource type="Resource" id="Resource_ybd60"]
+script = ExtResource("1_jshr4")
+id = &"tea_set_01_teapot"
+path = "res://assets/library/models/tableware/tea_set_01/tea_set_01.gltf"
+category = &"tableware"
+tags = PackedStringArray("place:surface", "room:dining", "room:living", "room:kitchen", "style:bourgeois", "era:early20c", "state:clean")
+size = Vector3(0.16475213, 0.16434668, 0.267794)
+offset = Vector3(0.34662756, 0.00018621095, -0.06636672)
+parts = PackedStringArray("tea_set_01_teapot_01")
+triangles = 12144
+
+[sub_resource type="Resource" id="Resource_v1es0"]
+script = ExtResource("1_jshr4")
+id = &"terracotta_floor_tiles"
+kind = 1
+path = "res://assets/library/textures/tile/terracotta_floor_tiles/terracotta_floor_tiles.tres"
+category = &"tile"
+tags = PackedStringArray("use:floor", "room:kitchen", "room:hall", "style:rural", "state:worn", "tone:mid")
+size = Vector3(2.08, 2.08, 0)
+parts = PackedStringArray()
+
+[sub_resource type="Resource" id="Resource_w0i43"]
+script = ExtResource("1_jshr4")
+id = &"throw_pillows_01_01"
+path = "res://assets/library/models/decor/throw_pillows_01/throw_pillows_01.gltf"
+category = &"decor"
+tags = PackedStringArray("place:surface", "room:living", "room:bedroom", "style:modest", "era:mid20c", "state:worn")
+size = Vector3(0.65310264, 0.45015934, 0.62749255)
+offset = Vector3(0.17807376, 0.0021050775, -0.07185921)
+parts = PackedStringArray("throw_pillows_01_pillow01")
+collision = 2
+triangles = 3238
+
+[sub_resource type="Resource" id="Resource_xs06k"]
+script = ExtResource("1_jshr4")
+id = &"throw_pillows_01_02"
+path = "res://assets/library/models/decor/throw_pillows_01/throw_pillows_01.gltf"
+category = &"decor"
+tags = PackedStringArray("place:surface", "room:living", "room:bedroom", "style:modest", "era:mid20c", "state:worn")
+size = Vector3(0.577378, 0.44259375, 0.41748035)
+offset = Vector3(-0.2282538, 0.0013513756, 0.007073939)
+parts = PackedStringArray("throw_pillows_01_pillow02")
+collision = 2
+triangles = 3124
+
+[sub_resource type="Resource" id="Resource_kjt2b"]
+script = ExtResource("1_jshr4")
+id = &"tiles133c"
+kind = 1
+path = "res://assets/library/textures/tile/Tiles133C/Tiles133C.tres"
+category = &"tile"
+tags = PackedStringArray("use:wall", "use:floor", "room:bathroom", "room:kitchen", "style:modest", "state:ruined", "tone:light")
+size = Vector3(1, 1, 0)
+parts = PackedStringArray()
+
+[sub_resource type="Resource" id="Resource_fn6ny"]
+script = ExtResource("1_jshr4")
+id = &"velour_velvet"
+kind = 1
+path = "res://assets/library/textures/fabric/velour_velvet/velour_velvet.tres"
+category = &"fabric"
+tags = PackedStringArray("use:curtain", "use:upholstery", "room:living", "room:bedroom", "style:bourgeois", "state:clean", "tone:dark")
+size = Vector3(0.284, 0.273, 0)
+parts = PackedStringArray()
+
+[sub_resource type="Resource" id="Resource_o56ab"]
+script = ExtResource("1_jshr4")
+id = &"vintage_cabinet_01"
+path = "res://assets/library/models/furniture_storage/vintage_cabinet_01/vintage_cabinet_01.gltf"
+category = &"furniture_storage"
+tags = PackedStringArray("place:floor", "room:dining", "room:living", "style:bourgeois", "era:19c", "state:worn", "budget:heavy")
+size = Vector3(2.0217605, 2.2350516, 0.6698038)
+offset = Vector3(0, 0.0005844832, -0.057130694)
+parts = PackedStringArray()
+collision = 1
+triangles = 61096
+
+[sub_resource type="Resource" id="Resource_m6jjw"]
+script = ExtResource("1_jshr4")
+id = &"vintage_crutches_01_01"
+path = "res://assets/library/models/decor/vintage_crutches_01/vintage_crutches_01.gltf"
+category = &"decor"
+tags = PackedStringArray("place:floor", "place:wall", "room:bedroom", "room:hall", "room:attic", "style:modest", "era:early20c", "state:worn")
+size = Vector3(0.36523226, 1.6133877, 0.12468921)
+offset = Vector3(-0.04538539, 0.009942539, 0.0067727864)
+parts = PackedStringArray("vintage_crutches_01_crutch01")
+collision = 2
+triangles = 5348
+
+[sub_resource type="Resource" id="Resource_fcunv"]
+script = ExtResource("1_jshr4")
+id = &"vintage_crutches_01_02"
+path = "res://assets/library/models/decor/vintage_crutches_01/vintage_crutches_01.gltf"
+category = &"decor"
+tags = PackedStringArray("place:floor", "place:wall", "room:bedroom", "room:hall", "room:attic", "style:modest", "era:early20c", "state:worn")
+size = Vector3(0.38722643, 1.6148678, 0.14108898)
+offset = Vector3(-0.06859039, 0.0114888605, 0.09052222)
+parts = PackedStringArray("vintage_crutches_01_crutch02")
+collision = 2
+triangles = 5280
+
+[sub_resource type="Resource" id="Resource_ewdjp"]
+script = ExtResource("1_jshr4")
+id = &"vintage_day_bed"
+path = "res://assets/library/models/furniture_bed/vintage_day_bed/vintage_day_bed.gltf"
+category = &"furniture_bed"
+tags = PackedStringArray("place:floor", "room:bedroom", "room:living", "style:modest", "era:early20c", "state:worn")
+size = Vector3(1.9725552, 1.1273465, 0.85477614)
+offset = Vector3(-1.4305115e-06, 6.4620745e-06, 0.042065233)
+parts = PackedStringArray()
+collision = 1
+triangles = 2715
+
+[sub_resource type="Resource" id="Resource_c3dps"]
+script = ExtResource("1_jshr4")
+id = &"vintage_grandfather_clock_01"
+path = "res://assets/library/models/furniture_storage/vintage_grandfather_clock_01/vintage_grandfather_clock_01.gltf"
+category = &"furniture_storage"
+tags = PackedStringArray("place:floor", "room:hall", "room:living", "room:dining", "style:bourgeois", "era:19c", "state:worn")
+size = Vector3(0.6256247, 2.1905918, 0.42661655)
+offset = Vector3(0, 6.496906e-05, -0.025101632)
+parts = PackedStringArray()
+collision = 1
+triangles = 8582
+
+[sub_resource type="Resource" id="Resource_tk5k1"]
+script = ExtResource("1_jshr4")
+id = &"vintage_hand_drill"
+path = "res://assets/library/models/tool/vintage_hand_drill/vintage_hand_drill.gltf"
+category = &"tool"
+tags = PackedStringArray("place:surface", "room:cellar", "room:attic", "style:rustic", "era:early20c", "state:worn")
+size = Vector3(0.13124081, 0.48568437, 0.1251212)
+offset = Vector3(-0.003378868, 0.23585421, -0.0015111715)
+parts = PackedStringArray()
+collision = 2
+triangles = 8338
+
+[sub_resource type="Resource" id="Resource_kxabf"]
+script = ExtResource("1_jshr4")
+id = &"vintage_oil_lamp"
+path = "res://assets/library/models/light_table/vintage_oil_lamp/vintage_oil_lamp.gltf"
+category = &"light_table"
+tags = PackedStringArray("place:surface", "room:any", "style:rustic", "era:19c", "state:worn", "light:emitter")
+size = Vector3(0.22, 0.8016372, 0.22)
+offset = Vector3(2.9802322e-08, 1.8228679e-08, 2.2351742e-08)
+parts = PackedStringArray()
+triangles = 7208
+
+[sub_resource type="Resource" id="Resource_kxe52"]
+script = ExtResource("1_jshr4")
+id = &"vintage_suitcase_01"
+path = "res://assets/library/models/box/vintage_suitcase/vintage_suitcase.gltf"
+category = &"box"
+tags = PackedStringArray("place:floor", "place:surface", "room:attic", "room:bedroom", "room:hall", "style:bourgeois", "era:early20c", "state:worn")
+size = Vector3(0.6937829, 0.5679051, 0.23917551)
+offset = Vector3(-0.45792136, 0.000105650026, 0.009232663)
+parts = PackedStringArray("vintage_suitcase_01")
+collision = 1
+triangles = 8237
+
+[sub_resource type="Resource" id="Resource_vkkem"]
+script = ExtResource("1_jshr4")
+id = &"vintage_suitcase_02"
+path = "res://assets/library/models/box/vintage_suitcase/vintage_suitcase.gltf"
+category = &"box"
+tags = PackedStringArray("place:floor", "place:surface", "room:attic", "room:bedroom", "room:hall", "style:bourgeois", "era:early20c", "state:worn")
+size = Vector3(0.6937829, 0.5679051, 0.23917551)
+offset = Vector3(0.45647866, 0.000105650026, 0.009232663)
+parts = PackedStringArray("vintage_suitcase_02")
+collision = 1
+triangles = 8237
+
+[sub_resource type="Resource" id="Resource_ooy0i"]
+script = ExtResource("1_jshr4")
+id = &"vintage_telephone_wall_clock"
+path = "res://assets/library/models/clock/vintage_telephone_wall_clock/vintage_telephone_wall_clock.gltf"
+category = &"clock"
+tags = PackedStringArray("place:wall", "room:hall", "room:kitchen", "style:modest", "era:early20c", "state:worn")
+size = Vector3(0.3428055, 0.50123215, 0.192563)
+offset = Vector3(0.0046043843, -0.17703553, 3.7252903e-08)
+parts = PackedStringArray()
+triangles = 15864
+
+[sub_resource type="Resource" id="Resource_74x8c"]
+script = ExtResource("1_jshr4")
+id = &"vintage_wooden_drawer_01"
+path = "res://assets/library/models/furniture_storage/vintage_wooden_drawer_01/vintage_wooden_drawer_01.gltf"
+category = &"furniture_storage"
+tags = PackedStringArray("place:floor", "room:bedroom", "room:study", "style:modest", "era:early20c", "state:worn")
+size = Vector3(1.715114, 1.0908393, 1.0069128)
+offset = Vector3(0, 0.0006366074, -0.06312698)
+parts = PackedStringArray()
+collision = 1
+triangles = 5184
+
+[sub_resource type="Resource" id="Resource_adloc"]
+script = ExtResource("1_jshr4")
+id = &"wall_bricks_plaster"
+kind = 1
+path = "res://assets/library/textures/damage/wall_bricks_plaster/wall_bricks_plaster.tres"
+category = &"damage"
+tags = PackedStringArray("use:wall", "room:any", "room:cellar", "style:rustic", "state:ruined", "tone:mid", "damage:plaster")
+size = Vector3(1, 1, 0)
+parts = PackedStringArray()
+
+[sub_resource type="Resource" id="Resource_q5n4y"]
+script = ExtResource("1_jshr4")
+id = &"wall_clock"
+path = "res://assets/library/models/clock/wall_clock/wall_clock.gltf"
+category = &"clock"
+tags = PackedStringArray("place:wall", "room:kitchen", "room:hall", "style:modest", "era:mid20c", "state:worn")
+size = Vector3(0.320491, 0.320491, 0.047223095)
+offset = Vector3(0, 0, 1.8326215e-08)
+parts = PackedStringArray()
+triangles = 3658
+
+[sub_resource type="Resource" id="Resource_ecxb4"]
+script = ExtResource("1_jshr4")
+id = &"wallpaper001a"
+kind = 1
+path = "res://assets/library/textures/wallpaper/Wallpaper001A/Wallpaper001A.tres"
+category = &"wallpaper"
+tags = PackedStringArray("use:wall", "room:bedroom", "room:living", "room:hall", "style:modest", "state:clean", "tone:light")
+size = Vector3(0.6, 0.6, 0)
+parts = PackedStringArray()
+
+[sub_resource type="Resource" id="Resource_wvwe7"]
+script = ExtResource("1_jshr4")
+id = &"wallpaper001b"
+kind = 1
+path = "res://assets/library/textures/wallpaper/Wallpaper001B/Wallpaper001B.tres"
+category = &"wallpaper"
+tags = PackedStringArray("use:wall", "room:bedroom", "room:living", "room:hall", "style:modest", "state:damaged", "tone:light")
+size = Vector3(0.6, 0.6, 0)
+parts = PackedStringArray()
+
+[sub_resource type="Resource" id="Resource_4yg8b"]
+script = ExtResource("1_jshr4")
+id = &"wallpaper001c"
+kind = 1
+path = "res://assets/library/textures/wallpaper/Wallpaper001C/Wallpaper001C.tres"
+category = &"wallpaper"
+tags = PackedStringArray("use:wall", "room:bedroom", "room:living", "room:hall", "style:modest", "state:ruined", "tone:light")
+size = Vector3(0.6, 0.6, 0)
+parts = PackedStringArray()
+
+[sub_resource type="Resource" id="Resource_ikhvt"]
+script = ExtResource("1_jshr4")
+id = &"wallpaper002a"
+kind = 1
+path = "res://assets/library/textures/wallpaper/Wallpaper002A/Wallpaper002A.tres"
+category = &"wallpaper"
+tags = PackedStringArray("use:wall", "room:bedroom", "room:study", "style:modest", "state:clean", "tone:light")
+size = Vector3(0.6, 0.6, 0)
+parts = PackedStringArray()
+
+[sub_resource type="Resource" id="Resource_0ibfk"]
+script = ExtResource("1_jshr4")
+id = &"wallpaper002b"
+kind = 1
+path = "res://assets/library/textures/wallpaper/Wallpaper002B/Wallpaper002B.tres"
+category = &"wallpaper"
+tags = PackedStringArray("use:wall", "room:bedroom", "room:study", "style:modest", "state:damaged", "tone:light")
+size = Vector3(0.6, 0.6, 0)
+parts = PackedStringArray()
+
+[sub_resource type="Resource" id="Resource_jcwp1"]
+script = ExtResource("1_jshr4")
+id = &"wallpaper002c"
+kind = 1
+path = "res://assets/library/textures/wallpaper/Wallpaper002C/Wallpaper002C.tres"
+category = &"wallpaper"
+tags = PackedStringArray("use:wall", "room:bedroom", "room:study", "style:modest", "state:ruined", "tone:light")
+size = Vector3(0.6, 0.6, 0)
+parts = PackedStringArray()
+
+[sub_resource type="Resource" id="Resource_kgbq8"]
+script = ExtResource("1_jshr4")
+id = &"watering_can_metal_01"
+path = "res://assets/library/models/tool/watering_can_metal_01/watering_can_metal_01.gltf"
+category = &"tool"
+tags = PackedStringArray("place:floor", "room:cellar", "room:exterior", "style:rustic", "era:early20c", "state:damaged")
+size = Vector3(0.19101858, 0.19681853, 0.45233607)
+offset = Vector3(-0.00022471696, 0.0010444645, -0.051461786)
+parts = PackedStringArray()
+collision = 2
+triangles = 11837
+
+[sub_resource type="Resource" id="Resource_q3kl5"]
+script = ExtResource("1_jshr4")
+id = &"weathered_brown_planks"
+kind = 1
+path = "res://assets/library/textures/door_wood/weathered_brown_planks/weathered_brown_planks.tres"
+category = &"door_wood"
+tags = PackedStringArray("use:door", "room:cellar", "room:attic", "style:rustic", "state:damaged", "tone:dark")
+size = Vector3(1.8, 1.8, 0)
+parts = PackedStringArray()
+
+[sub_resource type="Resource" id="Resource_1h6xw"]
+script = ExtResource("1_jshr4")
+id = &"weathered_planks"
+kind = 1
+path = "res://assets/library/textures/damage/weathered_planks/weathered_planks.tres"
+category = &"damage"
+tags = PackedStringArray("use:floor", "use:wall", "room:attic", "room:any", "style:rustic", "state:ruined", "tone:mid", "damage:wood")
+size = Vector3(2, 2, 0)
+parts = PackedStringArray()
+
+[sub_resource type="Resource" id="Resource_8hvi4"]
+script = ExtResource("1_jshr4")
+id = &"wheelchair_01"
+path = "res://assets/library/models/decor/wheelchair_01/wheelchair_01.gltf"
+category = &"decor"
+tags = PackedStringArray("place:floor", "room:bedroom", "room:hall", "room:attic", "style:modest", "era:early20c", "state:damaged")
+size = Vector3(0.82409096, 1.1035016, 1.0908669)
+offset = Vector3(0.001645863, -0.00577867, -0.0597637)
+parts = PackedStringArray()
+collision = 2
+triangles = 40252
+
+[sub_resource type="Resource" id="Resource_c67l1"]
+script = ExtResource("1_jshr4")
+id = &"white_planks_clean"
+kind = 1
+path = "res://assets/library/textures/panelling/white_planks_clean/white_planks_clean.tres"
+category = &"panelling"
+tags = PackedStringArray("use:wall", "use:ceiling", "room:bedroom", "room:bathroom", "style:modest", "state:clean", "tone:light")
+size = Vector3(1.8, 1.8, 0)
+parts = PackedStringArray()
+
+[sub_resource type="Resource" id="Resource_ye573"]
+script = ExtResource("1_jshr4")
+id = &"white_rough_plaster"
+kind = 1
+path = "res://assets/library/textures/damage/white_rough_plaster/white_rough_plaster.tres"
+category = &"damage"
+tags = PackedStringArray("use:wall", "use:ceiling", "room:any", "style:modest", "state:ruined", "tone:light", "damage:plaster")
+size = Vector3(1, 1, 0)
+parts = PackedStringArray()
+
+[sub_resource type="Resource" id="Resource_4mx2a"]
+script = ExtResource("1_jshr4")
+id = &"white_stucco"
+kind = 1
+path = "res://assets/library/textures/plaster/white_stucco/white_stucco.tres"
+category = &"plaster"
+tags = PackedStringArray("use:wall", "use:ceiling", "room:any", "style:bourgeois", "state:clean", "tone:light")
+size = Vector3(1.998, 1.998, 0)
+parts = PackedStringArray()
+
+[sub_resource type="Resource" id="Resource_habf4"]
+script = ExtResource("1_jshr4")
+id = &"wicker_basket_01"
+path = "res://assets/library/models/box/wicker_basket_01/wicker_basket_01.gltf"
+category = &"box"
+tags = PackedStringArray("place:floor", "place:surface", "room:kitchen", "room:attic", "style:rural", "era:19c", "state:worn")
+size = Vector3(0.38322425, 0.11742293, 0.29501522)
+offset = Vector3(0.00027014315, 0.0009166552, 0.00043544173)
+parts = PackedStringArray()
+collision = 1
+triangles = 22276
+
+[sub_resource type="Resource" id="Resource_3fgea"]
+script = ExtResource("1_jshr4")
+id = &"wicker_basket_02"
+path = "res://assets/library/models/box/wicker_basket_02/wicker_basket_02.gltf"
+category = &"box"
+tags = PackedStringArray("place:floor", "place:surface", "room:kitchen", "room:bedroom", "style:rural", "era:19c", "state:worn")
+size = Vector3(0.37466508, 0.21815228, 0.27067274)
+offset = Vector3(-0.07975966, 0.001339756, 0.026150852)
+parts = PackedStringArray()
+collision = 1
+triangles = 17850
+
+[sub_resource type="Resource" id="Resource_sgtfc"]
+script = ExtResource("1_jshr4")
+id = &"wine_bottles_01_alsace"
+path = "res://assets/library/models/bottle/wine_bottles_01/wine_bottles_01.gltf"
+category = &"bottle"
+tags = PackedStringArray("place:surface", "place:floor", "room:cellar", "room:kitchen", "room:dining", "style:rustic", "era:early20c", "state:worn")
+size = Vector3(0.07206428, 0.3313672, 0.0720586)
+offset = Vector3(2.9802322e-08, 0, -2.8423965e-06)
+parts = PackedStringArray("wine_bottles_01_alsace")
+triangles = 7720
+
+[sub_resource type="Resource" id="Resource_wk7bn"]
+script = ExtResource("1_jshr4")
+id = &"wine_bottles_01_bordeaux"
+path = "res://assets/library/models/bottle/wine_bottles_01/wine_bottles_01.gltf"
+category = &"bottle"
+tags = PackedStringArray("place:surface", "place:floor", "room:cellar", "room:kitchen", "room:dining", "style:rustic", "era:early20c", "state:worn")
+size = Vector3(0.074530154, 0.29803926, 0.074530154)
+offset = Vector3(-0.20999998, -0.00014235478, 0)
+parts = PackedStringArray("wine_bottles_01_bordeaux")
+triangles = 6520
+
+[sub_resource type="Resource" id="Resource_g6444"]
+script = ExtResource("1_jshr4")
+id = &"wine_bottles_01_burgundy"
+path = "res://assets/library/models/bottle/wine_bottles_01/wine_bottles_01.gltf"
+category = &"bottle"
+tags = PackedStringArray("place:surface", "place:floor", "room:cellar", "room:kitchen", "room:dining", "style:rustic", "era:early20c", "state:worn")
+size = Vector3(0.08014667, 0.30603248, 0.08014667)
+offset = Vector3(-0.41, -0.00016439916, 1.1175871e-08)
+parts = PackedStringArray("wine_bottles_01_burgundy")
+triangles = 6408
+
+[sub_resource type="Resource" id="Resource_q7imy"]
+script = ExtResource("1_jshr4")
+id = &"wine_bottles_01_champagne"
+path = "res://assets/library/models/bottle/wine_bottles_01/wine_bottles_01.gltf"
+category = &"bottle"
+tags = PackedStringArray("place:surface", "place:floor", "room:cellar", "room:kitchen", "room:dining", "style:rustic", "era:early20c", "state:worn")
+size = Vector3(0.08058512, 0.31552592, 0.080562904)
+offset = Vector3(-0.59999996, 5.820766e-10, -1.1112541e-05)
+parts = PackedStringArray("wine_bottles_01_champagne")
+triangles = 8200
+
+[sub_resource type="Resource" id="Resource_gxxes"]
+script = ExtResource("1_jshr4")
+id = &"wood_cabinet_worn_long"
+kind = 1
+path = "res://assets/library/textures/panelling/wood_cabinet_worn_long/wood_cabinet_worn_long.tres"
+category = &"panelling"
+tags = PackedStringArray("use:wall", "room:kitchen", "room:hall", "style:rustic", "state:worn", "tone:mid")
+size = Vector3(1, 0.5, 0)
+parts = PackedStringArray()
+
+[sub_resource type="Resource" id="Resource_tcp3v"]
+script = ExtResource("1_jshr4")
+id = &"wood_floor_worn"
+kind = 1
+path = "res://assets/library/textures/floor_wood/wood_floor_worn/wood_floor_worn.tres"
+category = &"floor_wood"
+tags = PackedStringArray("use:floor", "room:bedroom", "room:kitchen", "room:hall", "style:rural", "state:worn", "tone:light")
+size = Vector3(2, 2, 0)
+parts = PackedStringArray()
+
+[sub_resource type="Resource" id="Resource_4w02l"]
+script = ExtResource("1_jshr4")
+id = &"wood_peeling_paint_weathered"
+kind = 1
+path = "res://assets/library/textures/panelling/wood_peeling_paint_weathered/wood_peeling_paint_weathered.tres"
+category = &"panelling"
+tags = PackedStringArray("use:wall", "room:attic", "room:hall", "style:rural", "state:damaged", "tone:light")
+size = Vector3(0.762, 0.762, 0)
+parts = PackedStringArray()
+
+[sub_resource type="Resource" id="Resource_6aane"]
+script = ExtResource("1_jshr4")
+id = &"wood_planks"
+kind = 1
+path = "res://assets/library/textures/damage/wood_planks/wood_planks.tres"
+category = &"damage"
+tags = PackedStringArray("use:floor", "room:attic", "style:rustic", "state:ruined", "tone:mid", "damage:wood")
+size = Vector3(1.5, 1.5, 0)
+parts = PackedStringArray()
+
+[sub_resource type="Resource" id="Resource_3eqm6"]
+script = ExtResource("1_jshr4")
+id = &"wooden_bowl_01"
+path = "res://assets/library/models/tableware/wooden_bowl_01/wooden_bowl_01.gltf"
+category = &"tableware"
+tags = PackedStringArray("place:surface", "room:kitchen", "room:dining", "style:rural", "era:19c", "state:worn")
+size = Vector3(0.31308162, 0.093692556, 0.30914238)
+offset = Vector3(0.00030724704, -0.00054749916, -0.0006554574)
+parts = PackedStringArray()
+triangles = 14122
+
+[sub_resource type="Resource" id="Resource_8ilky"]
+script = ExtResource("1_jshr4")
+id = &"wooden_bowl_02"
+path = "res://assets/library/models/tableware/wooden_bowl_02/wooden_bowl_02.gltf"
+category = &"tableware"
+tags = PackedStringArray("place:surface", "room:kitchen", "room:dining", "style:rural", "era:19c", "state:worn")
+size = Vector3(0.13071346, 0.073097944, 0.12453967)
+offset = Vector3(-0.00044760853, -5.3449927e-05, -0.0002677031)
+parts = PackedStringArray()
+triangles = 4666
+
+[sub_resource type="Resource" id="Resource_sbfts"]
+script = ExtResource("1_jshr4")
+id = &"wooden_broom"
+path = "res://assets/library/models/tool/wooden_broom/wooden_broom.gltf"
+category = &"tool"
+tags = PackedStringArray("place:floor", "place:wall", "room:kitchen", "room:cellar", "room:hall", "style:rural", "era:early20c", "state:worn")
+size = Vector3(0.49023744, 1.4535679, 0.11251411)
+offset = Vector3(0, 0.12228142, -1.1175871e-08)
+parts = PackedStringArray()
+collision = 2
+triangles = 14258
+
+[sub_resource type="Resource" id="Resource_21ic0"]
+script = ExtResource("1_jshr4")
+id = &"wooden_candlestick"
+path = "res://assets/library/models/candle/wooden_candlestick/wooden_candlestick.gltf"
+category = &"candle"
+tags = PackedStringArray("place:surface", "room:any", "style:rustic", "era:19c", "state:worn", "light:emitter", "budget:heavy")
+size = Vector3(0.09722288, 0.21965992, 0.09867468)
+offset = Vector3(0.00010000914, 0, 7.516518e-05)
+parts = PackedStringArray()
+triangles = 212992
+
+[sub_resource type="Resource" id="Resource_gni0e"]
+script = ExtResource("1_jshr4")
+id = &"wooden_cutting_board"
+path = "res://assets/library/models/tableware/wooden_cutting_board/wooden_cutting_board.gltf"
+category = &"tableware"
+tags = PackedStringArray("place:surface", "room:kitchen", "style:rural", "era:early20c", "state:worn")
+size = Vector3(0.4498896, 0.04125304, 0.24665253)
+offset = Vector3(-0.00071933866, -7.5862095e-05, -3.0308962e-05)
+parts = PackedStringArray()
+triangles = 3520
+
+[sub_resource type="Resource" id="Resource_1gp2l"]
+script = ExtResource("1_jshr4")
+id = &"wooden_display_shelves_01"
+path = "res://assets/library/models/furniture_storage/wooden_display_shelves_01/wooden_display_shelves_01.gltf"
+category = &"furniture_storage"
+tags = PackedStringArray("place:floor", "room:living", "room:study", "style:modest", "era:early20c", "state:worn")
+size = Vector3(0.37150964, 1.5561838, 1.0777609)
+offset = Vector3(0, -0.000436306, 0)
+parts = PackedStringArray()
+collision = 1
+triangles = 3174
+
+[sub_resource type="Resource" id="Resource_lkohs"]
+script = ExtResource("1_jshr4")
+id = &"wooden_gate"
+kind = 1
+path = "res://assets/library/textures/door_wood/wooden_gate/wooden_gate.tres"
+category = &"door_wood"
+tags = PackedStringArray("use:door", "room:any", "style:rural", "state:worn", "tone:mid")
+size = Vector3(1.9, 1.9, 0)
+parts = PackedStringArray()
+
+[sub_resource type="Resource" id="Resource_gd17q"]
+script = ExtResource("1_jshr4")
+id = &"wooden_hammer_01"
+path = "res://assets/library/models/tool/wooden_hammer_01/wooden_hammer_01.gltf"
+category = &"tool"
+tags = PackedStringArray("place:surface", "room:cellar", "room:attic", "style:rustic", "era:19c", "state:worn")
+size = Vector3(0.11181152, 0.27915043, 0.023398168)
+offset = Vector3(-0.0018605553, 0.12394479, 0)
+parts = PackedStringArray()
+triangles = 3617
+
+[sub_resource type="Resource" id="Resource_5uk5p"]
+script = ExtResource("1_jshr4")
+id = &"wooden_ladder"
+path = "res://assets/library/models/tool/wooden_ladder/wooden_ladder.gltf"
+category = &"tool"
+tags = PackedStringArray("place:floor", "place:wall", "room:attic", "room:cellar", "style:rustic", "era:early20c", "state:worn")
+size = Vector3(0.9591718, 1.3349233, 0.5)
+offset = Vector3(0.00528726, 0, -4.4703484e-08)
+parts = PackedStringArray()
+collision = 2
+triangles = 8492
+
+[sub_resource type="Resource" id="Resource_l3cnv"]
+script = ExtResource("1_jshr4")
+id = &"wooden_lantern_01"
+path = "res://assets/library/models/light_table/wooden_lantern_01/wooden_lantern_01.gltf"
+category = &"light_table"
+tags = PackedStringArray("place:surface", "place:floor", "room:cellar", "room:attic", "style:rustic", "era:19c", "state:worn", "light:emitter")
+size = Vector3(0.22104809, 0.5301366, 0.23472442)
+offset = Vector3(-6.996095e-06, 0.011375105, -0.0068183914)
+parts = PackedStringArray()
+triangles = 8321
+
+[sub_resource type="Resource" id="Resource_pvb8n"]
+script = ExtResource("1_jshr4")
+id = &"wooden_panels"
+kind = 1
+path = "res://assets/library/textures/panelling/wooden_panels/wooden_panels.tres"
+category = &"panelling"
+tags = PackedStringArray("use:wall", "room:study", "room:living", "style:bourgeois", "state:worn", "tone:mid")
+size = Vector3(2.1, 2.1, 0)
+parts = PackedStringArray()
+
+[sub_resource type="Resource" id="Resource_mvhr0"]
+script = ExtResource("1_jshr4")
+id = &"wooden_spoon"
+path = "res://assets/library/models/tableware/wooden_spoon/wooden_spoon.gltf"
+category = &"tableware"
+tags = PackedStringArray("place:surface", "room:kitchen", "style:rural", "era:19c", "state:worn")
+size = Vector3(0.0866601, 0.025113527, 0.2776351)
+offset = Vector3(0.00039736554, 0.016030679, 0.054943174)
+parts = PackedStringArray()
+triangles = 6576
+
+[sub_resource type="Resource" id="Resource_56y0d"]
+script = ExtResource("1_jshr4")
+id = &"wooden_stool_01"
+path = "res://assets/library/models/furniture_seat/wooden_stool_01/wooden_stool_01.gltf"
+category = &"furniture_seat"
+tags = PackedStringArray("place:floor", "room:kitchen", "room:cellar", "style:rustic", "era:19c", "state:worn")
+size = Vector3(0.42535517, 0.43735266, 0.44236282)
+offset = Vector3(0, -3.6797417e-05, 0)
+parts = PackedStringArray()
+collision = 2
+triangles = 10946
+
+[sub_resource type="Resource" id="Resource_mhqp2"]
+script = ExtResource("1_jshr4")
+id = &"wooden_stool_02"
+path = "res://assets/library/models/furniture_seat/wooden_stool_02/wooden_stool_02.gltf"
+category = &"furniture_seat"
+tags = PackedStringArray("place:floor", "room:kitchen", "room:attic", "style:rustic", "era:19c", "state:worn")
+size = Vector3(0.26517713, 0.18192849, 0.18312731)
+offset = Vector3(0.0009780675, -0.00016927937, 0.004117623)
+parts = PackedStringArray()
+triangles = 11146
+
+[sub_resource type="Resource" id="Resource_wivkw"]
+script = ExtResource("1_jshr4")
+id = &"wooden_table_02"
+path = "res://assets/library/models/furniture_table/wooden_table_02/wooden_table_02.gltf"
+category = &"furniture_table"
+tags = PackedStringArray("place:floor", "room:kitchen", "room:cellar", "style:rustic", "era:early20c", "state:worn")
+size = Vector3(1.1344166, 0.7995429, 0.7060248)
+offset = Vector3(-5.9604645e-08, 0.0001251529, 0)
+parts = PackedStringArray()
+collision = 2
+triangles = 196
+
+[sub_resource type="Resource" id="Resource_fulb2"]
+script = ExtResource("1_jshr4")
+id = &"woodentable_02"
+path = "res://assets/library/models/furniture_table/WoodenTable_02/WoodenTable_02.gltf"
+category = &"furniture_table"
+tags = PackedStringArray("place:floor", "room:kitchen", "room:dining", "style:rustic", "era:19c", "state:worn")
+size = Vector3(0.30067647, 0.41765705, 0.30067647)
+offset = Vector3(0, 3.604594e-08, 1.4901161e-08)
+parts = PackedStringArray()
+collision = 2
+triangles = 1514
+
+[sub_resource type="Resource" id="Resource_oyw87"]
+script = ExtResource("1_jshr4")
+id = &"woodentable_03"
+path = "res://assets/library/models/furniture_table/WoodenTable_03/WoodenTable_03.gltf"
+category = &"furniture_table"
+tags = PackedStringArray("place:floor", "room:kitchen", "room:cellar", "room:attic", "style:rustic", "era:early20c", "state:worn")
+size = Vector3(1.3268529, 0.83008164, 0.57527757)
+offset = Vector3(-0.004681647, 5.9604645e-08, -0.0067839324)
+parts = PackedStringArray()
+collision = 2
+triangles = 2298
+
+[sub_resource type="Resource" id="Resource_eabfq"]
+script = ExtResource("1_jshr4")
+id = &"worn_concrete_floor"
+kind = 1
+path = "res://assets/library/textures/concrete/worn_concrete_floor/worn_concrete_floor.tres"
+category = &"concrete"
+tags = PackedStringArray("use:floor", "room:cellar", "style:industrial", "state:worn", "tone:mid")
+size = Vector3(2, 2, 0)
+parts = PackedStringArray()
+
+[sub_resource type="Resource" id="Resource_05aua"]
+script = ExtResource("1_jshr4")
+id = &"worn_metal_rack"
+path = "res://assets/library/models/furniture_storage/worn_metal_rack/worn_metal_rack.gltf"
+category = &"furniture_storage"
+tags = PackedStringArray("place:floor", "room:cellar", "room:attic", "style:industrial", "era:mid20c", "state:damaged")
+size = Vector3(0.91541666, 1.9, 0.6)
+offset = Vector3(0.002291739, 4.7838355e-10, 0)
+parts = PackedStringArray()
+collision = 1
+triangles = 6372
+
+[sub_resource type="Resource" id="Resource_nvii4"]
+script = ExtResource("1_jshr4")
+id = &"worn_plaster_wall"
+kind = 1
+path = "res://assets/library/textures/plaster/worn_plaster_wall/worn_plaster_wall.tres"
+category = &"plaster"
+tags = PackedStringArray("use:wall", "room:any", "style:modest", "state:damaged", "tone:mid")
+size = Vector3(1.8, 1.8, 0)
+parts = PackedStringArray()
+
+[sub_resource type="Resource" id="Resource_ef78o"]
+script = ExtResource("1_jshr4")
+id = &"worn_tile_floor"
+kind = 1
+path = "res://assets/library/textures/tile/worn_tile_floor/worn_tile_floor.tres"
+category = &"tile"
+tags = PackedStringArray("use:floor", "room:kitchen", "room:bathroom", "style:modest", "state:worn", "tone:mid")
+size = Vector3(2, 2, 0)
+parts = PackedStringArray()
+
+[sub_resource type="Resource" id="Resource_oueds"]
+script = ExtResource("1_jshr4")
+id = &"wp_damask_oxblood"
+kind = 1
+path = "res://assets/library/textures/wallpaper/wp_damask_oxblood/wp_damask_oxblood.tres"
+category = &"wallpaper"
+tags = PackedStringArray("use:wall", "room:dining", "room:study", "style:bourgeois", "tone:dark", "state:damaged")
+size = Vector3(0.53, 0.53, 0)
+parts = PackedStringArray()
+
+[sub_resource type="Resource" id="Resource_4e2sd"]
+script = ExtResource("1_jshr4")
+id = &"wp_damask_sage"
+kind = 1
+path = "res://assets/library/textures/wallpaper/wp_damask_sage/wp_damask_sage.tres"
+category = &"wallpaper"
+tags = PackedStringArray("use:wall", "room:living", "room:dining", "room:hall", "style:bourgeois", "tone:mid", "state:worn")
+size = Vector3(0.53, 0.53, 0)
+parts = PackedStringArray()
+
+[sub_resource type="Resource" id="Resource_jpv8q"]
+script = ExtResource("1_jshr4")
+id = &"wp_floral_dusk"
+kind = 1
+path = "res://assets/library/textures/wallpaper/wp_floral_dusk/wp_floral_dusk.tres"
+category = &"wallpaper"
+tags = PackedStringArray("use:wall", "room:bedroom", "room:hall", "style:modest", "tone:dark", "state:ruined")
+size = Vector3(0.53, 0.53, 0)
+parts = PackedStringArray()
+
+[sub_resource type="Resource" id="Resource_satdc"]
+script = ExtResource("1_jshr4")
+id = &"wp_floral_rose"
+kind = 1
+path = "res://assets/library/textures/wallpaper/wp_floral_rose/wp_floral_rose.tres"
+category = &"wallpaper"
+tags = PackedStringArray("use:wall", "room:bedroom", "room:living", "style:modest", "tone:light", "state:worn")
+size = Vector3(0.53, 0.53, 0)
+parts = PackedStringArray()
+
+[sub_resource type="Resource" id="Resource_djho8"]
+script = ExtResource("1_jshr4")
+id = &"wp_medallion_gold"
+kind = 1
+path = "res://assets/library/textures/wallpaper/wp_medallion_gold/wp_medallion_gold.tres"
+category = &"wallpaper"
+tags = PackedStringArray("use:wall", "room:living", "room:study", "room:dining", "style:bourgeois", "tone:dark", "state:damaged")
+size = Vector3(0.53, 0.53, 0)
+parts = PackedStringArray()
+
+[sub_resource type="Resource" id="Resource_13ann"]
+script = ExtResource("1_jshr4")
+id = &"wp_stripes_blue"
+kind = 1
+path = "res://assets/library/textures/wallpaper/wp_stripes_blue/wp_stripes_blue.tres"
+category = &"wallpaper"
+tags = PackedStringArray("use:wall", "room:bedroom", "room:study", "style:modest", "tone:light", "state:damaged")
+size = Vector3(0.53, 0.53, 0)
+parts = PackedStringArray()
+
+[sub_resource type="Resource" id="Resource_76jgv"]
+script = ExtResource("1_jshr4")
+id = &"wp_stripes_ochre"
+kind = 1
+path = "res://assets/library/textures/wallpaper/wp_stripes_ochre/wp_stripes_ochre.tres"
+category = &"wallpaper"
+tags = PackedStringArray("use:wall", "room:bedroom", "room:hall", "room:living", "style:bourgeois", "tone:light", "state:worn")
+size = Vector3(0.53, 0.53, 0)
+parts = PackedStringArray()
+
+[sub_resource type="Resource" id="Resource_j1g81"]
+script = ExtResource("1_jshr4")
+id = &"wp_trellis_green"
+kind = 1
+path = "res://assets/library/textures/wallpaper/wp_trellis_green/wp_trellis_green.tres"
+category = &"wallpaper"
+tags = PackedStringArray("use:wall", "room:kitchen", "room:hall", "room:bedroom", "style:rural", "tone:light", "state:worn")
+size = Vector3(0.53, 0.53, 0)
+parts = PackedStringArray()
+
+[sub_resource type="Resource" id="Resource_mb6pe"]
+script = ExtResource("1_jshr4")
+id = &"yellow_bricks"
+kind = 1
+path = "res://assets/library/textures/cellar_masonry/yellow_bricks/yellow_bricks.tres"
+category = &"cellar_masonry"
+tags = PackedStringArray("use:wall", "use:ceiling", "room:cellar", "style:industrial", "state:damaged", "tone:mid")
+size = Vector3(2, 2, 0)
+parts = PackedStringArray()
+
+[sub_resource type="Resource" id="Resource_vuvnr"]
+script = ExtResource("1_jshr4")
+id = &"yellow_plaster"
+kind = 1
+path = "res://assets/library/textures/plaster/yellow_plaster/yellow_plaster.tres"
+category = &"plaster"
+tags = PackedStringArray("use:wall", "room:kitchen", "room:hall", "style:modest", "state:worn", "tone:light")
+size = Vector3(2, 2, 0)
+parts = PackedStringArray()
+
+[resource]
+script = ExtResource("2_1usgd")
+entries = Array[ExtResource("1_jshr4")]([SubResource("Resource_gv6jf"), SubResource("Resource_b66wo"), SubResource("Resource_dipi7"), SubResource("Resource_aqh4f"), SubResource("Resource_q7da2"), SubResource("Resource_mngrk"), SubResource("Resource_d1pkx"), SubResource("Resource_uyjan"), SubResource("Resource_nwk8t"), SubResource("Resource_yqvq5"), SubResource("Resource_gsec8"), SubResource("Resource_nsiy5"), SubResource("Resource_16kfs"), SubResource("Resource_2qe2m"), SubResource("Resource_6tjpr"), SubResource("Resource_fw0ps"), SubResource("Resource_r1pmi"), SubResource("Resource_r2e6d"), SubResource("Resource_1hj65"), SubResource("Resource_lrejm"), SubResource("Resource_rn8uh"), SubResource("Resource_1ejln"), SubResource("Resource_pixxm"), SubResource("Resource_h3p73"), SubResource("Resource_xtg2t"), SubResource("Resource_ugy3q"), SubResource("Resource_c4mwv"), SubResource("Resource_u5w3k"), SubResource("Resource_vifxm"), SubResource("Resource_5ant5"), SubResource("Resource_n5ta3"), SubResource("Resource_rofqi"), SubResource("Resource_4kbet"), SubResource("Resource_k0ify"), SubResource("Resource_smsym"), SubResource("Resource_v60ik"), SubResource("Resource_phwh1"), SubResource("Resource_eoau5"), SubResource("Resource_b3va3"), SubResource("Resource_x65bi"), SubResource("Resource_i084d"), SubResource("Resource_qjnca"), SubResource("Resource_mvmcu"), SubResource("Resource_m1h6x"), SubResource("Resource_pxxls"), SubResource("Resource_dxy00"), SubResource("Resource_8kqa7"), SubResource("Resource_x0dny"), SubResource("Resource_mh88l"), SubResource("Resource_5lq0h"), SubResource("Resource_idr8c"), SubResource("Resource_nmmaw"), SubResource("Resource_5dhqq"), SubResource("Resource_axn7g"), SubResource("Resource_hx7gr"), SubResource("Resource_2c5dt"), SubResource("Resource_q6bcb"), SubResource("Resource_gwe8w"), SubResource("Resource_lggj7"), SubResource("Resource_p3t0n"), SubResource("Resource_uuhxw"), SubResource("Resource_7ijjn"), SubResource("Resource_murfo"), SubResource("Resource_gdbs0"), SubResource("Resource_1yg7f"), SubResource("Resource_t7wv2"), SubResource("Resource_yqtgl"), SubResource("Resource_e1vf3"), SubResource("Resource_lccxw"), SubResource("Resource_oeehk"), SubResource("Resource_yh251"), SubResource("Resource_1v43c"), SubResource("Resource_ddp2o"), SubResource("Resource_k1buy"), SubResource("Resource_1qj0w"), SubResource("Resource_deilf"), SubResource("Resource_0do8j"), SubResource("Resource_sd8er"), SubResource("Resource_4mthd"), SubResource("Resource_f6nxh"), SubResource("Resource_h6na3"), SubResource("Resource_g24cx"), SubResource("Resource_bcm1k"), SubResource("Resource_g5kd2"), SubResource("Resource_kg4as"), SubResource("Resource_mkkdi"), SubResource("Resource_3sm4f"), SubResource("Resource_3m4mk"), SubResource("Resource_vou3r"), SubResource("Resource_lfo8k"), SubResource("Resource_ml4aq"), SubResource("Resource_im148"), SubResource("Resource_1ywey"), SubResource("Resource_j3tq4"), SubResource("Resource_ihmai"), SubResource("Resource_bsy3v"), SubResource("Resource_g1hke"), SubResource("Resource_pghlg"), SubResource("Resource_pnexm"), SubResource("Resource_4m6fi"), SubResource("Resource_wyfm0"), SubResource("Resource_48mau"), SubResource("Resource_7c468"), SubResource("Resource_630pr"), SubResource("Resource_y6qgh"), SubResource("Resource_t7sqj"), SubResource("Resource_n4tcn"), SubResource("Resource_tw7k4"), SubResource("Resource_tprxt"), SubResource("Resource_y8t0t"), SubResource("Resource_l7eey"), SubResource("Resource_74vrf"), SubResource("Resource_row0g"), SubResource("Resource_nduya"), SubResource("Resource_vxtos"), SubResource("Resource_mnkl0"), SubResource("Resource_mgxjb"), SubResource("Resource_wxd1h"), SubResource("Resource_fyy82"), SubResource("Resource_vfy6o"), SubResource("Resource_g6062"), SubResource("Resource_cnlko"), SubResource("Resource_ewfbu"), SubResource("Resource_pywer"), SubResource("Resource_y7lio"), SubResource("Resource_obp73"), SubResource("Resource_jofd8"), SubResource("Resource_0iyob"), SubResource("Resource_a3f6b"), SubResource("Resource_lto7h"), SubResource("Resource_6pp80"), SubResource("Resource_tr4af"), SubResource("Resource_dyrpp"), SubResource("Resource_3ohx8"), SubResource("Resource_1jhtc"), SubResource("Resource_wlu6l"), SubResource("Resource_f0wxh"), SubResource("Resource_l2wey"), SubResource("Resource_m5drd"), SubResource("Resource_37vy7"), SubResource("Resource_krp8t"), SubResource("Resource_i1ugj"), SubResource("Resource_iqk1o"), SubResource("Resource_rn3xn"), SubResource("Resource_g44ph"), SubResource("Resource_bxv48"), SubResource("Resource_oofsv"), SubResource("Resource_nfwoh"), SubResource("Resource_hus65"), SubResource("Resource_yrqku"), SubResource("Resource_u6d5v"), SubResource("Resource_2v5wu"), SubResource("Resource_miccg"), SubResource("Resource_u7uht"), SubResource("Resource_7pr4o"), SubResource("Resource_wadl0"), SubResource("Resource_fni6o"), SubResource("Resource_fcl2k"), SubResource("Resource_iwapg"), SubResource("Resource_2ckfx"), SubResource("Resource_tu1k6"), SubResource("Resource_6lpv3"), SubResource("Resource_l521t"), SubResource("Resource_j82uc"), SubResource("Resource_sqked"), SubResource("Resource_rfxnt"), SubResource("Resource_nxher"), SubResource("Resource_s1wuo"), SubResource("Resource_6tecd"), SubResource("Resource_eev1t"), SubResource("Resource_h4ay8"), SubResource("Resource_rxweq"), SubResource("Resource_xcfyt"), SubResource("Resource_g13tu"), SubResource("Resource_wvkxn"), SubResource("Resource_6mdwk"), SubResource("Resource_5qm60"), SubResource("Resource_i0pjw"), SubResource("Resource_80ppa"), SubResource("Resource_u8dnp"), SubResource("Resource_14tpd"), SubResource("Resource_lho7u"), SubResource("Resource_6u5y8"), SubResource("Resource_vy0yj"), SubResource("Resource_vvd4g"), SubResource("Resource_oh7s6"), SubResource("Resource_g5gec"), SubResource("Resource_svojr"), SubResource("Resource_hcpp2"), SubResource("Resource_yfpo5"), SubResource("Resource_ftq1p"), SubResource("Resource_61tsq"), SubResource("Resource_krotn"), SubResource("Resource_85356"), SubResource("Resource_ia6xg"), SubResource("Resource_12t5h"), SubResource("Resource_hfpcy"), SubResource("Resource_cfl37"), SubResource("Resource_7yw7o"), SubResource("Resource_rv3k3"), SubResource("Resource_qa8s0"), SubResource("Resource_i06pf"), SubResource("Resource_j8u7j"), SubResource("Resource_mrdks"), SubResource("Resource_7q0wi"), SubResource("Resource_64q34"), SubResource("Resource_qqfsw"), SubResource("Resource_pdfs5"), SubResource("Resource_sovc4"), SubResource("Resource_frhkl"), SubResource("Resource_q2w27"), SubResource("Resource_boiqu"), SubResource("Resource_rqcjx"), SubResource("Resource_tkucn"), SubResource("Resource_mo8po"), SubResource("Resource_qa7wa"), SubResource("Resource_icowq"), SubResource("Resource_r14m4"), SubResource("Resource_rwrxi"), SubResource("Resource_i23pv"), SubResource("Resource_ckulm"), SubResource("Resource_psaal"), SubResource("Resource_3co3v"), SubResource("Resource_2ktbe"), SubResource("Resource_cprys"), SubResource("Resource_2hicn"), SubResource("Resource_ybd60"), SubResource("Resource_v1es0"), SubResource("Resource_w0i43"), SubResource("Resource_xs06k"), SubResource("Resource_kjt2b"), SubResource("Resource_fn6ny"), SubResource("Resource_o56ab"), SubResource("Resource_m6jjw"), SubResource("Resource_fcunv"), SubResource("Resource_ewdjp"), SubResource("Resource_c3dps"), SubResource("Resource_tk5k1"), SubResource("Resource_kxabf"), SubResource("Resource_kxe52"), SubResource("Resource_vkkem"), SubResource("Resource_ooy0i"), SubResource("Resource_74x8c"), SubResource("Resource_adloc"), SubResource("Resource_q5n4y"), SubResource("Resource_ecxb4"), SubResource("Resource_wvwe7"), SubResource("Resource_4yg8b"), SubResource("Resource_ikhvt"), SubResource("Resource_0ibfk"), SubResource("Resource_jcwp1"), SubResource("Resource_kgbq8"), SubResource("Resource_q3kl5"), SubResource("Resource_1h6xw"), SubResource("Resource_8hvi4"), SubResource("Resource_c67l1"), SubResource("Resource_ye573"), SubResource("Resource_4mx2a"), SubResource("Resource_habf4"), SubResource("Resource_3fgea"), SubResource("Resource_sgtfc"), SubResource("Resource_wk7bn"), SubResource("Resource_g6444"), SubResource("Resource_q7imy"), SubResource("Resource_gxxes"), SubResource("Resource_tcp3v"), SubResource("Resource_4w02l"), SubResource("Resource_6aane"), SubResource("Resource_3eqm6"), SubResource("Resource_8ilky"), SubResource("Resource_sbfts"), SubResource("Resource_21ic0"), SubResource("Resource_gni0e"), SubResource("Resource_1gp2l"), SubResource("Resource_lkohs"), SubResource("Resource_gd17q"), SubResource("Resource_5uk5p"), SubResource("Resource_l3cnv"), SubResource("Resource_pvb8n"), SubResource("Resource_mvhr0"), SubResource("Resource_56y0d"), SubResource("Resource_mhqp2"), SubResource("Resource_wivkw"), SubResource("Resource_fulb2"), SubResource("Resource_oyw87"), SubResource("Resource_eabfq"), SubResource("Resource_05aua"), SubResource("Resource_nvii4"), SubResource("Resource_ef78o"), SubResource("Resource_oueds"), SubResource("Resource_4e2sd"), SubResource("Resource_jpv8q"), SubResource("Resource_satdc"), SubResource("Resource_djho8"), SubResource("Resource_13ann"), SubResource("Resource_76jgv"), SubResource("Resource_j1g81"), SubResource("Resource_mb6pe"), SubResource("Resource_vuvnr")])

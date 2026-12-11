@@ -1,0 +1,13 @@
+[gd_resource type="ORMMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/library/textures/metal_rust/rusty_metal_02/rusty_metal_02_diff_2k.jpg" id="1_iwahm"]
+[ext_resource type="Texture2D" path="res://assets/library/textures/metal_rust/rusty_metal_02/rusty_metal_02_nor_gl_2k.jpg" id="2_qnswk"]
+[ext_resource type="Texture2D" path="res://assets/library/textures/metal_rust/rusty_metal_02/rusty_metal_02_arm_2k.jpg" id="3_htjjd"]
+
+[resource]
+resource_name = "rusty_metal_02"
+albedo_texture = ExtResource("1_iwahm")
+orm_texture = ExtResource("3_htjjd")
+normal_enabled = true
+normal_texture = ExtResource("2_qnswk")
+texture_filter = 5

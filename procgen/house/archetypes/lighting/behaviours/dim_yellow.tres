@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="LightBehaviour" format=3]
+
+[ext_resource type="Script" path="res://procgen/house/archetypes/lighting/light_behaviour.gd" id="1_beh"]
+
+[resource]
+script = ExtResource("1_beh")
+id = &"dim_yellow"
+weight = 0.8
+weight_bad = 1.5
+exclude_kinds = PackedStringArray("tube")
+energy_scale = 0.35
+tint = Color(1, 0.72, 0.4, 1)
+flicker = 0.04

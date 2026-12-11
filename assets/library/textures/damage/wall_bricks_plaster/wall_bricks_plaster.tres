@@ -1,0 +1,13 @@
+[gd_resource type="ORMMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/library/textures/damage/wall_bricks_plaster/wall_bricks_plaster_diff_2k.jpg" id="1_v56iu"]
+[ext_resource type="Texture2D" path="res://assets/library/textures/damage/wall_bricks_plaster/wall_bricks_plaster_nor_gl_2k.jpg" id="2_ro0jl"]
+[ext_resource type="Texture2D" path="res://assets/library/textures/damage/wall_bricks_plaster/wall_bricks_plaster_arm_2k.jpg" id="3_p1u3t"]
+
+[resource]
+resource_name = "wall_bricks_plaster"
+albedo_texture = ExtResource("1_v56iu")
+orm_texture = ExtResource("3_p1u3t")
+normal_enabled = true
+normal_texture = ExtResource("2_ro0jl")
+texture_filter = 5

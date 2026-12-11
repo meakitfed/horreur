@@ -1,0 +1,34 @@
+class_name GenPipeline
+extends RefCounted
+## Exécute les étapes dans l'ordre. Ajouter un concept = une ligne ici.
+
+const STEPS: Array[Script] = [
+	preload("res://procgen/terrain/heightmap_step.gd"),
+	preload("res://procgen/biomes/biome_step.gd"),
+	preload("res://procgen/settlements/settlement_step.gd"),
+	preload("res://procgen/roads/road_step.gd"),
+	# Maisons avant le terrain : leurs sous-sols percent le sol (ctx.ground_holes).
+	preload("res://procgen/house/house_step.gd"),
+	preload("res://procgen/terrain/terrain_step.gd"),
+	preload("res://procgen/vegetation/vegetation_step.gd"),
+	preload("res://procgen/navigation/navigation_step.gd"),
+	preload("res://procgen/spawn/spawn_step.gd"),
+	preload("res://procgen/monster/monster_step.gd"),
+]
+
+
+## Génère le monde de graine world_seed sous root. Si tree est donné, la génération
+## rend la main entre les étapes (et aux checkpoints des étapes).
+static func run(world_seed: int, root: Node3D, tree: SceneTree = null) -> GenContext:
+	var ctx := GenContext.new(world_seed)
+	ctx.tree = tree
+	for script: Script in STEPS:
+		var step: GenStep = script.new()
+		var out := Node3D.new()
+		out.name = step.id().to_pascal_case()
+		root.add_child(out)
+		var t0: int = Time.get_ticks_usec()
+		await step.run(ctx, out)
+		ctx.timings[step.id()] = (Time.get_ticks_usec() - t0) / 1000.0
+		await ctx.checkpoint()
+	return ctx

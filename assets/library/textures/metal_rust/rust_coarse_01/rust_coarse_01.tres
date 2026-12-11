@@ -1,0 +1,13 @@
+[gd_resource type="ORMMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/library/textures/metal_rust/rust_coarse_01/rust_coarse_01_diff_2k.jpg" id="1_bwj68"]
+[ext_resource type="Texture2D" path="res://assets/library/textures/metal_rust/rust_coarse_01/rust_coarse_01_nor_gl_2k.jpg" id="2_vttea"]
+[ext_resource type="Texture2D" path="res://assets/library/textures/metal_rust/rust_coarse_01/rust_coarse_01_arm_2k.jpg" id="3_0jg87"]
+
+[resource]
+resource_name = "rust_coarse_01"
+albedo_texture = ExtResource("1_bwj68")
+orm_texture = ExtResource("3_0jg87")
+normal_enabled = true
+normal_texture = ExtResource("2_vttea")
+texture_filter = 5

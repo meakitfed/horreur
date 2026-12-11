@@ -1,0 +1,13 @@
+[gd_resource type="ORMMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/library/textures/carpet/Carpet004/Carpet004_diff_2k.jpg" id="1_qaexl"]
+[ext_resource type="Texture2D" path="res://assets/library/textures/carpet/Carpet004/Carpet004_nor_gl_2k.jpg" id="2_noe5y"]
+[ext_resource type="Texture2D" path="res://assets/library/textures/carpet/Carpet004/Carpet004_arm_2k.jpg" id="3_2h36i"]
+
+[resource]
+resource_name = "carpet004"
+albedo_texture = ExtResource("1_qaexl")
+orm_texture = ExtResource("3_2h36i")
+normal_enabled = true
+normal_texture = ExtResource("2_noe5y")
+texture_filter = 5

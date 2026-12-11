@@ -1,0 +1,13 @@
+[gd_resource type="ORMMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/library/textures/wallpaper/wp_medallion_gold/wp_medallion_gold_diff_2k.jpg" id="1_ojtr1"]
+[ext_resource type="Texture2D" path="res://assets/library/textures/wallpaper/wp_medallion_gold/wp_medallion_gold_nor_gl_2k.jpg" id="2_kicji"]
+[ext_resource type="Texture2D" path="res://assets/library/textures/wallpaper/wp_medallion_gold/wp_medallion_gold_arm_2k.jpg" id="3_xlr2h"]
+
+[resource]
+resource_name = "wp_medallion_gold"
+albedo_texture = ExtResource("1_ojtr1")
+orm_texture = ExtResource("3_xlr2h")
+normal_enabled = true
+normal_texture = ExtResource("2_kicji")
+texture_filter = 5

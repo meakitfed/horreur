@@ -1,0 +1,57 @@
+[gd_scene load_steps=7 format=3]
+
+[ext_resource type="Environment" path="res://env/environment.tres" id="1_env"]
+[ext_resource type="Script" path="res://core/world.gd" id="2_world"]
+[ext_resource type="PackedScene" path="res://player/player.tscn" id="3_player"]
+[ext_resource type="AudioStream" path="res://assets/audio/wind_loop.wav" id="4_wind"]
+[ext_resource type="Script" path="res://main.gd" id="5_main"]
+[ext_resource type="Script" path="res://weather/weather_controller.gd" id="6_weather"]
+
+[node name="Main" type="Node3D"]
+script = ExtResource("5_main")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = ExtResource("1_env")
+
+[node name="Moon" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.866025, -0.321394, 0.383022, 0, 0.766044, 0.642788, -0.5, -0.556670, 0.663414, 0, 20, 0)
+light_color = Color(0.58, 0.7, 1, 1)
+light_energy = 0.18
+light_volumetric_fog_energy = 1.0
+light_angular_distance = 1.5
+shadow_enabled = true
+shadow_blur = 1.5
+directional_shadow_max_distance = 60.0
+
+[node name="World" type="Node3D" parent="."]
+script = ExtResource("2_world")
+
+[node name="Player" parent="." instance=ExtResource("3_player")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 7)
+
+[node name="Wind" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("4_wind")
+volume_db = -6.0
+autoplay = true
+bus = &"Ambience"
+
+[node name="Weather" type="Node3D" parent="." node_paths=PackedStringArray("world_environment", "moon", "wind_audio")]
+script = ExtResource("6_weather")
+world_environment = NodePath("../WorldEnvironment")
+moon = NodePath("../Moon")
+wind_audio = NodePath("../Wind")
+
+[node name="HUD" type="CanvasLayer" parent="."]
+
+[node name="SeedLabel" type="Label" parent="HUD"]
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 14.0
+offset_top = -34.0
+offset_right = 420.0
+offset_bottom = -10.0
+grow_vertical = 0
+modulate = Color(1, 1, 1, 0.35)
+theme_override_font_sizes/font_size = 14
+text = "graine —"

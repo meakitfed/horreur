@@ -1,0 +1,13 @@
+[gd_resource type="ORMMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/library/textures/wallpaper/wp_stripes_blue/wp_stripes_blue_diff_2k.jpg" id="1_7g0e7"]
+[ext_resource type="Texture2D" path="res://assets/library/textures/wallpaper/wp_stripes_blue/wp_stripes_blue_nor_gl_2k.jpg" id="2_1kcpo"]
+[ext_resource type="Texture2D" path="res://assets/library/textures/wallpaper/wp_stripes_blue/wp_stripes_blue_arm_2k.jpg" id="3_kbci4"]
+
+[resource]
+resource_name = "wp_stripes_blue"
+albedo_texture = ExtResource("1_7g0e7")
+orm_texture = ExtResource("3_kbci4")
+normal_enabled = true
+normal_texture = ExtResource("2_1kcpo")
+texture_filter = 5

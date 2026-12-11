@@ -1,0 +1,13 @@
+[gd_resource type="ORMMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/library/textures/tile/patterned_terracotta_tiling/patterned_terracotta_tiling_diff_2k.jpg" id="1_ix64u"]
+[ext_resource type="Texture2D" path="res://assets/library/textures/tile/patterned_terracotta_tiling/patterned_terracotta_tiling_nor_gl_2k.jpg" id="2_xqw4p"]
+[ext_resource type="Texture2D" path="res://assets/library/textures/tile/patterned_terracotta_tiling/patterned_terracotta_tiling_arm_2k.jpg" id="3_67xiv"]
+
+[resource]
+resource_name = "patterned_terracotta_tiling"
+albedo_texture = ExtResource("1_ix64u")
+orm_texture = ExtResource("3_67xiv")
+normal_enabled = true
+normal_texture = ExtResource("2_xqw4p")
+texture_filter = 5

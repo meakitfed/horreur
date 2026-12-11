@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="DamageArchetype" format=3]
+
+[ext_resource type="Script" path="res://procgen/house/features/damage/damage_archetype.gd" id="1_arch"]
+[ext_resource type="Script" path="res://procgen/house/features/damage/kinds/floor_hole.gd" id="2_impl"]
+
+[resource]
+script = ExtResource("1_arch")
+implementation = ExtResource("2_impl")
+target = 1
+causes = PackedStringArray("age")
+min_decay = 0.4
+max_count = 2
+levels = PackedStringArray()
+size_min = Vector2(0.3, 0.3)
+size_max = Vector2(0.6, 0.6)
+event_boost = {}
+materials = PackedStringArray()
+id = &"floor_hole_small"
+weight = 0.5
+params = {
+"damage/open": false,
+"damage/pierce": true
+}

@@ -1,0 +1,13 @@
+[gd_resource type="ORMMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/library/textures/damage/PaintedPlaster012/PaintedPlaster012_diff_2k.jpg" id="1_0iooq"]
+[ext_resource type="Texture2D" path="res://assets/library/textures/damage/PaintedPlaster012/PaintedPlaster012_nor_gl_2k.jpg" id="2_tbg0b"]
+[ext_resource type="Texture2D" path="res://assets/library/textures/damage/PaintedPlaster012/PaintedPlaster012_arm_2k.jpg" id="3_n8xay"]
+
+[resource]
+resource_name = "paintedplaster012"
+albedo_texture = ExtResource("1_0iooq")
+orm_texture = ExtResource("3_n8xay")
+normal_enabled = true
+normal_texture = ExtResource("2_tbg0b")
+texture_filter = 5

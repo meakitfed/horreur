@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="LightBehaviour" format=3]
+
+[ext_resource type="Script" path="res://procgen/house/archetypes/lighting/light_behaviour.gd" id="1_beh"]
+
+[resource]
+script = ExtResource("1_beh")
+id = &"flicker_start"
+weight = 1.2
+weight_bad = 2.0
+start_flickers = Vector2i(2, 7)

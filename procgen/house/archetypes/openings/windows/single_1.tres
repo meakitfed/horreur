@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="WindowArchetype" format=3]
+
+[ext_resource type="Script" path="res://procgen/house/archetypes/openings/window_archetype.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"single_1"
+weight = 0.6
+kinds = PackedStringArray("small")
+leaves = 1
+grid = Vector2i(1, 1)
+width_range = Vector2(0, 0.8)
+shutter_mult = 0.0
+interior_shutter_mult = 0.0
