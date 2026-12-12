@@ -14,13 +14,6 @@ const NODE_NAME := &"DayLight"
 const SUN_COLOR := Color(1.0, 0.95, 0.84)
 const FOG_COLOR := Color(0.96, 0.93, 0.86)
 const FOG_ALBEDO := Color(0.95, 0.93, 0.88)
-const SUN_FOG_ENERGY := 3.0
-const GLOW_INTENSITY := 1.3
-const GLOW_BLOOM := 0.3
-const SATURATION := 0.3
-## Lissage de l'adaptation de l'œil dedans / dehors (1/s) et fréquence du test « dans une maison » (s).
-const ADAPT_SPEED := 1.5
-const INDOOR_CHECK := 0.5
 
 var game: SurvivalGame
 var cycle: DayCycle
@@ -50,9 +43,9 @@ func _process(dt: float) -> void:
 		return
 	_indoor_left -= dt
 	if _indoor_left <= 0.0:
-		_indoor_left = INDOOR_CHECK
+		_indoor_left = cycle.tuning.local_house_check_seconds
 		_indoor = _camera_indoor()
-	_adapt = lerpf(_adapt, 1.0 if _indoor else 0.0, 1.0 - exp(-ADAPT_SPEED * dt))
+	_adapt = lerpf(_adapt, 1.0 if _indoor else 0.0, 1.0 - exp(-cycle.tuning.day_adapt_speed * dt))
 	apply(d)
 
 
@@ -69,7 +62,7 @@ func apply(d: float) -> void:
 		var e0: float = light.light_energy if live else float(_base[&"sun_energy"])
 		var f0: float = light.light_volumetric_fog_energy if live else float(_base[&"sun_fog"])
 		light.light_energy = lerpf(e0, t.day_sun_energy, d)
-		light.light_volumetric_fog_energy = lerpf(f0, SUN_FOG_ENERGY, d)
+		light.light_volumetric_fog_energy = lerpf(f0, t.day_fog_energy, d)
 		light.light_color = (_base[&"sun_color"] as Color).lerp(SUN_COLOR, d)
 		var q0: Quaternion = _base[&"sun_rot"]
 		var yaw: float = (_base[&"sun_basis"] as Basis).get_euler().y
@@ -86,9 +79,9 @@ func apply(d: float) -> void:
 		env.sky.sky_material.set(&"energy_multiplier", lerpf(s0, t.day_sky_energy, d))
 	var exposure: float = lerpf(t.day_exposure, t.day_indoor_exposure, _adapt)
 	env.tonemap_exposure = lerpf(float(_base[&"exposure"]), exposure, d)
-	env.glow_intensity = lerpf(float(_base[&"glow"]), GLOW_INTENSITY, d)
-	env.glow_bloom = lerpf(float(_base[&"bloom"]), GLOW_BLOOM, d)
-	env.adjustment_saturation = lerpf(float(_base[&"saturation"]), SATURATION, d)
+	env.glow_intensity = lerpf(float(_base[&"glow"]), t.day_glow_intensity, d)
+	env.glow_bloom = lerpf(float(_base[&"bloom"]), t.day_glow_bloom, d)
+	env.adjustment_saturation = lerpf(float(_base[&"saturation"]), t.day_saturation, d)
 
 
 ## Valeurs de nuit capturées une fois par environnement / soleil (restaurées à d = 0).

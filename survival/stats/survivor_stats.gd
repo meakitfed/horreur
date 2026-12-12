@@ -9,6 +9,8 @@ extends Node
 
 signal profile_changed(profile: PerceptionProfile)
 signal vitals_changed
+## Liste des effets actifs (ids ou piles) modifiée (hôte, et propriétaire client à la réception).
+signal effects_changed
 
 const NODE_NAME: StringName = &"SurvivorStats"
 
@@ -26,6 +28,11 @@ var vitals_dirty: bool = true
 var _exhausted: bool = false
 var _since_sprint: float = 999.0
 var _sent_vitals: PackedFloat32Array = PackedFloat32Array()
+var _badge_sig: String = ""
+## Propriétaire client : effets reçus de l'hôte et instant de réception (s).
+var _remote_badges: Array = []
+var _remote_at: float = 0.0
+var _remote_cap: float = -1.0
 
 
 ## Stats du joueur donné (null s'il n'en a pas encore).
@@ -91,7 +98,10 @@ func stat(stat_id: StringName) -> float:
 	return effects.resolve_stat(stat_id)
 
 
+## Endurance maximale (chez le propriétaire client : celle reçue de l'hôte).
 func stamina_cap() -> float:
+	if _remote_cap > 0.0 and not is_host():
+		return _remote_cap
 	return tuning.max_stamina * stat(Stat.STAMINA_MAX)
 
 
@@ -179,6 +189,47 @@ func _refresh_profile() -> void:
 		profile = p
 		profile_dirty = true
 		profile_changed.emit(profile)
+	var sig: String = str(effect_badges(effects).map(func(b: Array) -> String: return "%s:%d" % [b[0], b[1]]))
+	if sig != _badge_sig:
+		_badge_sig = sig
+		profile_dirty = true
+		effects_changed.emit()
+
+
+## Effets actifs à afficher : [[id, piles, temps restant (s) ou -1 = jusqu'au retrait, nom,
+## maladie (bool), teinte], ...] (les effets sans nom sont omis).
+## Hôte : depuis la pile d'effets ; propriétaire client : reçus de l'hôte, temps décompté.
+func badges() -> Array:
+	if is_host():
+		return effect_badges(effects)
+	var dt: float = Time.get_ticks_msec() / 1000.0 - _remote_at
+	var out: Array = []
+	for b: Array in _remote_badges:
+		var left: float = float(b[2])
+		var row: Array = b.duplicate()
+		row[2] = maxf(left - dt, 0.0) if left >= 0.0 else -1.0
+		out.append(row)
+	return out
+
+
+## Effets d'une pile, regroupés par id (instances indépendantes additionnées), hors retraits.
+static func effect_badges(stack: EffectStack) -> Array:
+	var by_id: Dictionary[StringName, Array] = {}
+	var out: Array = []
+	for inst: EffectInstance in stack.instances:
+		if inst.removing or inst.effect == null or inst.effect.name == "":
+			continue
+		var left: float = inst.remaining if inst.remaining < INF else -1.0
+		var id: StringName = inst.effect.id
+		if not by_id.has(id):
+			var e: StatusEffect = inst.effect
+			by_id[id] = [id, inst.stacks, left, e.name, e.tags.has(DiseaseDef.TAG), e.tint_color]
+			out.append(by_id[id])
+			continue
+		var b: Array = by_id[id]
+		b[1] = int(b[1]) + inst.stacks
+		b[2] = -1.0 if float(b[2]) < 0.0 or left < 0.0 else maxf(float(b[2]), left)
+	return out
 
 
 func vitals() -> PackedFloat32Array:
@@ -206,7 +257,10 @@ func mark_vitals_sent() -> void:
 # --------------------------------------------------------------------------- propriétaire client
 
 ## Client propriétaire : profil et valeurs vitales reçus de l'hôte.
-func apply_remote(profile_data: PackedFloat32Array, vitals_data: PackedFloat32Array) -> void:
+func apply_remote(profile_data: PackedFloat32Array, vitals_data: PackedFloat32Array, badge_data: Array = []) -> void:
+	_remote_badges = badge_data
+	_remote_at = Time.get_ticks_msec() / 1000.0
+	effects_changed.emit()
 	if not profile_data.is_empty():
 		var p: PerceptionProfile = PerceptionProfile.from_packed(profile_data)
 		if not p.is_equal_approx_to(profile):
@@ -217,4 +271,6 @@ func apply_remote(profile_data: PackedFloat32Array, vitals_data: PackedFloat32Ar
 		satiety = vitals_data[1]
 		fatigue = vitals_data[2]
 		stamina = vitals_data[3]
+		if vitals_data.size() >= 5:
+			_remote_cap = vitals_data[4]
 		vitals_changed.emit()

@@ -14,7 +14,10 @@ extends Node
 ## - directeur d'événements : Director (« Director », hôte : monstres, intempéries, sons selon la
 ##   situation, escalade par jour ; pilote le PMSpawner « ProcMonsters » de main) ;
 ## - armes : SurvivalWeapons (« Weapons » : coups résolus par l'hôte, monstres étourdis / repoussés,
-##   bruit perçu par eux ; WeaponController au clic gauche, WeaponFx chez tous).
+##   bruit perçu par eux ; WeaponController au clic gauche, WeaponFx chez tous) ;
+## - interface du joueur local (ui/, style HudStyle) : Hotbar (barre rapide), StatusHud (jauges et
+##   effets), CycleHud (jour/heure, abri, alertes), Notifications (messages courts), InventoryScreen
+##   (Tab), EndScreen.
 ## Les phases suivantes ajoutent leurs systèmes ici (enfants), jamais dans main.gd.
 
 const NODE_NAME: StringName = &"Survival"
@@ -41,6 +44,9 @@ var day_light: DayLight
 var cycle_hud: CycleHud
 var director: Director
 var weapons: SurvivalWeapons
+var status_hud: StatusHud
+var notifications: Notifications
+var inventory_screen: InventoryScreen
 
 
 ## Crée le module pour ce nœud de joueurs (à ajouter comme enfant de la scène de partie).
@@ -82,6 +88,7 @@ func _ready() -> void:
 	weapons.game = self
 	add_child(weapons)
 	_add_cycle()
+	_add_hud()
 	var world: Node = get_parent().get_node_or_null(^"World") if get_parent() != null else null
 	if world != null and world.has_signal(&"generated"):
 		world.connect(&"generated", func(_ctx: Variant) -> void: bind_world(world))
@@ -117,11 +124,22 @@ func _add_cycle() -> void:
 	day_light.game = self
 	day_light.cycle = cycle
 	add_child(day_light)
-	cycle_hud = CycleHud.new(cycle)
+	cycle_hud = CycleHud.new(cycle, self)
 	add_child(cycle_hud)
 	director = Director.new(tuning)
 	director.game = self
 	add_child(director)
+
+
+## Interface du joueur local (phase 8) : état, notifications, inventaire.
+func _add_hud() -> void:
+	status_hud = StatusHud.new(self)
+	add_child(status_hud)
+	notifications = Notifications.new(tuning)
+	add_child(notifications)
+	items.message.connect(func(t: String) -> void: notifications.push(t))
+	inventory_screen = InventoryScreen.new(self)
+	add_child(inventory_screen)
 
 
 ## Nouveau monde (racine de sa génération) : butin, maisons sûres.

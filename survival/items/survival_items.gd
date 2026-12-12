@@ -4,7 +4,8 @@ extends Node
 ## - Inventaires (Inventory) : l'hôte tient celui de chaque pair et l'envoie à son propriétaire
 ##   (« inv ») ; le propriétaire choisit l'emplacement en main (local d'abord, puis « select »).
 ## - Demandes (client -> hôte, SurvivalSync) : pickup [clé], drop [emplacement], select
-##   [emplacement], use [emplacement] (composants ItemComponent.use, puis signal item_used).
+##   [emplacement], use [emplacement] (composants ItemComponent.use, puis signal item_used),
+##   move [de, vers] (rangement : case vide, pile complétée ou échange).
 ## - Diffusions (hôte -> tous) : held [pair, id] (objet en main, HeldItemView), taken [clé],
 ##   dropped [clé, pile, position] ; msg [texte] au seul demandeur ; items_state à une arrivée.
 ## - Butin des maisons : LootPlacer (« Loot »), branché sur chaque monde généré (bind_world).
@@ -55,6 +56,7 @@ func _ready() -> void:
 	sync.on_request(&"drop", _on_drop)
 	sync.on_request(&"select", _on_select)
 	sync.on_request(&"use", _on_use)
+	sync.on_request(&"move", _on_move)
 	sync.on_public(&"inv", _apply_inv)
 	sync.on_public(&"held", _apply_held)
 	sync.on_public(&"taken", _apply_taken)
@@ -106,6 +108,10 @@ func request_pickup(key: String) -> void:
 func request_drop(slot: int) -> void:
 	if game.tuning.drop_enabled:
 		game.sync.request(&"drop", [slot])
+
+
+func request_move(from: int, to: int) -> void:
+	game.sync.request(&"move", [from, to])
 
 
 func request_use(slot: int) -> void:
@@ -219,6 +225,12 @@ func _on_use(peer: int, args: Array) -> void:
 		if c != null and c.use(self, peer, slot):
 			break
 	item_used.emit(peer, slot, stack)
+
+
+## move [de, vers] : range l'inventaire (case vide, pile complétée ou échange).
+func _on_move(peer: int, args: Array) -> void:
+	if args.size() >= 2 and inventory_of(peer).move(int(args[0]), int(args[1])):
+		inventory_changed(peer)
 
 
 ## Hôte : inventaire modifié par un autre système (phases suivantes) -> propriétaire et main.

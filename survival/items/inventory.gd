@@ -85,6 +85,26 @@ func remove(slot: int, count: int = -1) -> ItemStack:
 	return out
 
 
+## Déplace la pile d'un emplacement vers un autre : vers une case vide, complète une pile
+## compatible (le reste reste en place), sinon échange les deux. Vrai si quelque chose a bougé.
+func move(from: int, to: int) -> bool:
+	var a: ItemStack = get_slot(from)
+	if a == null or from == to or to < 0 or to >= slots.size():
+		return false
+	var b: ItemStack = slots[to]
+	if b != null and b.can_merge(a) and b.count < b.max_stack():
+		var n: int = mini(b.max_stack() - b.count, a.count)
+		b.count += n
+		a.count -= n
+		if a.count <= 0:
+			slots[from] = null
+	else:
+		slots[to] = a
+		slots[from] = b
+	changed.emit()
+	return true
+
+
 func count_of(id: StringName) -> int:
 	var n: int = 0
 	for s: ItemStack in slots:

@@ -28,8 +28,6 @@ const MSG_SAFE := "Porte barricadée : abri sûr"
 const MSG_UNSAFE := "Porte barricadée, mais %s"
 const MSG_REMOVED := "Barricade retirée"
 const MSG_FULL := "Inventaire plein"
-## Fréquence du contrôle « dans quelle maison est le joueur local » (s).
-const LOCAL_CHECK := 0.5
 
 var game: SurvivalGame
 var evaluator := ShelterEvaluator.new()
@@ -154,7 +152,7 @@ func _process(dt: float) -> void:
 	_local_left -= dt
 	if _local_left > 0.0 or game == null or game.body_fx == null or game.body_fx.player == null:
 		return
-	_local_left = LOCAL_CHECK
+	_local_left = game.tuning.local_house_check_seconds
 	var h: ProceduralHouse = house_at(game.body_fx.player.global_position)
 	var s: int = h.house_seed if h != null else 0
 	if s != _local_house:

@@ -173,7 +173,7 @@ Nouvelle condition : `director/conditions/<nom>.gd` (`extends EventCondition`, `
 | 5 | Jour/nuit, soleil, santé/mort, compteur de jours, victoire/défaite, fatigue/repos | 1, 4 |
 | 6 | Directeur d'événements : escalade, situations, intempéries, monstres | 5 |
 | 7 | Armes | 2, 6 |
-| 8 | HUD/UI : inventaire, état, jour/heure, abri ; guide `survival/AJOUTER.md` | 1–7 |
+| 8 | HUD/UI : inventaire, état, jour/heure, abri ; guide `survival/AJOUTER.md` (livrée) | 1–7 |
 
 Ordre ajusté : la maison sûre passe avant le cycle jour/nuit, car le soleil se calcule à partir de l'abri.
 
@@ -622,3 +622,42 @@ Objectifs :
 - Repère toute valeur en dur restante dans survival/ et déplace-la dans SurvivalTuning.
 Tests : test_survival_ui ; suite complète verte. Commit « Survie : HUD, inventaire et guide d'ajout ».
 ```
+
+### API livrée par la phase 8 (phase livrée)
+- Interface du joueur local, `survival/ui/` (style commun `HudStyle` : teintes de `InteractionPrompt` et
+  `MenuStyle`, texte à contour, fonds translucides ; couches 5 / 30, toutes au-dessus de `PerceptionFX`
+  (-1) : ivresse, pilules, éblouissement restent visibles et ne sont jamais recouverts d'un fond opaque).
+  `SurvivalGame` : `hotbar`, `status_hud`, `cycle_hud`, `notifications`, `inventory_screen`, `end_screen`.
+  - `Hotbar` (bas, centre) : cases translucides, case en main cerclée, nom de l'objet en main ; opacité
+    de repos `hud_idle_alpha`, pleine `hud_wake_seconds` après un changement. Plus de messages (-> `Notifications`).
+  - `StatusHud` (bas, gauche) : jauges fines Santé / Faim / Fatigue / Endurance (endurance seulement
+    entamée), rouges sous `hud_low_fraction` ; au-dessus, effets actifs « Ivresse ×2  45 s » (maladie en
+    vert, teinte de l'effet sinon). `values()`, `effect_texts()`, `is_low`, `badge_text`.
+  - `CycleHud` (haut, gauche) : « Jour 2/7 · Nuit · 8:41 » + statut d'abri (`shelter_text` : « Dehors : le
+    soleil tue », « Maison peu sûre (2/3) », « Maison sûre (3/3) · barricadez la porte », « À l'abri ·
+    porte barricadée ») ; alertes de phase en haut au centre (`phase_alert_seconds`) ; à l'aube, hors abri,
+    compte à rebours « À l'abri !  0:24 » qui pulse. Le statut vu depuis la porte reste l'invite
+    `FrontDoor` (« Barricader (2/3 critères) »).
+  - `Notifications` : pile de messages courts au-dessus de la barre (`items.message`, messages d'abri,
+    de recettes, de l'hôte) ; `notify_seconds`, `notify_fade_seconds`, `notify_max` ; doublon = relancé.
+  - `InventoryScreen` (action `inventory` = Tab) : panneau translucide au centre, cases + détail
+    (`ItemDetails` : description, cru/cuit, usure, usages ; maladies seulement si `show_food_diseases`) ;
+    Entrée = utiliser (consommable) ou prendre en main, `combine` (C) puis une autre case = recette
+    (l'une sert d'outil à l'autre) ou rangement (`move`), X = lâcher, flèches/ZQSD/1-8, Tab/Échap ferme
+    (Échap annule d'abord « combiner ») ; souris : clic, double-clic, boutons. Souris rendue et joueur figé
+    pendant l'ouverture ; ne s'ouvre pas sous la pause et bloque Échap ; fermé à la mort / fin de partie.
+  - `EndScreen` au style `MenuStyle`.
+- Réseau / logique : `SurvivorStats.badges()` (effets nommés : [id, piles, reste, nom, maladie, teinte]),
+  envoyés au propriétaire avec le profil (`_rpc_profile` + 4e argument), signal `effects_changed`,
+  endurance max reçue ; demande `move [de, vers]` (`Inventory.move` : case vide, pile complétée ou
+  échange) ; demande `combine [outil, objet]` (`SurvivalRecipes`, recette `ItemRecipe.in_inventory`,
+  sinon « Posez d'abord … au sol ») ; `SurvivalRecipes.recipes`, `find()`.
+- Réglages : groupe « Interface » (`local_house_check_seconds`, `notify_*`, `phase_alert_seconds`,
+  `hud_idle_alpha`, `hud_wake_seconds`, `hud_low_fraction`, `hud_wake_delta`) ; valeurs du rendu du jour
+  sorties de `DayLight` (`day_fog_energy`, `day_glow_intensity`, `day_glow_bloom`, `day_saturation`,
+  `day_adapt_speed`). Restent en dur : géométrie / mise en page (marges, tailles de cases, épaisseur des
+  planches, pas de simulation du lancer).
+- Guide `survival/AJOUTER.md` : objet, aliment, maladie (+ remède), pilule, vaccin, recette (+ action),
+  arme, effet (+ comportement), événement (+ condition, action), critère d'abri, table de butin ;
+  chemins exacts et exemples à copier ; `test_survival_ui` charge chaque bloc `tres` et compile chaque
+  bloc `gdscript` du guide. Touches : Tab inventaire, C combiner. Test : `test_survival_ui`.

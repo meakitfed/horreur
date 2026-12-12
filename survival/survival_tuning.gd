@@ -78,6 +78,13 @@ extends Resource
 ## Exposition : dehors (aveuglant) et dans une maison (l'œil s'adapte, l'extérieur brûle).
 @export var day_exposure: float = 2.6
 @export var day_indoor_exposure: float = 1.25
+## Plein jour : énergie des rayons dans la brume, halo (intensité, bloom), saturation.
+@export var day_fog_energy: float = 3.0
+@export var day_glow_intensity: float = 1.3
+@export var day_glow_bloom: float = 0.3
+@export var day_saturation: float = 0.3
+## Adaptation de l'œil en entrant / sortant d'une maison (1/s).
+@export var day_adapt_speed: float = 1.5
 
 @export_group("Objets et maladies")
 ## Durée d'une prise (manger, avaler, injecter) ; interrompue si l'objet en main change (s).
@@ -121,6 +128,23 @@ extends Resource
 @export var ambient_spawn_day_mul: float = 0.88
 @export var ambient_spawn_min_seconds: float = 12.0
 @export var ambient_spawn_in_daylight: bool = false
+
+@export_group("Interface")
+## Joueur local : contrôle de la maison où il se trouve (message d'entrée, statut d'abri, rendu) (s).
+@export var local_house_check_seconds: float = 0.5
+## Notifications courtes : durée d'affichage (s), fondu (s) et nombre maximal à l'écran.
+@export var notify_seconds: float = 3.0
+@export var notify_fade_seconds: float = 0.6
+@export var notify_max: int = 3
+## Alerte de changement de phase (aube, jour, crépuscule, nuit) : durée (s).
+@export var phase_alert_seconds: float = 6.0
+## Indicateurs d'état : opacité au repos, puis pleine opacité pendant N s après un changement,
+## ou en permanence sous la fraction « basse » (rouge).
+@export_range(0.0, 1.0) var hud_idle_alpha: float = 0.35
+@export var hud_wake_seconds: float = 3.0
+@export_range(0.0, 1.0) var hud_low_fraction: float = 0.25
+## Variation (en points) d'une valeur vitale qui réveille les indicateurs.
+@export var hud_wake_delta: float = 2.0
 
 @export_group("Rendu et réseau")
 ## Profil de perception envoyé au propriétaire au plus N fois par seconde.

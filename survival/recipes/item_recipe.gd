@@ -13,6 +13,9 @@ extends Resource
 ## Clé d'état qui, vraie, signifie « déjà fait » (ex. "cooked") : la recette ne s'applique plus.
 @export var done_state: String = ""
 @export var seconds: float = 5.0
+## Aussi faisable dans l'inventaire (Tab, « Combiner » : outil et objet dans le sac) ; sinon l'outil
+## doit être posé au sol (X) et visé.
+@export var in_inventory: bool = false
 @export var actions: Array[RecipeAction] = []
 
 

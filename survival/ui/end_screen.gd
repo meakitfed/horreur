@@ -1,7 +1,7 @@
 class_name EndScreen
 extends CanvasLayer
-## Écran de fin minimal (victoire / défaite) : titre, jour atteint, bouton « Retour au menu »
-## (quitte la partie réseau comme le menu pause). Caché jusqu'à show_result.
+## Écran de fin (victoire / défaite), au style des menus (MenuStyle) : titre, jour atteint, bouton
+## « Retour au menu » (quitte la partie réseau comme le menu pause). Caché jusqu'à show_result.
 
 const MENU_SCENE := "res://menu/main_menu.tscn"
 const TITLE_WON := "Vous avez survécu"
@@ -24,32 +24,18 @@ func _init() -> void:
 func _ready() -> void:
 	if title != null:
 		return
-	var bg := ColorRect.new()
-	bg.color = Color(0.0, 0.0, 0.0, 0.82)
-	bg.set_anchors_preset(Control.PRESET_FULL_RECT)
-	add_child(bg)
-	var box := VBoxContainer.new()
-	box.set_anchors_and_offsets_preset(Control.PRESET_CENTER, Control.PRESET_MODE_MINSIZE)
-	box.grow_horizontal = Control.GROW_DIRECTION_BOTH
-	box.grow_vertical = Control.GROW_DIRECTION_BOTH
-	box.alignment = BoxContainer.ALIGNMENT_CENTER
+	var root := Control.new()
+	root.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	add_child(root)
+	MenuStyle.background(root, 0.82)
+	var box: VBoxContainer = MenuStyle.column(root)
 	box.add_theme_constant_override(&"separation", 18)
-	bg.add_child(box)
-	title = _label(42)
+	title = MenuStyle.title("", 42)
 	box.add_child(title)
-	subtitle = _label(20)
+	subtitle = MenuStyle.label("", MenuStyle.TEXT, 20)
 	box.add_child(subtitle)
-	button = Button.new()
-	button.text = BUTTON
-	button.pressed.connect(_quit_to_menu)
+	button = MenuStyle.button(BUTTON, _quit_to_menu)
 	box.add_child(button)
-
-
-func _label(size: int) -> Label:
-	var l := Label.new()
-	l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	l.add_theme_font_size_override(&"font_size", size)
-	return l
 
 
 ## Affiche l'issue de la partie et rend la souris.

@@ -121,18 +121,18 @@ func _physics_process(dt: float) -> void:
 
 
 func _send_profile(stats: SurvivorStats, peer: int) -> void:
-	NetPeers.send(self, PackedInt32Array([peer]), &"_rpc_profile", [stats.owner_peer(), stats.profile.to_packed(), stats.vitals()])
+	NetPeers.send(self, PackedInt32Array([peer]), &"_rpc_profile", [stats.owner_peer(), stats.profile.to_packed(), stats.vitals(), stats.badges()])
 	stats.profile_dirty = false
 	stats.mark_vitals_sent()
 
 
 @rpc("authority", "reliable")
-func _rpc_profile(player_id: int, profile_data: PackedFloat32Array, vitals_data: PackedFloat32Array) -> void:
+func _rpc_profile(player_id: int, profile_data: PackedFloat32Array, vitals_data: PackedFloat32Array, badge_data: Array) -> void:
 	if game == null:
 		return
 	var stats: SurvivorStats = game.stats_of_peer(player_id)
 	if stats != null:
-		stats.apply_remote(profile_data, vitals_data)
+		stats.apply_remote(profile_data, vitals_data, badge_data)
 
 
 func _my_id() -> int:
