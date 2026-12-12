@@ -98,6 +98,25 @@ extends Resource
 ## Monstres tuables par les armes (sinon étourdis / repoussés).
 @export var monsters_killable: bool = false
 
+@export_group("Directeur d'événements")
+## Hôte : le directeur réévalue la situation toutes les N s.
+@export var director_tick_seconds: float = 2.0
+## Pas d'événement pendant les N premières secondes de la première nuit.
+@export var director_grace_seconds: float = 60.0
+## Budget d'intensité gagné par minute : base + par jour au-delà du premier ; plafond du budget.
+## Chaque événement coûte son `cost` : plus de budget = événements plus nombreux et plus lourds.
+@export var director_budget_per_min: float = 1.0
+@export var director_budget_per_min_per_day: float = 0.6
+@export var director_budget_max: float = 12.0
+## Journal de débogage du directeur (print court à chaque événement).
+@export var director_log: bool = false
+## Apparitions ambiantes de monstres procéduraux (PMSpawner, piloté par le directeur) : intervalle
+## au jour 1 (s), multiplié par ce facteur chaque jour, plancher ; aussi le jour (soleil levé) ?
+@export var ambient_spawn_seconds: float = 30.0
+@export var ambient_spawn_day_mul: float = 0.88
+@export var ambient_spawn_min_seconds: float = 12.0
+@export var ambient_spawn_in_daylight: bool = false
+
 @export_group("Rendu et réseau")
 ## Profil de perception envoyé au propriétaire au plus N fois par seconde.
 @export var profile_send_hz: float = 4.0

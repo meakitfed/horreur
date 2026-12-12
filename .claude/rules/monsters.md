@@ -17,6 +17,7 @@ Ajouter un monstre :
 
 `procedural/` : monstres procéduraux (graine → génome → phénotype + combos → corps → maillage skinné,
 animation, voix synthétisée, cerveau), module à part. En partie : `procedural/game/` (`PMSpawner`
-« ProcMonsters » sous main : toutes les 30 s à ~40 m d'un joueur, graine aléatoire diffusée par l'hôte,
+« ProcMonsters » sous main : toutes les 30 s à ~40 m d'un joueur (rythme piloté par le `Director`
+de la survie : `auto_spawn`, `spawn_interval`, `spawn_near`), graine aléatoire diffusée par l'hôte,
 `PMGameWorld` = vrais joueurs/lampes/pas, sol réel, navmesh ; `PMSpawnSync` = réseau).
 Plan et points d'extension : `procedural/PLAN.md` ; visionneuse : `procedural/viewer/monster_viewer.tscn`.

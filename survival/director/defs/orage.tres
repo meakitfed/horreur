@@ -1,0 +1,33 @@
+[gd_resource type="Resource" script_class="DirectorEvent" format=3]
+
+[ext_resource type="Script" path="res://survival/director/director_event.gd" id="1_event"]
+[ext_resource type="Script" path="res://survival/director/event_condition.gd" id="2_cond"]
+[ext_resource type="Script" path="res://survival/director/event_action.gd" id="3_action"]
+[ext_resource type="Script" path="res://survival/director/conditions/weather_is.gd" id="4_weather_is"]
+[ext_resource type="Script" path="res://survival/director/actions/set_weather.gd" id="5_set_weather"]
+[ext_resource type="Resource" path="res://weather/presets/thunderstorm.tres" id="6_storm"]
+[ext_resource type="Script" path="res://weather/weather_preset.gd" id="7_preset"]
+
+[sub_resource type="Resource" id="not_storm"]
+script = ExtResource("4_weather_is")
+negate = true
+presets = Array[ExtResource("7_preset")]([ExtResource("6_storm")])
+
+[sub_resource type="Resource" id="storm"]
+script = ExtResource("5_set_weather")
+preset = ExtResource("6_storm")
+transition = 25.0
+duration = 200.0
+
+[resource]
+script = ExtResource("1_event")
+id = &"orage"
+name = "Orage"
+weight = 1.0
+weight_per_day = 0.3
+min_day = 2
+cooldown = 420.0
+max_per_night = 1
+cost = 2.0
+conditions = Array[ExtResource("2_cond")]([SubResource("not_storm")])
+actions = Array[ExtResource("3_action")]([SubResource("storm")])

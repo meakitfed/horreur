@@ -12,6 +12,9 @@ extends Node3D
 ## nœuds sur le fil principal ; la voix est déjà synthétisée en tâche de fond par PMAudio.
 ## Limite : MAX_ALIVE monstres ; au-delà, l'hôte retire celui qui est hors de vue de tous et le plus
 ## loin de tous les joueurs (à défaut, le plus loin), le plus ancien à égalité.
+## Pilotage externe (directeur d'événements de la survie) : auto_spawn coupe la minuterie,
+## spawn_interval règle son rythme, spawn_near(joueur, distance, graine) fait apparaître un monstre
+## précis près d'un joueur précis.
 
 const SPAWN_INTERVAL: float = 30.0
 const SPAWN_DISTANCE: float = 40.0
@@ -23,6 +26,12 @@ const VIEW_RANGE: float = 70.0
 signal spawned(m: ProcMonster)
 
 var active: bool = false
+## Minuterie automatique (une apparition toutes les spawn_interval s) ; faux : apparitions à la demande.
+var auto_spawn: bool = true
+var spawn_interval: float = SPAWN_INTERVAL:
+	set(v):
+		spawn_interval = maxf(v, 1.0)
+		_timer = minf(_timer, spawn_interval)
 var pm_world: PMGameWorld
 ## Monstres vivants par id réseau.
 var monsters: Dictionary[int, ProcMonster] = {}
@@ -62,7 +71,7 @@ func bind_world(ctx: GenContext) -> void:
 ## Début des apparitions (sortie de la camionnette).
 func start() -> void:
 	active = true
-	_timer = SPAWN_INTERVAL
+	_timer = spawn_interval
 
 
 ## Retire tous les monstres (nouveau monde) et arrête les apparitions.
@@ -80,21 +89,30 @@ func _process(delta: float) -> void:
 	if pm_world != null:
 		pm_world.update(delta)
 	_collect_tasks()
-	if not active or pm_world == null or not is_host():
+	if not active or not auto_spawn or pm_world == null or not is_host():
 		return
 	_timer -= delta
 	if _timer <= 0.0:
-		_timer = SPAWN_INTERVAL
+		_timer = spawn_interval
 		spawn_random()
 
 
 ## Hôte : une apparition maintenant (joueur, graine et direction au hasard). Rend l'id ou -1.
 func spawn_random() -> int:
+	if pm_world == null:
+		return -1
 	var players: Array[Node3D] = pm_world.players()
 	if players.is_empty():
 		return -1
-	var target: Node3D = players[_rng.randi_range(0, players.size() - 1)]
-	var found: Array = PMSpawnPoint.find(pm_world, target.global_position, SPAWN_DISTANCE, _rng)
+	return spawn_near(players[_rng.randi_range(0, players.size() - 1)])
+
+
+## Hôte : un monstre à `distance` m de `target` (direction au hasard), tourné vers lui ; graine
+## donnée (>= 0 : monstre choisi, ex. filtré sur ses gènes) ou aléatoire. Rend l'id ou -1.
+func spawn_near(target: Node3D, distance: float = SPAWN_DISTANCE, seed_value: int = -1) -> int:
+	if pm_world == null or target == null or not is_host():
+		return -1
+	var found: Array = PMSpawnPoint.find(pm_world, target.global_position, distance, _rng)
 	if not found[0]:
 		return -1
 	while alive_count() >= MAX_ALIVE:
@@ -105,7 +123,8 @@ func spawn_random() -> int:
 	var pos: Vector3 = found[1]
 	var to: Vector3 = target.global_position - pos
 	var yaw: float = atan2(to.x, to.z)
-	var seed_value: int = _rng.randi() & 0x7fffffff
+	if seed_value < 0:
+		seed_value = _rng.randi() & 0x7fffffff
 	var id: int = _next_id
 	_next_id += 1
 	_sync.broadcast_spawn(id, seed_value, pos, yaw)

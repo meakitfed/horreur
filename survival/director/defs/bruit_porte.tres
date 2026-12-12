@@ -1,0 +1,37 @@
+[gd_resource type="Resource" script_class="DirectorEvent" format=3]
+
+[ext_resource type="Script" path="res://survival/director/director_event.gd" id="1_event"]
+[ext_resource type="Script" path="res://survival/director/event_condition.gd" id="2_cond"]
+[ext_resource type="Script" path="res://survival/director/event_action.gd" id="3_action"]
+[ext_resource type="Script" path="res://survival/director/conditions/player_sheltered.gd" id="4_sheltered"]
+[ext_resource type="Script" path="res://survival/director/actions/play_sound_3d.gd" id="5_sound"]
+[ext_resource type="AudioStream" path="res://procgen/house/features/openings/audio/bump.wav" id="6_bump"]
+
+[sub_resource type="Resource" id="sheltered"]
+script = ExtResource("4_sheltered")
+min_level = 2
+
+[sub_resource type="Resource" id="knock"]
+script = ExtResource("5_sound")
+stream = ExtResource("6_bump")
+at_door = true
+offset = Vector3(0, 1.2, 0)
+repeats = 4
+interval = 0.55
+volume_db = 4.0
+pitch = 0.8
+
+[resource]
+script = ExtResource("1_event")
+id = &"bruit_porte"
+name = "Ça frappe à la porte"
+weight = 2.0
+weight_per_day = 0.4
+cooldown = 90.0
+max_per_night = 3
+cost = 1.0
+allow_day = true
+allow_night = false
+target = 1
+conditions = Array[ExtResource("2_cond")]([SubResource("sheltered")])
+actions = Array[ExtResource("3_action")]([SubResource("knock")])

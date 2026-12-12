@@ -1,0 +1,37 @@
+[gd_resource type="Resource" script_class="DirectorEvent" format=3]
+
+[ext_resource type="Script" path="res://survival/director/director_event.gd" id="1_event"]
+[ext_resource type="Script" path="res://survival/director/event_condition.gd" id="2_cond"]
+[ext_resource type="Script" path="res://survival/director/event_action.gd" id="3_action"]
+[ext_resource type="Script" path="res://survival/director/conditions/player_isolated.gd" id="5_isolated"]
+[ext_resource type="Script" path="res://survival/director/actions/spawn_proc_monster.gd" id="6_spawn"]
+
+[sub_resource type="Resource" id="isolated"]
+script = ExtResource("5_isolated")
+distance = 30.0
+in_house = true
+
+[sub_resource type="Resource" id="spawn"]
+script = ExtResource("6_spawn")
+distance = 15.0
+gene_min = Dictionary[StringName, float]({
+&"aggression": 0.6,
+&"curiosity": 0.6
+})
+gene_max = Dictionary[StringName, float]({
+&"timidity": 0.35
+})
+
+[resource]
+script = ExtResource("1_event")
+id = &"rodeur_isole"
+name = "Rôdeur des maisons isolées"
+weight = 3.0
+weight_per_day = 0.5
+min_day = 2
+cooldown = 150.0
+max_per_night = 3
+cost = 3.0
+target = 1
+conditions = Array[ExtResource("2_cond")]([SubResource("isolated")])
+actions = Array[ExtResource("3_action")]([SubResource("spawn")])

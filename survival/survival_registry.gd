@@ -2,8 +2,7 @@ class_name SurvivalRegistry
 extends RefCounted
 ## Registre de la survie : listes de preload (1 fichier + 1 ligne). test_survival_registry échoue si un
 ## .tres d'un dossier defs/ n'est pas enregistré ici ou si un id est dupliqué.
-## Les phases suivantes ajoutent EVENTS sur ce modèle
-## (et les déclarent dans all_lists()).
+## Toute nouvelle liste se déclare dans all_lists().
 
 const TUNING: SurvivalTuning = preload("res://survival/data/tuning.tres")
 
@@ -50,6 +49,14 @@ const CRITERIA: Array[ShelterCriterion] = [
 	preload("res://survival/shelter/defs/rdc_ferme.tres"),
 ]
 
+## Événements du directeur (director/defs/<id>.tres : conditions et actions inline).
+const EVENTS: Array[DirectorEvent] = [
+	preload("res://survival/director/defs/rodeur_isole.tres"),
+	preload("res://survival/director/defs/orage.tres"),
+	preload("res://survival/director/defs/bruit_porte.tres"),
+	preload("res://survival/director/defs/vague.tres"),
+]
+
 static var _items_by_id: Dictionary[StringName, ItemDef] = {}
 
 
@@ -68,6 +75,13 @@ static func disease(id: StringName) -> DiseaseDef:
 	for d: DiseaseDef in DISEASES:
 		if d.id == id:
 			return d
+	return null
+
+
+static func event(id: StringName) -> DirectorEvent:
+	for e: DirectorEvent in EVENTS:
+		if e.id == id:
+			return e
 	return null
 
 
@@ -99,4 +113,5 @@ static func all_lists() -> Dictionary[String, Array]:
 		"DISEASES": DISEASES,
 		"RECIPES": RECIPES,
 		"CRITERIA": CRITERIA,
+		"EVENTS": EVENTS,
 	}

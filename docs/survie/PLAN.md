@@ -504,6 +504,42 @@ Tests : test_survival_director (voir plan) ; test_procedural_spawner reste vert.
 Commit « Survie : directeur d'événements ».
 ```
 
+### API livrée par la phase 6 (contrat pour les phases suivantes)
+- `SurvivalGame.director` (`Director`, « Director », décisions sur l'hôte) : toutes les
+  `director_tick_seconds`, `snapshot()` -> `DirectorContext`, puis `step(ctx, dt)` : budget
+  (`budget_rate(jour)` = `director_budget_per_min` + `director_budget_per_min_per_day` × (jour − 1),
+  plafond `director_budget_max`), `candidates(ctx)` (jour/`allow_day`/`allow_night`, `cooldown`,
+  `max_per_night` par journée, conditions), tirage pondéré d'un événement `pending`, déclenché quand le
+  budget couvre son `cost` ; `fire(e, ctx, joueur)`, `history` ([t, jour, id, pair]), signal `fired`,
+  `director_grace_seconds` sans rien au début, `director_log` (print). `reset()` à chaque monde.
+  Escalade : budget/min, `weight_per_day`, `min_day`, et rythme des apparitions ambiantes.
+- **PMSpawner piloté** (un seul système d'apparitions) : `auto_spawn`, `spawn_interval`,
+  `spawn_near(joueur, distance, graine = -1)` ; le directeur règle `spawn_interval =
+  ambient_interval(jour)` (`ambient_spawn_seconds` 30 s au jour 1 × `ambient_spawn_day_mul` par jour,
+  plancher `ambient_spawn_min_seconds`) et coupe la minuterie soleil levé (`ambient_spawn_in_daylight`).
+- `DirectorContext` (données pures, remplissable à la main) : `day`, `sun_up`, `players` (vivants),
+  `peers`, `houses`, `levels` (ShelterQuery), `doors` (centre de la porte d'entrée), `effects` (ids et
+  tags), `weather` ; `group_distance(p)`, `house_of`, `level_of`, `has_effect`, `weather_name`, `any_player`.
+- `DirectorEvent` (`director/defs/<id>.tres` + 1 ligne `SurvivalRegistry.EVENTS`, couvert par
+  `test_survival_registry`) : `weight`, `weight_per_day`, `min_day`, `max_day`, `cooldown`,
+  `max_per_night`, `cost`, `allow_day`, `allow_night`, `target` (GROUP / PLAYER), `conditions`, `actions`.
+  `EventCondition` (`test(ctx, joueur)`, `required` : sinon bonus `weight_mul` quand elle passe, `negate`) :
+  `PlayerIsolatedCondition` (`distance`, `in_house`, `solo_counts`), `IsNightCondition`,
+  `DayAtLeastCondition`, `WeatherIsCondition` (`presets`), `PlayerHasEffectCondition` (`effect` : id ou
+  tag), `PlayerShelteredCondition` (`min_level`). `EventAction` (`run(ctx, joueur)`, via `ctx.director` :
+  `DirectorBase`) : `SpawnProcMonsterAction` (`distance`, `count`, `gene_min`/`gene_max` : graine tirée
+  jusqu'à un génome conforme = monstre « spécifique »), `SpawnMonsterDefAction` (`def`, `distance`),
+  `SetWeatherAction` (`preset`, `transition`, `duration` puis retour à la météo d'avant),
+  `PlaySound3DAction` (sur la porte d'entrée, répétitions), `ApplyEffectAction` (`effect_id`, `everyone`).
+- Réseau : météo par `WeatherController.set_preset` (déjà relayée par main) ; `DirectorFx` (« Fx ») diffuse
+  `dir_sound` et `dir_monster` (monstres de base sous `Director/Fx/Monsters/DM<n>`, arrivées tardives).
+- Exemples : `rodeur_isole` (nuit, jour ≥ 2, joueur à > 30 m du groupe DANS une maison -> monstre
+  agressif et curieux à 15 m de lui), `orage` (jour ≥ 2, pas déjà d'orage -> orage 200 s), `bruit_porte`
+  (soleil levé seulement, joueur dans un abri barricadé -> coups sourds sur sa porte), `vague` (jour ≥ 4,
+  3 monstres à 35 m, ×2,5 plus probable sous l'orage). Test : `test_survival_director`.
+- Écarts : événements dans `director/defs/` (et non `events/`) pour la vérification du registre ;
+  `DirectorBase` sépare l'interface des actions (évite une référence circulaire registre <-> directeur).
+
 ### Phase 7 — Armes
 Composant `Weapon` (corps à corps et lancer ; dégâts, portée, cadence, bruit, usure) ; `WeaponController`
 (attaque locale → demande à l'hôte → raycast/forme côté hôte → `Hit`) ; `Monster.apply_hit(hit)` :

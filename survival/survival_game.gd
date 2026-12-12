@@ -10,7 +10,9 @@ extends Node
 ## - maisons sûres et barricade de la porte d'entrée : SurvivalShelter (« Shelter », is_protected) ;
 ## - cycle jour/nuit : DayCycle (« Cycle », démarre à la sortie de la camionnette), soleil mortel
 ##   (SunExposure « Sun »), fatigue (SurvivalFatigue), mort/spectateur/victoire/défaite (RunState
-##   « Run », Spectator, EndScreen), rendu du jour (DayLight), horloge et alertes (CycleHud).
+##   « Run », Spectator, EndScreen), rendu du jour (DayLight), horloge et alertes (CycleHud) ;
+## - directeur d'événements : Director (« Director », hôte : monstres, intempéries, sons selon la
+##   situation, escalade par jour ; pilote le PMSpawner « ProcMonsters » de main).
 ## Les phases suivantes ajoutent leurs systèmes ici (enfants), jamais dans main.gd.
 
 const NODE_NAME: StringName = &"Survival"
@@ -35,6 +37,7 @@ var spectator: Spectator
 var end_screen: EndScreen
 var day_light: DayLight
 var cycle_hud: CycleHud
+var director: Director
 
 
 ## Crée le module pour ce nœud de joueurs (à ajouter comme enfant de la scène de partie).
@@ -110,12 +113,16 @@ func _add_cycle() -> void:
 	add_child(day_light)
 	cycle_hud = CycleHud.new(cycle)
 	add_child(cycle_hud)
+	director = Director.new(tuning)
+	director.game = self
+	add_child(director)
 
 
 ## Nouveau monde (racine de sa génération) : butin, maisons sûres.
 func bind_world(world_root: Node) -> void:
 	items.bind_world(world_root)
 	shelter.bind_world(world_root)
+	director.reset()
 
 
 ## Ajoute ses stats à un joueur (une fois) ; branche le rendu local sur le joueur local.

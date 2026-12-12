@@ -29,6 +29,9 @@ Plan et contrats : `docs/survie/PLAN.md`. Module autonome ; ancrages : `main.gd`
   sortie de la camionnette), `SunExposure` (« Sun » : PV selon l'abri, `ebloui`), `SurvivalFatigue`,
   `RunState` (« Run » : mort, défaite, victoire), `Spectator`, `DayLight` (rendu du jour après la météo) ;
   `ui/end_screen.gd`, `ui/cycle_hud.gd`.
+- `director/` : `Director` (« Director », hôte : budget par jour, tirage pondéré, pilote le PMSpawner),
+  `DirectorContext` (situation), `DirectorEvent` + `EventCondition`/`EventAction` (`conditions/`,
+  `actions/`), `DirectorFx` (sons, monstres de base diffusés) ; événements dans `defs/`.
 - `net/survival_sync.gd` : `request(action, args)` -> `on_request` hôte ; `broadcast(kind, args)` ->
   `on_public` ; `on_late_join(callable)` ; profil + vitales -> propriétaire (4 Hz max, au changement).
 
@@ -38,7 +41,9 @@ maladie = `diseases/defs/<id>.tres` (stades inline) + 1 ligne `DISEASES` + `Dise
 `FoodComponent` ; pilule = `items/defs/pills/<id>.tres` (Food + Consume, effet inline) + 1 ligne `ITEMS` ;
 recette = `recipes/defs/<id>.tres` + 1 ligne `RECIPES` (action : `recipes/actions/<nom>.gd`) ;
 critère de maison sûre = `shelter/criteria/<nom>.gd` + `shelter/defs/<id>.tres` + 1 ligne `CRITERIA` ;
-objet de barricade = un objet avec un `BarricadeComponent` ; stat = constante + `BASE`/`BOUNDS` dans `ids.gd` ; comportement = `extends EffectBehavior` référencé par `behavior`. Nouvelle liste du registre :
+objet de barricade = un objet avec un `BarricadeComponent` ; événement = `director/defs/<id>.tres`
+(conditions/actions inline) + 1 ligne `EVENTS` (condition : `director/conditions/<nom>.gd`, action :
+`director/actions/<nom>.gd`) ; stat = constante + `BASE`/`BOUNDS` dans `ids.gd` ; comportement = `extends EffectBehavior` référencé par `behavior`. Nouvelle liste du registre :
 la déclarer dans `all_lists()` (test_survival_registry vérifie defs/ et ids).
 Réseau : hôte = autorité ; client -> `request`, jamais d'effet direct. Aléatoire de jeu : RNG de l'hôte.
 Touches : G réservée (regenerate_world), X lâcher, clic gauche utiliser, 1-8/molette main. Tests : `test_survival_*`.
