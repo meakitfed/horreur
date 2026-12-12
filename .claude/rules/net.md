@@ -25,7 +25,7 @@ Coop P2P Steam (App ID de test 480, `NetConfig`), 4 joueurs max, vocal de proxim
 - Règle : un état visible par tous est soit déterministe (graine), soit envoyé par l'hôte.
 
 Interaction : un `Interactable` (`prompt`, signal `interacted(by)`) enfant d'un `CollisionObject3D`
-(couche 1, ou `Interactable.LAYER` s'il ne bloque pas). `InteractionRay` sous `Head/Camera3D` : 2,2 m, touche E.
+(couche 1, ou `Interactable.LAYER` s'il ne bloque pas). `InteractionRay` sous `Head/Camera3D` : 2,5 m, touche E (Area3D sans interaction ignorées) ; `InteractionPrompt` : réticule + « [touche]  texte ».
 `Interactable.gesture` (`door`, `switch`) : le rayon fait jouer le geste (`player.begin_gesture`) puis agit
-après son délai. Portes : jamais poussées par le joueur ; l'interaction envoie l'état voulu (`HouseDoor.net_set_open`).
+après son délai. Portes : jamais poussées par le joueur, mais le battant qui bouge le traverse (collé contre, E marche) ; l'interaction envoie l'état voulu (`HouseDoor.net_set_open`).
 Menus : `main_menu.tscn` (scène principale), lobby, `pause_menu` (Échap), `OptionsPanel`, `Settings` (`user://settings.cfg`).

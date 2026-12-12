@@ -2,7 +2,8 @@ class_name InteractionRay
 extends Node3D
 ## Rayon d'interaction du joueur : à placer comme enfant de sa caméra (il vise vers -Z de son
 ## parent). À chaque image de physique, il cherche l'Interactable visé à moins de reach mètres
-## (les murs et meubles de la couche 1 arrêtent le rayon), tient à jour l'invite à l'écran, et
+## (les murs et meubles de la couche 1 arrêtent le rayon, pas les Area3D sans interaction),
+## tient à jour l'invite et le réticule à l'écran, et
 ## sur l'action « interact » fait jouer le geste du joueur (Interactable.gesture) puis appelle
 ## Interactable.request(cible, joueur) (interact(), ou le réseau).
 ## Le joueur est le premier ancêtre CharacterBody3D (ou le parent du parent à défaut).
@@ -10,7 +11,7 @@ extends Node3D
 ## L'objet visé a changé (null : plus rien).
 signal target_changed(target: Interactable)
 
-@export var reach: float = 2.2
+@export var reach: float = 2.5
 ## Couches touchées : le décor qui arrête le rayon (1) et les corps d'interaction.
 @export_flags_3d_physics var mask: int = 1 | Interactable.LAYER
 ## Crée l'invite à l'écran.
@@ -37,6 +38,8 @@ func _ready() -> void:
 
 func _physics_process(_delta: float) -> void:
 	_set_target(probe())
+	if prompt != null:
+		prompt.visible = _user.get(&"input_enabled") != false
 	if target != null and Input.is_action_just_pressed(&"interact") and _user.get(&"input_enabled") != false:
 		use(target)
 
@@ -62,6 +65,14 @@ func probe() -> Interactable:
 	var q := PhysicsRayQueryParameters3D.create(from, from + dir * reach, mask, _exclude)
 	q.collide_with_areas = true
 	var hit: Dictionary = space.intersect_ray(q)
+	# Les zones sans interaction (zone intérieure, capteurs...) n'arrêtent pas le regard.
+	for i: int in 6:
+		if hit.is_empty() or not hit["collider"] is Area3D or Interactable.of(hit["collider"]) != null:
+			break
+		var ex: Array[RID] = q.exclude
+		ex.append(hit["rid"])
+		q.exclude = ex
+		hit = space.intersect_ray(q)
 	if hit.is_empty():
 		return null
 	var it: Interactable = Interactable.of(hit["collider"])

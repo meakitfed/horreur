@@ -3,13 +3,12 @@ extends RigidBody3D
 ## Battant de porte d'une maison : corps cinématique (RigidBody3D gelé) qui tourne sur ses gonds.
 ##
 ## - Interaction : un Interactable enfant (touche E) ouvre ou ferme le battant ; rotation
-##   amortie (ressort critique), grincement variable par porte (sons synthétisés dans audio/),
+##   amortie (ressort critique), grincement variable par porte (HouseDoorSounds),
 ##   loquet à la fermeture.
 ## - Obstacle : à chaque pas de rotation, la forme du battant (un peu réduite) est testée à sa
 ##   prochaine position contre la couche 1 ; si un corps la gêne (meuble, objet, personnage), le
 ##   battant s'arrête contre lui (bruit sourd) et n'insiste pas.
-## - Navigation : un RigidBody3D n'est pas un collisionneur statique, donc le navmesh (cuit avec
-##   PARSED_GEOMETRY_STATIC_COLLIDERS) passe par les portes fermées comme par des ouvertures.
+## - Navigation : un RigidBody3D n'est pas statique : le navmesh passe par les portes fermées.
 ## - Poussée (choix documenté) : la porte détecte elle-même les créatures qui vont la franchir ;
 ##   le code des monstres n'est pas modifié. Une Area3D fixe (capteur, sœur du battant) couvre
 ##   l'embrasure et le débattement. Créature = tout CharacterBody3D hors du groupe "player" : dès
@@ -25,15 +24,6 @@ extends RigidBody3D
 
 const MONSTER_PUSH_SPEED := 0.05
 const MAX_SPEED := 5.0
-const CREAKS: Array[AudioStream] = [
-	preload("res://procgen/house/features/openings/audio/creak_0.wav"),
-	preload("res://procgen/house/features/openings/audio/creak_1.wav"),
-	preload("res://procgen/house/features/openings/audio/creak_2.wav"),
-	preload("res://procgen/house/features/openings/audio/creak_3.wav"),
-]
-const LATCH := preload("res://procgen/house/features/openings/audio/latch.wav")
-const SHUT := preload("res://procgen/house/features/openings/audio/close.wav")
-const BUMP := preload("res://procgen/house/features/openings/audio/bump.wav")
 
 ## Le battant a bougé (angle d'ouverture en radians).
 signal moved(angle: float)
@@ -57,11 +47,7 @@ var fixed: bool = false
 var sound_seed: int = 0
 
 var _stiff: float = 16.0
-var _rng := RandomNumberGenerator.new()
-var _creakiness: float = 1.0
-var _pitch: float = 1.0
-var _creak: AudioStreamPlayer3D
-var _fx: AudioStreamPlayer3D
+var _snd := HouseDoorSounds.new()
 var _sensor: Area3D
 var _near: Array[PhysicsBody3D] = []
 var _passing: Array[PhysicsBody3D] = []
@@ -72,7 +58,6 @@ var _visual_index: int = -1
 var _visual_holder: Node
 var _was_moving: bool = false
 
-
 ## Prépare la porte (avant add_child). angle : ouverture initiale (radians).
 func setup(p_closed_xf: Transform3D, p_turn_sign: float, p_size: Vector3, p_hand: float, p_angle: float, p_sound_seed: int) -> void:
 	closed_xf = p_closed_xf
@@ -82,10 +67,7 @@ func setup(p_closed_xf: Transform3D, p_turn_sign: float, p_size: Vector3, p_hand
 	angle = clampf(p_angle, 0.0, max_angle)
 	target = angle
 	sound_seed = p_sound_seed
-	_rng.seed = p_sound_seed
-	_creakiness = 0.0 if _rng.randf() < 0.15 else _rng.randf_range(0.35, 1.0)
-	_pitch = _rng.randf_range(0.8, 1.2)
-	open_angle = deg_to_rad(_rng.randf_range(80.0, 92.0))
+	open_angle = _snd.setup(self, p_sound_seed, _leaf_center())
 	freeze = true
 	freeze_mode = RigidBody3D.FREEZE_MODE_KINEMATIC
 	collision_layer = 1
@@ -225,7 +207,7 @@ func _physics_process(dt: float) -> void:
 	var hit: Object = _obstacle(next)
 	if hit != null:
 		if absf(speed) > 0.6:
-			_play_fx(BUMP, clampf(absf(speed) / 3.0, 0.2, 1.0))
+			_snd.play_fx(HouseDoorSounds.BUMP, clampf(absf(speed) / 3.0, 0.2, 1.0))
 		speed = 0.0
 		target = angle
 		blocked.emit(hit)
@@ -234,7 +216,7 @@ func _physics_process(dt: float) -> void:
 	angle = next
 	transform = pose(angle)
 	_sync_visual()
-	_update_creak()
+	_snd.update_creak(speed)
 	moved.emit(angle)
 
 
@@ -245,28 +227,27 @@ func _on_settled() -> void:
 	angle = target
 	transform = pose(angle)
 	_sync_visual()
-	if _creak != null:
-		_creak.stop()
+	_snd.stop_creak()
 	if was_closing:
-		_play_fx(SHUT, 0.8)
+		_snd.play_fx(HouseDoorSounds.SHUT, 0.8)
 	if _it != null:
 		_it.prompt = _prompt()
 
 
 func _prompt() -> String:
-	return "Fermer" if is_open() else "Ouvrir"
+	return "Fermer la porte" if is_open() else "Ouvrir la porte"
 
 
 func _wake() -> void:
 	if _it != null:
-		_it.prompt = "Fermer" if target > 0.01 else "Ouvrir"
+		_it.prompt = "Fermer la porte" if target > 0.01 else "Ouvrir la porte"
 	if not is_inside_tree():
 		angle = target
 		transform = pose(angle)
 		return
 	if absf(target - angle) > 0.002 and angle < 0.01 and target > angle:
-		_play_fx(LATCH, 0.6)
-	_start_creak()
+		_snd.play_fx(HouseDoorSounds.LATCH, 0.6)
+	_snd.start_creak()
 	set_physics_process(true)
 
 
@@ -282,10 +263,26 @@ func _on_body_exited(b: Node3D) -> void:
 	var pb: PhysicsBody3D = b as PhysicsBody3D
 	_near.erase(pb)
 	if _passing.has(pb):
-		_passing.erase(pb)
-		if is_instance_valid(pb):
-			remove_collision_exception_with(pb)
-			pb.remove_collision_exception_with(self)
+		_unlet(pb)
+
+
+func _unlet(pb: PhysicsBody3D) -> void:
+	_passing.erase(pb)
+	if is_instance_valid(pb):
+		remove_collision_exception_with(pb)
+		pb.remove_collision_exception_with(self)
+
+
+## Le battant (à sa pose actuelle) touche-t-il b ?
+func _touches(b: PhysicsBody3D) -> bool:
+	var q := PhysicsShapeQueryParameters3D.new()
+	q.shape = (get_node(^"Shape") as CollisionShape3D).shape
+	q.transform = global_transform * Transform3D(Basis.IDENTITY, _leaf_center())
+	q.collision_mask = b.collision_layer
+	for h: Dictionary in get_world_3d().direct_space_state.intersect_shape(q, 8):
+		if h.get("collider") == b:
+			return true
+	return false
 
 
 func _update_push() -> void:
@@ -300,9 +297,14 @@ func _update_push() -> void:
 		var cb: CharacterBody3D = b as CharacterBody3D
 		if not is_instance_valid(b) or cb == null:
 			continue
-		if cb.is_in_group(&"player"):  # Il ne pousse pas (touche E) ; porte ouverte : pas d'accroc.
-			if angle > deg_to_rad(45.0) and not _passing.has(cb):
+		if cb.is_in_group(&"player"):  # Il ne pousse pas (touche E). Battant qui bouge ou ouvert :
+			# il traverse le joueur (collé contre la porte, E l'ouvre quand même) ; refermé et ne le
+			# touchant plus : il le bloque de nouveau.
+			var swinging: bool = absf(target - angle) > 0.002 or angle > deg_to_rad(45.0)
+			if swinging and not _passing.has(cb):
 				_let_through(cb)
+			elif not swinging and _passing.has(cb) and not _touches(cb):
+				_unlet(cb)
 			continue
 		# Créature : le battant l'ignore dès qu'elle entre dans le capteur, quelle que soit sa
 		# direction ; elle ne peut jamais s'y coincer.
@@ -357,45 +359,3 @@ func _leaf_center() -> Vector3:
 func _sync_visual() -> void:
 	if _visual != null and _visual_index >= 0 and is_instance_valid(_visual_holder):
 		_visual.set_instance_transform(_visual_index, transform)
-
-
-# --- Sons ----------------------------------------------------------------------------------
-
-func _start_creak() -> void:
-	if _creakiness <= 0.0 or not is_inside_tree():
-		return
-	if _creak == null:
-		_creak = _player("Creak")
-	_creak.stream = CREAKS[_rng.randi() % CREAKS.size()]
-	_creak.pitch_scale = _pitch * _rng.randf_range(0.92, 1.08)
-	_creak.volume_db = -30.0
-	_creak.play(_rng.randf_range(0.0, 0.25))
-
-
-func _update_creak() -> void:
-	if _creak == null or not _creak.playing:
-		return
-	var k: float = clampf(absf(speed) / 2.2, 0.08, 1.0) * _creakiness
-	_creak.volume_db = linear_to_db(k) - 4.0
-
-
-func _play_fx(stream: AudioStream, gain: float) -> void:
-	if not is_inside_tree():
-		return
-	if _fx == null:
-		_fx = _player("Fx")
-	_fx.stream = stream
-	_fx.pitch_scale = _pitch * _rng.randf_range(0.95, 1.05)
-	_fx.volume_db = linear_to_db(gain) - 2.0
-	_fx.play()
-
-
-func _player(node_name: String) -> AudioStreamPlayer3D:
-	var p := AudioStreamPlayer3D.new()
-	p.name = node_name
-	p.bus = &"SFX" if AudioServer.get_bus_index(&"SFX") >= 0 else &"Master"
-	p.unit_size = 3.0
-	p.max_distance = 30.0
-	p.position = _leaf_center()
-	add_child(p)
-	return p
