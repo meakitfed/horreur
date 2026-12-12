@@ -1,0 +1,94 @@
+# Monstres procéduraux — plan
+
+But : une graine (int) → un monstre complet, toujours le même sur toutes les machines, avec un
+nombre énorme de combinaisons (corps, matière, démarche, voix, caractère) et des combos « émergents ».
+Module **séparé** : rien du jeu n'en dépend encore. Intégration future : un `Monster` du jeu
+pourra porter un `ProcMonster` comme modèle animé + voix (voir « Intégration » en bas).
+
+## Chaîne de données (pures, déterministes)
+```
+seed ─► PMGenome (≈60 gènes flottants 0..1, ordre fixe) ─► PMPhenotype (valeurs utiles + cohérence
+      + traits + combos + nom + rareté) ─► PMBodySpec (os, membres, têtes, primitives) ─► maillage
+```
+- Tout l'aléatoire vient de `RandomNumberGenerator` seedé (`PMGenome.from_seed`, mutations seedées).
+- Les gènes sont des flottants 0..1 : mutation/croisement génériques ; c'est le phénotype qui les
+  traduit (choix pondérés, plages, queues rares). Ajouter un gène = 1 ligne dans `PMGeneTable`.
+
+## Génome (familles et gènes)
+- **Forme** : plan de corps, échelle, maigreur↔obésité, longueur/segments de colonne, voûte, asymétrie, queue.
+- **Membres** : longueur/épaisseur des jambes, genoux inversés, paires de bras, longueur des bras,
+  membre en trop, membre manquant, griffes.
+- **Tête** : nombre de têtes (0 à 3), cou, taille et forme du crâne, mâchoire, nombre/taille/placement
+  des yeux (normal, grappe, dispersés, pédoncules, sur le corps), teinte et lueur, bouches sur le corps,
+  cornes, épines, excroissances, tentacules.
+- **Peau** : matière (pâle, chair à vif, écorce, moisissure, plastique, cire, cendre, noyé), teinte,
+  veines, taches, humidité, translucidité, sang, lambeaux de vêtements.
+- **Mouvement** : vitesse, saccades, démarche (marche, traîne, sautille, glisse, rampe, se tord,
+  titube, galope), tremblement, tics, idle favori, balancement.
+- **Voix** : hauteur, raucité, voyelle (formants), rythme du souffle, cliquetis, chuchotement, chaos.
+- **Esprit** : curiosité, agressivité, timidité, réaction à la lumière (indifférent, fuit, se fige,
+  attiré, enragé, se cache), sociabilité, attrait du bruit, mimétisme, territorialité.
+
+## Plans de corps (10)
+bipède, quadrupède, hexapode, arachnide (8 pattes), rampant à bras (traîne son bassin), serpent,
+mille-pattes, flottant (membres pendants), colonie (amas de petits corps sautillants), tripode.
+Chaque plan fixe la colonne (verticale, horizontale, au sol, suspendue), les membres porteurs et la
+hauteur des hanches **déduite de la portée des jambes** (pieds au sol par construction).
+
+## Construction visuelle
+- `PMBodyPlanner` (+ `limbs`, `heads`, `extras`) : squelette au repos (os racine, tête/queue) et
+  primitives : tubes lissés (Catmull-Rom, transport parallèle) le long des chaînes d'os, ellipsoïdes.
+- `PMMeshBuilder` : un seul `ArrayMesh` skinné par monstre (2 surfaces : peau, yeux), construit en
+  tableaux bruts (pas de SurfaceTool) pour la vitesse. Position de repos dans UV/UV2 → motifs stables.
+- `pm_skin.gdshader` : bruit 3D procédural : veines, taches, écorce, moisissure, cire, humidité,
+  translucidité (transmission), coulures de sang. Le canal alpha de couleur = masque chair/kératine.
+
+## Animation procédurale (`PMAnimator` + modules)
+- Tous les os sont racines : chaque image, on calcule une transformation « repos → posé » par os.
+- Colonne : balancement, respiration, inclinaison selon la vitesse, onde latérale (serpent).
+- Marche : pieds plantés dans le monde, pas déclenchés à distance de la position d'appui, groupes
+  alternés (bipède, trot, tétrapode, onde du mille-pattes), arc de levée, IK deux os, pieds à plat.
+  Démarches : sautille (tous ensemble + bond), traîne (une jambe glisse), titube (seuils aléatoires).
+- Cou/têtes : rotation de visée répartie sur le cou, bornée ; tics (claquements), tête penchée,
+  mâchoire (souffle, cri, mâchonnement) ; têtes multiples qui se disputent.
+- Bras : balancier, gestes d'attaque (armer, frapper), se gratter, compter ses doigts.
+- Queue, tentacules, jambes traînées : chaînes FK ondulantes, collées au-dessus du sol.
+- Image par image saccadée (« pantin ») : pose figée N fois par seconde.
+
+## Sons (`PMVoice` + `PMSynth`, synthèse hors fil principal)
+Banque générée par monstre (AudioStreamWAV 16 kHz) : souffle en boucle, grognement à formants,
+cri (voix multiples désaccordées si plusieurs têtes), cliquetis, pas (poids → grave), chuchotement,
+rire, glissement. Taille → plus grave ; raucité → bruit modulé ; chaos → vibrato instable.
+
+## Comportements (`PMBrain`, `PMSocial`)
+États : idle, balade, approche, fuite, observe, attaque, figé, papillon (tourne autour de la lampe),
+social. Le joueur (caméra), la lampe et le bruit (bouton) sont des stimuli.
+Relations entre deux monstres (déterministes, selon les deux phénotypes) : s'ignorent, suit, meute,
+se battent, fuit, imite, porte l'autre sur son dos, danse, chasse le petit, colosse peureux.
+
+## Combos émergents (`PMCombos`, 1 entrée = 1 combo)
+Prédicat sur le phénotype → effets (dictionnaire lu par l'animateur, la voix, le cerveau) + titre.
+Ex. Argus photophobe (beaucoup d'yeux + lumière = panique), Essaim (petit + sociable → vient en
+nuée), Colosse (jambes immenses + lent → pas qui font trembler la caméra), Hydre querelleuse
+(têtes + agressif), Chorale (têtes + voix), Pantin (saccades + genoux inversés → image par image),
+Statue (se fige à la lumière, bondit dans le noir), Papillon de nuit, Plafonnier (araignée qui marche
+au plafond), Ventriloque (bouches sur le corps qui parlent), Rieur, Bancal (membre manquant →
+boite), Cou-girafe curieux, Cire fondante, Lanterne (translucide + yeux lumineux)...
+
+## Mutations et rareté
+- `PMMutation.mutate` : bruit gaussien sur quelques gènes + rares macro-mutations (gène retiré au sort).
+- `PMMutation.crossover` : croisement par familles entières (le corps de l'un, la voix de l'autre...).
+- Rareté = points d'aberration (plan exotique, têtes, yeux, membres, combos) :
+  Commun → Peu commun → Rare → Aberrant → Abomination.
+- Cohérence : hanches à hauteur de jambes, bornes de taille, pas d'yeux sans tête → yeux sur le
+  corps, aveugle → attiré par le bruit, obèse sur pattes fines → pattes épaissies...
+
+## Visionneuse (`viewer/monster_viewer.tscn`, F6)
+Box sombre éclairée par des ampoules vacillantes, caméra orbitale (clic droit/gauche + molette),
+lampe torche (F), Suivant/Précédent (flèches, Espace), champ graine, Muter (M), Croiser (C),
+Groupe de 3 (G), Bruit (B), Attaque (A), panneau nom/rareté/traits/combos/gènes.
+
+## Intégration future (non faite)
+`PMFactory.create(seed)` donne un `ProcMonster` autonome. Pour le jeu : seed tirée par
+`ctx.seed_for("monster")`, le `Monster` du jeu pilote `ProcMonster.set_motion()` / `look_at_point()` /
+`play_action()` à la place de son rig ; la perception reste celle de `_base/`.
