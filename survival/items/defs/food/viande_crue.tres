@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="ItemDef" format=3]
+
+[ext_resource type="Script" path="res://survival/items/item_def.gd" id="1_def"]
+[ext_resource type="Script" path="res://survival/items/item_component.gd" id="2_comp"]
+[ext_resource type="Script" path="res://survival/items/components/food.gd" id="3_food"]
+
+[sub_resource type="Resource" id="food"]
+script = ExtResource("3_food")
+nutrition = 35.0
+raw = true
+
+[sub_resource type="BoxMesh" id="mesh"]
+size = Vector3(0.17, 0.05, 0.12)
+
+[resource]
+script = ExtResource("1_def")
+id = &"viande_crue"
+name = "Viande crue"
+description = "Un morceau de viande crue. À cuire avant de manger."
+mesh = SubResource("mesh")
+color = Color(0.55, 0.12, 0.12, 1)
+max_stack = 3
+tags = Array[StringName]([&"food", &"raw_food"])
+components = Array[ExtResource("2_comp")]([SubResource("food")])

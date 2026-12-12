@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="ItemDef" format=3]
+
+[ext_resource type="Script" path="res://survival/items/item_def.gd" id="1_def"]
+[ext_resource type="Script" path="res://survival/items/item_component.gd" id="2_comp"]
+[ext_resource type="Script" path="res://survival/items/components/barricade.gd" id="3_barricade"]
+
+[sub_resource type="Resource" id="barricade"]
+script = ExtResource("3_barricade")
+seconds = 0.0
+strength = 100.0
+
+[sub_resource type="BoxMesh" id="mesh"]
+size = Vector3(0.9, 0.05, 0.18)
+
+[resource]
+script = ExtResource("1_def")
+id = &"planches"
+name = "Planches et clous"
+description = "De quoi condamner une porte."
+mesh = SubResource("mesh")
+color = Color(0.42, 0.3, 0.18, 1)
+max_stack = 3
+tags = Array[StringName]([&"barricade"])
+components = Array[ExtResource("2_comp")]([SubResource("barricade")])

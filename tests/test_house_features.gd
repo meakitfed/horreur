@@ -9,7 +9,7 @@ extends TestCase
 ## - cohérence : portes orientées (gonds, sens d'ouverture), zones mouillées du sous-sol,
 ##   matériaux extérieurs mouillables par la météo.
 
-const EXPECTED: PackedStringArray = ["plan", "structure", "openings", "damage", "geometry", "lighting", "furniture", "decor", "finalize"]
+const EXPECTED: PackedStringArray = ["plan", "structure", "openings", "damage", "geometry", "lighting", "furniture", "decor", "loot_spots", "finalize"]
 const SEEDS: Array[int] = [3, 42, 1074, 1222]
 
 

@@ -2,7 +2,8 @@ extends TestCase
 ## Partie en réseau de bout en bout, en ENet local : ce processus héberge, un second processus Godot
 ## (tests/net_client.gd) rejoint. Vérifie : liste des joueurs, lancement, même graine générée des
 ## deux côtés (world_ready), position du client reçue, personnages choisis vus des deux côtés,
-## porte (fermée) ouverte par le client vue ouverte chez l'hôte, et les vérifications du client
+## porte (fermée) ouverte par le client vue ouverte chez l'hôte, butin ramassé par le client (inventaire
+## tenu par l'hôte), et les vérifications du client
 ## (code de sortie).
 
 ## Sortie complète du moteur chez le client (affichée en cas d'échec).
@@ -78,6 +79,11 @@ func run(tree: SceneTree) -> void:
 	if door != null:
 		var opened: bool = await NetTestUtil.wait_until(tree, func() -> bool: return door.target > 0.01, 90.0)
 		check(opened, "la porte ouverte par le client ne s'ouvre pas chez l'hôte (%s)" % main.get_path_to(door))
+	# Survie : le client ramasse un butin (net_client.gd) ; l'hôte le met dans son inventaire.
+	var items: SurvivalItems = (main.get_node("Survival") as SurvivalGame).items
+	var picked: bool = await NetTestUtil.wait_until(tree, func() -> bool: return not items.inventory_of(client_id).is_empty(), 90.0)
+	check(picked, "butin ramassé par le client absent de son inventaire chez l'hôte")
+	check(not picked or not items.loot.taken.is_empty(), "butin ramassé non marqué pris chez l'hôte")
 	await _finish(tree, net, pid)
 
 

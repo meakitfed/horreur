@@ -27,6 +27,16 @@ static func first_closed_door(world: Node) -> HouseDoor:
 	return null
 
 
+## Premier butin au sol encore disponible (maisons dans l'ordre du monde), « » s'il n'y en a pas.
+static func first_floor_loot(loot: LootPlacer) -> String:
+	for h: ProceduralHouse in loot.houses():
+		for s: LootSpot in LootPlacer.spots_of(h):
+			var key: String = LootPlacer.key_of(h, s)
+			if s.surface == LootSpot.FLOOR and s.level == h.plan.ground_index and not loot.available(key).is_empty():
+				return key
+	return ""
+
+
 ## Attend que cond() soit vraie (au plus timeout secondes de temps réel). Rend vrai si atteint.
 static func wait_until(tree: SceneTree, cond: Callable, timeout: float) -> bool:
 	var t0: int = Time.get_ticks_msec()

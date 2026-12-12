@@ -14,11 +14,16 @@ Plan et contrats : `docs/survie/PLAN.md`. Module autonome ; ancrages : `main.gd`
   `SurvivorStats` (sous `Players/<id>`, hôte autoritaire, endurance déduite de la vitesse).
 - `perception/` : `PerceptionProfile` (résolu par l'hôte) -> `PerceptionFX` (shader plein écran, masqué
   à 0), `AudioFX` (passe-bas + volume sur Master, sifflement), `BodyFX` (joueur local).
+- `items/` : `ItemDef` + composants (`ItemComponent` : `init_state`, `use`), `ItemStack`, `Inventory`,
+  `Pickup` (Interactable routé vers l'hôte), `SurvivalItems` (« Items » : demandes pickup/drop/select/use,
+  main diffusée, `HeldItemView`) ; `loot/` : `LootTable`/`LootEntry`, `LootPlacer` (emplacements de la
+  feature maison `loot_spots`, déterministe, `taken`) ; `ui/hotbar.gd`.
 - `net/survival_sync.gd` : `request(action, args)` -> `on_request` hôte ; `broadcast(kind, args)` ->
   `on_public` ; `on_late_join(callable)` ; profil + vitales -> propriétaire (4 Hz max, au changement).
 
-Ajouter : effet = `effects/defs/<id>.tres` + 1 ligne `EFFECTS` ; stat = constante + `BASE`/`BOUNDS` dans
-`ids.gd` ; comportement = `extends EffectBehavior` référencé par `behavior`. Nouvelle liste du registre :
+Ajouter : effet = `effects/defs/<id>.tres` + 1 ligne `EFFECTS` ; objet = `items/defs/<cat>/<id>.tres` +
+1 ligne `ITEMS` (+ ligne dans une table `loot/defs/*.tres`) ; composant = `items/components/<nom>.gd` ;
+stat = constante + `BASE`/`BOUNDS` dans `ids.gd` ; comportement = `extends EffectBehavior` référencé par `behavior`. Nouvelle liste du registre :
 la déclarer dans `all_lists()` (test_survival_registry vérifie defs/ et ids).
 Réseau : hôte = autorité ; client -> `request`, jamais d'effet direct. Aléatoire de jeu : RNG de l'hôte.
-Touche G réservée (regenerate_world). Tests : `test_survival_*`.
+Touches : G réservée (regenerate_world), X lâcher, clic gauche utiliser, 1-8/molette main. Tests : `test_survival_*`.

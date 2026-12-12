@@ -2,7 +2,7 @@ class_name SurvivalRegistry
 extends RefCounted
 ## Registre de la survie : listes de preload (1 fichier + 1 ligne). test_survival_registry échoue si un
 ## .tres d'un dossier defs/ n'est pas enregistré ici ou si un id est dupliqué.
-## Les phases suivantes ajoutent ITEMS, DISEASES, RECIPES, EVENTS, CRITERIA, LOOT sur ce modèle
+## Les phases suivantes ajoutent DISEASES, RECIPES, EVENTS, CRITERIA sur ce modèle
 ## (et les déclarent dans all_lists()).
 
 const TUNING: SurvivalTuning = preload("res://survival/data/tuning.tres")
@@ -12,6 +12,22 @@ const EFFECTS: Array[StatusEffect] = [
 	preload("res://survival/effects/defs/epuisement.tres"),
 	preload("res://survival/effects/defs/acouphene.tres"),
 ]
+
+## Objets (items/defs/<catégorie>/<id>.tres).
+const ITEMS: Array[ItemDef] = [
+	preload("res://survival/items/defs/food/conserve.tres"),
+	preload("res://survival/items/defs/food/viande_crue.tres"),
+	preload("res://survival/items/defs/barricade/planches.tres"),
+	preload("res://survival/items/defs/tools/rechaud.tres"),
+]
+
+## Tables de butin (loot/defs/<id>.tres) ; une table sans room_types sert les autres pièces.
+const LOOT: Array[LootTable] = [
+	preload("res://survival/loot/defs/cuisine.tres"),
+	preload("res://survival/loot/defs/autre.tres"),
+]
+
+static var _items_by_id: Dictionary[StringName, ItemDef] = {}
 
 
 static func tuning() -> SurvivalTuning:
@@ -25,8 +41,29 @@ static func effect(id: StringName) -> StatusEffect:
 	return null
 
 
+static func item(id: StringName) -> ItemDef:
+	if _items_by_id.is_empty():
+		for d: ItemDef in ITEMS:
+			_items_by_id[d.id] = d
+	return _items_by_id.get(id)
+
+
+## Table de butin d'un emplacement : la première qui sert ce type de pièce, sinon la première
+## table par défaut qui sert cette surface (null : rien à poser).
+static func loot_table_for(room_type: int, surface: StringName) -> LootTable:
+	for t: LootTable in LOOT:
+		if not t.is_default() and t.serves(room_type, surface):
+			return t
+	for t: LootTable in LOOT:
+		if t.is_default() and t.serves(room_type, surface):
+			return t
+	return null
+
+
 ## Toutes les listes enregistrées, par nom (pour les tests : couverture des defs/, ids uniques).
 static func all_lists() -> Dictionary[String, Array]:
 	return {
 		"EFFECTS": EFFECTS,
+		"ITEMS": ITEMS,
+		"LOOT": LOOT,
 	}

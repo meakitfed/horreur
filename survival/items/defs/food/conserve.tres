@@ -1,0 +1,28 @@
+[gd_resource type="Resource" script_class="ItemDef" format=3]
+
+[ext_resource type="Script" path="res://survival/items/item_def.gd" id="1_def"]
+[ext_resource type="Script" path="res://survival/items/item_component.gd" id="2_comp"]
+[ext_resource type="Script" path="res://survival/items/components/food.gd" id="3_food"]
+
+[sub_resource type="Resource" id="food"]
+script = ExtResource("3_food")
+nutrition = 25.0
+raw = false
+
+[sub_resource type="CylinderMesh" id="mesh"]
+top_radius = 0.042
+bottom_radius = 0.042
+height = 0.11
+radial_segments = 16
+rings = 1
+
+[resource]
+script = ExtResource("1_def")
+id = &"conserve"
+name = "Conserve"
+description = "Une boîte de conserve cabossée. Le contenu reste mangeable."
+mesh = SubResource("mesh")
+color = Color(0.62, 0.6, 0.55, 1)
+max_stack = 5
+tags = Array[StringName]([&"food"])
+components = Array[ExtResource("2_comp")]([SubResource("food")])

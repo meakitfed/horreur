@@ -3,7 +3,7 @@ extends RefCounted
 ## Liste ordonnée des features d'une maison. Ajouter une feature = créer
 ## features/<nom>/<nom>_feature.gd (extends HouseFeature) + 1 ligne ici, à sa place.
 ## Ordre : plan -> structure -> ouvertures -> dégâts -> géométrie -> éclairage -> mobilier
-## -> décor -> finalisation.
+## -> décor -> emplacements de butin -> finalisation.
 
 const ORDER: Array[Script] = [
 	preload("res://procgen/house/features/plan/plan_feature.gd"),
@@ -14,6 +14,7 @@ const ORDER: Array[Script] = [
 	preload("res://procgen/house/features/lighting/lighting_feature.gd"),
 	preload("res://procgen/house/features/furniture/furniture_feature.gd"),
 	preload("res://procgen/house/features/decor/decor_feature.gd"),
+	preload("res://procgen/house/features/loot_spots/loot_spots_feature.gd"),
 	preload("res://procgen/house/features/finalize/finalize_feature.gd"),
 ]
 

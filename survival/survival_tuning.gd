@@ -52,6 +52,10 @@ extends Resource
 @export var loot_respawn: bool = false
 ## Lâcher un objet au sol, ramassable par tous.
 @export var drop_enabled: bool = true
+## Distance maximale (m) entre le joueur et l'objet qu'il ramasse (vérifiée par l'hôte).
+@export var pickup_range: float = 3.5
+## Distance (m) devant le joueur où tombe un objet lâché.
+@export var drop_distance: float = 0.7
 @export var contagion_enabled: bool = false
 ## Le joueur voit-il les maladies d'un aliment (sinon seulement « cru / cuit »).
 @export var show_food_diseases: bool = false

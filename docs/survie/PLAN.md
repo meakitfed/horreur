@@ -59,8 +59,9 @@ survival/
   effects/    status_effect.gd, stat_modifier.gd, effect_behavior.gd ; defs/*.tres
   perception/ perception_profile.gd, perception_fx.gd, perception.gdshader, audio_fx.gd, body_fx.gd
   items/      item_def.gd, item_component.gd, components/*.gd, item_stack.gd, inventory.gd,
-              pickup.gd, use_action.gd ; defs/<food|meds|pills|tools|weapons|barricade>/*.tres
-  loot/       loot_table.gd, loot_placer.gd ; tables/*.tres
+              pickup.gd, survival_items.gd, held_item_view.gd ;
+              defs/<food|meds|pills|tools|weapons|barricade>/*.tres
+  loot/       loot_table.gd, loot_entry.gd, loot_placer.gd ; defs/*.tres (tables)
   diseases/   disease_def.gd, disease_stage.gd ; defs/*.tres
   recipes/    item_recipe.gd, recipe_action.gd, actions/*.gd ; defs/*.tres
   shelter/    shelter_criterion.gd, criteria/*.gd, shelter_evaluator.gd, front_door.gd
@@ -269,6 +270,28 @@ Objectifs :
 Tests : test_survival_items, test_survival_loot (déterminisme, ids stables, placements valides, pris =
 absent), ramassage concurrent. Commit « Survie : objets, inventaire et butin des maisons ».
 ```
+
+### API livrée par la phase 2 (contrat pour les phases suivantes)
+- `SurvivalGame.items` (`SurvivalItems`, nœud « Items ») : `inventory_of(peer)` (hôte : tous ; client :
+  le sien), `local_inventory()`, `inventory_changed(peer)` (hôte, après toute modification par un autre
+  système : renvoie l'inventaire au propriétaire et met à jour l'objet en main), `held[peer]`, `dropped`,
+  `loot` ; demandes `pickup [clé]`, `drop [emplacement]`, `select [emplacement]`, `use [emplacement]` ;
+  signal hôte `item_used(peer, slot, stack)` (après les composants), `message(text)` (joueur local).
+  `SurvivalGame.hotbar` (`Hotbar`). Touches : 1-8 / molette (`slot_1..8`, `slot_next/prev`),
+  X (`drop`), clic gauche (`use_item`).
+- `ItemDef` (`id`, `name`, `description`, `icon`, `world_scene` ou `mesh` + `color`, `max_stack`, `tags`,
+  `components`, `component(Script)`, `has_tag`, `make_visual()`). `ItemComponent` (hôte) :
+  `init_state(stack, rng)` (à la création, rng de la graine pour le butin : maladies d'un aliment),
+  `use(items: Node, peer, slot) -> bool` (clic gauche ; vrai = pris en charge). Composants livrés :
+  `FoodComponent` (`nutrition`, `raw`, `diseases`), `HeatSourceComponent`, `BarricadeComponent`.
+- `ItemStack` (`id`, `count`, `state`, `def()`, `can_merge`, `label()`, `to_array/from_array`) ;
+  `Inventory` (`slots`, `selected`, `add -> reste`, `remove(slot, n)`, `can_add`, `count_of`,
+  `is_full`, signal `changed`). `SurvivalRegistry` : `ITEMS`, `item(id)`, `LOOT`, `loot_table_for(type, surface)`.
+- Butin : feature `procgen/house/features/loot_spots/` publie `ctx.data(LootSpotsFeature.KEY)` =
+  `Array[LootSpot]` (`index`, `level`, `room`, `room_type`, `surface` floor|furniture, `position`, `yaw`).
+  `LootPlacer` : `loot_at(house, spot)` (graine `ctx.seed_for("loot/<index>")`), clé `"<house_seed>:<index>"`,
+  `available(key)`, `mark_taken(key)`, `taken` ; objets posés (`Pickup`) au chargement du détail.
+  Objets lâchés : clé `"d:<n>"`. Le butin suit le nœud frère « World » (`World.generated`).
 
 ### Phase 3 — Nourriture, maladies, réchaud, vaccins, pilules
 Composants `Food` (nutrition, maladies possibles, cru), `Consume`, `Vaccine`, `Cure` ; `DiseaseDef` à stades ;
