@@ -77,6 +77,9 @@ var mouths: PackedInt32Array = []
 var pods: PackedInt32Array = []
 var prims: Array[Prim] = []
 var hip_height: float = 1.0
+## Forme réelle de la peau autour de certains os (crâne, tronc) : profil de rayon et ellipse.
+var bone_profile: Dictionary = {}
+var bone_ellipse: Dictionary = {}
 var bounds: AABB = AABB()
 
 
@@ -129,8 +132,12 @@ func surface_point(bone: int, t: float, theta: float, lift: float = 0.0) -> Arra
 	var f: Basis = bone_frame(bone)
 	var c: Vector3 = heads_pos[bone].lerp(tails_pos[bone], t)
 	var r: float = lerpf(radius_a[bone], radius_b[bone], t)
-	var n: Vector3 = (f.x * sin(theta) + f.z * cos(theta)).normalized()
-	return [c + n * r * (1.0 + lift), n]
+	if bone_profile.has(bone):
+		r = PMBodyPlanner._profile(t, bone_profile[bone])
+	var e: Vector2 = bone_ellipse.get(bone, Vector2.ONE)
+	var off: Vector3 = f.x * sin(theta) * e.x + f.z * cos(theta) * e.y
+	var n: Vector3 = (f.x * sin(theta) / e.x + f.z * cos(theta) / e.y).normalized()
+	return [c + off * r * (1.0 + lift), n]
 
 
 # --------------------------------------------------------------------------- primitives

@@ -212,6 +212,16 @@ static func _limb_mesh(pl: PMBodyPlanner, limb: PMBodySpec.Limb, root: Vector3, 
 			PackedFloat32Array([t, t * 0.72, t * 0.48, t * 0.32]), limb.bones,
 			pl.skin, pl.dark.lerp(pl.skin, 0.25), 9, 4)
 	tube.cap_start = false
+	# Attache (clavicule / hanche) : relie le membre à l'axe du tronc, sans trou.
+	var a: Vector3 = pl.spec.heads_pos[limb.anchor]
+	var b: Vector3 = pl.spec.tails_pos[limb.anchor]
+	var ab: Vector3 = b - a
+	var u: float = clampf((root - a).dot(ab) / maxf(ab.length_squared(), 1e-6), 0.0, 1.0)
+	var inner: Vector3 = a + ab * u
+	if inner.distance_to(root) > t * 0.5:
+		var link: PMBodySpec.Prim = pl.spec.add_tube(PackedVector3Array([inner, root]), PackedFloat32Array([t * 1.4, t * 1.1]),
+				PackedInt32Array([limb.anchor]), pl.skin, pl.skin, 9, 2)
+		link.cap_start = false
 	# Articulation noueuse.
 	pl.spec.add_ellipsoid(limb.bones[1], elbow, Basis.from_scale(Vector3.ONE * t * 0.85), pl.skin.lerp(pl.dark, 0.2), 0, limb.bones[0])
 	pl.spec.add_ellipsoid(limb.bones[0], root, Basis.from_scale(Vector3.ONE * t * 1.15), pl.skin, 0, limb.anchor)

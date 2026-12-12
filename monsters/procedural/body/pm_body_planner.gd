@@ -171,6 +171,8 @@ func _build_spine() -> void:
 	var body: PMBodySpec.Prim = spec.add_tube(joints, spine_radii, bones, dark.lerp(skin, 0.75), skin, 16, 5)
 	body.ellipse = Vector2(1.2, 0.9) if p.plan == P.BIPED or p.plan == P.TRIPOD else Vector2(1.05, 0.9)
 	body.up = Vector3.BACK if p.plan == P.BIPED or p.plan == P.TRIPOD or p.plan == P.FLOATER else Vector3.UP
+	for b: int in spec.spine:
+		spec.bone_ellipse[b] = body.ellipse
 	# Bedaine pendante des obèses.
 	if p.fat > 0.3 and p.plan != P.SERPENT:
 		var mid: int = spec.spine[spec.spine.size() / 2]

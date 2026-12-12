@@ -84,6 +84,11 @@ static func _add_head(pl: PMBodyPlanner, index: int) -> PMBodySpec.Head:
 			hbones.append(head.head)
 	var skull: PMBodySpec.Prim = spec.add_tube(hpts, hradii, hbones, pl.skin.lightened(0.05), pl.skin.lerp(pl.dark, 0.4), 14, 3)
 	skull.ellipse = ellipse
+	var prof: Array = []
+	for v: Variant in profile:
+		prof.append(float(v) * hr)
+	spec.bone_profile[head.head] = prof
+	spec.bone_ellipse[head.head] = ellipse
 	# Mâchoire(s).
 	_add_jaws(pl, head, pt, htip, fwd, hr)
 	spec.heads.append(head)
@@ -199,6 +204,8 @@ static func _add_eyes_on_body(pl: PMBodyPlanner, count: int) -> void:
 	for i: int in count:
 		var b: int = targets[pl.rng.randi_range(0, targets.size() - 1)]
 		var theta: float = pl.rng.randf_range(-1.9, 1.9)
+		if pl.p.plan == PMGeneTable.Plan.BIPED or pl.p.plan == PMGeneTable.Plan.TRIPOD:
+			theta += PI  # sur le torse, face au joueur
 		_add_eye(pl, b, pl.rng.randf_range(0.2, 0.85), theta, pl.p.eye_size * pl.asym_factor() * 1.2)
 
 

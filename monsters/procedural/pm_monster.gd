@@ -1,0 +1,173 @@
+class_name ProcMonster
+extends Node3D
+## Monstre procédural complet, construit depuis un génome : squelette + maillage skinné unique,
+## animation (PMAnimator), voix (PMAudio) et, si un PMWorld est fourni, comportement (PMBrain).
+## Le nœud racine se déplace au sol (avant = +Z local) ; « Pivot » porte le corps (retourné au
+## plafond pour un Plafonnier).
+
+signal footstep(world_pos: Vector3, weight: float)
+signal action_started(action: StringName)
+
+var genome: PMGenome
+var phen: PMPhenotype
+var spec: PMBodySpec
+var world: PMWorld
+
+var pivot: Node3D
+var skeleton: Skeleton3D
+var body_mesh: MeshInstance3D
+var animator: PMAnimator
+var audio: PMAudio
+var brain: PMBrain
+
+var desired_velocity: Vector3 = Vector3.ZERO
+var velocity: Vector3 = Vector3.ZERO
+var face_point: Vector3 = Vector3.ZERO
+var has_face_point: bool = false
+var frozen: bool = false
+var excitement: float = 0.0
+var light_exposure: float = 0.0
+var carried_by: ProcMonster = null
+var on_ceiling: bool = false
+## Temps de construction (ms), pour les mesures de la visionneuse et des tests.
+var build_ms: float = 0.0
+
+var _eye_material: StandardMaterial3D
+
+
+func setup(g: PMGenome, w: PMWorld = null, shared_bank: Dictionary = {}) -> void:
+	var t0: int = Time.get_ticks_usec()
+	genome = g
+	world = w
+	phen = PMPhenotypeBuilder.build(g)
+	spec = PMBodyPlanner.build(phen)
+	name = StringName("Monstre_%d" % g.seed_id)
+	pivot = Node3D.new()
+	pivot.name = &"Pivot"
+	add_child(pivot)
+	_build_skeleton()
+	animator = PMAnimator.new()
+	animator.name = &"Animator"
+	add_child(animator)
+	animator.setup(spec, phen, skeleton, pivot)
+	animator.gait.footfall.connect(_on_footfall)
+	audio = PMAudio.new()
+	audio.name = &"Audio"
+	add_child(audio)
+	audio.setup(phen, shared_bank)
+	audio.voice_anchor = _voice_point
+	if phen.has_fx(&"spores"):
+		pivot.add_child(PMSpores.make(phen, spec))
+	if world != null:
+		brain = PMBrain.new()
+		brain.name = &"Brain"
+		add_child(brain)
+		brain.setup(self)
+	animator.pose_now()
+	build_ms = float(Time.get_ticks_usec() - t0) / 1000.0
+
+
+func _build_skeleton() -> void:
+	skeleton = Skeleton3D.new()
+	skeleton.name = &"Skeleton3D"
+	pivot.add_child(skeleton)
+	var skin := Skin.new()
+	for i: int in spec.bone_count():
+		skeleton.add_bone(spec.names[i])
+		skeleton.set_bone_rest(i, Transform3D(Basis(), spec.heads_pos[i]))
+		skin.add_named_bind(spec.names[i], Transform3D(Basis(), -spec.heads_pos[i]))
+	skeleton.reset_bone_poses()
+	body_mesh = MeshInstance3D.new()
+	body_mesh.name = &"Body"
+	var mesh: ArrayMesh = PMMeshBuilder.build(spec)
+	mesh.surface_set_material(0, PMMaterials.make_skin(phen))
+	_eye_material = PMMaterials.make_eyes(phen)
+	mesh.surface_set_material(1, _eye_material)
+	body_mesh.mesh = mesh
+	body_mesh.skin = skin
+	body_mesh.skeleton = NodePath("..")
+	# Le corps animé dépasse sa boîte de repos (bonds, cou tendu, attaques).
+	var grow: float = maxf(spec.bounds.size.length() * 0.45, 0.5)
+	body_mesh.custom_aabb = spec.bounds.grow(grow)
+	skeleton.add_child(body_mesh)
+
+
+func play_action(action: StringName) -> void:
+	animator.actions.play(action)
+	if action == &"attack" or action == &"scream":
+		audio.play(&"scream")
+	elif action == &"dispute":
+		audio.play(&"growl2", 1.15)
+	action_started.emit(action)
+
+
+func look_at_point(world_point: Vector3, weight: float = 1.0) -> void:
+	animator.look_target = world_point
+	animator.look_weight = weight
+
+
+func head_world() -> Vector3:
+	return animator.head_world()
+
+
+func forward() -> Vector3:
+	return global_transform.basis.z.normalized()
+
+
+## Rayon approximatif au sol (évitement, relations).
+func radius() -> float:
+	return maxf(spec.bounds.size.x, spec.bounds.size.z) * 0.4
+
+
+## Retourne le corps au plafond (Plafonnier) ou le remet au sol.
+func set_on_ceiling(value: bool, height: float) -> void:
+	on_ceiling = value
+	pivot.position = Vector3(0.0, height, 0.0) if value else Vector3.ZERO
+	pivot.rotation = Vector3(0.0, 0.0, PI) if value else Vector3.ZERO
+	animator.gait.initialized = false
+
+
+func _process(delta: float) -> void:
+	if carried_by != null and is_instance_valid(carried_by):
+		global_position = carried_by.animator.back_world()
+		rotation.y = lerp_angle(rotation.y, carried_by.rotation.y, minf(delta * 3.0, 1.0))
+		velocity = carried_by.velocity
+	elif not frozen:
+		var accel: float = 6.0 + excitement * 10.0
+		velocity = velocity.move_toward(Vector3(desired_velocity.x, 0.0, desired_velocity.z), accel * delta)
+		global_position += velocity * delta
+		if world != null:
+			var clamped: Vector3 = world.clamp_to_bounds(global_position, radius() * 0.6)
+			clamped.y = 0.0
+			global_position = clamped
+		var dir: Vector3 = velocity
+		if has_face_point:
+			dir = face_point - global_position
+			dir.y = 0.0
+		if dir.length() > 0.05:
+			var yaw: float = atan2(dir.x, dir.z)
+			var turn: float = (2.5 + excitement * 4.0) * delta
+			rotation.y = rotate_toward(rotation.y, yaw, turn)
+	else:
+		velocity = Vector3.ZERO
+	animator.velocity = velocity
+	animator.frozen = frozen
+	animator.excitement = excitement
+	animator.speaking = audio.speaking()
+	audio.set_excitement(excitement)
+	if _eye_material != null:
+		_eye_material.emission_energy_multiplier = phen.eye_glow * (1.0 + light_exposure * 2.5 + excitement * 1.5)
+
+
+func _voice_point() -> Vector3:
+	if phen.has_fx(&"ventriloquist") and not spec.mouths.is_empty():
+		var mb: int = spec.mouths[0]
+		return pivot.global_transform * (animator.deltas[mb] * spec.heads_pos[mb])
+	return head_world()
+
+
+func _on_footfall(limb: int, world_pos: Vector3, weight: float) -> void:
+	var dragged: bool = animator.gait.dragging >= 0 and animator.gait.walking[animator.gait.dragging] == limb
+	audio.play_step(world_pos, weight, dragged)
+	footstep.emit(world_pos, weight * (1.0 + phen.fx(&"step_shake") * 2.0))
+

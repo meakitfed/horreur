@@ -121,7 +121,7 @@ static func _body_mouth(pl: PMBodyPlanner) -> void:
 	var theta: float = pl.rng.randf_range(0.9, 2.2) * (-1.0 if pl.rng.randf() < 0.5 else 1.0)
 	if p.head_count == 0 and spec.mouths.is_empty():
 		b = pl.chest_bone
-		theta = PI * 0.5 if p.plan == P.BIPED or p.plan == P.TRIPOD else 0.0
+		theta = PI if p.plan == P.BIPED or p.plan == P.TRIPOD else PI * 0.5
 	var sp: Array[Vector3] = spec.surface_point(b, pl.rng.randf_range(0.35, 0.75), theta, -0.05)
 	var size: float = p.girth * lerpf(0.35, 0.7, pl.rng.randf())
 	var mb: int = spec.add_bone("mouth", K.MOUTH, sp[0], sp[0] + sp[1] * size * 0.5, b, size, size)
@@ -173,7 +173,7 @@ static func _spikes(pl: PMBodyPlanner) -> void:
 		var count: int = maxi(1, int(pl.spec.bone_len(b) / (0.12 * p.scale)))
 		for k: int in count:
 			var t: float = (float(k) + 0.5) / float(count)
-			var theta: float = 0.0 if p.plan != P.BIPED and p.plan != P.TRIPOD else PI
+			var theta: float = 0.0
 			var sp: Array[Vector3] = pl.spec.surface_point(b, t, theta + pl.rng.randf_range(-0.2, 0.2), -0.1)
 			var l: float = length * lerpf(0.6, 1.2, pl.rng.randf())
 			pl.spec.add_spike(b, sp[0], sp[0] + (sp[1] - pl.spec.bone_dir(b) * 0.4).normalized() * l, l * 0.2, pl.horn)
