@@ -12,6 +12,16 @@ static func first_door(world: Node) -> HouseDoor:
 	return null
 
 
+## Première porte mobile fermée du monde (même ordre chez tous ; les portes ne s'ouvrent
+## qu'à l'interaction ou au passage d'une créature).
+static func first_closed_door(world: Node) -> HouseDoor:
+	for n: Node in world.find_children("*", "", true, false):
+		var d: HouseDoor = n as HouseDoor
+		if d != null and not d.fixed and d.is_inside_tree() and d.target < 0.01 and not d.is_open():
+			return d
+	return null
+
+
 ## Attend que cond() soit vraie (au plus timeout secondes de temps réel). Rend vrai si atteint.
 static func wait_until(tree: SceneTree, cond: Callable, timeout: float) -> bool:
 	var t0: int = Time.get_ticks_msec()

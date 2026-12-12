@@ -10,26 +10,19 @@ extends RigidBody3D
 ##   battant s'arrête contre lui (bruit sourd) et n'insiste pas.
 ## - Navigation : un RigidBody3D n'est pas un collisionneur statique, donc le navmesh (cuit avec
 ##   PARSED_GEOMETRY_STATIC_COLLIDERS) passe par les portes fermées comme par des ouvertures.
-## - Poussée (choix documenté) : la porte détecte elle-même les corps qui vont la franchir ; le
-##   code des monstres n'est pas modifié. Une Area3D fixe (capteur, sœur du battant) couvre
-##   l'embrasure et tout le débattement du battant. Créature = tout CharacterBody3D hors du
-##   groupe "player" (aucun groupe ni couche n'est imposé aux monstres) : dès qu'elle entre
-##   dans le capteur, le battant l'ignore (exceptions de collision dans les deux sens, jusqu'à
-##   sa sortie) : elle ne peut jamais être arrêtée par une porte, ouverte ou fermée ; si elle
-##   avance dans l'axe vers le plan de la porte (> MONSTER_PUSH_SPEED m/s), la porte s'ouvre
-##   vite (poussée). Le joueur (groupe "player") pousse de même s'il marche dans l'axe vers la
-##   porte à plus de PUSH_SPEED m/s (player_pushes = false : seulement la touche E) ; sinon le
-##   battant le bloque normalement.
+## - Poussée (choix documenté) : la porte détecte elle-même les créatures qui vont la franchir ;
+##   le code des monstres n'est pas modifié. Une Area3D fixe (capteur, sœur du battant) couvre
+##   l'embrasure et le débattement. Créature = tout CharacterBody3D hors du groupe "player" : dès
+##   qu'elle entre dans le capteur, le battant l'ignore (exceptions de collision, jusqu'à sa sortie)
+##   et s'ouvre vite si elle avance vers son plan (> MONSTER_PUSH_SPEED m/s). Le joueur ne pousse
+##   jamais : fermé, le battant le bloque (ouvert, il le laisse passer) ; il ouvre avec la touche E
+##   (geste, puis net_set_open rejoué chez tous : état voulu, pas une bascule qui diverge).
 ## - Battant sorti d'un gond (fixed) : figé, sans interaction ; son capteur laisse seulement
 ##   passer la créature (exceptions de collision).
 ## Repère du battant (local) : x de 0 (gonds) vers la poignée (x de -w à 0 si hand = -1), y vers
 ## le haut, z de -t à 0 (z = 0 : face côté ouverture). closed_xf : pose fermée dans le repère du
 ## parent (axe des gonds en origine).
 
-## Le battant s'ouvre-t-il quand le joueur marche dedans ? (La créature pousse toujours.)
-static var player_pushes: bool = true
-
-const PUSH_SPEED := 0.3
 const MONSTER_PUSH_SPEED := 0.05
 const MAX_SPEED := 5.0
 const CREAKS: Array[AudioStream] = [
@@ -143,6 +136,7 @@ func _ready() -> void:
 	_it = Interactable.new()
 	_it.name = "Interactable"
 	_it.prompt = _prompt()
+	_it.gesture = &"door"
 	_it.interacted.connect(func(_by: Node3D) -> void: toggle())
 	add_child(_it)
 	set_physics_process(not is_equal_approx(angle, target))
@@ -190,10 +184,17 @@ func snap(a: float) -> void:
 
 ## Bascule (interaction) : ferme si elle s'ouvre ou est ouverte, ouvre sinon.
 func toggle() -> void:
-	if target > 0.01 or (target == angle and is_open()):
-		close()
-	else:
-		open()
+	net_set_open(not (target > 0.01 or (target == angle and is_open())))
+
+
+## Réseau (NetInteract) : l'interaction envoie l'état voulu, rejoué tel quel chez tous.
+func net_route_interact(_target: Interactable) -> Array:
+	return [self, &"net_set_open", [not (target > 0.01 or (target == angle and is_open()))]]
+
+
+func net_set_open(want_open: bool) -> void:
+	if want_open: open()
+	else: close()
 
 
 ## Lie un dessin (instance idx d'un MultiMesh, repère du parent) qui suit le battant.
@@ -299,20 +300,18 @@ func _update_push() -> void:
 		var cb: CharacterBody3D = b as CharacterBody3D
 		if not is_instance_valid(b) or cb == null:
 			continue
-		var is_player: bool = cb.is_in_group(&"player")
-		if is_player and (_passing.has(cb) or not player_pushes):
+		if cb.is_in_group(&"player"):  # Il ne pousse pas (touche E) ; porte ouverte : pas d'accroc.
+			if angle > deg_to_rad(45.0) and not _passing.has(cb):
+				_let_through(cb)
 			continue
-		# Créature (tout personnage qui n'est pas le joueur) : le battant l'ignore dès qu'elle
-		# entre dans le capteur, quelle que soit sa direction ; elle ne peut jamais s'y coincer.
-		if not is_player and not _passing.has(cb):
+		# Créature : le battant l'ignore dès qu'elle entre dans le capteur, quelle que soit sa
+		# direction ; elle ne peut jamais s'y coincer.
+		if not _passing.has(cb):
 			_let_through(cb)
 		var rel: Vector3 = cb.global_position - center
 		var dist: float = rel.dot(n)
 		var toward: float = -signf(dist) * cb.velocity.dot(n) if absf(dist) > 0.01 else absf(cb.velocity.dot(n))
-		var threshold: float = PUSH_SPEED if is_player else MONSTER_PUSH_SPEED
-		if absf(rel.dot(u)) < size.x * 0.5 + 0.15 and toward > threshold:
-			if not _passing.has(cb):
-				_let_through(cb)
+		if absf(rel.dot(u)) < size.x * 0.5 + 0.15 and toward > MONSTER_PUSH_SPEED:
 			if not fixed and target < open_angle - 0.05:
 				target = open_angle
 				_stiff = 40.0

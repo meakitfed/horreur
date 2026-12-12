@@ -3,7 +3,8 @@ extends Node3D
 ## Rayon d'interaction du joueur : à placer comme enfant de sa caméra (il vise vers -Z de son
 ## parent). À chaque image de physique, il cherche l'Interactable visé à moins de reach mètres
 ## (les murs et meubles de la couche 1 arrêtent le rayon), tient à jour l'invite à l'écran, et
-## sur l'action « interact » appelle Interactable.request(cible, joueur) (interact(), ou le réseau).
+## sur l'action « interact » fait jouer le geste du joueur (Interactable.gesture) puis appelle
+## Interactable.request(cible, joueur) (interact(), ou le réseau).
 ## Le joueur est le premier ancêtre CharacterBody3D (ou le parent du parent à défaut).
 
 ## L'objet visé a changé (null : plus rien).
@@ -37,7 +38,20 @@ func _ready() -> void:
 func _physics_process(_delta: float) -> void:
 	_set_target(probe())
 	if target != null and Input.is_action_just_pressed(&"interact") and _user.get(&"input_enabled") != false:
-		Interactable.request(target, _user)
+		use(target)
+
+
+## Interagit avec it : le personnage joue son geste (méthode begin_gesture(geste) -> délai en s
+## du joueur), puis la demande part quand la main arrive (aussitôt sans geste).
+func use(it: Interactable) -> void:
+	var delay: float = 0.0
+	if not it.gesture.is_empty() and _user.has_method(&"begin_gesture"):
+		delay = _user.call(&"begin_gesture", it.gesture)
+	if delay > 0.0:
+		await get_tree().create_timer(delay).timeout
+		if not is_instance_valid(it) or not is_instance_valid(_user) or not it.enabled:
+			return
+	Interactable.request(it, _user)
 
 
 ## Interactable visé en ce moment (lancer le rayon sans rien changer).

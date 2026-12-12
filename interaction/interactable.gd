@@ -26,6 +26,8 @@ signal focus_changed(focused: bool)
 ## Verbe de l'invite (« Ouvrir », « Allumer »...). Peut changer à tout moment.
 @export var prompt: String = "Utiliser"
 @export var enabled: bool = true
+## Geste joué par le personnage qui interagit (« door », « switch » ; vide : aucun).
+@export var gesture: StringName = &""
 ## Portée maximale (m) ; 0 = celle du rayon.
 @export var max_distance: float = 0.0
 

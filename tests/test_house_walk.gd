@@ -3,6 +3,7 @@ extends TestCase
 ## il entre par la porte d'entrée (perron compris ; bus audio intérieur activé), franchit chaque
 ## porte intérieure de chaque niveau dans les deux sens, puis monte et descend chaque volée.
 ## Graines choisies pour couvrir plain-pied, sous-sols partiel et total, un et deux étages.
+## Le joueur ne pousse pas les portes : elles sont ouvertes d'abord (comme avec la touche E).
 
 const Ground := preload("res://tests/house_test_ground.gd")
 const SEEDS: Array[int] = [1, 7, 42]
@@ -23,7 +24,11 @@ func run(tree: SceneTree) -> void:
 		scene.add_child(house)
 		Ground.make(scene, house.plan)
 		scene.add_child(player)
-		await physics_frames(tree, 3)
+		player.global_position = house.get_entrance_transform().origin  # Hors du débattement des portes.
+		for d: OpeningsData.DoorInfo in OpeningsData.of(house.ctx).doors:
+			if d.door != null and not d.door.fixed:
+				d.door.net_set_open(true)
+		await physics_frames(tree, 120)
 		IndoorAudio.set_player_indoor(player, false)
 		var plan: HousePlan = house.plan
 		# 1) Entrée par la porte d'entrée (et le perron d'un rez-de-chaussée surélevé).

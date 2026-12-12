@@ -1,6 +1,7 @@
 extends SceneTree
 ## Client lancé par test_net_e2e.gd (second processus) : rejoint l'hôte ENet local, attend la partie,
-## vérifie ce qu'il reçoit, puis ouvre la première porte du monde (l'hôte vérifie qu'elle s'ouvre chez lui).
+## vérifie ce qu'il reçoit (dont le personnage de l'hôte), choisit le personnage 2, puis ouvre la
+## première porte fermée du monde (l'hôte vérifie qu'elle s'ouvre chez lui).
 ## Code de sortie : 0 si tout va bien, 1 si une vérification échoue, 2 si un délai est dépassé.
 
 const LOG: String = "user://net_client.log"
@@ -31,6 +32,7 @@ func _say(text: String) -> void:
 func _run() -> void:
 	var net: Node = root.get_node("Net")
 	_say("connexion")
+	root.get_node("CharacterSync").call(&"choose", 2)
 	net.call(&"join_enet", "127.0.0.1")
 	var in_game: bool = await NetTestUtil.wait_until(self, func() -> bool:
 		return current_scene != null and current_scene.name == &"Main", 60.0)
@@ -62,19 +64,24 @@ func _run() -> void:
 	var moved: bool = await NetTestUtil.wait_until(self, func() -> bool:
 		return host_player != null and host_player.global_position.y > -400.0, 20.0)
 	_check(moved, "position du joueur de l'hôte jamais reçue")
+	if host_player != null:
+		var avatar: PlayerAvatar = host_player.get_node("Avatar")
+		var chosen: bool = await NetTestUtil.wait_until(self, func() -> bool: return avatar.index == 1, 10.0)
+		_check(chosen, "personnage de l'hôte non reçu (%d au lieu de 1)" % avatar.index)
+	_say("joueurs vérifiés")
 	# Monstres : marionnettes pilotées par l'hôte.
 	if not world.ctx.monsters.is_empty():
 		var m: Monster = world.ctx.monsters[0]
 		_check(m.is_puppet(), "le monstre n'est pas une marionnette chez le client")
 		var synced: bool = await NetTestUtil.wait_until(self, func() -> bool: return bool(m.net_sync.get(&"_has_state")), 20.0)
 		_check(synced, "état du monstre jamais reçu")
-	# Interaction : le client ouvre la première porte.
-	var door: HouseDoor = NetTestUtil.first_door(world)
-	_check(door != null, "aucune porte chez le client")
+	# Interaction : le client ouvre la première porte fermée (état voulu « ouverte » envoyé).
+	var door: HouseDoor = NetTestUtil.first_closed_door(world)
+	_check(door != null, "aucune porte fermée chez le client")
 	if door != null:
 		var it: Interactable = door.get_node("Interactable")
 		Interactable.request(it, local)
-		_say("porte %s actionnée" % main.get_path_to(door))
+		_say("porte %s actionnée (ouverte : %s)" % [main.get_path_to(door), door.target > 0.01])
 	# Laisse le temps au message de partir, puis on reste jusqu'à ce que l'hôte ferme.
 	await NetTestUtil.wait_until(self, func() -> bool: return not bool(net.call(&"is_online")), 30.0)
 	_say("fin (%d échec(s))" % _failures.size())
