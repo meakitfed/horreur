@@ -25,6 +25,10 @@ Plan et contrats : `docs/survie/PLAN.md`. Module autonome ; ancrages : `main.gd`
 - `shelter/` : `ShelterCriterion` (`passes(maison)`, lit ce que la maison publie) ; `ShelterEvaluator`
   -> `ShelterReport` ; `SurvivalShelter` (« Shelter » : `is_protected` DEHORS/SOUS_TOIT/ABRI, demandes
   barricade/unbarricade) ; `FrontDoor` (visée « Barricader », planches qui bloquent la porte).
+- `cycle/` : `DayCycle` (« Cycle » : NUIT/AUBE/JOUR/CRÉPUSCULE, jour, horloge diffusée, démarre à la
+  sortie de la camionnette), `SunExposure` (« Sun » : PV selon l'abri, `ebloui`), `SurvivalFatigue`,
+  `RunState` (« Run » : mort, défaite, victoire), `Spectator`, `DayLight` (rendu du jour après la météo) ;
+  `ui/end_screen.gd`, `ui/cycle_hud.gd`.
 - `net/survival_sync.gd` : `request(action, args)` -> `on_request` hôte ; `broadcast(kind, args)` ->
   `on_public` ; `on_late_join(callable)` ; profil + vitales -> propriétaire (4 Hz max, au changement).
 

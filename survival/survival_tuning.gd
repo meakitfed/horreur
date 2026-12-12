@@ -12,12 +12,20 @@ extends Resource
 @export var dawn_warning_seconds: float = 30.0
 ## Mort : spectateur jusqu'à la fin ; défaite si tous morts.
 @export var revive_enabled: bool = false
+## Hôte : l'horloge est rediffusée aux clients toutes les N s (en plus de chaque changement de phase).
+@export var clock_sync_seconds: float = 5.0
+## Spectateur : distance de la caméra derrière le coéquipier suivi (m).
+@export var spectator_distance: float = 2.6
 
 @export_group("Soleil et abri")
 ## Dégâts du soleil hors abri validé (PV/s).
 @export var sun_dps_outside: float = 5.0
 ## Dégâts du soleil sous un toit non validé (PV/s).
 @export var sun_dps_roofed: float = 1.0
+## Effet appliqué dehors quand le soleil est levé (éblouissement).
+@export var sun_glare_effect: StringName = &"ebloui"
+## Contrôle du niveau de protection de chaque joueur (s).
+@export var shelter_check_seconds: float = 0.25
 ## Pose d'une barricade sur la porte d'entrée (s).
 @export var barricade_seconds: float = 5.0
 ## Retrait d'une barricade, de l'intérieur (s) ; l'objet revient dans l'inventaire.
@@ -50,6 +58,26 @@ extends Resource
 @export var fatigue_night_per_min: float = 2.0
 ## Fatigue perdue par minute au repos (immobile/accroupi) dans l'abri le jour.
 @export var rest_per_min: float = 10.0
+## Repos : vitesse horizontale maximale (m/s) pour être « immobile » (ou accroupi).
+@export var rest_max_speed: float = 0.3
+## Fatigue au maximum : effet d'épuisement, retiré sous cette fraction du maximum.
+@export var exhaustion_effect: StringName = &"epuisement"
+@export_range(0.0, 1.0) var exhaustion_recover_fraction: float = 0.6
+
+@export_group("Jour (rendu)")
+## Lumière du jour aux 30 s d'alerte de l'aube (0..1 ; 1 = plein soleil) : le ciel blanchit.
+@export_range(0.0, 1.0) var dawn_glow: float = 0.3
+## Montée au plein soleil au lever, et descente à la tombée de la nuit (s).
+@export var daylight_ramp_seconds: float = 6.0
+## Soleil (la lumière directionnelle de la lune, réorientée) : énergie et hauteur (degrés).
+@export var day_sun_energy: float = 9.0
+@export var day_sun_elevation_deg: float = 28.0
+## Ciel et ambiance en plein jour.
+@export var day_sky_energy: float = 3.0
+@export var day_ambient_energy: float = 0.8
+## Exposition : dehors (aveuglant) et dans une maison (l'œil s'adapte, l'extérieur brûle).
+@export var day_exposure: float = 2.6
+@export var day_indoor_exposure: float = 1.25
 
 @export_group("Objets et maladies")
 ## Durée d'une prise (manger, avaler, injecter) ; interrompue si l'objet en main change (s).

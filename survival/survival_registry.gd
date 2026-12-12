@@ -11,6 +11,7 @@ const EFFECTS: Array[StatusEffect] = [
 	preload("res://survival/effects/defs/ivresse.tres"),
 	preload("res://survival/effects/defs/epuisement.tres"),
 	preload("res://survival/effects/defs/acouphene.tres"),
+	preload("res://survival/effects/defs/ebloui.tres"),
 ]
 
 ## Objets (items/defs/<catégorie>/<id>.tres).

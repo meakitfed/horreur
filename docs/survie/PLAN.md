@@ -435,6 +435,43 @@ Objectifs :
 Tests : test_survival_cycle (voir plan). Commit « Survie : cycle jour/nuit, soleil, victoire et défaite ».
 ```
 
+### API livrée par la phase 5 (contrat pour les phases suivantes)
+- `SurvivalGame.cycle` (`DayCycle`, « Cycle », chez tous, hôte = autorité) : `Phase` (NUIT / AUBE / JOUR /
+  CREPUSCULE, `PHASE_NAMES`), `day` (1 = première nuit), `elapsed` (s depuis la tombée de la nuit), `phase`,
+  `running`, `over`, `start()` (hôte ; automatique à la sortie de la camionnette : `watch_van` surveille
+  `in_van()` de main), `set_clock(jour, t)`, `advance(dt)`, `phase_at(t)`, `phase_left()`, `is_sun_up()`
+  (jour + crépuscule), `is_night()` (nuit + aube), `daylight()` 0..1 (rendu), `clock_text()` ; signaux
+  `phase_changed(phase, jour)` (chez tous), `finished` (hôte, fin du jour `days_to_survive`). Journée =
+  nuit (`night_seconds`, dont `dawn_warning_seconds` d'AUBE) puis jour (`day_seconds`, dont
+  `dawn_warning_seconds` de CRÉPUSCULE). Diffusion `clock [jour, t, en cours, fini]` à chaque phase et
+  toutes les `clock_sync_seconds` ; les clients extrapolent ; arrivée tardive.
+- `SurvivalGame.sun` (`SunExposure`, « Sun », hôte) : soleil levé -> PV/s selon `is_protected` (`dps_for` :
+  `sun_dps_outside` / `sun_dps_roofed` / 0) ; effet `sun_glare_effect` (`ebloui` : blanc, flou, ondulation,
+  vitesse ×0,85) dehors seulement ; `levels[pair]` / `level_of_peer` (tous les `shelter_check_seconds`) ;
+  `level_provider` (tests).
+- `SurvivalGame.fatigue` (`SurvivalFatigue`, « Fatigue », hôte) : + `fatigue_sprint_per_min` en courant,
+  + `fatigue_night_per_min` la nuit (× `fatigue_rate`, × `starving_fatigue_mul` en famine) ; − `rest_per_min`
+  le jour, ABRI, immobile (`rest_max_speed`) ou accroupi ; au maximum `exhaustion_effect` (`epuisement`),
+  retiré sous `exhaustion_recover_fraction`. `rate_of(stats)`, `is_resting(joueur)`.
+- `SurvivalGame.run` (`RunState`, « Run », chez tous) : `dead`, `is_dead(pair)`, `local_dead()`, `is_over`,
+  `won`, `end_day`, `kill(pair)` / `finish(gagné)` (hôte) ; PV à 0 -> diffusion `dead [pair]` (corps caché,
+  sans collision, retiré du groupe `player`, `RunState.hide_body`) ; tous morts -> défaite ; `cycle.finished`
+  -> victoire ; `run_end [gagné, jour]`, `run_state` à l'arrivée tardive ; signaux `player_died`, `ended`.
+  `revive_enabled` : pas de réanimation (rien à réanimer encore).
+- `SurvivalGame.spectator` (`Spectator`) : caméra de dos sur un coéquipier vivant (`spectator_distance`,
+  raccourcie contre les murs), saut / clic gauche = suivant ; le joueur mort reste désactivé.
+  `SurvivalGame.end_screen` (`EndScreen` : `show_result(gagné, jour, jours)`, « Retour au menu »).
+  `SurvivalGame.cycle_hud` (`CycleHud` : horloge en haut + alertes de phase, `message_for`).
+- `SurvivalGame.day_light` (`DayLight`, local, `process_priority` 100 : après la météo) : mélange vers le
+  jour selon `daylight()` ce que la météo réécrit (lune -> soleil blanc bas `day_sun_energy` /
+  `day_sun_elevation_deg`, rayons dans la brume volumétrique, ciel `day_sky_energy`, ambiance, brouillard
+  blanc qui couvre le ciel) et, depuis les valeurs de base, exposition (`day_exposure` dehors,
+  `day_indoor_exposure` dans une maison : l'extérieur brûle par les ouvertures), halo, saturation ;
+  rendu de nuit exact à `daylight() = 0` ; `apply(d)`, `environment`/`sun` (tests, scène sans météo).
+- Réglages ajoutés : `clock_sync_seconds`, `spectator_distance`, `sun_glare_effect`, `shelter_check_seconds`,
+  `rest_max_speed`, `exhaustion_effect`, `exhaustion_recover_fraction`, groupe « Jour (rendu) » (`dawn_glow`,
+  `daylight_ramp_seconds`, `day_*`). Test : `test_survival_cycle`.
+
 ### Phase 6 — Directeur d'événements
 `Director` (hôte, tick ~2 s) : budget d'intensité croissant par jour, tirage pondéré parmi les événements
 éligibles (conditions, `min_day`, cooldown, `max_per_night`, `allow_day`), `weight_per_day`.
