@@ -100,15 +100,25 @@ func _road_splat(ctx: GenContext, res: int) -> PackedByteArray:
 						else:
 							# Une autre route plus couvrante a la priorité sur ce texel.
 							bytes[k + c] = mini(bytes[k + c], 255 - cover)
+	# Cours : contour arrondi (super-ellipse) rongé par un bruit, fondu sur 3 m : pas de rectangle net.
+	var ragged := FastNoiseLite.new()
+	ragged.seed = ctx.seed_for("terrain/yard")
+	ragged.noise_type = FastNoiseLite.TYPE_SIMPLEX_SMOOTH
+	ragged.frequency = 0.14
+	ragged.fractal_octaves = 2
 	for lot: Lot in ctx.all_lots():
-		var ir: Rect2i = _cells(lot.bounds(), origin, res)
+		var ir: Rect2i = _cells(lot.bounds(2.5), origin, res)
+		var r: float = minf(lot.half.x, lot.half.y)
 		for j: int in range(ir.position.y, ir.end.y + 1):
 			for i: int in range(ir.position.x, ir.end.x + 1):
-				var l: Vector2 = lot.to_local(origin + Vector2(i, j) * ROAD_CELL)
-				var edge: float = minf(lot.half.x - absf(l.x), lot.half.y - absf(l.y))
+				var q: Vector2 = origin + Vector2(i, j) * ROAD_CELL
+				var l: Vector2 = lot.to_local(q)
+				var u := Vector2(absf(l.x) / lot.half.x, absf(l.y) / lot.half.y)
+				var s: float = pow(pow(u.x, 4.0) + pow(u.y, 4.0), 0.25)
+				var edge: float = (1.0 - s) * r + 0.8 + ragged.get_noise_2d(q.x, q.y) * 2.4
 				if edge > 0.0:
 					var k: int = (j * res + i) * 4 + 3
-					bytes[k] = maxi(bytes[k], int(smoothstep(0.0, 2.0, edge) * 255.0))
+					bytes[k] = maxi(bytes[k], int(smoothstep(0.0, 3.0, edge) * 255.0))
 	return bytes
 
 

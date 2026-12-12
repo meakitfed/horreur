@@ -15,6 +15,8 @@ const MIN_LOTS: Array[int] = [1, 2, 4]
 const STREET_HALF := 2.5
 const VERGE := 1.5
 const FLATTEN_FALLOFF := 6.0
+const FALLOFF_VARIATION := 0.6 ## le fondu s'allonge jusqu'à +60 % selon l'endroit du bord
+const EDGE_BULGE := 2.5 ## débord maximal (m) du replat hors du rectangle du lot
 const EDGE_KEEP_OUT := 60.0 ## distance minimale au bord de la carte
 const DRY_MARGIN := 0.7 ## un lot reste au moins à cette hauteur au-dessus de l'eau
 
@@ -192,20 +194,34 @@ func _flatten_lots(ctx: GenContext) -> void:
 	exact.resize(n)
 	exact.fill(NAN)
 	var touched := {}
+	# Bord irrégulier : le replat déborde du rectangle par endroits (jamais en deçà) et le fondu
+	# vers le terrain naturel s'allonge par endroits selon un bruit (pas d'arête droite).
+	var edge := FastNoiseLite.new()
+	edge.seed = ctx.seed_for("settlements/lot_edge")
+	edge.noise_type = FastNoiseLite.TYPE_SIMPLEX_SMOOTH
+	edge.frequency = 0.09
+	var reach: float = FLATTEN_FALLOFF * (1.0 + FALLOFF_VARIATION) + EDGE_BULGE
 	for lot: Lot in ctx.all_lots():
-		var ir: Rect2i = g.index_rect(lot.bounds(FLATTEN_FALLOFF))
+		var ir: Rect2i = g.index_rect(lot.bounds(reach))
 		for j: int in range(ir.position.y, ir.end.y + 1):
 			for i: int in range(ir.position.x, ir.end.x + 1):
 				var k: int = j * g.res + i
-				var d: float = lot.distance_outside(g.world_of(i, j))
-				if d > FLATTEN_FALLOFF:
+				var p: Vector2 = g.world_of(i, j)
+				var d: float = lot.distance_outside(p)
+				if d > reach:
 					continue
 				if d <= 0.0:
 					exact[k] = lot.height
+				var bulge: float = (edge.get_noise_2d(p.x, p.y) * 0.5 + 0.5) * EDGE_BULGE
+				var fall: float = FLATTEN_FALLOFF * (1.0 + FALLOFF_VARIATION * (edge.get_noise_2d(p.y + 517.0, p.x - 211.0) * 0.5 + 0.5))
+				var de: float = maxf(d - bulge, 0.0)
+				if de > fall:
+					continue
+				# Poids selon la vraie distance : le débord d'un lot ne tire pas le bord de son voisin.
 				var w: float = 1.0 / (d * d + 0.01)
 				acc_w[k] += w
 				acc_h[k] += w * lot.height
-				infl[k] = maxf(infl[k], 1.0 - smoothstep(0.0, FLATTEN_FALLOFF, d))
+				infl[k] = maxf(infl[k], 1.0 - smoothstep(0.0, fall, de))
 				touched[k] = true
 	var h: PackedFloat32Array = g.data
 	for k: int in touched:
