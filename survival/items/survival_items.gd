@@ -8,6 +8,7 @@ extends Node
 ## - Diffusions (hôte -> tous) : held [pair, id] (objet en main, HeldItemView), taken [clé],
 ##   dropped [clé, pile, position] ; msg [texte] au seul demandeur ; items_state à une arrivée.
 ## - Butin des maisons : LootPlacer (« Loot »), branché sur chaque monde généré (bind_world).
+## - Verbes sur un objet posé (ex. « Cuire » avec un réchaud) : verb_providers (prompt_for, net_pickup).
 
 ## Hôte : un objet vient d'être utilisé (après les composants).
 signal item_used(peer: int, slot: int, stack: ItemStack)
@@ -29,6 +30,10 @@ var inventories: Dictionary[int, Inventory] = {}
 var held: Dictionary[int, StringName] = {}
 ## Objets lâchés au sol : clé -> [pile (Array), position globale], chez tous.
 var dropped: Dictionary[String, Array] = {}
+
+## Verbes proposés sur un objet posé selon l'objet en main : func(posé: ItemStack, en_main: ItemStack,
+## emplacement: int) -> [invite, demande, args] ou [] ; la demande part avec [clé] + args.
+var verb_providers: Array[Callable] = []
 
 var _dropped_root: Node3D
 var _drop_seq: int = 0
@@ -116,10 +121,44 @@ func select(slot: int) -> void:
 
 
 ## Interaction aiguillée par NetInteract (Pickup.net_route_interact) : rejouée chez tous, seule la
-## machine du joueur qui a interagi (appel local, pas de RPC en cours) envoie la demande.
+## machine du joueur qui a interagi (appel local, pas de RPC en cours) envoie la demande : un verbe
+## (verb_providers) s'il y en a un pour l'objet en main, sinon le ramassage.
 func net_pickup(key: String) -> void:
-	if multiplayer.get_remote_sender_id() == 0:
+	if multiplayer.get_remote_sender_id() != 0:
+		return
+	var found: Array = ground(key)
+	var verb: Array = _verb_for(found[0] as ItemStack) if not found.is_empty() else []
+	if verb.is_empty():
 		request_pickup(key)
+	else:
+		game.sync.request(verb[1] as StringName, [key] + (verb[2] as Array))
+
+
+## Invite d'un objet posé pour le joueur local (verbe selon l'objet en main, sinon « Ramasser »).
+func prompt_for(stack: ItemStack) -> String:
+	var verb: Array = _verb_for(stack)
+	return String(verb[0]) if not verb.is_empty() else Pickup.PROMPT % (stack.label() if stack != null else "")
+
+
+func _verb_for(stack: ItemStack) -> Array:
+	var inv: Inventory = local_inventory()
+	var held_stack: ItemStack = inv.selected_stack()
+	if stack == null or held_stack == null:
+		return []
+	for provider: Callable in verb_providers:
+		var v: Array = provider.call(stack, held_stack, inv.selected)
+		if v.size() >= 3:
+			return v
+	return []
+
+
+## Objet au sol (posé ou lâché) d'une clé : [pile, position globale], [] s'il n'y est plus.
+func ground(key: String) -> Array:
+	var found: Array = dropped.get(key, []) if key.begins_with("d:") else loot.available(key)
+	if found.is_empty():
+		return []
+	var stack: ItemStack = (found[0] as ItemStack) if found[0] is ItemStack else ItemStack.from_array(found[0] as Array)
+	return [stack, found[1]]
 
 
 # --------------------------------------------------------------------------- hôte
@@ -128,11 +167,11 @@ func _on_pickup(peer: int, args: Array) -> void:
 	if args.is_empty():
 		return
 	var key: String = String(args[0])
-	var found: Array = dropped.get(key, []) if key.begins_with("d:") else loot.available(key)
+	var found: Array = ground(key)
 	if found.is_empty():
 		_tell(peer, MSG_GONE)
 		return
-	var stack: ItemStack = (found[0] as ItemStack) if found[0] is ItemStack else ItemStack.from_array(found[0] as Array)
+	var stack: ItemStack = found[0]
 	var player: Node3D = _player(peer)
 	if player == null or player.global_position.distance_to(found[1] as Vector3) > game.tuning.pickup_range:
 		_tell(peer, MSG_FAR)
@@ -186,6 +225,34 @@ func _on_use(peer: int, args: Array) -> void:
 func inventory_changed(peer: int) -> void:
 	_send_inv(peer)
 	_update_held(peer)
+
+
+## Hôte : remplace la pile d'un emplacement (null = vide) et prévient le propriétaire.
+func set_slot(peer: int, slot: int, stack: ItemStack) -> void:
+	var inv: Inventory = inventory_of(peer)
+	if slot < 0 or slot >= inv.size():
+		return
+	inv.slots[slot] = stack
+	inv.changed.emit()
+	inventory_changed(peer)
+
+
+## Hôte : retire n exemplaires d'un objet au sol (le reste reste posé au même endroit).
+func consume_ground(key: String, n: int) -> void:
+	var found: Array = ground(key)
+	if found.is_empty() or n <= 0:
+		return
+	var stack: ItemStack = found[0]
+	game.sync.broadcast(&"taken", [key])
+	if stack.count > n:
+		_drop_seq += 1
+		var rest := ItemStack.new(stack.id, stack.count - n, stack.state.duplicate(true))
+		game.sync.broadcast(&"dropped", ["d:%d" % _drop_seq, rest.to_array(), found[1]])
+
+
+## Hôte : message court au joueur d'un pair.
+func tell(peer: int, text: String) -> void:
+	_tell(peer, text)
 
 
 func _send_inv(peer: int) -> void:

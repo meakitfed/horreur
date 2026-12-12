@@ -1,0 +1,68 @@
+[gd_resource type="Resource" script_class="ItemDef" format=3]
+
+[ext_resource type="Script" path="res://survival/items/item_def.gd" id="1_def"]
+[ext_resource type="Script" path="res://survival/items/item_component.gd" id="2_comp"]
+[ext_resource type="Script" path="res://survival/items/components/food.gd" id="3_food"]
+[ext_resource type="Script" path="res://survival/items/components/consume.gd" id="4_consume"]
+[ext_resource type="Script" path="res://survival/effects/stat_modifier.gd" id="5_mod"]
+[ext_resource type="Script" path="res://survival/effects/status_effect.gd" id="6_effect"]
+
+[sub_resource type="Resource" id="m1"]
+script = ExtResource("5_mod")
+stat = &"stamina_max"
+op = 1
+value = 1.6
+
+[sub_resource type="Resource" id="m2"]
+script = ExtResource("5_mod")
+stat = &"stamina_regen"
+op = 1
+value = 1.8
+
+[sub_resource type="Resource" id="m3"]
+script = ExtResource("5_mod")
+stat = &"vision_double"
+op = 0
+value = 0.55
+
+[sub_resource type="Resource" id="m4"]
+script = ExtResource("5_mod")
+stat = &"vision_wobble"
+op = 0
+value = 0.2
+
+[sub_resource type="Resource" id="effect"]
+script = ExtResource("6_effect")
+id = &"pilule_rouge"
+name = "Rouge"
+duration = 150.0
+stack_mode = 1
+max_stacks = 2
+modifiers = Array[ExtResource("5_mod")]([SubResource("m1"), SubResource("m2"), SubResource("m3"), SubResource("m4")])
+ramp_in = 8.0
+ramp_out = 20.0
+tags = Array[StringName]([&"pilule", &"drogue", &"vue"])
+tint_color = Color(1, 1, 1, 1)
+
+[sub_resource type="Resource" id="food"]
+script = ExtResource("3_food")
+nutrition = 60.0
+
+[sub_resource type="Resource" id="consume"]
+script = ExtResource("4_consume")
+effects = Array[ExtResource("6_effect")]([SubResource("effect")])
+
+[sub_resource type="SphereMesh" id="mesh"]
+radius = 0.012
+height = 0.024
+
+[resource]
+script = ExtResource("1_def")
+id = &"pilule_rouge"
+name = "Pilule rouge"
+description = "Le cœur cogne, on court sans fin… mais le monde se dédouble."
+mesh = SubResource("mesh")
+color = Color(0.75, 0.08, 0.1, 1)
+max_stack = 6
+tags = Array[StringName]([&"pilule", &"drogue"])
+components = Array[ExtResource("2_comp")]([SubResource("food"), SubResource("consume")])

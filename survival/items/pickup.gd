@@ -3,7 +3,8 @@ extends StaticBody3D
 ## Objet posé, ramassable : corps sur la couche Interactable.LAYER (ne bloque ni le joueur ni le
 ## navmesh) + Interactable « Ramasser <nom> ». L'origine est la base de l'objet (posé dessus).
 ## Réseau : l'interaction n'est jamais rejouée telle quelle ; net_route_interact l'adresse à
-## SurvivalItems.net_pickup(key), qui envoie une demande à l'hôte (premier arrivé servi).
+## SurvivalItems.net_pickup(key), qui envoie une demande à l'hôte (premier arrivé servi), ou celle
+## d'un verbe (SurvivalItems.verb_providers, ex. « Cuire ») selon l'objet en main.
 
 const PROMPT := "Ramasser %s"
 ## Plus petite boîte de visée (m) : les petits objets restent faciles à viser.
@@ -43,7 +44,15 @@ func _ready() -> void:
 	interactable = Interactable.new()
 	interactable.prompt = PROMPT % (stack.label() if stack != null else "")
 	interactable.interacted.connect(_on_interacted)
+	interactable.focus_changed.connect(func(focused: bool) -> void: set_process(focused))
 	add_child(interactable)
+	set_process(false)
+
+
+## Visé par le joueur local : l'invite suit l'objet en main (« Cuire <objet> » devant un réchaud).
+func _process(_dt: float) -> void:
+	if items != null and is_instance_valid(items) and stack != null:
+		interactable.prompt = items.prompt_for(stack)
 
 
 ## Adresse réseau (NetInteract) : la demande de ramassage, pas l'interaction elle-même.
@@ -56,4 +65,4 @@ func net_route_interact(_it: Interactable) -> Array:
 ## Sans aiguillage réseau (tests, outils) : demande directe.
 func _on_interacted(by: Node3D) -> void:
 	if items != null and is_instance_valid(items) and (by == null or not by.has_method(&"is_local_player") or bool(by.call(&"is_local_player"))):
-		items.request_pickup(key)
+		items.net_pickup(key)

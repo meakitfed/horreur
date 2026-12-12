@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="ItemRecipe" format=3]
+
+[ext_resource type="Script" path="res://survival/recipes/item_recipe.gd" id="1_recipe"]
+[ext_resource type="Script" path="res://survival/recipes/recipe_action.gd" id="2_action"]
+[ext_resource type="Script" path="res://survival/recipes/actions/set_state.gd" id="3_set"]
+[ext_resource type="Script" path="res://survival/recipes/actions/remove_diseases.gd" id="4_clean"]
+
+[sub_resource type="Resource" id="a1"]
+script = ExtResource("3_set")
+values = {
+"cooked": true
+}
+
+[sub_resource type="Resource" id="a2"]
+script = ExtResource("4_clean")
+cooking_only = true
+
+[resource]
+script = ExtResource("1_recipe")
+id = &"cuire"
+prompt = "Cuire"
+tool_tag = &"heat_source"
+target_tag = &"raw_food"
+done_state = "cooked"
+seconds = 8.0
+actions = Array[ExtResource("2_action")]([SubResource("a1"), SubResource("a2")])

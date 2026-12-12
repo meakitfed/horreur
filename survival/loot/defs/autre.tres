@@ -5,6 +5,10 @@
 [ext_resource type="Resource" path="res://survival/items/defs/barricade/planches.tres" id="3_planches"]
 [ext_resource type="Resource" path="res://survival/items/defs/food/conserve.tres" id="4_conserve"]
 [ext_resource type="Resource" path="res://survival/items/defs/tools/rechaud.tres" id="5_rechaud"]
+[ext_resource type="Resource" path="res://survival/items/defs/meds/vaccin_digestif.tres" id="6_x"]
+[ext_resource type="Resource" path="res://survival/items/defs/pills/pilule_rouge.tres" id="7_x"]
+[ext_resource type="Resource" path="res://survival/items/defs/pills/pilule_bleue.tres" id="8_x"]
+[ext_resource type="Resource" path="res://survival/items/defs/pills/pilule_jaune.tres" id="9_x"]
 
 [sub_resource type="Resource" id="e1"]
 script = ExtResource("2_entry")
@@ -27,8 +31,36 @@ weight = 0.3
 min_count = 1
 max_count = 1
 
+[sub_resource type="Resource" id="e6"]
+script = ExtResource("2_entry")
+item = ExtResource("6_x")
+weight = 0.5
+min_count = 1
+max_count = 1
+
+[sub_resource type="Resource" id="e7"]
+script = ExtResource("2_entry")
+item = ExtResource("7_x")
+weight = 0.5
+min_count = 1
+max_count = 3
+
+[sub_resource type="Resource" id="e8"]
+script = ExtResource("2_entry")
+item = ExtResource("8_x")
+weight = 0.5
+min_count = 1
+max_count = 3
+
+[sub_resource type="Resource" id="e9"]
+script = ExtResource("2_entry")
+item = ExtResource("9_x")
+weight = 0.5
+min_count = 1
+max_count = 3
+
 [resource]
 script = ExtResource("1_table")
 id = &"autre"
 fill_chance = 0.35
-entries = Array[ExtResource("2_entry")]([SubResource("e1"), SubResource("e2"), SubResource("e3")])
+entries = Array[ExtResource("2_entry")]([SubResource("e1"), SubResource("e2"), SubResource("e3"), SubResource("e6"), SubResource("e7"), SubResource("e8"), SubResource("e9")])

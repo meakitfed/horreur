@@ -6,7 +6,7 @@ extends Resource
 
 
 ## État initial d'une pile qui vient d'être créée (butin : rng tiré de la graine ; sinon rng de l'hôte).
-## Ex. (phase 3) : maladies d'un aliment cru.
+## Ex. : maladies portées par un aliment (FoodComponent).
 func init_state(_stack: ItemStack, _rng: RandomNumberGenerator) -> void:
 	pass
 
@@ -16,3 +16,14 @@ func init_state(_stack: ItemStack, _rng: RandomNumberGenerator) -> void:
 ## Vrai si le composant l'a prise en charge (les suivants ne sont alors pas appelés).
 func use(_items: Node, _peer: int, _slot: int) -> bool:
 	return false
+
+
+## Vrai si l'objet s'avale (manger / boire / injecter) : le clic gauche lance alors l'ingestion
+## (SurvivalFood : durée courte, interruptible) puis on_consume de chaque composant.
+func consumable() -> bool:
+	return false
+
+
+## Un exemplaire de l'objet vient d'être consommé (ctx.stack : cet exemplaire et son état).
+func on_consume(_ctx: ConsumeContext) -> void:
+	pass

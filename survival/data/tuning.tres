@@ -26,6 +26,7 @@ starving_fatigue_mul = 2.0
 fatigue_sprint_per_min = 6.0
 fatigue_night_per_min = 2.0
 rest_per_min = 10.0
+eat_seconds = 1.5
 inventory_slots = 8
 loot_respawn = false
 drop_enabled = true

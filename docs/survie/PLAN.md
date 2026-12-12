@@ -325,6 +325,35 @@ Objectifs :
 Tests : test_survival_food (voir plan). Commit « Survie : nourriture, maladies, réchaud, vaccins, pilules ».
 ```
 
+### API livrée par la phase 3 (contrat pour les phases suivantes)
+- `SurvivalGame.food` (`SurvivalFood`, « Food », hôte) : prise = demande `use` sur un objet dont un composant
+  est `consumable()` → `tuning.eat_seconds` (interrompue si l'objet en main change) → un exemplaire retiré →
+  `on_consume(ConsumeContext)` de chaque composant ; `consume(peer, stack)` (sans délai), `contract(peer, id)`
+  (immunité = effet actif au tag `vaccine_tag`, puis `infect_chance` au `rng` de l'hôte), `cure_tagged(peer,
+  tags)`, `carrier_of(peer)` (`DiseaseCarrier` : `ids()`, `has`, `infect`, `cure`, `tick`), `pill_source(def)`,
+  `pill_shuffle(seed)` (tag `pilule`, si `shuffle_pill_colors`) ; signaux `consumed(peer, stack)`, `infected(peer, def)`.
+- `ItemComponent` : + `consumable()`, `on_consume(ctx)`. `ConsumeContext` (`peer`, `stack`, `add_satiety`,
+  `add_health`, `apply_effect`, `remove_effects_tagged`, `expose(id)`, `cure(tags)`). Composants : `FoodComponent`
+  (`nutrition`, `raw`, `cooked_name`, `diseases: Array[DiseaseChance]` tirées dans `init_state` →
+  `state["diseases"]`, `diseases_of(stack)`), `ConsumeComponent` (`effects` souvent inline, `stacks`,
+  `removes_tags`), `VaccineComponent` (`vaccine_tag`, `duration` → effet `immunite_<tag>`), `CureComponent` (`cures`).
+- `DiseaseDef` (`id`, `infect_chance`, `incubation`, `stages: Array[DiseaseStage]` (nom, durée, `modifiers`,
+  rampes), `removed_by_cooking`, `vaccine_tag`, `cured_by_tags`, `stage_at`, `stage_effect(i)` = effet
+  « <id>/<i> » tags [maladie, <id>]). `SurvivalRegistry.DISEASES`, `disease(id)`, `RECIPES`.
+- `ItemRecipe` (`prompt`, `tool_tag`, `target_tag`, `done_state`, `seconds` ÷ `HeatSource.speed`, `actions`) ;
+  `RecipeAction.apply(stack, RecipeContext) -> ItemStack` : `SetStateAction(values)`,
+  `RemoveDiseasesAction(cooking_only)`, `TransformAction(item, keep_state)`, `ConsumeToolAction(count)`.
+  `SurvivalGame.recipes` (`SurvivalRecipes`, « Recipes ») : demande `craft [clé de l'outil posé, emplacement]`,
+  `jobs`, `tick(dt)`, `recipe_for(outil, pile)`, signal `crafted`. Réchaud posé = lâché (X).
+- `SurvivalItems` : + `verb_providers` (verbe sur un objet posé selon la main : `[invite, demande, args]`),
+  `prompt_for(stack)`, `ground(key)`, `set_slot(peer, slot, stack)`, `consume_ground(key, n)`, `tell(peer, texte)`.
+  `ItemStack.label()` : « Viande cuite » si `state.cooked` (maladies invisibles).
+- `SurvivorStats` : la satiété s'écoule (`hunger_per_min` × `hunger_rate`) ; à 0 `is_starving()` et
+  `starving_dps`. `starving_fatigue_mul` reste à appliquer avec la fatigue (phase 5).
+- Exemples : maladies `salmonelle`, `vers` (viande crue 50 % / 30 %) ; `vaccin_digestif` ; pilules
+  `pilule_rouge` (endurance + / vision double −), `pilule_bleue` (ouïe protégée + / teinte bleue et ondulation −),
+  `pilule_jaune` (vitesse + / tunnel et flou −) ; recette `cuire`. Test : `test_survival_food`.
+
 ### Phase 4 — Maison sûre et barricade
 `ShelterEvaluator` : par maison, liste de `ShelterCriterion` (lit le plan publié : porte d'entrée via
 `FloorPlan.entrance_room`/ouvertures, trous du toit, ouvertures béantes du RDC) → `{ok, raisons}`.

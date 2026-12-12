@@ -1,0 +1,54 @@
+[gd_resource type="Resource" script_class="DiseaseDef" format=3]
+
+[ext_resource type="Script" path="res://survival/diseases/disease_def.gd" id="1_def"]
+[ext_resource type="Script" path="res://survival/diseases/disease_stage.gd" id="2_stage"]
+[ext_resource type="Script" path="res://survival/effects/stat_modifier.gd" id="3_mod"]
+
+[sub_resource type="Resource" id="creux_1"]
+script = ExtResource("3_mod")
+stat = &"hunger_rate"
+op = 1
+value = 2.0
+
+[sub_resource type="Resource" id="creux"]
+script = ExtResource("2_stage")
+name = "Ventre creux"
+duration = 300.0
+modifiers = Array[ExtResource("3_mod")]([SubResource("creux_1")])
+
+[sub_resource type="Resource" id="vers_1"]
+script = ExtResource("3_mod")
+stat = &"hunger_rate"
+op = 1
+value = 2.5
+
+[sub_resource type="Resource" id="vers_2"]
+script = ExtResource("3_mod")
+stat = &"vision_dark"
+op = 0
+value = 0.15
+
+[sub_resource type="Resource" id="vers_3"]
+script = ExtResource("3_mod")
+stat = &"stamina_max"
+op = 1
+value = 0.8
+
+[sub_resource type="Resource" id="grouillement"]
+script = ExtResource("2_stage")
+name = "Vers"
+duration = 300.0
+modifiers = Array[ExtResource("3_mod")]([SubResource("vers_1"), SubResource("vers_2"), SubResource("vers_3")])
+ramp_in = 20.0
+
+[resource]
+script = ExtResource("1_def")
+id = &"vers"
+name = "Vers"
+description = "Des vers dans la viande crue : une faim qui ne se calme plus, puis l'épuisement."
+infect_chance = 0.6
+incubation = 240.0
+stages = Array[ExtResource("2_stage")]([SubResource("creux"), SubResource("grouillement")])
+removed_by_cooking = true
+vaccine_tag = &"vaccin_digestif"
+cured_by_tags = Array[StringName]([&"vermifuge"])

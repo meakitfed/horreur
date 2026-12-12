@@ -124,6 +124,7 @@ func _physics_process(dt: float) -> void:
 		if inst.behavior != null:
 			inst.behavior.tick(self, inst, dt)
 	_tick_stamina(dt)
+	_tick_hunger(dt)
 	add_health(stat(Stat.HEALTH_REGEN) * dt)
 	_refresh_profile()
 	_check_vitals()
@@ -143,6 +144,18 @@ func _tick_stamina(dt: float) -> void:
 		_exhausted = true
 	elif _exhausted and stamina >= cap * tuning.stamina_recover_fraction:
 		_exhausted = false
+
+
+## Faim : la satiété baisse (× hunger_rate) ; à 0, famine : perte de PV (tuning.starving_dps).
+## Le multiplicateur de fatigue de la famine (starving_fatigue_mul) s'applique avec la fatigue.
+func _tick_hunger(dt: float) -> void:
+	add_satiety(-tuning.hunger_per_min / 60.0 * stat(Stat.HUNGER_RATE) * dt)
+	if is_starving():
+		add_health(-tuning.starving_dps * dt)
+
+
+func is_starving() -> bool:
+	return satiety <= 0.0
 
 
 ## Vrai si le joueur court (déduit de sa vitesse horizontale, valable pour un joueur distant).

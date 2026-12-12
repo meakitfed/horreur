@@ -48,6 +48,8 @@ extends Resource
 @export var rest_per_min: float = 10.0
 
 @export_group("Objets et maladies")
+## Durée d'une prise (manger, avaler, injecter) ; interrompue si l'objet en main change (s).
+@export var eat_seconds: float = 1.5
 @export var inventory_slots: int = 8
 @export var loot_respawn: bool = false
 ## Lâcher un objet au sol, ramassable par tous.

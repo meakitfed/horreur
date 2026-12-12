@@ -2,7 +2,7 @@ class_name SurvivalRegistry
 extends RefCounted
 ## Registre de la survie : listes de preload (1 fichier + 1 ligne). test_survival_registry échoue si un
 ## .tres d'un dossier defs/ n'est pas enregistré ici ou si un id est dupliqué.
-## Les phases suivantes ajoutent DISEASES, RECIPES, EVENTS, CRITERIA sur ce modèle
+## Les phases suivantes ajoutent EVENTS, CRITERIA sur ce modèle
 ## (et les déclarent dans all_lists()).
 
 const TUNING: SurvivalTuning = preload("res://survival/data/tuning.tres")
@@ -19,6 +19,21 @@ const ITEMS: Array[ItemDef] = [
 	preload("res://survival/items/defs/food/viande_crue.tres"),
 	preload("res://survival/items/defs/barricade/planches.tres"),
 	preload("res://survival/items/defs/tools/rechaud.tres"),
+	preload("res://survival/items/defs/meds/vaccin_digestif.tres"),
+	preload("res://survival/items/defs/pills/pilule_rouge.tres"),
+	preload("res://survival/items/defs/pills/pilule_bleue.tres"),
+	preload("res://survival/items/defs/pills/pilule_jaune.tres"),
+]
+
+## Maladies (diseases/defs/<id>.tres) : stades, cuisson, vaccin.
+const DISEASES: Array[DiseaseDef] = [
+	preload("res://survival/diseases/defs/salmonelle.tres"),
+	preload("res://survival/diseases/defs/vers.tres"),
+]
+
+## Recettes objet <-> objet (recipes/defs/<id>.tres), essayées dans l'ordre.
+const RECIPES: Array[ItemRecipe] = [
+	preload("res://survival/recipes/defs/cuire.tres"),
 ]
 
 ## Tables de butin (loot/defs/<id>.tres) ; une table sans room_types sert les autres pièces.
@@ -38,6 +53,13 @@ static func effect(id: StringName) -> StatusEffect:
 	for e: StatusEffect in EFFECTS:
 		if e.id == id:
 			return e
+	return null
+
+
+static func disease(id: StringName) -> DiseaseDef:
+	for d: DiseaseDef in DISEASES:
+		if d.id == id:
+			return d
 	return null
 
 
@@ -66,4 +88,6 @@ static func all_lists() -> Dictionary[String, Array]:
 		"EFFECTS": EFFECTS,
 		"ITEMS": ITEMS,
 		"LOOT": LOOT,
+		"DISEASES": DISEASES,
+		"RECIPES": RECIPES,
 	}

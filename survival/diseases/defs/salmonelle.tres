@@ -1,0 +1,79 @@
+[gd_resource type="Resource" script_class="DiseaseDef" format=3]
+
+[ext_resource type="Script" path="res://survival/diseases/disease_def.gd" id="1_def"]
+[ext_resource type="Script" path="res://survival/diseases/disease_stage.gd" id="2_stage"]
+[ext_resource type="Script" path="res://survival/effects/stat_modifier.gd" id="3_mod"]
+
+[sub_resource type="Resource" id="nausee_1"]
+script = ExtResource("3_mod")
+stat = &"vision_wobble"
+op = 0
+value = 0.15
+
+[sub_resource type="Resource" id="nausee_2"]
+script = ExtResource("3_mod")
+stat = &"move_mul"
+op = 1
+value = 0.9
+
+[sub_resource type="Resource" id="nausee_3"]
+script = ExtResource("3_mod")
+stat = &"hunger_rate"
+op = 1
+value = 1.5
+
+[sub_resource type="Resource" id="nausee"]
+script = ExtResource("2_stage")
+name = "Nausée"
+duration = 60.0
+modifiers = Array[ExtResource("3_mod")]([SubResource("nausee_1"), SubResource("nausee_2"), SubResource("nausee_3")])
+
+[sub_resource type="Resource" id="fievre_1"]
+script = ExtResource("3_mod")
+stat = &"vision_blur"
+op = 0
+value = 0.35
+
+[sub_resource type="Resource" id="fievre_2"]
+script = ExtResource("3_mod")
+stat = &"stamina_max"
+op = 1
+value = 0.6
+
+[sub_resource type="Resource" id="fievre_3"]
+script = ExtResource("3_mod")
+stat = &"health_regen"
+op = 0
+value = -0.15
+
+[sub_resource type="Resource" id="fievre"]
+script = ExtResource("2_stage")
+name = "Fièvre"
+duration = 180.0
+modifiers = Array[ExtResource("3_mod")]([SubResource("fievre_1"), SubResource("fievre_2"), SubResource("fievre_3")])
+ramp_in = 10.0
+
+[sub_resource type="Resource" id="convalescence_1"]
+script = ExtResource("3_mod")
+stat = &"stamina_regen"
+op = 1
+value = 0.6
+
+[sub_resource type="Resource" id="convalescence"]
+script = ExtResource("2_stage")
+name = "Convalescence"
+duration = 60.0
+modifiers = Array[ExtResource("3_mod")]([SubResource("convalescence_1")])
+ramp_out = 15.0
+
+[resource]
+script = ExtResource("1_def")
+id = &"salmonelle"
+name = "Salmonelle"
+description = "Viande mal cuite : nausée, puis fièvre qui brouille la vue et ronge les forces."
+infect_chance = 0.85
+incubation = 90.0
+stages = Array[ExtResource("2_stage")]([SubResource("nausee"), SubResource("fievre"), SubResource("convalescence")])
+removed_by_cooking = true
+vaccine_tag = &"vaccin_digestif"
+cured_by_tags = Array[StringName]([&"antibiotique"])

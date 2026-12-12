@@ -18,11 +18,18 @@ Plan et contrats : `docs/survie/PLAN.md`. Module autonome ; ancrages : `main.gd`
   `Pickup` (Interactable routé vers l'hôte), `SurvivalItems` (« Items » : demandes pickup/drop/select/use,
   main diffusée, `HeldItemView`) ; `loot/` : `LootTable`/`LootEntry`, `LootPlacer` (emplacements de la
   feature maison `loot_spots`, déterministe, `taken`) ; `ui/hotbar.gd`.
+- `food/survival_food.gd` (« Food ») : prise (clic gauche sur un objet `consumable()`, `eat_seconds`,
+  interrompue si la main change) -> `on_consume(ConsumeContext)` ; maladies (`DiseaseDef` à stades,
+  `DiseaseCarrier`, vaccin = effet au `vaccine_tag`), pilules (tag `pilule`, mélange). `recipes/` :
+  `ItemRecipe` + `RecipeAction` ; `SurvivalRecipes` (« Recipes », invite « Cuire x » via `verb_providers`).
 - `net/survival_sync.gd` : `request(action, args)` -> `on_request` hôte ; `broadcast(kind, args)` ->
   `on_public` ; `on_late_join(callable)` ; profil + vitales -> propriétaire (4 Hz max, au changement).
 
 Ajouter : effet = `effects/defs/<id>.tres` + 1 ligne `EFFECTS` ; objet = `items/defs/<cat>/<id>.tres` +
 1 ligne `ITEMS` (+ ligne dans une table `loot/defs/*.tres`) ; composant = `items/components/<nom>.gd` ;
+maladie = `diseases/defs/<id>.tres` (stades inline) + 1 ligne `DISEASES` + `DiseaseChance` dans un
+`FoodComponent` ; pilule = `items/defs/pills/<id>.tres` (Food + Consume, effet inline) + 1 ligne `ITEMS` ;
+recette = `recipes/defs/<id>.tres` + 1 ligne `RECIPES` (action : `recipes/actions/<nom>.gd`) ;
 stat = constante + `BASE`/`BOUNDS` dans `ids.gd` ; comportement = `extends EffectBehavior` référencé par `behavior`. Nouvelle liste du registre :
 la déclarer dans `all_lists()` (test_survival_registry vérifie defs/ et ids).
 Réseau : hôte = autorité ; client -> `request`, jamais d'effet direct. Aléatoire de jeu : RNG de l'hôte.

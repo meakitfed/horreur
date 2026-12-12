@@ -5,7 +5,8 @@ extends Node
 ## - rendu local du joueur local : PerceptionFX (vue), AudioFX (ouïe), BodyFX (vitesse, course) ;
 ## - réseau : SurvivalSync (« Sync »). main.gd appelle send_all_to(peer) quand un monde est prêt ;
 ## - objets : SurvivalItems (« Items » : inventaires, ramassage, lâcher, butin des maisons), barre
-##   rapide (Hotbar). Le butin suit chaque monde généré par le nœud frère « World » (World.generated).
+##   rapide (Hotbar). Le butin suit chaque monde généré par le nœud frère « World » (World.generated) ;
+## - nourriture et maladies : SurvivalFood (« Food ») ; recettes (cuire au réchaud) : SurvivalRecipes.
 ## Les phases suivantes ajoutent leurs systèmes ici (enfants), jamais dans main.gd.
 
 const NODE_NAME: StringName = &"Survival"
@@ -19,6 +20,8 @@ var audio_fx: AudioFX
 var body_fx: BodyFX
 var items: SurvivalItems
 var hotbar: Hotbar
+var food: SurvivalFood
+var recipes: SurvivalRecipes
 
 
 ## Crée le module pour ce nœud de joueurs (à ajouter comme enfant de la scène de partie).
@@ -47,6 +50,12 @@ func _ready() -> void:
 	add_child(items)
 	hotbar = Hotbar.new(items)
 	add_child(hotbar)
+	food = SurvivalFood.new()
+	food.game = self
+	add_child(food)
+	recipes = SurvivalRecipes.new()
+	recipes.game = self
+	add_child(recipes)
 	var world: Node = get_parent().get_node_or_null(^"World") if get_parent() != null else null
 	if world != null and world.has_signal(&"generated"):
 		world.connect(&"generated", func(_ctx: Variant) -> void: items.bind_world(world))

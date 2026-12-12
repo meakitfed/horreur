@@ -3,11 +3,26 @@
 [ext_resource type="Script" path="res://survival/items/item_def.gd" id="1_def"]
 [ext_resource type="Script" path="res://survival/items/item_component.gd" id="2_comp"]
 [ext_resource type="Script" path="res://survival/items/components/food.gd" id="3_food"]
+[ext_resource type="Script" path="res://survival/diseases/disease_chance.gd" id="4_chance"]
+[ext_resource type="Resource" path="res://survival/diseases/defs/salmonelle.tres" id="5_salmonelle"]
+[ext_resource type="Resource" path="res://survival/diseases/defs/vers.tres" id="6_vers"]
+
+[sub_resource type="Resource" id="d1"]
+script = ExtResource("4_chance")
+disease = ExtResource("5_salmonelle")
+chance = 0.5
+
+[sub_resource type="Resource" id="d2"]
+script = ExtResource("4_chance")
+disease = ExtResource("6_vers")
+chance = 0.3
 
 [sub_resource type="Resource" id="food"]
 script = ExtResource("3_food")
 nutrition = 35.0
 raw = true
+cooked_name = "Viande cuite"
+diseases = Array[ExtResource("4_chance")]([SubResource("d1"), SubResource("d2")])
 
 [sub_resource type="BoxMesh" id="mesh"]
 size = Vector3(0.17, 0.05, 0.12)

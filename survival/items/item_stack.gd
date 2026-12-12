@@ -36,10 +36,13 @@ func copy() -> ItemStack:
 	return ItemStack.new(id, count, state.duplicate(true))
 
 
-## Nom affiché (« Conserve ×3 »).
+## Nom affiché (« Conserve ×3 », « Viande cuite »). Les maladies portées ne se voient pas.
 func label() -> String:
 	var d: ItemDef = def()
 	var n: String = d.name if d != null else String(id)
+	if bool(state.get(FoodComponent.STATE_COOKED, false)):
+		var food: FoodComponent = d.component(FoodComponent) as FoodComponent if d != null else null
+		n = food.cooked_name if food != null and food.cooked_name != "" else "%s (cuit)" % n
 	return n if count <= 1 else "%s ×%d" % [n, count]
 
 
