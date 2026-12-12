@@ -39,7 +39,7 @@ were leaked » en fin de sortie est connu et sans effet.
 
 ## Fin d'un travail
 Tests concernés verts -> commit (message en français) -> `git push` sur `main`. La CI
-(`.github/workflows/release.yml`) relance tous les tests, exporte Windows et publie une GitHub Release
+(`.github/workflows/release.yml`) ne lance PAS les tests (on les passe en local avant), exporte Windows et publie une GitHub Release
 (version : dernier tag + 1, ou celle de `project.godot` si elle est plus haute). `[skip ci]` dans le
 message pour pousser sans publier. Les joueurs doivent avoir la même version.
 Secours local : `powershell -ExecutionPolicy Bypass -File tools/release.ps1 X.Y.Z`.

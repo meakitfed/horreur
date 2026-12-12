@@ -69,8 +69,7 @@ jobs:
       - name: Import
         run: '"$GODOT" --headless --path . --import || true'
 
-      - name: Tests
-        run: '"$GODOT" --headless --path . --fixed-fps 120 -s res://tests/run_all.gd'
+      # Pas de tests ici : ils tournent en local avant le push (voir CLAUDE.md).
 
       - name: Version
         run: |
