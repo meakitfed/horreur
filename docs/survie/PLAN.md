@@ -1,0 +1,421 @@
+# Survie : méta-plan
+
+Plan de mise en œuvre de la boucle de survie (jours, abri, vivres, états, objets, événements).
+Chaque phase = un agent, une session. Les prompts des agents sont en fin de chaque phase.
+
+## 1. Vision
+
+1. Survivre X jours en coop (1 à 4 joueurs), monde de la graine existante.
+2. Le jour, le soleil tue dehors : on le passe dans une maison **validée** (critères de sécurité) dont la
+   porte d'entrée porte un « truc » (barricade).
+3. La nuit, on sort chercher des vivres ; les maisons proches se vident, il faut aller de plus en plus loin.
+4. Le butin est placé de façon déterministe par la graine ; ce qui a été pris est un état de partie (hôte).
+5. Un directeur d'événements empile, jour après jour, monstres, intempéries, etc., selon la situation
+   (ex. : un joueur isolé du groupe dans une maison attire un monstre précis).
+6. Chaque joueur a des statistiques (santé, satiété, fatigue, endurance) et des effets/statuts empilables.
+7. Les effets agissent sur la vue (flou, ondulation, vision double, tunnel, teinte), l'ouïe (étouffement,
+   acouphène) et le corps (vitesse, course, endurance).
+8. Chaque aliment porte ses maladies potentielles ; un réchaud les retire (cuisson) ; des vaccins immunisent.
+9. Des pilules de couleur nourrissent énormément et donnent des + et des − (vue troublante, comme ivre).
+10. Tout est **data-driven** : ajouter un objet, effet, maladie, interaction, événement ou critère = un fichier
+    + une ligne de registre ; règles et valeurs de réglage dans `survival/data/tuning.tres`.
+
+### Questions ouvertes (valeur par défaut prise en attendant, toutes dans `SurvivalTuning`)
+
+| Question | Défaut (champ de `tuning.tres`) |
+|---|---|
+| Combien de jours X ? | 7 (`days_to_survive`) ; victoire à la fin du jour X |
+| Durée nuit / jour ? | nuit 10 min, jour 3 min réelles (`night_seconds`, `day_seconds`) ; aube/crépuscule 30 s d'alerte |
+| Que fait le soleil exactement ? | hors abri validé : 5 PV/s + éblouissement ; sous un toit non validé : 1 PV/s (`sun_dps_outside`, `sun_dps_roofed`) |
+| Nature du « truc sur la porte » ? | objet générique à composant `Barricade` (ex. « Planches et clous »), posé par [E] en 5 s (`barricade_seconds`) |
+| Critères de sécurité ? | porte d'entrée présente et fermée, toit sans trou, pas d'ouverture béante au RDC (liste de `.tres`) |
+| Que se passe-t-il à la mort ? | spectateur (suit un coéquipier) jusqu'à la fin ; défaite si tous morts (`revive_enabled = false`) |
+| Faim ? | satiété 100 → 0 en ~2 nuits ; à 0 : −0,2 PV/s et fatigue ×2 (`hunger_per_min`, `starving_dps`) |
+| Fatigue : comment récupérer ? | monte en courant et la nuit ; baisse au repos (immobile/accroupi) dans l'abri le jour (`rest_per_min`) |
+| Les maladies se transmettent entre joueurs ? | non (`contagion_enabled = false`) |
+| Le joueur voit-il les maladies d'un aliment ? | non ; il voit seulement « cru / cuit » (`show_food_diseases = false`) |
+| Pilules : couleur → effets fixe ou mélangée par partie ? | fixe (`shuffle_pill_colors = false` ; si vrai, mélange par la graine) |
+| Monstres tuables par les armes ? | non : étourdis / repoussés (`monsters_killable = false`) |
+| Taille d'inventaire ? | 8 emplacements, piles, pas de poids (`inventory_slots`) |
+| Le butin réapparaît-il ? | non (`loot_respawn = false`) |
+| Événements le jour, dans l'abri ? | seulement les événements marqués `allow_day` |
+| Lâcher / donner un objet ? | oui, lâcher au sol (G), ramassable par tous |
+| Solo ? | mêmes règles, l'hôte est local |
+
+## 2. Architecture d'extensibilité
+
+Nouveau module autonome `survival/` (ne touche les autres modules que par leurs API publiques).
+Seuls points d'ancrage : 1 nœud `SurvivalGame` ajouté par `main.gd`, 3 champs de modulation dans
+`player.gd`, une feature de maison qui **publie des emplacements** (sans rien savoir des objets),
+1 méthode publique d'apparition dans `PMSpawner`, 1 point d'impact sur `Monster`.
+
+```
+survival/
+  survival_game.gd        # SurvivalGame : assemble tout, seul contact avec main.gd
+  survival_registry.gd    # SurvivalRegistry : ITEMS, EFFECTS, DISEASES, RECIPES, EVENTS, CRITERIA, LOOT
+  survival_tuning.gd      # SurvivalTuning (Resource) ; data/tuning.tres
+  ids.gd                  # Stat : StringName des stats (&"health", &"vision_blur"...)
+  stats/      survivor_stats.gd (nœud sous Players/<id>), effect_stack.gd, effect_instance.gd
+  effects/    status_effect.gd, stat_modifier.gd, effect_behavior.gd ; defs/*.tres
+  perception/ perception_profile.gd, perception_fx.gd, perception.gdshader, audio_fx.gd, body_fx.gd
+  items/      item_def.gd, item_component.gd, components/*.gd, item_stack.gd, inventory.gd,
+              pickup.gd, use_action.gd ; defs/<food|meds|pills|tools|weapons|barricade>/*.tres
+  loot/       loot_table.gd, loot_placer.gd ; tables/*.tres
+  diseases/   disease_def.gd, disease_stage.gd ; defs/*.tres
+  recipes/    item_recipe.gd, recipe_action.gd, actions/*.gd ; defs/*.tres
+  shelter/    shelter_criterion.gd, criteria/*.gd, shelter_evaluator.gd, front_door.gd
+  cycle/      day_cycle.gd, sun_exposure.gd, run_state.gd
+  director/   director.gd, director_event.gd, event_condition.gd, conditions/*.gd,
+              event_action.gd, actions/*.gd ; events/*.tres
+  weapons/    weapon_controller.gd, hit.gd
+  net/        survival_sync.gd
+  ui/         hud, inventaire, état
+```
+
+**Registre** : `SurvivalRegistry` = listes de `preload("…tres")` (convention du dépôt « 1 fichier + 1
+ligne », sûr à l'export). Le test `test_survival_registry` parcourt les dossiers `defs/` et échoue si un
+`.tres` n'est pas enregistré ou si un id est dupliqué : on ne peut pas l'oublier.
+Ids = `StringName` uniques ; tout se référence par id (réseau compact, `.tres` lisibles).
+
+**Briques** (toutes `Resource`, éditables dans l'inspecteur) :
+- `StatModifier` : `stat`, `op` (ADD / MUL / MAX), `value`. Stats de perception normalisées 0..1 :
+  `vision_blur`, `vision_wobble`, `vision_double`, `vision_tunnel`, `vision_tint` (+ `tint_color`),
+  `vision_dark`, `hearing_muffle`, `hearing_ring` ; corps : `move_mul`, `sprint_mul`, `can_sprint`,
+  `stamina_max`, `stamina_regen` ; métabolisme : `hunger_rate`, `fatigue_rate`, `health_regen`.
+- `StatusEffect` : `id`, `name`, `duration` (0 = jusqu'au retrait), `stack_mode` (REFRESH / ADD /
+  INDEPENDENT), `max_stacks`, `modifiers: Array[StatModifier]` (multipliés par le nombre de piles),
+  `ramp_in/ramp_out` (s), `tags`, `behavior: Script` optionnel (`EffectBehavior.tick(stats, dt)`).
+- Empilement : `EffectStack.resolve()` = base + Σ ADD, × Π MUL, puis bornes → `PerceptionProfile`.
+- `ItemDef` : `id`, `name`, `description`, `icon`, `world_scene`, `max_stack`, `tags`,
+  `components: Array[ItemComponent]`. Composants (composition, pas d'héritage) :
+  `Food` (nutrition, `diseases: Array[DiseaseChance]`, `raw`), `Consume` (effets appliqués, retirés),
+  `Vaccine` (maladies, durée d'immunité), `Cure`, `HeatSource`, `Barricade` (secondes de pose, solidité),
+  `Weapon` (dégâts, portée, cadence, bruit, usure). Un objet = n'importe quelle combinaison.
+- `ItemStack` : `id`, `count`, `state: Dictionary` (ex. `{cooked: true, diseases: [&"salmonelle"]}`) ;
+  les maladies d'un aliment sont tirées **à sa création** (graine pour le butin).
+- `DiseaseDef` : `id`, `incubation`, `stages: Array[DiseaseStage]` (durée + effets), `cured_by_tags`,
+  `removed_by_cooking: bool`, `vaccine_tag`.
+- `ItemRecipe` (interaction objet↔objet) : `tool_tag` (ex. `heat_source`), `target_tag` (ex. `raw_food`),
+  `seconds`, `prompt` (« Cuire »), `actions: Array[RecipeAction]` (scripts : `SetState`, `RemoveDiseases`,
+  `Transform(id)`, `ConsumeTool(n)`). L'invite `[E] Cuire <objet>` apparaît quand on vise un outil posé
+  avec un objet compatible en main (réutilise `Interactable`, `prompt` dynamique).
+- `DirectorEvent` : `id`, `weight`, `weight_per_day`, `min_day`, `cooldown`, `max_per_night`, `cost`
+  (budget d'intensité qui croît par jour), `allow_day`, `target` (GROUP / PLAYER),
+  `conditions: Array[EventCondition]`, `actions: Array[EventAction]`.
+  Conditions (scripts paramétrés) : `PlayerIsolated(distance, in_house)`, `IsNight`, `DayAtLeast`,
+  `WeatherIs`, `PlayerHasEffect(tag)`, `PlayerSprinting`… Actions : `SpawnProcMonster(distance, seed_filter)`,
+  `SpawnMonsterDef(def)`, `SetWeather(preset, durée)`, `PlaySound3D`, `ApplyEffect(effect)`.
+- `ShelterCriterion` : script `evaluate(house_info) -> {ok, reason}` + `.tres` de paramètres.
+
+### Gabarits (exacts à la forme près)
+
+**Objet** : `survival/items/defs/food/pomme.tres` + 1 ligne dans `SurvivalRegistry.ITEMS`.
+```
+[gd_resource type="Resource" script_class="ItemDef" format=3]
+[ext_resource type="Script" path="res://survival/items/item_def.gd" id="1"]
+[ext_resource type="Script" path="res://survival/items/components/food.gd" id="2"]
+[ext_resource type="Resource" path="res://survival/diseases/defs/vers.tres" id="3"]
+[sub_resource type="Resource" id="f"]
+script = ExtResource("2")
+nutrition = 15.0
+diseases = [{ "disease": ExtResource("3"), "chance": 0.2 }]
+[resource]
+script = ExtResource("1")
+id = &"pomme"
+name = "Pomme"
+max_stack = 5
+tags = [&"food", &"raw_food"]
+components = [SubResource("f")]
+```
+**Effet** : `effects/defs/ivresse.tres` : `id = &"ivresse"`, `duration = 90`, `stack_mode = ADD`,
+`max_stacks = 3`, `modifiers = [vision_wobble +0.3, vision_double +0.2, move_mul ×0.9]` + 1 ligne `EFFECTS`.
+**Maladie** : `diseases/defs/salmonelle.tres` : `incubation = 120`, `stages = [{60 s, [nausée]},
+{240 s, [fièvre, vision_blur +0.3, stamina_max ×0.6]}]`, `removed_by_cooking = true`,
+`vaccine_tag = &"vaccin_digestif"` + 1 ligne `DISEASES`.
+**Interaction** : `recipes/defs/cuire.tres` : `tool_tag = &"heat_source"`, `target_tag = &"raw_food"`,
+`seconds = 8`, `prompt = "Cuire"`, `actions = [SetState(cooked=true), RemoveDiseases(cooking)]` + 1 ligne
+`RECIPES`. Nouvelle action : `recipes/actions/<nom>.gd` (`extends RecipeAction`, `apply(stack, ctx)`).
+**Événement** : `director/events/rodeur_isole.tres` : `weight = 1`, `weight_per_day = 0.5`, `min_day = 2`,
+`cooldown = 180`, `target = PLAYER`, `conditions = [PlayerIsolated(30 m, in_house = true), IsNight]`,
+`actions = [SpawnProcMonster(distance = 15, seed_filter = &"rodeur")]` + 1 ligne `EVENTS`.
+Nouvelle condition : `director/conditions/<nom>.gd` (`extends EventCondition`, `test(ctx, target) -> bool`).
+**Critère de maison sûre** : `shelter/criteria/<nom>.gd` (`extends ShelterCriterion`) + `.tres` + 1 ligne `CRITERIA`.
+
+## 3. Règles réseau
+
+- **Hôte = autorité** : inventaires, stats et effets de chaque joueur, butin pris, barricades, horloge
+  jour/nuit, directeur, maladies, dégâts. Les clients envoient des **demandes** (`SurvivalSync._rpc_request(
+  action, args)` : ramasser, utiliser, combiner, lâcher, barricader, frapper) ; l'hôte valide et diffuse.
+- Hôte → propriétaire : son inventaire et son `PerceptionProfile` (au changement + 4 Hz max).
+  Hôte → tous : état public (objet en main, objets pris/lâchés, barricades, horloge, morts, fin de partie).
+- Arrivée tardive / monde prêt : `send_all_to(peer)` comme `PMSpawner` (`NetPeers.world_ready`).
+- Le joueur reste piloté par sa machine (`_rpc_state`) : il applique localement `move_mul`, `can_sprint`
+  reçus de l'hôte ; le rendu vue/ouïe est purement local.
+- Ramassage : l'`Interactable` du butin passe par `net_route_interact` → demande à l'hôte (premier arrivé
+  servi), jamais d'effet direct rejoué chez tous.
+- **Déterministe (graine)** : emplacements de butin (feature de maison), objets et quantités par
+  emplacement, maladies portées par ces aliments, mélange des couleurs de pilules si activé
+  (`ctx.seed_for("loot", house_id, spot)`). Id stable d'un butin = `house_id:spot`.
+- **Aléatoire de jeu (RNG de l'hôte, `randomize()`)** : contamination à l'ingestion, tirages du directeur,
+  monstres (comme `PMSpawner`), météo choisie, dégâts. Jamais `randf()` global hors de ces RNG d'hôte.
+
+## 4. Phases
+
+| # | Phase | Dépend de |
+|---|---|---|
+| 1 | Socle : registre, réglages, stats, effets empilables, rendu des effets, synchro | — |
+| 2 | Objets, inventaire, ramassage, lâcher, butin placé dans les maisons, barre rapide minimale | 1 |
+| 3 | Nourriture, faim, maladies, réchaud (recettes), vaccins, pilules | 2 |
+| 4 | Maison sûre : critères, porte d'entrée, barricade | 2 |
+| 5 | Jour/nuit, soleil, santé/mort, compteur de jours, victoire/défaite, fatigue/repos | 1, 4 |
+| 6 | Directeur d'événements : escalade, situations, intempéries, monstres | 5 |
+| 7 | Armes | 2, 6 |
+| 8 | HUD/UI : inventaire, état, jour/heure, abri ; guide `survival/AJOUTER.md` | 1–7 |
+
+Ordre ajusté : la maison sûre passe avant le cycle jour/nuit, car le soleil se calcule à partir de l'abri.
+
+Contraintes communes à tous les prompts (désignées « CONTRAINTES » ci-dessous) :
+> Lis `CLAUDE.md`, `.claude/rules/*.md` utiles et `docs/survie/PLAN.md` (sections 2 et 3). GDScript typé
+> strict, commentaires en français, < 400 lignes par fichier (sinon découper), 1 fichier + 1 ligne de
+> registre. Lecture par plages, pas de grep large. NE LANCE PAS le jeu ; tests headless seulement
+> (`godot --headless --path . --import` puis `godot --headless --path . --fixed-fps 120 -s
+> res://tests/run_all.gd -- <filtre>`, puis la suite complète avant commit). D'autres modifications non
+> commitées existent : `git add` uniquement de tes fichiers. Commit en français, terminé par :
+> `Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>` puis
+> `Claude-Session: https://claude.ai/code/session_01NxS5hhNzvo3rM23KeyXQ6d` ; `git pull --rebase
+> --autostash` puis `git push` sur `main`. Rapport final ≤ 10 lignes : fichiers, API, tests, écarts au plan.
+
+### Phase 1 — Socle
+Créer `survival/` (registre, `SurvivalTuning` + `data/tuning.tres` avec tous les défauts de la section 1),
+`ids.gd`, `StatModifier`, `StatusEffect`, `EffectBehavior`, `EffectStack`, `SurvivorStats` (santé,
+satiété, fatigue, endurance ; consommation d'endurance en course), `PerceptionProfile`,
+`PerceptionFX` (CanvasLayer + shader plein écran : flou, ondulation, double, tunnel, teinte, assombrissement),
+`AudioFX` (passe-bas + volume + sifflement sur le Master), `BodyFX` (applique `move_mul`, `sprint_mul`,
+`can_sprint` au joueur local), `SurvivalSync` (squelette demandes/diffusions), `SurvivalGame` ajouté par `main.gd`.
+Exemples : 3 effets (`ivresse`, `epuisement`, `acouphene`). Règle `.claude/rules/survival.md` (≤ 25 lignes).
+Tests : `test_survival_registry` (tout `.tres` de `defs/` enregistré, ids uniques), `test_survival_effects`
+(empilement ADD/MUL/MAX, piles max, expiration, rampes, profil borné), `test_survival_perception`
+(shader compilé, paramètres appliqués, vitesse joueur modulée).
+Fin : un effet appliqué par code chez l'hôte modifie la vue/l'ouïe/la vitesse du bon joueur.
+
+**Prompt agent**
+```
+Projet Godot 4.7 C:\Users\natha\Documents\Godot\Workspace\horreur (horreur coop 4 joueurs, Steam P2P,
+monde par graine). Tu réalises la PHASE 1 (socle survie) de docs/survie/PLAN.md.
+CONTRAINTES : lis et respecte le bloc « CONTRAINTES » de la section 4 du plan (commit, push, tests).
+Objectifs :
+- Crée survival/ selon l'arborescence de la section 2 (seulement ce qui sert à la phase 1).
+- SurvivalRegistry (listes de preload), SurvivalTuning + survival/data/tuning.tres avec TOUS les défauts
+  du tableau des questions ouvertes (aucune valeur en dur ailleurs).
+- StatModifier, StatusEffect, EffectBehavior, EffectStack (résolution base + ΣADD × ΠMUL, MAX, bornes),
+  SurvivorStats (nœud ajouté sous chaque Players/<id> ; santé, satiété, fatigue, endurance).
+- PerceptionProfile ; PerceptionFX (shader plein écran : flou, ondulation, vision double, tunnel, teinte,
+  assombrissement, intensité 0 = aucun coût) ; AudioFX (passe-bas/volume/sifflement sur Master) ;
+  BodyFX : ajoute à player/player.gd le minimum (move_mul, sprint_mul, can_sprint lus dans
+  _physics_process) — vérifie tools/code_limits.json.
+- SurvivalSync : hôte autoritaire, profil envoyé au propriétaire (au changement, 4 Hz max), squelette
+  _rpc_request(action, args). SurvivalGame instancié par main.gd (une ou deux lignes).
+- Exemples : effets ivresse, epuisement, acouphene (.tres).
+- .claude/rules/survival.md (paths: survival/**) : carte du module et recettes d'ajout, ≤ 25 lignes.
+Tests : test_survival_registry, test_survival_effects, test_survival_perception (voir plan).
+Commit « Survie : socle (registre, stats, effets empilables, rendu) ».
+```
+
+### Phase 2 — Objets, inventaire, butin
+`ItemDef`, `ItemComponent`, `ItemStack`, `Inventory` (hôte, `inventory_slots`), `Pickup` (corps +
+`Interactable` « Ramasser <nom> », routé vers l'hôte), lâcher (G), objet en main visible de tous,
+barre rapide minimale (1–8 + molette, nom de l'objet). Feature de maison `loot_spots` (après `decor`) :
+publie des emplacements (surface, pièce, type de pièce) via `ctx.publish`, sans connaître les objets.
+`LootTable` par type de pièce + `LootPlacer` (déterministe : `house_id:spot`) ; ensemble des butins pris
+tenu par l'hôte, respecté par le streaming des maisons et les arrivées tardives.
+Exemples : `conserve`, `viande_crue`, `planches` (Barricade), `rechaud` (HeatSource), 2 tables de butin.
+Tests : `test_survival_items` (piles, ajout/retrait, plein), `test_survival_loot` (même graine → même
+butin, ids stables, jamais dans une cage d'escalier/porte, pris = absent après re-streaming), ramassage
+concurrent (deux demandes, un seul gagnant) via les utilitaires réseau existants si possible.
+
+**Prompt agent**
+```
+Projet Godot 4.7 C:\Users\natha\Documents\Godot\Workspace\horreur. Phase 1 du plan faite (survival/).
+Tu réalises la PHASE 2 (objets, inventaire, ramassage, butin) de docs/survie/PLAN.md.
+CONTRAINTES : lis et respecte le bloc « CONTRAINTES » de la section 4 du plan (commit, push, tests).
+Objectifs :
+- ItemDef + ItemComponent (composition) + composants Food (champs seulement), HeatSource, Barricade ;
+  ItemStack (id, count, state) ; Inventory côté hôte, synchronisé au propriétaire par SurvivalSync.
+- Pickup : corps + Interactable (« Ramasser <nom> », réutilise interaction/), routé vers l'hôte via
+  net_route_interact ; premier arrivé servi. Lâcher (G). Objet en main diffusé à tous.
+- Barre rapide minimale (1-8, molette, nom de l'objet en main) dans survival/ui/.
+- Feature procgen/house/features/loot_spots/ (extends HouseFeature) + preload dans HouseFeatures.ORDER
+  après decor : ne publie que des emplacements (lis .claude/rules/house.md ; ne pas casser test_house_*).
+- LootTable (.tres par type de pièce) + LootPlacer déterministe (ctx.seed_for, id « house_id:spot ») ;
+  butins pris tenus par l'hôte, respectés au streaming et pour les arrivées tardives (send_all_to).
+- Exemples : conserve, viande_crue, planches, rechaud ; 2 tables (cuisine, autre).
+Tests : test_survival_items, test_survival_loot (déterminisme, ids stables, placements valides, pris =
+absent), ramassage concurrent. Commit « Survie : objets, inventaire et butin des maisons ».
+```
+
+### Phase 3 — Nourriture, maladies, réchaud, vaccins, pilules
+Composants `Food` (nutrition, maladies possibles, cru), `Consume`, `Vaccine`, `Cure` ; `DiseaseDef` à stades ;
+action « Manger / Utiliser » (clic gauche ou F, durée courte) ; faim (`hunger_per_min`, famine) ;
+contamination tirée par l'hôte à l'ingestion ; immunité vaccinale = effet ; `ItemRecipe` + actions
+(`SetState`, `RemoveDiseases`, `Transform`, `ConsumeTool`) ; réchaud posable au sol, invite « [E] Cuire <x> ».
+Pilules : objets à fort `nutrition` + `Consume` avec un + et un − (vue troublante) ; mélange optionnel.
+Exemples : maladies `salmonelle`, `vers` ; vaccin `vaccin_digestif` ; 3 pilules (`rouge` : endurance + /
+vision double −, `bleue` : ouïe + / teinte et ondulation −, `jaune` : vitesse + / tunnel et flou −) ;
+recette `cuire`.
+Tests : `test_survival_food` (nutrition, maladies portées par l'instance, cuisson retire celles
+`removed_by_cooking`, vaccin empêche la contraction, stades et guérison, pilule = effets + et −).
+Fin : manger cru peut rendre malade ; cuit au réchaud non ; vacciné non.
+
+**Prompt agent**
+```
+Projet Godot 4.7 C:\Users\natha\Documents\Godot\Workspace\horreur. Phases 1-2 du plan faites.
+Tu réalises la PHASE 3 (nourriture, maladies, réchaud, vaccins, pilules) de docs/survie/PLAN.md.
+CONTRAINTES : lis et respecte le bloc « CONTRAINTES » de la section 4 du plan (commit, push, tests).
+Objectifs :
+- Composants Food (nutrition, diseases: DiseaseChance, raw), Consume (effets ajoutés/retirés), Vaccine,
+  Cure. Maladies tirées à la création de l'aliment (graine pour le butin, RNG hôte sinon), stockées
+  dans ItemStack.state.
+- DiseaseDef + DiseaseStage (incubation, stades d'effets, guérison) ; immunité = StatusEffect.
+- Action Manger/Utiliser (demande à l'hôte, durée courte, interruptible) ; faim et famine selon tuning.
+- ItemRecipe + RecipeAction (SetState, RemoveDiseases, Transform, ConsumeTool) ; réchaud posable,
+  invite « [E] Cuire <objet> » quand on vise le réchaud avec un aliment cru en main.
+- Pilules : nutrition élevée, un + et un − (vue troublante via les stats de perception de la phase 1) ;
+  shuffle_pill_colors (graine) si activé.
+- Exemples : salmonelle, vers, vaccin_digestif, pilules rouge/bleue/jaune, recette cuire (aucun de plus).
+Tests : test_survival_food (voir plan). Commit « Survie : nourriture, maladies, réchaud, vaccins, pilules ».
+```
+
+### Phase 4 — Maison sûre et barricade
+`ShelterEvaluator` : par maison, liste de `ShelterCriterion` (lit le plan publié : porte d'entrée via
+`FloorPlan.entrance_room`/ouvertures, trous du toit, ouvertures béantes du RDC) → `{ok, raisons}`.
+`FrontDoor` : sur la porte d'entrée, `Interactable` « Barricader (2/3 critères) » ; pose avec un objet
+à composant `Barricade` (durée), retrait possible de l'intérieur ; état hôte, diffusé, arrivées tardives.
+`ShelterQuery.is_protected(player) -> niveau` (DEHORS / SOUS_TOIT / ABRI) pour la phase 5.
+Exemples : 3 critères (`porte_entree`, `toit_intact`, `rdc_ferme`).
+Tests : `test_survival_shelter` (sur plusieurs graines : critères cohérents avec le plan, au moins une
+maison valide dans le rayon de départ, barricade posée → porte bloquée et monstres ne passent pas,
+`is_protected` correct dedans/dehors).
+
+**Prompt agent**
+```
+Projet Godot 4.7 C:\Users\natha\Documents\Godot\Workspace\horreur. Phases 1-2 du plan faites.
+Tu réalises la PHASE 4 (maison sûre, barricade de la porte d'entrée) de docs/survie/PLAN.md.
+CONTRAINTES : lis et respecte le bloc « CONTRAINTES » de la section 4 du plan (commit, push, tests).
+Contexte : maisons dans procgen/house/ (lis .claude/rules/house.md) ; portes HouseDoor (net_set_open) ;
+FloorPlan.entrance_room ; trous via la feature damage. Ne modifie le module maison que pour PUBLIER
+des informations (ctx.publish), jamais pour y mettre de la logique de survie.
+Objectifs :
+- ShelterCriterion (script + .tres de paramètres) + SurvivalRegistry.CRITERIA ; exemples porte_entree,
+  toit_intact, rdc_ferme.
+- ShelterEvaluator (par maison, mis en cache) ; ShelterQuery.is_protected(player) -> DEHORS/SOUS_TOIT/ABRI.
+- FrontDoor : Interactable sur la porte d'entrée, invite avec le score des critères ; pose avec un objet
+  à composant Barricade (barricade_seconds), retrait depuis l'intérieur ; porte bloquée pour joueurs
+  et monstres tant que barricadée ; état hôte diffusé (et send_all_to).
+Tests : test_survival_shelter (voir plan). Commit « Survie : maison sûre et barricade ».
+```
+
+### Phase 5 — Jour/nuit, soleil, mort, victoire
+`DayCycle` (hôte : phase NUIT / AUBE / JOUR / CRÉPUSCULE, n° du jour, horloge diffusée) ; rendu du jour
+(lumière éblouissante qui filtre par les ouvertures, sans casser la météo) ; `SunExposure` (dégâts selon
+`ShelterQuery`, éblouissement = effet) ; fatigue/repos ; `RunState` (mort → spectateur, défaite si tous
+morts, victoire à la fin du jour X, écran de fin, retour menu) ; départ après la camionnette existante.
+Tests : `test_survival_cycle` (horloge accélérée : enchaînement des phases, compteur, dégâts du soleil
+selon le niveau de protection, mort/spectateur, victoire et défaite, synchro horloge client).
+
+**Prompt agent**
+```
+Projet Godot 4.7 C:\Users\natha\Documents\Godot\Workspace\horreur. Phases 1, 2 et 4 du plan faites.
+Tu réalises la PHASE 5 (cycle jour/nuit, soleil, mort, victoire/défaite) de docs/survie/PLAN.md.
+CONTRAINTES : lis et respecte le bloc « CONTRAINTES » de la section 4 du plan (commit, push, tests).
+Contexte : ambiance nocturne actuelle (env/, weather/ : WeatherController, lune) ; camionnette d'intro
+intro/van/ ; ShelterQuery de la phase 4.
+Objectifs :
+- DayCycle hôte (durées du tuning, phases NUIT/AUBE/JOUR/CRÉPUSCULE, n° du jour), diffusé aux clients.
+- Rendu du jour : extérieur surexposé/éblouissant, rayons par les ouvertures ; la météo reste fonctionnelle.
+- SunExposure : dégâts sun_dps_outside / sun_dps_roofed selon ShelterQuery, effet « ebloui ».
+- Fatigue : montée (course, nuit), repos dans l'abri le jour (tuning).
+- RunState : mort → spectateur (suit un coéquipier), défaite si tous morts, victoire à la fin du jour X ;
+  écran de fin minimal, retour au menu. Le cycle démarre à la sortie de la camionnette.
+Tests : test_survival_cycle (voir plan). Commit « Survie : cycle jour/nuit, soleil, victoire et défaite ».
+```
+
+### Phase 6 — Directeur d'événements
+`Director` (hôte, tick ~2 s) : budget d'intensité croissant par jour, tirage pondéré parmi les événements
+éligibles (conditions, `min_day`, cooldown, `max_per_night`, `allow_day`), `weight_per_day`.
+`DirectorContext` (positions, maisons, distances au groupe, effets, météo, jour). `PMSpawner` : méthode
+publique `spawn_near(player, distance, seed)` et minuterie automatique désactivable (le directeur la
+remplace). Météo via `WeatherController.set_preset` (déjà choisie par l'hôte).
+Exemples : `rodeur_isole` (joueur à > 30 m du groupe dans une maison → monstre procédural près de lui),
+`orage` (intempérie à partir du jour 2), `bruit_porte` (le jour, `allow_day`, son sur la barricade),
+`vague` (plusieurs monstres, jour ≥ 4).
+Tests : `test_survival_director` (RNG fixée : conditions, cooldown, escalade mesurable du jour 1 au jour 7,
+isolé → événement ciblé sur lui, pas d'événement hors `allow_day` le jour, monstres et météo déclenchés).
+
+**Prompt agent**
+```
+Projet Godot 4.7 C:\Users\natha\Documents\Godot\Workspace\horreur. Phases 1-5 du plan faites.
+Tu réalises la PHASE 6 (directeur d'événements) de docs/survie/PLAN.md.
+CONTRAINTES : lis et respecte le bloc « CONTRAINTES » de la section 4 du plan (commit, push, tests).
+Contexte : monsters/procedural/game/pm_spawner.gd (apparitions procédurales, hôte, PMSpawnSync),
+MonsterRegistry (grand_maigre), weather/ (WeatherController.set_preset, presets via WeatherRegistry).
+Lis .claude/rules/monsters.md et weather.md.
+Objectifs :
+- DirectorEvent, EventCondition, EventAction (scripts paramétrés + .tres) ; Director hôte : budget
+  croissant par jour, tirage pondéré, cooldown, max_per_night, allow_day, weight_per_day.
+- Conditions : PlayerIsolated(distance, in_house), IsNight, DayAtLeast, WeatherIs, PlayerHasEffect.
+- Actions : SpawnProcMonster (ajoute PMSpawner.spawn_near + interrupteur de la minuterie auto),
+  SpawnMonsterDef, SetWeather, PlaySound3D, ApplyEffect.
+- Exemples : rodeur_isole, orage, bruit_porte, vague.
+- Journal de débogage du directeur (print court derrière un drapeau du tuning).
+Tests : test_survival_director (voir plan) ; test_procedural_spawner reste vert.
+Commit « Survie : directeur d'événements ».
+```
+
+### Phase 7 — Armes
+Composant `Weapon` (corps à corps et lancer ; dégâts, portée, cadence, bruit, usure) ; `WeaponController`
+(attaque locale → demande à l'hôte → raycast/forme côté hôte → `Hit`) ; `Monster.apply_hit(hit)` :
+étourdit/fait fuir (ou santé si `monsters_killable`) ; le bruit alerte la perception des monstres
+existante ; geste d'attaque. Exemples : `barre_de_fer`, `couteau`, `bouteille` (lancer, bruit de diversion).
+Tests : `test_survival_weapons` (portée, cadence, usure, monstre touché étourdi puis reprend, bruit
+perçu, autorité hôte).
+
+**Prompt agent**
+```
+Projet Godot 4.7 C:\Users\natha\Documents\Godot\Workspace\horreur. Phases 1-6 du plan faites.
+Tu réalises la PHASE 7 (armes) de docs/survie/PLAN.md.
+CONTRAINTES : lis et respecte le bloc « CONTRAINTES » de la section 4 du plan (commit, push, tests).
+Contexte : monsters/_base/ (Monster à états, MonsterPerception, MonsterNetSync, INTEGRATION.md) et
+monstres procéduraux (ProcMonster) ; lis .claude/rules/monsters.md.
+Objectifs :
+- Composant Weapon (melee/lancer, dégâts, portée, cadence, bruit, usure) ; WeaponController :
+  clic gauche avec une arme en main → demande à l'hôte → résolution côté hôte → Hit.
+- Point d'impact générique Monster.apply_hit(hit) (état étourdi/fuite ; santé seulement si
+  tuning.monsters_killable), valable pour monstres de base et procéduraux, synchronisé.
+- Bruit d'attaque/impact transmis à la perception des monstres.
+- Exemples : barre_de_fer, couteau, bouteille (lancer, diversion).
+Tests : test_survival_weapons (voir plan) ; tests monstres existants verts.
+Commit « Survie : armes ».
+```
+
+### Phase 8 — HUD, inventaire, état, guide d'ajout
+Inventaire plein écran (Tab : emplacements, détails, utiliser, combiner, lâcher), indicateurs d'état
+discrets et diégétiques (santé, faim, fatigue, endurance, icônes d'effets), jour/heure et alerte d'aube,
+statut de l'abri vu depuis la porte, notifications courtes. Guide `survival/AJOUTER.md` (gabarits de la
+section 2, vérifiés contre le code final). Nettoyage : valeurs en dur → tuning.
+Tests : `test_survival_ui` (instanciation headless, reflète un inventaire/profil donné, navigation clavier).
+
+**Prompt agent**
+```
+Projet Godot 4.7 C:\Users\natha\Documents\Godot\Workspace\horreur. Phases 1-7 du plan faites.
+Tu réalises la PHASE 8 (HUD/UI et guide d'ajout) de docs/survie/PLAN.md.
+CONTRAINTES : lis et respecte le bloc « CONTRAINTES » de la section 4 du plan (commit, push, tests).
+Objectifs :
+- Inventaire (Tab) : emplacements, détail d'objet, utiliser/combiner/lâcher (demandes à l'hôte),
+  souris bloquée/rendue proprement, compatible menu pause.
+- État : santé, faim, fatigue, endurance, icônes d'effets actifs (sobre, horreur) ; jour/heure,
+  alerte d'aube ; statut de l'abri ; notifications courtes.
+- survival/AJOUTER.md : gabarits exacts objet/effet/maladie/interaction/événement/critère, vérifiés
+  en ajoutant puis retirant un exemple de chaque.
+- Repère toute valeur en dur restante dans survival/ et déplace-la dans SurvivalTuning.
+Tests : test_survival_ui ; suite complète verte. Commit « Survie : HUD, inventaire et guide d'ajout ».
+```
