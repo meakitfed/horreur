@@ -1,0 +1,35 @@
+[gd_resource type="Resource" script_class="StatusEffect" format=3]
+
+[ext_resource type="Script" path="res://survival/effects/status_effect.gd" id="1_effect"]
+[ext_resource type="Script" path="res://survival/effects/stat_modifier.gd" id="2_mod"]
+
+[sub_resource type="Resource" id="m1"]
+script = ExtResource("2_mod")
+stat = &"vision_wobble"
+op = 0
+value = 0.3
+
+[sub_resource type="Resource" id="m2"]
+script = ExtResource("2_mod")
+stat = &"vision_double"
+op = 0
+value = 0.2
+
+[sub_resource type="Resource" id="m3"]
+script = ExtResource("2_mod")
+stat = &"move_mul"
+op = 1
+value = 0.9
+
+[resource]
+script = ExtResource("1_effect")
+id = &"ivresse"
+name = "Ivresse"
+description = "La tête tourne, la vue se dédouble."
+duration = 90.0
+stack_mode = 1
+max_stacks = 3
+modifiers = Array[ExtResource("2_mod")]([SubResource("m1"), SubResource("m2"), SubResource("m3")])
+ramp_in = 4.0
+ramp_out = 8.0
+tags = Array[StringName]([&"alcool", &"vue"])

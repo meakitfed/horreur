@@ -1,0 +1,73 @@
+class_name SurvivalTuning
+extends Resource
+## Règles et valeurs de réglage de la survie (survival/data/tuning.tres). Aucune valeur de jeu en dur
+## ailleurs : tout script de survival/ lit ici (SurvivalRegistry.tuning()).
+
+@export_group("Partie")
+## Jours à survivre ; victoire à la fin du jour X.
+@export var days_to_survive: int = 7
+@export var night_seconds: float = 600.0
+@export var day_seconds: float = 180.0
+## Aube et crépuscule : alerte avant le changement (s).
+@export var dawn_warning_seconds: float = 30.0
+## Mort : spectateur jusqu'à la fin ; défaite si tous morts.
+@export var revive_enabled: bool = false
+
+@export_group("Soleil et abri")
+## Dégâts du soleil hors abri validé (PV/s).
+@export var sun_dps_outside: float = 5.0
+## Dégâts du soleil sous un toit non validé (PV/s).
+@export var sun_dps_roofed: float = 1.0
+## Pose d'une barricade sur la porte d'entrée (s).
+@export var barricade_seconds: float = 5.0
+
+@export_group("Statistiques")
+@export var max_health: float = 100.0
+@export var max_satiety: float = 100.0
+@export var max_fatigue: float = 100.0
+## Endurance maximale (multipliée par la stat stamina_max).
+@export var max_stamina: float = 100.0
+## Endurance consommée par seconde de course.
+@export var sprint_stamina_per_s: float = 14.0
+## Endurance regagnée par seconde (× stamina_regen), après regen_delay sans courir.
+@export var stamina_regen_per_s: float = 10.0
+@export var stamina_regen_delay: float = 1.0
+## À bout de souffle : plus de course jusqu'à retrouver cette fraction d'endurance.
+@export_range(0.0, 1.0) var stamina_recover_fraction: float = 0.3
+
+@export_group("Faim et fatigue")
+## Satiété perdue par minute (100 -> 0 en ~2 nuits).
+@export var hunger_per_min: float = 4.0
+## À satiété 0 : perte de PV par seconde et multiplicateur de fatigue.
+@export var starving_dps: float = 0.2
+@export var starving_fatigue_mul: float = 2.0
+## Fatigue gagnée par minute en courant et la nuit.
+@export var fatigue_sprint_per_min: float = 6.0
+@export var fatigue_night_per_min: float = 2.0
+## Fatigue perdue par minute au repos (immobile/accroupi) dans l'abri le jour.
+@export var rest_per_min: float = 10.0
+
+@export_group("Objets et maladies")
+@export var inventory_slots: int = 8
+@export var loot_respawn: bool = false
+## Lâcher un objet au sol, ramassable par tous.
+@export var drop_enabled: bool = true
+@export var contagion_enabled: bool = false
+## Le joueur voit-il les maladies d'un aliment (sinon seulement « cru / cuit »).
+@export var show_food_diseases: bool = false
+## Pilules : couleur -> effets mélangée par la graine.
+@export var shuffle_pill_colors: bool = false
+## Monstres tuables par les armes (sinon étourdis / repoussés).
+@export var monsters_killable: bool = false
+
+@export_group("Rendu et réseau")
+## Profil de perception envoyé au propriétaire au plus N fois par seconde.
+@export var profile_send_hz: float = 4.0
+## Lissage du rendu vers le profil reçu (1/s).
+@export var perception_smoothing: float = 4.0
+## Ouïe étouffée : fréquence de coupure à hearing_muffle = 1 (Hz) et baisse de volume (dB).
+@export var muffle_min_cutoff_hz: float = 450.0
+@export var muffle_volume_db: float = -10.0
+## Acouphène : fréquence (Hz) et volume à hearing_ring = 1 (dB).
+@export var ring_frequency_hz: float = 5200.0
+@export var ring_volume_db: float = -14.0

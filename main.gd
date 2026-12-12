@@ -13,6 +13,7 @@ extends Node3D
 ## départ et fini son propre monde : fondu au noir, puis point d'apparition.
 ## Monstres procéduraux : PMSpawner (« ProcMonsters ») en fait apparaître pendant la partie, à
 ## partir de la sortie de la camionnette (décision de l'hôte, construits chez chacun).
+## Survie : SurvivalGame (« Survival », survival/) ; état envoyé à chaque monde prêt.
 
 const PLAYER_SCENE: PackedScene = preload("res://player/player.tscn")
 const PAUSE_SCENE: PackedScene = preload("res://menu/pause_menu.tscn")
@@ -41,6 +42,7 @@ var _van_go: bool = false
 var _van_wait_over: bool = false
 ## Apparitions de monstres procéduraux pendant la partie.
 var _pm_spawner: PMSpawner
+var _survival: SurvivalGame
 
 @onready var _wind: AudioStreamPlayer = $Wind
 @onready var _world: World = $World
@@ -76,6 +78,8 @@ func _ready() -> void:
 			_roster_ids.sort()
 	for id: int in _roster_ids:
 		_spawn_player(id)
+	_survival = SurvivalGame.create(_players)
+	add_child(_survival)
 	_board_van()
 	add_child(PAUSE_SCENE.instantiate())
 	_talk_label.visible = false
@@ -163,6 +167,7 @@ func _rpc_world_ready(seed_value: int) -> void:
 		return
 	NetPeers.world_ready.append(id)
 	_pm_spawner.send_all_to(id)
+	_survival.send_all_to(id)
 	if WeatherController.active != null and WeatherController.active.target != null:
 		_rpc_weather.rpc_id(id, WeatherController.active.target.display_name)
 	_try_leave_van()

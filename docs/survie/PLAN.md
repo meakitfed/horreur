@@ -39,7 +39,7 @@ Chaque phase = un agent, une session. Les prompts des agents sont en fin de chaq
 | Taille d'inventaire ? | 8 emplacements, piles, pas de poids (`inventory_slots`) |
 | Le butin réapparaît-il ? | non (`loot_respawn = false`) |
 | Événements le jour, dans l'abri ? | seulement les événements marqués `allow_day` |
-| Lâcher / donner un objet ? | oui, lâcher au sol (G), ramassable par tous |
+| Lâcher / donner un objet ? | oui, lâcher au sol (X ; G est pris par `regenerate_world`), ramassable par tous (`drop_enabled`) |
 | Solo ? | mêmes règles, l'hôte est local |
 
 ## 2. Architecture d'extensibilité
@@ -84,8 +84,10 @@ Ids = `StringName` uniques ; tout se référence par id (réseau compact, `.tres
   `stamina_max`, `stamina_regen` ; métabolisme : `hunger_rate`, `fatigue_rate`, `health_regen`.
 - `StatusEffect` : `id`, `name`, `duration` (0 = jusqu'au retrait), `stack_mode` (REFRESH / ADD /
   INDEPENDENT), `max_stacks`, `modifiers: Array[StatModifier]` (multipliés par le nombre de piles),
-  `ramp_in/ramp_out` (s), `tags`, `behavior: Script` optionnel (`EffectBehavior.tick(stats, dt)`).
-- Empilement : `EffectStack.resolve()` = base + Σ ADD, × Π MUL, puis bornes → `PerceptionProfile`.
+  `ramp_in/ramp_out` (s), `tags`, `tint_color`, `behavior: Script` optionnel (`EffectBehavior` :
+  `on_apply / tick(stats, instance, dt) / on_remove`, hôte seulement).
+- Empilement : `EffectStack.resolve()` = base + Σ ADD, × Π MUL, puis au moins chaque MAX, puis bornes
+  (`Stat.BOUNDS`) → `PerceptionProfile`. Piles : ADD × piles, MUL ^ piles, MAX inchangé ; × poids de rampe.
 - `ItemDef` : `id`, `name`, `description`, `icon`, `world_scene`, `max_stack`, `tags`,
   `components: Array[ItemComponent]`. Composants (composition, pas d'héritage) :
   `Food` (nutrition, `diseases: Array[DiseaseChance]`, `raw`), `Consume` (effets appliqués, retirés),
@@ -221,9 +223,24 @@ Tests : test_survival_registry, test_survival_effects, test_survival_perception 
 Commit « Survie : socle (registre, stats, effets empilables, rendu) ».
 ```
 
+### API livrée par la phase 1 (contrat pour les phases suivantes)
+- `SurvivalGame` (nœud « Survival » sous main) : `tuning`, `sync`, `stats_of(player)`, `stats_of_peer(id)`,
+  `local_stats()`, `all_stats()`, `apply_effect(peer, id, n)` (hôte), `send_all_to(peer)`. Les systèmes
+  des phases suivantes s'y ajoutent comme enfants (jamais dans `main.gd`).
+- `SurvivorStats` (« SurvivorStats » sous `Players/<id>`, `SurvivorStats.of(player)`) : `health`, `satiety`,
+  `fatigue`, `stamina`, `effects: EffectStack`, `profile`, `apply_effect(id|def, n)`, `remove_effect(id,
+  immediate)`, `remove_effects_tagged(tag)`, `stat(id)`, `add_health/add_satiety/add_fatigue(delta)`,
+  `is_sprinting()`, `is_exhausted()` ; signaux `profile_changed`, `vitals_changed`. Faim et fatigue ne
+  s'écoulent pas encore (phases 3 et 5 : à faire dans `_physics_process` via `Stat.HUNGER_RATE`…).
+- `SurvivalSync` : `request(action, args)` (client → hôte, direct chez l'hôte) / `on_request(action,
+  func(peer, args))` ; `broadcast(kind, args)` (hôte → tous + soi) / `on_public(kind, func(args))` ;
+  `send_public_to(peer, kind, args)` ; `on_late_join(func(peer))` pour l'état complet d'une arrivée.
+- `SurvivalRegistry` : `tuning()`, `EFFECTS`, `effect(id)`, `all_lists()` (y déclarer chaque nouvelle liste).
+- `player.gd` : `move_mul`, `sprint_mul`, `can_sprint` (écrits par `BodyFX` pour le joueur local).
+
 ### Phase 2 — Objets, inventaire, butin
 `ItemDef`, `ItemComponent`, `ItemStack`, `Inventory` (hôte, `inventory_slots`), `Pickup` (corps +
-`Interactable` « Ramasser <nom> », routé vers l'hôte), lâcher (G), objet en main visible de tous,
+`Interactable` « Ramasser <nom> », routé vers l'hôte), lâcher (X), objet en main visible de tous,
 barre rapide minimale (1–8 + molette, nom de l'objet). Feature de maison `loot_spots` (après `decor`) :
 publie des emplacements (surface, pièce, type de pièce) via `ctx.publish`, sans connaître les objets.
 `LootTable` par type de pièce + `LootPlacer` (déterministe : `house_id:spot`) ; ensemble des butins pris
@@ -242,7 +259,7 @@ Objectifs :
 - ItemDef + ItemComponent (composition) + composants Food (champs seulement), HeatSource, Barricade ;
   ItemStack (id, count, state) ; Inventory côté hôte, synchronisé au propriétaire par SurvivalSync.
 - Pickup : corps + Interactable (« Ramasser <nom> », réutilise interaction/), routé vers l'hôte via
-  net_route_interact ; premier arrivé servi. Lâcher (G). Objet en main diffusé à tous.
+  net_route_interact ; premier arrivé servi. Lâcher (X, action `drop` ; G est pris). Objet en main diffusé à tous.
 - Barre rapide minimale (1-8, molette, nom de l'objet en main) dans survival/ui/.
 - Feature procgen/house/features/loot_spots/ (extends HouseFeature) + preload dans HouseFeatures.ORDER
   après decor : ne publie que des emplacements (lis .claude/rules/house.md ; ne pas casser test_house_*).
@@ -255,7 +272,7 @@ absent), ramassage concurrent. Commit « Survie : objets, inventaire et butin de
 
 ### Phase 3 — Nourriture, maladies, réchaud, vaccins, pilules
 Composants `Food` (nutrition, maladies possibles, cru), `Consume`, `Vaccine`, `Cure` ; `DiseaseDef` à stades ;
-action « Manger / Utiliser » (clic gauche ou F, durée courte) ; faim (`hunger_per_min`, famine) ;
+action « Manger / Utiliser » (clic gauche, durée courte ; F = lampe, G = nouveau monde : pris) ; faim (`hunger_per_min`, famine) ;
 contamination tirée par l'hôte à l'ingestion ; immunité vaccinale = effet ; `ItemRecipe` + actions
 (`SetState`, `RemoveDiseases`, `Transform`, `ConsumeTool`) ; réchaud posable au sol, invite « [E] Cuire <x> ».
 Pilules : objets à fort `nutrition` + `Consume` avec un + et un − (vue troublante) ; mélange optionnel.

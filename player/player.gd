@@ -60,6 +60,10 @@ var _step_accum: float = 0.0
 var _last_step_index: int = -1
 ## Faux pendant un menu (pause) : plus de déplacement ni de souris.
 var input_enabled: bool = true
+## Modulation du corps par la survie (survival/, BodyFX) : vitesse, course.
+var move_mul: float = 1.0
+var sprint_mul: float = 1.0
+var can_sprint: bool = true
 
 var _send_timer: float = 0.0
 var _net_pos: Vector3 = Vector3.ZERO
@@ -181,11 +185,11 @@ func _physics_process(delta: float) -> void:
 	if input_enabled:
 		input_dir = Input.get_vector(&"move_left", &"move_right", &"move_forward", &"move_back")
 	var wish_dir: Vector3 = (transform.basis * Vector3(input_dir.x, 0.0, input_dir.y)).normalized()
-	var target_speed: float = walk_speed
+	var target_speed: float = walk_speed * move_mul
 	if _crouching:
-		target_speed = crouch_speed
-	elif input_enabled and Input.is_action_pressed(&"sprint") and input_dir.y < 0.0:
-		target_speed = sprint_speed
+		target_speed = crouch_speed * move_mul
+	elif can_sprint and input_enabled and Input.is_action_pressed(&"sprint") and input_dir.y < 0.0:
+		target_speed = sprint_speed * move_mul * sprint_mul
 
 	var horizontal := Vector3(velocity.x, 0.0, velocity.z)
 	var accel: float = acceleration if is_on_floor() else air_control

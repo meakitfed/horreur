@@ -1,0 +1,41 @@
+[gd_resource type="Resource" script_class="SurvivalTuning" format=3]
+
+[ext_resource type="Script" path="res://survival/survival_tuning.gd" id="1_tuning"]
+
+[resource]
+script = ExtResource("1_tuning")
+days_to_survive = 7
+night_seconds = 600.0
+day_seconds = 180.0
+dawn_warning_seconds = 30.0
+revive_enabled = false
+sun_dps_outside = 5.0
+sun_dps_roofed = 1.0
+barricade_seconds = 5.0
+max_health = 100.0
+max_satiety = 100.0
+max_fatigue = 100.0
+max_stamina = 100.0
+sprint_stamina_per_s = 14.0
+stamina_regen_per_s = 10.0
+stamina_regen_delay = 1.0
+stamina_recover_fraction = 0.3
+hunger_per_min = 4.0
+starving_dps = 0.2
+starving_fatigue_mul = 2.0
+fatigue_sprint_per_min = 6.0
+fatigue_night_per_min = 2.0
+rest_per_min = 10.0
+inventory_slots = 8
+loot_respawn = false
+drop_enabled = true
+contagion_enabled = false
+show_food_diseases = false
+shuffle_pill_colors = false
+monsters_killable = false
+profile_send_hz = 4.0
+perception_smoothing = 4.0
+muffle_min_cutoff_hz = 450.0
+muffle_volume_db = -10.0
+ring_frequency_hz = 5200.0
+ring_volume_db = -14.0

@@ -1,0 +1,97 @@
+class_name SurvivalGame
+extends Node
+## Boucle de survie : assemble le module (seul contact avec main.gd, nœud « Survival »).
+## - ajoute un SurvivorStats sous chaque Players/<id> (chez tous ; l'hôte en est l'autorité) ;
+## - rendu local du joueur local : PerceptionFX (vue), AudioFX (ouïe), BodyFX (vitesse, course) ;
+## - réseau : SurvivalSync (« Sync »). main.gd appelle send_all_to(peer) quand un monde est prêt.
+## Les phases suivantes ajoutent leurs systèmes ici (enfants), jamais dans main.gd.
+
+const NODE_NAME: StringName = &"Survival"
+
+var tuning: SurvivalTuning
+## Nœud parent des joueurs (Players de main.tscn).
+var players: Node
+var sync: SurvivalSync
+var perception_fx: PerceptionFX
+var audio_fx: AudioFX
+var body_fx: BodyFX
+
+
+## Crée le module pour ce nœud de joueurs (à ajouter comme enfant de la scène de partie).
+static func create(players_node: Node, t: SurvivalTuning = null) -> SurvivalGame:
+	var g := SurvivalGame.new()
+	g.name = NODE_NAME
+	g.players = players_node
+	g.tuning = t if t != null else SurvivalRegistry.tuning()
+	return g
+
+
+func _ready() -> void:
+	if tuning == null:
+		tuning = SurvivalRegistry.tuning()
+	sync = SurvivalSync.new()
+	sync.game = self
+	add_child(sync)
+	perception_fx = PerceptionFX.new(tuning)
+	add_child(perception_fx)
+	audio_fx = AudioFX.new(tuning)
+	add_child(audio_fx)
+	body_fx = BodyFX.new()
+	add_child(body_fx)
+	if players != null:
+		for p: Node in players.get_children():
+			_attach(p)
+		players.child_entered_tree.connect(func(p: Node) -> void: _attach.call_deferred(p))
+
+
+## Ajoute ses stats à un joueur (une fois) ; branche le rendu local sur le joueur local.
+func _attach(p: Node) -> void:
+	if not is_instance_valid(p) or not (p is CharacterBody3D) or not p.has_method(&"is_local_player"):
+		return
+	var stats: SurvivorStats = SurvivorStats.of(p)
+	if stats == null:
+		stats = SurvivorStats.new(tuning)
+		p.add_child(stats)
+	if bool(p.call(&"is_local_player")):
+		perception_fx.stats = stats
+		audio_fx.stats = stats
+		body_fx.player = p as CharacterBody3D
+		body_fx.stats = stats
+
+
+## Stats d'un joueur (nœud joueur).
+func stats_of(player: Node) -> SurvivorStats:
+	return SurvivorStats.of(player)
+
+
+## Stats du joueur d'un pair (Players/<id>).
+func stats_of_peer(peer: int) -> SurvivorStats:
+	if players == null:
+		return null
+	return SurvivorStats.of(players.get_node_or_null(NodePath(str(peer))))
+
+
+func local_stats() -> SurvivorStats:
+	return body_fx.stats if body_fx != null else null
+
+
+func all_stats() -> Array[SurvivorStats]:
+	var out: Array[SurvivorStats] = []
+	if players == null:
+		return out
+	for p: Node in players.get_children():
+		var s: SurvivorStats = SurvivorStats.of(p)
+		if s != null:
+			out.append(s)
+	return out
+
+
+## Hôte : applique un effet (id du registre) au joueur d'un pair.
+func apply_effect(peer: int, effect_id: StringName, count: int = 1) -> EffectInstance:
+	var s: SurvivorStats = stats_of_peer(peer)
+	return s.apply_effect(effect_id, count) if s != null else null
+
+
+## Hôte : état complet pour un pair dont le monde vient d'être prêt.
+func send_all_to(peer: int) -> void:
+	sync.send_all_to(peer)
