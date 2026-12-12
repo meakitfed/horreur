@@ -27,3 +27,8 @@ heightmap -> biomes -> settlements (lots + aplanissement) -> roads (tracé + cre
 splat, collision percés : relief définitif) -> vegetation -> navigation (tuiles autour des routes et
 établissements, cuit `ctx.nav_geometry` ; chaque maison = îlot relié par des liens) -> spawn -> monster.
 Une étape qui modifie la hauteur passe avant `terrain`.
+
+## Végétation
+Une espèce = une ligne de `VegetationSpecies.TABLE` (densité par biome, bosquets, lisière, collision).
+Densités précalculées par `VegetationDensity` (grille de 4 m). Feuillage en cartes (`CardBuilder`,
+`foliage.gdshader`, atlas de `assets/vegetation/` rendus par `tools/vegetation/` avec Blender).

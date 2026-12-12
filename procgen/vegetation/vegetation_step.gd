@@ -1,55 +1,19 @@
 extends GenStep
-## Végétation et props selon le biome : arbres morts, rochers, souches, troncs couchés,
-## fougères, branches. Rien sur les routes ni sur les lots ; seuls arbres, souches et
-## troncs peuvent tremper dans le marais. Rendu en MultiMesh par région, collisions simples.
+## Végétation et props naturels selon le biome (espèces : VegetationSpecies) : épicéas, pins,
+## bouleaux et arbres morts, jeunes conifères, buissons, ronces, herbes hautes, fougères, rochers,
+## souches, troncs couchés. Densité modulée par un bruit de bosquets et de clairières, renforcée
+## en lisière (bords des routes et des lots) ; herbes et buissons gagnent la bordure des cours.
+## Rien sur les routes ni dans les maisons ; seules les espèces « eau » trempent dans le marais.
+## Rendu en MultiMesh par région (LOD lointain des conifères), collisions streamées
+## (VegetationCollision).
 
-const CELL := 3.5 ## une tentative de pose par cellule (position tirée dans la cellule)
 ## Regroupement pour le rendu (un MultiMesh par variante et par région), la distance d'affichage
-## et le streaming des collisions (VegetationCollision).
+## et le streaming des collisions.
 const REGION := 64.0
 const EDGE := 8.0 ## pas de pose dans les derniers mètres de la carte
-const TREE_VARIANTS := 10
-
-## Prototypes : [id, source, distance d'affichage, dégagement (m), collision, surface, ombre].
-## source : "tree" = arbre mort procédural, sinon modèle res://assets/models/<source>/.
-## collision : "" aucune, "trunk" cylindre du tronc, "convex" enveloppe du modèle.
-const PROTOS: Array[Array] = [
-	[&"tree", "tree", 70.0, 1.3, "trunk", &"wood", true],
-	[&"rock", "rock_moss_set_02", 55.0, 1.2, "convex", &"stone", true],
-	[&"boulder", "boulder_01", 60.0, 1.6, "convex", &"stone", true],
-	[&"stump", "tree_stump_01", 40.0, 1.0, "convex", &"wood", true],
-	[&"stump2", "tree_stump_02", 40.0, 1.0, "convex", &"wood", true],
-	[&"log", "dead_tree_trunk", 45.0, 2.5, "convex", &"wood", true],
-	[&"log2", "dead_tree_trunk_02", 45.0, 2.5, "convex", &"wood", true],
-	[&"fern", "fern_02", 32.0, 0.6, "", &"", false],
-	[&"branches", "dry_branches_medium_01", 25.0, 1.0, "", &"", false],
-]
-## Probabilité de pose par cellule, par biome : [forêt, champ, marais, bâti].
-## Les modèles Poly Haven (souches, troncs, branches, rocher) sont lourds (40k-100k triangles) : peu nombreux.
-const DENSITY: Dictionary = {
-	&"tree": [0.42, 0.05, 0.16, 0.02],
-	&"rock": [0.04, 0.025, 0.0, 0.005],
-	&"boulder": [0.005, 0.004, 0.0, 0.0],
-	&"stump": [0.007, 0.003, 0.012, 0.0],
-	&"stump2": [0.007, 0.003, 0.012, 0.0],
-	&"log": [0.004, 0.0, 0.004, 0.0],
-	&"log2": [0.004, 0.0, 0.004, 0.0],
-	&"fern": [0.22, 0.02, 0.0, 0.0],
-	&"branches": [0.015, 0.006, 0.0, 0.008],
-}
-const WATER_OK: Array[StringName] = [&"tree", &"stump", &"stump2", &"log", &"log2"]
-const BARK := preload("res://env/materials/bark.tres")
-
-
-## Pièces de maillage d'une variante : [Mesh, Transform3D] et forme de collision.
-class Kit:
-	var parts: Array[Array] = []
-	var shape: Shape3D
-	var shape_xf := Transform3D.IDENTITY
-
-
-## Variantes par prototype, construites une fois par session (déterministes).
-static var _variants: Dictionary = {}
+const CELLS: Array[float] = [3.5, 2.2] ## une tentative de pose par cellule, par couche
+const FAR_VIEW := 80.0 ## vue du LOD lointain des conifères (au-delà de la région)
+const YARD_BAND := 1.8 ## bordure intérieure des lots où herbes et buissons peuvent pousser
 
 
 func id() -> String:
@@ -58,68 +22,94 @@ func id() -> String:
 
 func run(ctx: GenContext, out: Node3D) -> void:
 	ctx.nav_geometry.append(out)
-	_ensure_variants()
-	var rng: RandomNumberGenerator = ctx.rng(id())
+	var species: Array[VegetationSpecies.Species] = VegetationSpecies.all()
 	var lots: Array[Lot] = ctx.all_lots()
 	var lot_boxes: Array[Rect2] = []
 	for lot: Lot in lots:
-		lot_boxes.append(lot.bounds(4.0))
-	# regions[Vector2i][proto] = Array[Transform3D] ; aussi l'indice de variante.
+		lot_boxes.append(lot.bounds(6.0))
+	var density := VegetationDensity.new(ctx, species, lots)
+	# placed[Vector3i(région x, région z, espèce * 64 + variante)] = [transformations, couleurs par instance]
 	var placed: Dictionary = {}
-	var n: int = int((ctx.map_size - 2.0 * EDGE) / CELL)
-	var start: float = -ctx.map_size * 0.5 + EDGE
-	for cj: int in n:
-		for ci: int in n:
-			var p := Vector2(start + (ci + rng.randf()) * CELL, start + (cj + rng.randf()) * CELL)
-			var roll: float = rng.randf()
-			var yaw: float = rng.randf() * TAU
-			var scale: float = rng.randf_range(0.8, 1.2)
-			var variant_roll: int = rng.randi()
-			var proto: int = _pick(ctx, p, roll)
-			if proto < 0:
-				continue
-			var def: Array = PROTOS[proto]
-			var clearance: float = def[3] * scale
-			if not _free(ctx, p, clearance, lots, lot_boxes):
-				continue
-			var h: float = ctx.height.sample(p)
-			if h < ctx.water_level - 0.05 and not WATER_OK.has(def[0]):
-				continue
-			if h < ctx.water_level - 0.6:
-				continue
-			var variants: Array = _variants[def[0]]
-			var v: int = variant_roll % variants.size()
-			var xf := Transform3D(Basis(Vector3.UP, yaw).scaled(Vector3.ONE * scale), Vector3(p.x, h, p.y))
-			var region := Vector2i(int(floor(p.x / REGION)), int(floor(p.y / REGION)))
-			var key := Vector3i(region.x, region.y, proto * 64 + v)
-			if not placed.has(key):
-				placed[key] = []
-			(placed[key] as Array).append(xf)
+	for layer: int in CELLS.size():
+		await ctx.checkpoint()
+		_place_layer(ctx, layer, species, density, lots, lot_boxes, placed)
 	await ctx.checkpoint()
 	var streamer := VegetationCollision.new()
 	streamer.name = "CollisionStreamer"
 	streamer.ctx = ctx
 	out.add_child(streamer)
-	_build(out, placed, streamer)
+	_build(out, placed, species, streamer)
 
 
-func _pick(ctx: GenContext, p: Vector2, roll: float) -> int:
-	var w: PackedFloat32Array = ctx.biomes.weights_at(p)
-	var acc: float = 0.0
-	for i: int in PROTOS.size():
-		var dens: Array = DENSITY[PROTOS[i][0]]
-		for b: int in 4:
-			acc += float(dens[b]) * w[b]
-		if roll < acc:
-			return i
-	return -1
+func _place_layer(ctx: GenContext, layer: int, species: Array[VegetationSpecies.Species], density: VegetationDensity,
+		lots: Array[Lot], lot_boxes: Array[Rect2], placed: Dictionary) -> void:
+	var rng: RandomNumberGenerator = ctx.rng("vegetation/%d" % layer)
+	var cands := PackedInt32Array()
+	for i: int in species.size():
+		if species[i].layer == layer:
+			cands.append(i)
+	var cell: float = CELLS[layer]
+	var n: int = int((ctx.map_size - 2.0 * EDGE) / cell)
+	var start: float = -ctx.map_size * 0.5 + EDGE
+	for cj: int in n:
+		for ci: int in n:
+			var p := Vector2(start + (ci + rng.randf()) * cell, start + (cj + rng.randf()) * cell)
+			var c: int = density.cell_of(p)
+			var pick: int = density.pick(c, cands, rng.randf())
+			if pick < 0:
+				continue
+			var sp: VegetationSpecies.Species = species[pick]
+			var scale: float = rng.randf_range(0.82, 1.18)
+			var clearance: float = sp.clearance * scale
+			var near: int = density.near(c)
+			if (near & VegetationDensity.NEAR_ROAD) != 0 and ctx.roads.edge_distance(p, 16.0) < clearance:
+				continue
+			if (near & VegetationDensity.NEAR_LOT) != 0 and not _lot_ok(sp, p, clearance, lots, lot_boxes):
+				continue
+			var h: float = ctx.height.sample(p)
+			if h < ctx.water_level - 0.05 and not sp.water:
+				continue
+			if h < ctx.water_level - 0.6:
+				continue
+			var yaw: float = rng.randf() * TAU
+			var v: int = rng.randi() % sp.variants.size()
+			var xf := Transform3D(Basis(Vector3.UP, yaw).scaled(Vector3.ONE * scale), Vector3(p.x, h, p.y))
+			# Couleur par instance (foliage.gdshader) : teinte, luminosité, sécheresse. Herbes et
+			# buissons plus secs hors forêt ; quelques conifères mourants.
+			var custom := Color(rng.randf_range(-1.0, 1.0), rng.randf_range(-1.0, 1.0), rng.randf(), 0.0)
+			if sp.kind == "spruce" or sp.kind == "pine":
+				custom.b = 0.4 + custom.b * 6.0 if custom.b < 0.06 else 0.0
+			else:
+				custom.b = clampf(custom.b * 0.6 + density.openness(c) * 0.25 - 0.15, 0.0, 1.0)
+			var key := Vector3i(int(floor(p.x / REGION)), int(floor(p.y / REGION)), pick * 64 + v)
+			if not placed.has(key):
+				placed[key] = [[], []]
+			var group: Array = placed[key]
+			(group[0] as Array).append(xf)
+			(group[1] as Array).append(custom)
 
 
-func _free(ctx: GenContext, p: Vector2, clearance: float, lots: Array[Lot], boxes: Array[Rect2]) -> bool:
-	if ctx.roads.edge_distance(p, 16.0) < clearance:
-		return false
+## Hors des lots ; les espèces de sol de lisière poussent aussi dans la bordure intérieure de la
+## cour, loin de la maison et de son entrée (façade, +Z local).
+func _lot_ok(sp: VegetationSpecies.Species, p: Vector2, clearance: float, lots: Array[Lot], boxes: Array[Rect2]) -> bool:
+	var yard_ok: bool = sp.layer == VegetationSpecies.Layer.GROUND and sp.edge > 0.0
 	for i: int in lots.size():
-		if boxes[i].has_point(p) and lots[i].contains(p, 2.0 + clearance):
+		if not boxes[i].has_point(p):
+			continue
+		var lot: Lot = lots[i]
+		if not yard_ok:
+			if lot.contains(p, 2.0 + clearance):
+				return false
+			continue
+		if not lot.contains(p, clearance):
+			continue
+		if lot.contains(p, -YARD_BAND):
+			return false
+		var l: Vector2 = lot.to_local(p)
+		var fp: Rect2 = lot.footprint.grow(2.0 + clearance)
+		if fp.has_point(l):
+			return false
+		if l.y > fp.get_center().y and absf(l.x - fp.get_center().x) < 3.0:
 			return false
 	return true
 
@@ -128,125 +118,64 @@ func _free(ctx: GenContext, p: Vector2, clearance: float, lots: Array[Lot], boxe
 # Construction des nœuds
 # ---------------------------------------------------------------------------
 
-func _build(out: Node3D, placed: Dictionary, streamer: VegetationCollision) -> void:
-	var bodies: Dictionary = {} ## Vector3i(region, surface) -> StaticBody3D
+func _build(out: Node3D, placed: Dictionary, species: Array[VegetationSpecies.Species], streamer: VegetationCollision) -> void:
+	var bodies: Dictionary = {} ## Vector3i(région, surface) -> StaticBody3D
 	var keys: Array = placed.keys()
 	keys.sort()
 	for key: Vector3i in keys:
-		var proto: int = key.z / 64
-		var def: Array = PROTOS[proto]
-		var variant: Kit = (_variants[def[0]] as Array)[key.z % 64]
-		var xfs: Array = placed[key]
-		for part: Array in variant.parts:
-			var mm := MultiMesh.new()
-			mm.transform_format = MultiMesh.TRANSFORM_3D
-			mm.mesh = part[0]
-			mm.instance_count = xfs.size()
-			var part_xf: Transform3D = part[1]
-			for i: int in xfs.size():
-				mm.set_instance_transform(i, (xfs[i] as Transform3D) * part_xf)
-			var mmi := MultiMeshInstance3D.new()
-			mmi.name = "%s_%d_%d_v%d_p%d" % [def[0], key.x, key.y, key.z % 64, variant.parts.find(part)]
-			mmi.multimesh = mm
-			if def[1] == "tree":
-				mmi.material_override = BARK
-			mmi.visibility_range_end = float(def[2]) + REGION * 0.7
-			mmi.visibility_range_end_margin = 6.0
-			mmi.visibility_range_fade_mode = GeometryInstance3D.VISIBILITY_RANGE_FADE_SELF
-			if not def[6]:
-				mmi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-			out.add_child(mmi)
-		if variant.shape == null:
+		var sp: VegetationSpecies.Species = species[key.z / 64]
+		var v: int = key.z % 64
+		var group: Array = placed[key]
+		var xfs: Array = group[0]
+		var customs: Array = group[1]
+		var label: String = "%s_%d_%d_v%d" % [sp.id, key.x, key.y, v]
+		var near_end: float = sp.view + REGION * 0.7
+		_add_kit(out, sp.variants[v], sp, xfs, customs, label, 0.0, near_end, true)
+		if not sp.far.is_empty():
+			_add_kit(out, sp.far[v], sp, xfs, customs, label + "_far", near_end, FAR_VIEW + REGION * 0.7, false)
+		var kit: VegetationSpecies.Kit = sp.variants[v]
+		if kit.shape == null:
 			continue
-		var surface: StringName = def[5]
-		var body_key := Vector3i(key.x, key.y, 0 if surface == &"wood" else 1)
+		var body_key := Vector3i(key.x, key.y, 0 if sp.surface == &"wood" else 1)
 		if not bodies.has(body_key):
 			var body := StaticBody3D.new()
-			body.name = "Collision_%d_%d_%s" % [key.x, key.y, surface]
-			body.set_meta(&"surface", surface)
+			body.name = "Collision_%d_%d_%s" % [key.x, key.y, sp.surface]
+			body.set_meta(&"surface", sp.surface)
 			out.add_child(body)
 			bodies[body_key] = body
 			streamer.add_body(body, Rect2(Vector2(key.x, key.y) * REGION, Vector2(REGION, REGION)))
 		for xf: Transform3D in xfs:
 			var col := CollisionShape3D.new()
-			col.shape = variant.shape
-			col.transform = xf * variant.shape_xf
+			col.shape = kit.shape
+			col.transform = xf * kit.shape_xf
 			(bodies[body_key] as StaticBody3D).add_child(col)
 
 
-# ---------------------------------------------------------------------------
-# Variantes (maillages et formes partagés)
-# ---------------------------------------------------------------------------
-
-static func _ensure_variants() -> void:
-	if not _variants.is_empty():
-		return
-	for def: Array in PROTOS:
-		var list: Array[Kit] = []
-		var source: String = def[1]
-		if source == "tree":
-			var rng := RandomNumberGenerator.new()
-			rng.seed = 7
-			for i: int in TREE_VARIANTS:
-				var height: float = rng.randf_range(5.5, 9.5)
-				var radius: float = height * rng.randf_range(0.026, 0.032)
-				var v := Kit.new()
-				v.parts.append([DeadTreeMesh.build(1000 + i * 7, height, radius, 4), Transform3D.IDENTITY])
-				var cyl := CylinderShape3D.new()
-				cyl.radius = radius
-				cyl.height = height * 0.5
-				v.shape = cyl
-				v.shape_xf = Transform3D(Basis.IDENTITY, Vector3(0.0, height * 0.25, 0.0))
-				list.append(v)
-		else:
-			list = _model_variants(source, def[4] == "convex")
-		_variants[def[0]] = list
-
-
-## Un modèle composé de plusieurs objets séparés (lot de rochers, de fougères) donne une
-## variante par objet, recentrée ; un modèle d'un seul tenant donne une variante.
-static func _model_variants(model: String, convex: bool) -> Array[Kit]:
-	var scene: PackedScene = load("res://assets/models/%s/%s.gltf" % [model, model])
-	var root: Node = scene.instantiate()
-	var parts: Array[Array] = []
-	for node: Node in root.find_children("*", "MeshInstance3D", true, false):
-		var mi: MeshInstance3D = node
-		var xf := Transform3D.IDENTITY
-		var cur: Node = mi
-		while cur != root:
-			xf = (cur as Node3D).transform * xf
-			cur = cur.get_parent()
-		parts.append([mi.mesh, xf])
-	root.free()
-	var list: Array[Kit] = []
-	var split: bool = model in ["rock_moss_set_02", "fern_02"]
-	if split:
-		for part: Array in parts:
-			var v := Kit.new()
-			var xf: Transform3D = part[1]
-			xf.origin = Vector3(0.0, xf.origin.y, 0.0)
-			v.parts.append([part[0], xf])
-			list.append(v)
-	else:
-		var v := Kit.new()
-		v.parts = parts
-		list.append(v)
-	if convex:
-		for v: Kit in list:
-			v.shape = _convex(v.parts[0][0])
-			v.shape_xf = v.parts[0][1]
-	return list
-
-
-## Enveloppe convexe d'un sous-échantillon des sommets : rapide même sur un modèle lourd.
-static func _convex(mesh: Mesh) -> ConvexPolygonShape3D:
-	var verts := PackedVector3Array()
-	for si: int in mesh.get_surface_count():
-		verts.append_array(mesh.surface_get_arrays(si)[Mesh.ARRAY_VERTEX])
-	var stride: int = maxi(verts.size() / 400, 1)
-	var pts := PackedVector3Array()
-	for i: int in range(0, verts.size(), stride):
-		pts.append(verts[i])
-	var shape := ConvexPolygonShape3D.new()
-	shape.points = pts
-	return shape
+## Un MultiMesh par pièce de la variante, visible de `begin` à `end` m du centre de la région.
+func _add_kit(out: Node3D, kit: VegetationSpecies.Kit, sp: VegetationSpecies.Species, xfs: Array,
+		customs: Array, base_name: String, begin: float, end: float, near: bool) -> void:
+	for k: int in kit.parts.size():
+		var part: Array = kit.parts[k]
+		var mm := MultiMesh.new()
+		mm.transform_format = MultiMesh.TRANSFORM_3D
+		mm.use_custom_data = sp.foliage
+		mm.mesh = part[0]
+		mm.instance_count = xfs.size()
+		var part_xf: Transform3D = part[1]
+		for i: int in xfs.size():
+			mm.set_instance_transform(i, (xfs[i] as Transform3D) * part_xf)
+			if sp.foliage:
+				mm.set_instance_custom_data(i, customs[i] as Color)
+		var mmi := MultiMeshInstance3D.new()
+		mmi.name = "%s_p%d" % [base_name, k]
+		mmi.multimesh = mm
+		if kit.material != null:
+			mmi.material_override = kit.material
+		mmi.visibility_range_begin = begin
+		mmi.visibility_range_begin_margin = 6.0 if begin > 0.0 else 0.0
+		mmi.visibility_range_end = end
+		mmi.visibility_range_end_margin = 6.0
+		mmi.visibility_range_fade_mode = GeometryInstance3D.VISIBILITY_RANGE_FADE_SELF
+		if not near or sp.layer == VegetationSpecies.Layer.GROUND:
+			mmi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		out.add_child(mmi)

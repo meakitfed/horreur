@@ -12,6 +12,7 @@ Tous les assets tiers sont sous licence **CC0** : domaine public, aucune attribu
 | Decals `assets/decals/stain_*.png`, `mold_*.png` | Générés pour ce projet (bruit procédural) |
 | Textures 2k (terrain procédural) : `forest_leaves_02` (forêt), `withered_grass` (champ), `mud_forest` (marais), `muddy_tracks` (route de terre), `gravel_road` (gravier), `road_damaged` (route pavée/béton) | [Poly Haven](https://polyhaven.com) |
 | Modèles (végétation et props) : `rock_moss_set_02`, `boulder_01`, `fern_02`, `tree_stump_02` | [Poly Haven](https://polyhaven.com) |
+| Atlas de feuillage `assets/vegetation/{conifer,shrub,grass}/*_cards_*.png` : rendus (vues de côté et de dessus, `tools/vegetation/render_cards.py`, `crop_grass.py`) des modèles `fir_sapling`, `pine_sapling_small` (Rico Cilliers, Rob Tuytel), `shrub_02`, `shrub_04` (Rico Cilliers) et `grass_medium_01` ; écorce `assets/vegetation/bark/` : texture `pine_bark` 1k | [Poly Haven](https://polyhaven.com) (CC0) |
 | Ciel HDRI : `kloppenheim_07_puresky` | [Poly Haven](https://polyhaven.com) |
 | Bruits de pas : « Different steps on wood, stone, leaves, gravel and mud » | [OpenGameArt](https://opengameart.org/content/different-steps-on-wood-stone-leaves-gravel-and-mud) |
 | `wind_loop.wav`, `flashlight_click.wav` | Générés pour ce projet (synthèse de bruit) |
