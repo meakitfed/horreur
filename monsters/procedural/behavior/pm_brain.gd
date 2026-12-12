@@ -4,9 +4,10 @@ extends Node
 ## monstres selon sa personnalité (gènes « esprit ») et ses combos. Pilote ProcMonster
 ## (vitesse voulue, regard, gestes). Relations sociales : PMBrainSocial.
 
-enum State { IDLE, WANDER, APPROACH, STARE, FLEE, ATTACK, FROZEN, MOTH, SOCIAL, INVESTIGATE, COWER }
+enum State { IDLE, WANDER, APPROACH, STARE, FLEE, ATTACK, FROZEN, MOTH, SOCIAL, INVESTIGATE, COWER, STUNNED }
 const STATE_NAMES: PackedStringArray = ["immobile", "se balade", "s'approche", "observe", "fuit",
-		"attaque", "figé", "tourne autour de la lampe", "social", "enquête sur un bruit", "se cache"]
+		"attaque", "figé", "tourne autour de la lampe", "social", "enquête sur un bruit", "se cache",
+		"étourdi"]
 const L := PMGeneTable.Light
 
 var m: ProcMonster
@@ -28,6 +29,9 @@ var _think: float = 0.0
 var _noise_seen: float = -100.0
 var _social_cooldown: float = 3.0
 var _panic_done: bool = false
+## Coup reçu (on_hit) : temps étourdi restant, puis durée minimale de la fuite qui suit.
+var _stun: float = 0.0
+var _flee_hold: float = 0.0
 ## Gestes / voix d'un partenaire à reproduire (imitateur) : [délai, action ou flux].
 var _echo: Array = []
 var _last_echo: float = -1.0
@@ -54,8 +58,10 @@ func state_name() -> String:
 func _enter(s: int) -> void:
 	if state == State.FROZEN:
 		m.frozen = false
-	if state == State.COWER or state == State.FLEE:
+	if state == State.COWER or state == State.FLEE or state == State.STUNNED:
 		m.animator.hide_face = 0.0
+	if s != State.FLEE and s != State.STUNNED:
+		_flee_hold = 0.0
 	if state == State.SOCIAL and m.carried_by != null and s != State.SOCIAL:
 		m.carried_by = null
 	state = s
@@ -79,6 +85,9 @@ func _process(delta: float) -> void:
 	attack_cooldown -= delta
 	_social_cooldown -= delta
 	_update_echo(delta)
+	if state == State.STUNNED:
+		_stunned(delta)
+		return
 	var exposure: float = w.light_exposure(m.head_world())
 	m.light_exposure = exposure
 	var player: Vector3 = w.ground_for(m.global_position)
@@ -120,14 +129,14 @@ func _react_to_light(exposure: float) -> void:
 		_panic_done = false
 		if state == State.FROZEN and p.has_fx(&"statue"):
 			_enter(State.ATTACK)  # dans le noir, la statue bondit
-		elif state != State.FLEE or state_time > 2.5:
+		elif state != State.FLEE or state_time > maxf(2.5, _flee_hold):
 			_enter(State.WANDER)
 
 
 func _decide(dist: float) -> void:
 	if [State.FROZEN, State.COWER, State.MOTH].has(state):
 		return
-	if state == State.FLEE and state_time < 2.5:
+	if state == State.FLEE and state_time < maxf(2.5, _flee_hold):
 		return
 	# Bruit frais.
 	if w.noise_age() < 0.5 and w.noise_time != _noise_seen and w.hears_noise(m.global_position):
@@ -238,6 +247,25 @@ func _act(delta: float, dist: float, exposure: float) -> void:
 		State.SOCIAL:
 			excite = PMBrainSocial.act(self, delta)
 	m.excitement = move_toward(m.excitement, excite, delta * 1.5)
+
+
+## Coup reçu (ProcMonster.apply_hit) : étourdi (visage caché, sourd et aveugle) hit.stun s, puis
+## fuit loin d'où venait le coup pendant au moins hit.flee s.
+func on_hit(hit: MonsterHit) -> void:
+	_stun = maxf(hit.stun, 0.05)
+	_flee_hold = hit.flee
+	flee_from = hit.origin
+	_enter(State.STUNNED)
+	m.play_action(&"flinch")
+
+
+func _stunned(delta: float) -> void:
+	m.desired_velocity = Vector3.ZERO
+	m.animator.hide_face = 1.0
+	m.excitement = move_toward(m.excitement, 0.8, delta * 1.5)
+	_stun -= delta
+	if _stun <= 0.0:
+		_enter(State.FLEE if _flee_hold > 0.0 else State.WANDER)
 
 
 func _attack(dist: float) -> void:

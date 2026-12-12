@@ -63,6 +63,7 @@ func setup_prebuilt(data: Dictionary, w: PMWorld = null, shared_bank: Dictionary
 	phen = data[&"phen"]
 	spec = data[&"spec"]
 	name = StringName("Monstre_%d" % genome.seed_id)
+	add_to_group(MonsterHit.GROUP)
 	pivot = Node3D.new()
 	pivot.name = &"Pivot"
 	add_child(pivot)
@@ -122,6 +123,16 @@ func play_action(action: StringName) -> void:
 	elif action == &"dispute":
 		audio.play(&"growl2", 1.15)
 	action_started.emit(action)
+
+
+## Coup reçu (hôte ; arme d'un joueur) : recul, étourdi puis fuit (PMBrain.on_hit). Sans effet chez
+## une marionnette (le cerveau est chez l'hôte). Vrai si le coup porte.
+func apply_hit(hit: MonsterHit) -> bool:
+	if puppet or brain == null or hit == null:
+		return false
+	velocity += hit.push_direction() * hit.knockback
+	brain.on_hit(hit)
+	return true
 
 
 func look_at_point(world_point: Vector3, weight: float = 1.0) -> void:

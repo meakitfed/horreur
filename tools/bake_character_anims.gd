@@ -1,7 +1,8 @@
 extends SceneTree
 ## Précalcule la bibliothèque d'animations de chaque personnage (CharacterRoster) :
 ##   godot --headless --path . -s res://tools/bake_character_anims.gd
-## - Animations natives du modèle (Quaternius Ultimate Modular) : idle, walk, run, wave.
+## - Animations natives du modèle (Quaternius Ultimate Modular) : idle, walk, run, wave, strike (coup
+##   de la main gauche, armes).
 ## - Animations reciblées depuis la Universal Animation Library (squelette Rigify « DEF-… ») :
 ##   accroupi, saut, porte, interrupteur. Reciblage par rotations globales : pour chaque os
 ##   apparié, delta = pose_UAL * repos_UAL⁻¹, appliqué à une pose de référence du modèle dont les
@@ -45,6 +46,7 @@ const RECIPES: Dictionary[StringName, Array] = {
 	&"walk": ["native", "Walk", true],
 	&"run": ["native", "Run", true],
 	&"wave": ["native", "Wave", false],
+	&"strike": ["native", "Punch_Left", false],
 	&"crouch_idle": ["ual", "Crouch_Idle", true],
 	&"crouch_walk": ["ual", "Crouch_Fwd", true],
 	&"jump_start": ["ual", "Jump_Start", false, 0.45],

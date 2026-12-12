@@ -10,7 +10,7 @@ extends RefCounted
 ## Noms des animations de la bibliothèque (communs à tous les personnages).
 const ANIMS: Array[StringName] = [
 	&"idle", &"walk", &"run", &"crouch_idle", &"crouch_walk",
-	&"jump_start", &"fall", &"land", &"wave", &"door", &"switch",
+	&"jump_start", &"fall", &"land", &"wave", &"door", &"switch", &"strike",
 ]
 
 ## id, nom affiché, description courte, modèle, bibliothèque d'animations, nœuds masqués.

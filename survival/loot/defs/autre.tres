@@ -9,6 +9,9 @@
 [ext_resource type="Resource" path="res://survival/items/defs/pills/pilule_rouge.tres" id="7_x"]
 [ext_resource type="Resource" path="res://survival/items/defs/pills/pilule_bleue.tres" id="8_x"]
 [ext_resource type="Resource" path="res://survival/items/defs/pills/pilule_jaune.tres" id="9_x"]
+[ext_resource type="Resource" path="res://survival/items/defs/weapons/barre_de_fer.tres" id="10_x"]
+[ext_resource type="Resource" path="res://survival/items/defs/weapons/couteau.tres" id="11_x"]
+[ext_resource type="Resource" path="res://survival/items/defs/weapons/bouteille.tres" id="12_x"]
 
 [sub_resource type="Resource" id="e1"]
 script = ExtResource("2_entry")
@@ -59,8 +62,29 @@ weight = 0.5
 min_count = 1
 max_count = 3
 
+[sub_resource type="Resource" id="e10"]
+script = ExtResource("2_entry")
+item = ExtResource("10_x")
+weight = 0.3
+min_count = 1
+max_count = 1
+
+[sub_resource type="Resource" id="e11"]
+script = ExtResource("2_entry")
+item = ExtResource("11_x")
+weight = 0.3
+min_count = 1
+max_count = 1
+
+[sub_resource type="Resource" id="e12"]
+script = ExtResource("2_entry")
+item = ExtResource("12_x")
+weight = 0.6
+min_count = 1
+max_count = 2
+
 [resource]
 script = ExtResource("1_table")
 id = &"autre"
 fill_chance = 0.35
-entries = Array[ExtResource("2_entry")]([SubResource("e1"), SubResource("e2"), SubResource("e3"), SubResource("e6"), SubResource("e7"), SubResource("e8"), SubResource("e9")])
+entries = Array[ExtResource("2_entry")]([SubResource("e1"), SubResource("e2"), SubResource("e3"), SubResource("e6"), SubResource("e7"), SubResource("e8"), SubResource("e9"), SubResource("e10"), SubResource("e11"), SubResource("e12")])

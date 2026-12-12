@@ -12,7 +12,9 @@ extends Node
 ##   (SunExposure « Sun »), fatigue (SurvivalFatigue), mort/spectateur/victoire/défaite (RunState
 ##   « Run », Spectator, EndScreen), rendu du jour (DayLight), horloge et alertes (CycleHud) ;
 ## - directeur d'événements : Director (« Director », hôte : monstres, intempéries, sons selon la
-##   situation, escalade par jour ; pilote le PMSpawner « ProcMonsters » de main).
+##   situation, escalade par jour ; pilote le PMSpawner « ProcMonsters » de main) ;
+## - armes : SurvivalWeapons (« Weapons » : coups résolus par l'hôte, monstres étourdis / repoussés,
+##   bruit perçu par eux ; WeaponController au clic gauche, WeaponFx chez tous).
 ## Les phases suivantes ajoutent leurs systèmes ici (enfants), jamais dans main.gd.
 
 const NODE_NAME: StringName = &"Survival"
@@ -38,6 +40,7 @@ var end_screen: EndScreen
 var day_light: DayLight
 var cycle_hud: CycleHud
 var director: Director
+var weapons: SurvivalWeapons
 
 
 ## Crée le module pour ce nœud de joueurs (à ajouter comme enfant de la scène de partie).
@@ -75,6 +78,9 @@ func _ready() -> void:
 	shelter = SurvivalShelter.new()
 	shelter.game = self
 	add_child(shelter)
+	weapons = SurvivalWeapons.new()
+	weapons.game = self
+	add_child(weapons)
 	_add_cycle()
 	var world: Node = get_parent().get_node_or_null(^"World") if get_parent() != null else null
 	if world != null and world.has_signal(&"generated"):

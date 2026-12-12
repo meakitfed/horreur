@@ -77,7 +77,7 @@ func update(delta: float, state: int, speed: float, pitch: float, aim: Basis, ph
 		fp_arms.torch.set_lit(lit)
 
 
-## Geste (wave, door, switch) : corps et bras subjectifs. Renvoie le délai avant le contact.
+## Geste (wave, door, switch, strike) : corps et bras subjectifs. Renvoie le délai avant le contact.
 func gesture(kind: StringName) -> float:
 	if model == null:
 		return 0.0

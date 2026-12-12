@@ -14,6 +14,7 @@ const GESTURES: Dictionary[StringName, Array] = {
 	&"door": [0.05, 0.25],
 	&"switch": [0.35, 0.12],
 	&"wave": [1.6, 0.6],
+	&"strike": [0.2, 0.08],
 }
 
 var model: CharacterModel

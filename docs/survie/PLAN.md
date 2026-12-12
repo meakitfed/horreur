@@ -566,6 +566,40 @@ Tests : test_survival_weapons (voir plan) ; tests monstres existants verts.
 Commit « Survie : armes ».
 ```
 
+### API livrée par la phase 7 (contrat pour les phases suivantes)
+- `SurvivalGame.weapons` (`SurvivalWeapons`, « Weapons », chez tous, hôte = autorité) : demande
+  `attack [emplacement, origine, direction]` (visée du client acceptée à `weapon_aim_slack` m de sa tête,
+  sinon caméra vue par l'hôte) ; la demande `use` d'une arme y mène aussi (`WeaponComponent.use`, visée de
+  l'hôte). `attack(pair, emplacement, visée) -> bool` (hôte : arme en main, vivant, cadence `cooldown` par
+  pair sur `clock`), `aim_of`, `tick(dt)` (objets en vol `flying`), `ready_at`, `health` ; signaux hôte
+  `attacked(pair, objet, cible)`, `monster_hit(pair, cible, MonsterHit)`. Diffusions `weapon_fx [pair, objet,
+  genre, départ, arrivée, touché, vitesse, durée]` et `monster_down [chemin]` (`monsters_killable`).
+- `WeaponComponent` (`items/components/weapon.gd`) : `kind` MELEE / THROW, `reach`, `cone_degrees`,
+  `cooldown`, `stun`, `flee`, `knockback`, `damage`, `noise` (rayon d'impact entendu), `miss_noise`,
+  `impact_sound` (+ volume, hauteur), `durability` (state `wear`, cassée = retirée + message ; lancer =
+  toujours consommé), `throw_speed`, `throw_lift`, `gesture` ; `of(pile)`, `wear_of(pile)`.
+- `MonsterTargets` : `all(arbre)` (groupe `MonsterHit.GROUP`), `center_of`, `radius_of`, `pick_melee`
+  (portée jusqu'à la surface, cône, rien de solide entre), `noise(arbre, point, rayon)` (monstres de base :
+  `alert_to` dans le rayon ; procéduraux : `PMWorld.emit_noise`). `WeaponThrow` : `simulate` (cloche, premier
+  obstacle ou monstre), `position_at` (rejoué à l'identique par `WeaponFx`).
+- Côté monstres (générique, hors survie) : `MonsterHit` (`monsters/_base/monster_hit.gd` : `origin`,
+  `direction`, `stun`, `flee`, `knockback`, `damage`, `attacker`) ; `Monster.apply_hit(hit)` -> état `HIT`
+  (`states/state_hit.gd` : recul, sens coupés, tremble, puis fuit loin du coup, puis WANDER ; ignoré pendant
+  une saisie) ; `ProcMonster.apply_hit(hit)` -> `PMBrain.on_hit` (état `STUNNED` visage caché, puis `FLEE`
+  au moins `flee` s) ; faux chez une marionnette. `PMWorld.emit_noise(point, rayon)` (`PMGameWorld` : rayon
+  réel). Démarche saccadée de `Monster` sortie dans `MonsterStutter` (place sous le plafond de lignes).
+- Local : `WeaponController` (« Controller », `_input` avant la barre rapide : arme en main + clic gauche ->
+  geste tout de suite, demande `attack`) ; `WeaponFx` (« Fx » : geste des autres joueurs, arme qui frappe
+  `swing`, bouteille en vol, son d'impact). Geste `strike` (animation native « Punch_Left » des personnages,
+  ajoutée à `CharacterRoster.ANIMS`, `tools/bake_character_anims.gd` relancé, `FirstPersonArms`).
+- Exemples : `barre_de_fer` (assomme 2,5 s, gros recul, impact entendu à 14 m, usure 80), `couteau`
+  (rapide, étourdit peu mais fait fuir 6 s, discret, usure 30 ; aussi en cuisine), `bouteille` (lancer en
+  cloche, se brise, fracas entendu à 25 m : diversion ; coup direct = étourdi). Ajouter une arme =
+  `items/defs/weapons/<id>.tres` (ItemDef + WeaponComponent) + 1 ligne `ITEMS` (+ table de butin).
+- Réglages : `monster_health`, `weapon_aim_slack`. Test : `test_survival_weapons`.
+- Écarts : pas de `survival/weapons/hit.gd` : le coup est `MonsterHit`, défini côté monstres (le
+  receveur possède son contrat, les monstres ne dépendent pas de la survie).
+
 ### Phase 8 — HUD, inventaire, état, guide d'ajout
 Inventaire plein écran (Tab : emplacements, détails, utiliser, combiner, lâcher), indicateurs d'état
 discrets et diégétiques (santé, faim, fatigue, endurance, icônes d'effets), jour/heure et alerte d'aube,

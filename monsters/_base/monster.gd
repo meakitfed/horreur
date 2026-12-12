@@ -30,6 +30,8 @@ const CHASE: StringName = &"chase"
 const ATTACK: StringName = &"attack"
 const SEARCH: StringName = &"search"
 const RECOVER: StringName = &"recover"
+## Coup reçu (apply_hit) : étourdi, repoussé, puis fuit.
+const HIT: StringName = &"hit"
 
 const BASE_STATES: Dictionary[StringName, GDScript] = {
 	WANDER: preload("states/state_wander.gd"),
@@ -40,6 +42,7 @@ const BASE_STATES: Dictionary[StringName, GDScript] = {
 	ATTACK: preload("states/state_attack.gd"),
 	SEARCH: preload("states/state_search.gd"),
 	RECOVER: preload("states/state_recover.gd"),
+	HIT: preload("states/state_hit.gd"),
 }
 
 ## Joueur ciblé. Vide : premier nœud du groupe "player".
@@ -105,6 +108,8 @@ var lamp_fx: MonsterLampFx
 var net_sync: MonsterNetSync
 ## Dernière lueur des yeux demandée (recopiée chez les autres joueurs).
 var eye_glow: float = 0.0
+## Dernier coup reçu (apply_hit), lu par l'état HIT.
+var last_hit: MonsterHit
 
 var _states: Dictionary[StringName, MonsterState] = {}
 var _current: MonsterState
@@ -113,8 +118,7 @@ var _moving: bool = false
 var _move_speed: float = 0.0
 var _face_target: Vector3 = Vector3.ZERO
 var _has_face_target: bool = false
-var _stutter_timer: float = 0.0
-var _stutter_mult: float = 1.0
+var _stutter := MonsterStutter.new()
 var _stuck_time: float = 0.0
 var _presence: float = 0.0
 var _started: bool = false
@@ -122,6 +126,7 @@ var _local_player: Node3D
 
 
 func _ready() -> void:
+	add_to_group(MonsterHit.GROUP)
 	rng.randomize()
 	_ensure_components()
 	var scripts: Dictionary[StringName, GDScript] = _state_scripts()
@@ -212,6 +217,19 @@ func investigate(world_position: Vector3) -> void:
 ## Alerte externe : comme un bruit entendu par la créature.
 func alert_to(world_position: Vector3, loudness: float = 1.0) -> void:
 	_on_noise_heard(world_position, loudness)
+
+
+## Coup reçu (hôte ; arme d'un joueur) : étourdi, repoussé, puis fuit (état HIT). Sans effet chez
+## une marionnette ou pendant une saisie (la séquence d'attaque va à son terme). Vrai si le coup porte.
+func apply_hit(hit: MonsterHit) -> bool:
+	if is_puppet() or attack.active or hit == null:
+		return false
+	last_hit = hit
+	if state == HIT and _current != null:
+		_current.enter()
+	else:
+		change_state(HIT)
+	return true
 
 
 func move_to(world_position: Vector3, speed: float) -> void:
@@ -406,7 +424,7 @@ func _update_motion(delta: float) -> void:
 			var dir: Vector3 = next - global_position
 			dir.y = 0.0
 			if dir.length() > 0.01:
-				desired = dir.normalized() * _move_speed * _stutter_factor(delta)
+				desired = dir.normalized() * _move_speed * _stutter.factor(delta, _move_speed, stutter, rng)
 	var horizontal := Vector3(velocity.x, 0.0, velocity.z)
 	var accel: float = acceleration * (2.0 if _move_speed > 4.0 else 1.0)
 	horizontal = horizontal.move_toward(desired, accel * delta)
@@ -428,25 +446,6 @@ func _update_motion(delta: float) -> void:
 		var target_yaw: float = atan2(-look_dir.x, -look_dir.z)
 		var turn: float = turn_speed * (2.2 if _move_speed > 4.0 else 1.0) * delta
 		rotation.y = rotate_toward(rotation.y, target_yaw, turn)
-
-
-## Démarche hésitante : la créature se fige net, puis repart d'un élan.
-func _stutter_factor(delta: float) -> float:
-	if _move_speed > 4.0 or stutter <= 0.0:
-		return 1.0
-	_stutter_timer -= delta
-	if _stutter_timer <= 0.0:
-		var roll: float = rng.randf()
-		if _stutter_mult >= 0.9 and roll < 0.35 * stutter:
-			_stutter_mult = 0.0
-			_stutter_timer = rng.randf_range(0.2, 0.7)
-		elif _stutter_mult < 0.5:
-			_stutter_mult = 1.8
-			_stutter_timer = rng.randf_range(0.2, 0.4)
-		else:
-			_stutter_mult = rng.randf_range(0.8, 1.1)
-			_stutter_timer = rng.randf_range(0.6, 1.8)
-	return _stutter_mult
 
 
 ## Proximité ressentie par le joueur de cette machine (sa lampe vacille), quelle que soit la cible.

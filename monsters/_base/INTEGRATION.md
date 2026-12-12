@@ -14,7 +14,7 @@ Instancier la scène du monstre (ex. `monsters/grand_maigre/grand_maigre.tscn`) 
 Racine `Monster` (cerveau : machine à états, pilotage du `NavigationAgent3D`). Enfants : `NavAgent`,
 `Locomotion` (`MonsterLocomotion`, à dériver pour animer un modèle), `Perception`, `Audio`, `Attack`, `LampFx`.
 Un enfant absent de la scène est créé avec son comportement de base. États de base (`states/`) :
-`Monster.WANDER`, `LISTEN`, `INVESTIGATE`, `STALK`, `CHASE`, `ATTACK`, `SEARCH`, `RECOVER` ; un monstre les
+`Monster.WANDER`, `LISTEN`, `INVESTIGATE`, `STALK`, `CHASE`, `ATTACK`, `SEARCH`, `RECOVER`, `HIT` ; un monstre les
 remplace ou en ajoute en surchargeant `_state_scripts()`.
 
 ## Prérequis
@@ -45,6 +45,11 @@ remplace ou en ajoute en surchargeant `_state_scripts()`.
 
 Méthodes utiles : `alert_to(position, loudness)` (un bruit du monde l'attire), `get_presence()`,
 `get_state_name()`, `change_state(Monster.CHASE)`.
+
+## Coups (armes)
+`apply_hit(MonsterHit)` (hôte) : étourdi `stun` s avec recul `knockback`, puis fuit loin d'`origin`
+pendant `flee` s (état `HIT`), puis reprend sa ronde ; ignoré pendant une saisie. Commun aux monstres
+procéduraux (`ProcMonster.apply_hit`) ; tous sont dans le groupe `MonsterHit.GROUP` (« monster »).
 
 ## Conséquence de la capture (laissée au jeu)
 La séquence fige le joueur, bascule sur la caméra du monstre puis fond au noir. Avec `Attack.auto_release`

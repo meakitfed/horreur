@@ -37,6 +37,11 @@ func make_noise(at: Vector3) -> void:
 	noise_time = clock
 
 
+## Bruit d'une source extérieure (arme, objet lancé) qui porte à radius m (ici : partout).
+func emit_noise(at: Vector3, _radius: float) -> void:
+	make_noise(at)
+
+
 ## Âge du dernier bruit (secondes).
 func noise_age() -> float:
 	return clock - noise_time

@@ -1,0 +1,42 @@
+[gd_resource type="Resource" script_class="ItemDef" format=3]
+
+[ext_resource type="Script" path="res://survival/items/item_def.gd" id="1_def"]
+[ext_resource type="Script" path="res://survival/items/item_component.gd" id="2_comp"]
+[ext_resource type="Script" path="res://survival/items/components/weapon.gd" id="3_weapon"]
+[ext_resource type="AudioStream" path="res://assets/audio/steps/stone01.ogg" id="4_sound"]
+
+[sub_resource type="Resource" id="weapon"]
+script = ExtResource("3_weapon")
+kind = 0
+reach = 2.2
+cone_degrees = 30.0
+cooldown = 1.1
+stun = 2.5
+flee = 3.0
+knockback = 5.0
+damage = 35.0
+noise = 14.0
+miss_noise = 4.0
+impact_sound = ExtResource("4_sound")
+impact_volume_db = 4.0
+impact_pitch = 0.6
+durability = 80
+gesture = &"strike"
+
+[sub_resource type="CylinderMesh" id="mesh"]
+top_radius = 0.016
+bottom_radius = 0.016
+height = 0.8
+radial_segments = 8
+rings = 1
+
+[resource]
+script = ExtResource("1_def")
+id = &"barre_de_fer"
+name = "Barre de fer"
+description = "Lourde. Un coup assomme une créature et la repousse, mais ça résonne loin."
+mesh = SubResource("mesh")
+color = Color(0.32, 0.3, 0.29, 1)
+max_stack = 1
+tags = Array[StringName]([&"weapon", &"melee"])
+components = Array[ExtResource("2_comp")]([SubResource("weapon")])

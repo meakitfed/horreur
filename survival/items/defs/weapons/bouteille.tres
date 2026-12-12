@@ -1,0 +1,42 @@
+[gd_resource type="Resource" script_class="ItemDef" format=3]
+
+[ext_resource type="Script" path="res://survival/items/item_def.gd" id="1_def"]
+[ext_resource type="Script" path="res://survival/items/item_component.gd" id="2_comp"]
+[ext_resource type="Script" path="res://survival/items/components/weapon.gd" id="3_weapon"]
+[ext_resource type="AudioStream" path="res://assets/audio/steps/stone01.ogg" id="4_sound"]
+
+[sub_resource type="Resource" id="weapon"]
+script = ExtResource("3_weapon")
+kind = 1
+cooldown = 0.8
+stun = 1.2
+flee = 2.0
+knockback = 2.0
+damage = 10.0
+noise = 25.0
+miss_noise = 0.0
+impact_sound = ExtResource("4_sound")
+impact_volume_db = 6.0
+impact_pitch = 2.2
+durability = 0
+throw_speed = 13.0
+throw_lift = 2.5
+gesture = &"strike"
+
+[sub_resource type="CylinderMesh" id="mesh"]
+top_radius = 0.018
+bottom_radius = 0.038
+height = 0.28
+radial_segments = 10
+rings = 1
+
+[resource]
+script = ExtResource("1_def")
+id = &"bouteille"
+name = "Bouteille vide"
+description = "À lancer : le fracas attire les créatures loin de vous."
+mesh = SubResource("mesh")
+color = Color(0.2, 0.32, 0.22, 1)
+max_stack = 3
+tags = Array[StringName]([&"weapon", &"throwable"])
+components = Array[ExtResource("2_comp")]([SubResource("weapon")])

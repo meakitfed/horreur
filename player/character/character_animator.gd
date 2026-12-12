@@ -4,15 +4,16 @@ extends AnimationTree
 ##   machine à états « sm » : move (idle/walk/run selon la vitesse), crouch (idle/marche
 ##   accroupie), jump (impulsion, enchaîne seule sur fall), fall, land (réception, revient seule
 ##   sur move) ;
-##   puis un geste ponctuel (OneShot « gesture », haut du corps seulement) : wave, door, switch.
+##   puis un geste ponctuel (OneShot « gesture », haut du corps seulement) : wave, door, switch,
+##   strike (coup ou lancer d'une arme).
 ## Piloté par set_state(état, vitesse) et gesture(nom) ; état réseau léger (STATE_*).
 
 enum { STATE_MOVE, STATE_CROUCH, STATE_JUMP, STATE_FALL }
 
 const STATE_NAMES: Array[StringName] = [&"move", &"crouch", &"jump", &"fall"]
-const GESTURES: Array[StringName] = [&"wave", &"door", &"switch"]
+const GESTURES: Array[StringName] = [&"wave", &"door", &"switch", &"strike"]
 ## Vitesse de lecture de chaque geste (les clips sources sont lents).
-const GESTURE_SPEED: Dictionary[StringName, float] = {&"wave": 1.3, &"door": 2.2, &"switch": 2.6}
+const GESTURE_SPEED: Dictionary[StringName, float] = {&"wave": 1.3, &"door": 2.2, &"switch": 2.6, &"strike": 1.6}
 ## Os animés par un geste (haut du corps) : les jambes gardent la locomotion.
 const UPPER_ROOTS: Array[String] = ["Abdomen"]
 
@@ -148,7 +149,7 @@ func set_state(state: int, speed: float, delta: float = 0.0) -> void:
 		_playback.travel(target)
 
 
-## Joue un geste du haut du corps (wave, door, switch).
+## Joue un geste du haut du corps (wave, door, switch, strike).
 func gesture(kind: StringName) -> void:
 	if not GESTURES.has(kind):
 		return

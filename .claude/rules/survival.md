@@ -32,6 +32,9 @@ Plan et contrats : `docs/survie/PLAN.md`. Module autonome ; ancrages : `main.gd`
 - `director/` : `Director` (« Director », hôte : budget par jour, tirage pondéré, pilote le PMSpawner),
   `DirectorContext` (situation), `DirectorEvent` + `EventCondition`/`EventAction` (`conditions/`,
   `actions/`), `DirectorFx` (sons, monstres de base diffusés) ; événements dans `defs/`.
+- `weapons/` : `SurvivalWeapons` (« Weapons », hôte : demande `attack`, corps à corps / lancer, cadence,
+  usure, `MonsterHit` via `apply_hit` des deux familles, bruit -> `MonsterTargets.noise`), `WeaponThrow`,
+  `WeaponController` (clic gauche local, geste `strike`), `WeaponFx` ; composant `WeaponComponent`.
 - `net/survival_sync.gd` : `request(action, args)` -> `on_request` hôte ; `broadcast(kind, args)` ->
   `on_public` ; `on_late_join(callable)` ; profil + vitales -> propriétaire (4 Hz max, au changement).
 
@@ -41,7 +44,7 @@ maladie = `diseases/defs/<id>.tres` (stades inline) + 1 ligne `DISEASES` + `Dise
 `FoodComponent` ; pilule = `items/defs/pills/<id>.tres` (Food + Consume, effet inline) + 1 ligne `ITEMS` ;
 recette = `recipes/defs/<id>.tres` + 1 ligne `RECIPES` (action : `recipes/actions/<nom>.gd`) ;
 critère de maison sûre = `shelter/criteria/<nom>.gd` + `shelter/defs/<id>.tres` + 1 ligne `CRITERIA` ;
-objet de barricade = un objet avec un `BarricadeComponent` ; événement = `director/defs/<id>.tres`
+objet de barricade = un objet avec un `BarricadeComponent` ; arme = `items/defs/weapons/<id>.tres` avec un `WeaponComponent` + 1 ligne `ITEMS` ; événement = `director/defs/<id>.tres`
 (conditions/actions inline) + 1 ligne `EVENTS` (condition : `director/conditions/<nom>.gd`, action :
 `director/actions/<nom>.gd`) ; stat = constante + `BASE`/`BOUNDS` dans `ids.gd` ; comportement = `extends EffectBehavior` référencé par `behavior`. Nouvelle liste du registre :
 la déclarer dans `all_lists()` (test_survival_registry vérifie defs/ et ids).

@@ -23,6 +23,9 @@ const ITEMS: Array[ItemDef] = [
 	preload("res://survival/items/defs/pills/pilule_rouge.tres"),
 	preload("res://survival/items/defs/pills/pilule_bleue.tres"),
 	preload("res://survival/items/defs/pills/pilule_jaune.tres"),
+	preload("res://survival/items/defs/weapons/barre_de_fer.tres"),
+	preload("res://survival/items/defs/weapons/couteau.tres"),
+	preload("res://survival/items/defs/weapons/bouteille.tres"),
 ]
 
 ## Maladies (diseases/defs/<id>.tres) : stades, cuisson, vaccin.

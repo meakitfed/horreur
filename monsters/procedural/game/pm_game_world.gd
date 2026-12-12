@@ -143,6 +143,13 @@ func update(delta: float) -> void:
 		make_noise(where)
 
 
+## Bruit extérieur (arme, objet lancé) : porte à radius m ; les pas ne l'écrasent pas aussitôt.
+func emit_noise(at: Vector3, radius: float) -> void:
+	noise_radius = radius
+	_noise_tick = 0.6
+	make_noise(at)
+
+
 func hears_noise(at: Vector3) -> bool:
 	return at.distance_to(noise_position) < noise_radius
 

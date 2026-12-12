@@ -97,6 +97,11 @@ extends Resource
 @export var shuffle_pill_colors: bool = false
 ## Monstres tuables par les armes (sinon étourdis / repoussés).
 @export var monsters_killable: bool = false
+## PV d'un monstre quand monsters_killable (les dégâts viennent de WeaponComponent.damage).
+@export var monster_health: float = 100.0
+## Hôte : écart maximal (m) entre l'origine de la visée envoyée par un client et sa tête vue par
+## l'hôte ; au-delà, l'hôte vise lui-même (caméra du joueur).
+@export var weapon_aim_slack: float = 2.5
 
 @export_group("Directeur d'événements")
 ## Hôte : le directeur réévalue la situation toutes les N s.
