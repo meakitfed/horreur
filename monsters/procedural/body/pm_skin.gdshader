@@ -19,8 +19,8 @@ uniform float seed_offset = 0.0;
 varying vec3 rest_pos;
 varying float mask;
 
-float hash3(vec3 p) {
-	p = fract(p * 0.3183099 + vec3(0.71, 0.113, 0.419));
+float hash3(vec3 pin) {
+	vec3 p = fract(pin * 0.3183099 + vec3(0.71, 0.113, 0.419));
 	p *= 17.0;
 	return fract(p.x * p.y * p.z * (p.x + p.y + p.z));
 }
@@ -29,13 +29,14 @@ float vnoise(vec3 x) {
 	vec3 i = floor(x);
 	vec3 f = fract(x);
 	f = f * f * (3.0 - 2.0 * f);
-	return mix(mix(mix(hash3(i), hash3(i + vec3(1, 0, 0)), f.x),
-			mix(hash3(i + vec3(0, 1, 0)), hash3(i + vec3(1, 1, 0)), f.x), f.y),
-			mix(mix(hash3(i + vec3(0, 0, 1)), hash3(i + vec3(1, 0, 1)), f.x),
-			mix(hash3(i + vec3(0, 1, 1)), hash3(i + vec3(1, 1, 1)), f.x), f.y), f.z);
+	return mix(mix(mix(hash3(i), hash3(i + vec3(1.0, 0.0, 0.0)), f.x),
+			mix(hash3(i + vec3(0.0, 1.0, 0.0)), hash3(i + vec3(1.0, 1.0, 0.0)), f.x), f.y),
+			mix(mix(hash3(i + vec3(0.0, 0.0, 1.0)), hash3(i + vec3(1.0, 0.0, 1.0)), f.x),
+			mix(hash3(i + vec3(0.0, 1.0, 1.0)), hash3(i + vec3(1.0, 1.0, 1.0)), f.x), f.y), f.z);
 }
 
-float fbm(vec3 p) {
+float fbm(vec3 pin) {
+	vec3 p = pin;
 	float a = 0.5;
 	float s = 0.0;
 	for (int i = 0; i < 4; i++) {
@@ -56,9 +57,10 @@ void fragment() {
 	float flesh = smoothstep(0.75, 0.95, mask);
 	float keratin = 1.0 - smoothstep(0.1, 0.3, mask);
 	float n = fbm(p * 6.0);
-	vec3 col = COLOR.rgb * mix(0.8, 1.15, n);
+	// Couleurs de sommet pensées en sRGB : passage en linéaire.
+	vec3 vc = pow(COLOR.rgb, vec3(2.2));
+	vec3 col = vc * mix(0.8, 1.15, n);
 	float rough = 0.6;
-	float bump = n;
 	vec3 emit = vec3(0.0);
 
 	if (skin_type == 1) { // chair à vif : stries musculaires
@@ -69,13 +71,12 @@ void fragment() {
 		float grain = abs(sin((p.x + p.z) * 40.0 + fbm(p * 3.0) * 8.0));
 		col *= mix(0.45, 1.1, smoothstep(0.0, 0.5, grain));
 		rough = 0.95;
-		bump = grain;
 	} else if (skin_type == 3) { // moisissure : plaques duveteuses
 		float m = smoothstep(0.45, 0.7, fbm(p * 4.0 + 7.0));
 		col = mix(col, vec3(0.62, 0.68, 0.48), m * flesh);
 		rough = mix(0.7, 1.0, m);
 	} else if (skin_type == 4) { // plastique : lisse, brillant, coutures
-		col = COLOR.rgb;
+		col = vc;
 		rough = 0.22;
 		float seam = 1.0 - smoothstep(0.0, 0.012, abs(fract(p.y * 3.0) - 0.5));
 		col *= 1.0 - seam * 0.5 * flesh;
@@ -108,13 +109,12 @@ void fragment() {
 	col = mix(col, vec3(0.28, 0.01, 0.01), bl * 0.85);
 
 	// Kératine (dents, griffes, cornes) : couleur brute, sèche.
-	col = mix(col, COLOR.rgb * mix(0.85, 1.1, n), keratin);
+	col = mix(col, vc * mix(0.85, 1.1, n), keratin);
 	rough = mix(rough, 0.45, keratin);
 	float wet = clamp(wetness + bl * 0.6, 0.0, 1.0) * (1.0 - keratin);
 	ALBEDO = col * mix(1.0, 0.85, wet);
 	ROUGHNESS = mix(rough, 0.12, wet);
 	SPECULAR = mix(0.4, 0.7, wet);
-	NORMAL_MAP = normalize(vec3(0.5 + (bump - 0.5) * 0.25, 0.5 + (n - 0.5) * 0.25, 1.0));
 	RIM = 0.35;
 	RIM_TINT = 0.4;
 	BACKLIGHT = base_color * vec3(1.0, 0.45, 0.4) * translucency * flesh;

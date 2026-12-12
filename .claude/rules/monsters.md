@@ -14,3 +14,7 @@ Ajouter un monstre :
    + collision ; `Locomotion` (dérivée de `MonsterLocomotion`), `Audio` et autres nœuds seulement s'ils sont à régler.
 3. Def `monsters/<nom>/<nom>.tres` (`MonsterDef`) + `preload(...)` dans `MonsterRegistry.DEFS`.
 4. Tests dans `tests/test_<nom>.gd` (`test_monster_registry` vérifie déjà l'apparition).
+
+`procedural/` : monstres procéduraux (graine → génome → phénotype + combos → corps → maillage skinné,
+animation, voix synthétisée, cerveau), module à part, pas encore branché sur la partie.
+Plan et points d'extension : `procedural/PLAN.md` ; visionneuse : `procedural/viewer/monster_viewer.tscn`.
