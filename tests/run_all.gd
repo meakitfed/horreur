@@ -16,6 +16,7 @@ func _run() -> void:
 		if f.begins_with("test_") and f.ends_with(".gd") and f != "test_case.gd" and (filter.is_empty() or f.contains(filter)):
 			files.append(f)
 	files.sort()
+	VanIntro.mission_enabled = false  # Le message radio (≈ 1 min) retarderait chaque départ de camionnette.
 	var failed: int = 0
 	for f: String in files:
 		var script: GDScript = load("res://tests/" + f)

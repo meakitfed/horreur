@@ -38,6 +38,11 @@ func _ready() -> void:
 	_playback = get_stream_playback() as AudioStreamGeneratorPlayback
 
 
+func _exit_tree() -> void:
+	AudioQuiesce.retire(self)  # Générateur gardé le temps que le fil audio lâche la lecture.
+	_playback = null
+
+
 ## Paquet compressé par Steam (Steam.getVoice chez l'émetteur).
 func push_compressed(data: PackedByteArray) -> void:
 	if not ClassDB.class_exists(&"Steam"):

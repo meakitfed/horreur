@@ -48,6 +48,8 @@ func _enter_tree() -> void:
 
 
 func _exit_tree() -> void:
+	AudioQuiesce.retire(ring_player)  # Générateur gardé le temps que le fil audio lâche la lecture.
+	_playback = null
 	if _bus < 0:
 		return
 	for i: int in range(AudioServer.get_bus_effect_count(_bus) - 1, -1, -1):

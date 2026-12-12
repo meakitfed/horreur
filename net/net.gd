@@ -297,8 +297,8 @@ func _on_server_disconnected() -> void:
 	leave(true, "L'hôte a quitté la partie.")
 
 
-func _on_peer_connected(_id: int) -> void:
-	pass  # L'hôte attend le « bonjour » du client (_rpc_hello).
+func _on_peer_connected(id: int) -> void:
+	NetConfig.tune_enet(multiplayer.multiplayer_peer, id)  # Puis l'hôte attend le « bonjour » (_rpc_hello).
 
 
 func _on_peer_disconnected(id: int) -> void:

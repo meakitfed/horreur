@@ -2,6 +2,11 @@ class_name NetTestUtil
 extends RefCounted
 ## Outils des tests réseau (partagés par test_net_e2e.gd et net_client.gd).
 
+## Chemin (relatif à la scène de partie) de la porte choisie par l'hôte, lu par le client : chacun
+## prendrait sinon « sa » première porte fermée, qui diffère si une créature en a poussé une entre
+## les deux choix (le passage d'un monstre ouvre une porte localement, sans réseau).
+const DOOR_FILE: String = "user://net_door.txt"
+
 
 ## Première porte mobile du monde, dans l'ordre de l'arbre (le même chez tous les joueurs).
 static func first_door(world: Node) -> HouseDoor:

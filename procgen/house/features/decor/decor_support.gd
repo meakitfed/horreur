@@ -55,10 +55,10 @@ static func prepare(ctx: HouseContext, models: Array[StringName]) -> void:
 		await ctx.step()
 	if todo.is_empty():
 		return
-	var task: int = WorkerThreadPool.add_group_task(func(i: int) -> void: todo[i]._build(parts[i], boxes[i]), todo.size(), -1, true, "Décor : dessus des meubles")
+	var task: int = WorkerTasks.group(func(i: int) -> void: todo[i]._build(parts[i], boxes[i]), todo.size(), "Décor : dessus des meubles")
 	while not WorkerThreadPool.is_group_task_completed(task):
 		await ctx.wait_task()
-	WorkerThreadPool.wait_for_group_task_completion(task)
+	WorkerTasks.finish_group(task)
 	for i: int in keys.size():
 		_cache[keys[i]] = todo[i]
 

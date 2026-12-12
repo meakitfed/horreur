@@ -1,13 +1,16 @@
 extends SceneTree
 ## Client lancé par test_net_e2e.gd (second processus) : rejoint l'hôte ENet local, attend la partie,
 ## vérifie ce qu'il reçoit (dont le personnage de l'hôte), choisit le personnage 2, puis ouvre la
-## première porte fermée du monde (l'hôte vérifie qu'elle s'ouvre chez lui).
+## porte fermée choisie par l'hôte (NetTestUtil.DOOR_FILE ; l'hôte vérifie qu'elle s'ouvre chez lui).
 ## Code de sortie : 0 si tout va bien, 1 si une vérification échoue, 2 si un délai est dépassé.
 
 const LOG: String = "user://net_client.log"
 
 var _failures: Array[String] = []
 var _log: FileAccess
+## Plus longue image (ms) : un fil principal bloqué trop longtemps fait tomber la connexion ENet.
+var _worst_frame_ms: int = 0
+var _last_frame: int = 0
 
 
 func _initialize() -> void:
@@ -29,9 +32,22 @@ func _say(text: String) -> void:
 	_log.flush()
 
 
+func _measure_frame() -> void:
+	var now: int = Time.get_ticks_msec()
+	if _last_frame > 0 and now - _last_frame > _worst_frame_ms:
+		_worst_frame_ms = now - _last_frame
+		if _worst_frame_ms > 2000:
+			_say("image de %d ms" % _worst_frame_ms)
+	_last_frame = now
+
+
 func _run() -> void:
 	var net: Node = root.get_node("Net")
+	VanIntro.mission_enabled = false  # Comme run_all : pas d'attente du message radio.
 	_say("connexion")
+	process_frame.connect(_measure_frame)
+	root.multiplayer.server_disconnected.connect(func() -> void:
+		_say("déconnecté par l'hôte (pire image : %d ms)" % _worst_frame_ms))
 	root.get_node("CharacterSync").call(&"choose", 2)
 	net.call(&"join_enet", "127.0.0.1")
 	var in_game: bool = await NetTestUtil.wait_until(self, func() -> bool:
@@ -75,14 +91,29 @@ func _run() -> void:
 		_check(m.is_puppet(), "le monstre n'est pas une marionnette chez le client")
 		var synced: bool = await NetTestUtil.wait_until(self, func() -> bool: return bool(m.net_sync.get(&"_has_state")), 20.0)
 		_check(synced, "état du monstre jamais reçu")
-	# Interaction : le client ouvre la première porte fermée (état voulu « ouverte » envoyé).
-	var door: HouseDoor = NetTestUtil.first_closed_door(world)
-	_check(door != null, "aucune porte fermée chez le client")
+	# Interaction : le client ouvre la porte choisie par l'hôte (état voulu « ouverte » envoyé).
+	var door_path: String = FileAccess.get_file_as_string(NetTestUtil.DOOR_FILE)
+	var door: HouseDoor = main.get_node_or_null(door_path) as HouseDoor if not door_path.is_empty() else null
+	_check(door != null, "porte choisie par l'hôte (%s) absente chez le client" % door_path)
 	if door != null:
 		var it: Interactable = door.get_node("Interactable")
 		Interactable.request(it, local)
 		_say("porte %s actionnée (ouverte : %s)" % [main.get_path_to(door), door.target > 0.01])
 	# Laisse le temps au message de partir, puis on reste jusqu'à ce que l'hôte ferme.
 	await NetTestUtil.wait_until(self, func() -> bool: return not bool(net.call(&"is_online")), 30.0)
-	_say("fin (%d échec(s))" % _failures.size())
+	_say("fin (%d échec(s), pire image %d ms)" % [_failures.size(), _worst_frame_ms])
+	await _shutdown()
 	quit(1 if not _failures.is_empty() else 0)
+
+
+## Sortie ordonnée, comme un joueur : la déconnexion renvoie au menu (changement de scène différé),
+## on le laisse se faire, on libère la scène et on attend les tâches de fond, puis on quitte.
+func _shutdown() -> void:
+	await NetTestUtil.wait_until(self, func() -> bool:
+		return current_scene == null or current_scene.name != &"Main", 5.0)
+	if current_scene != null:
+		unload_current_scene()
+	for i: int in 10:
+		await process_frame
+	WorkerTasks.finish_all()
+	_say("arrêt propre")

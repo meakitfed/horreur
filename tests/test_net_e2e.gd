@@ -5,20 +5,30 @@ extends TestCase
 ## porte (fermée) ouverte par le client vue ouverte chez l'hôte, et les vérifications du client
 ## (code de sortie).
 
+## Sortie complète du moteur chez le client (affichée en cas d'échec).
+const ENGINE_LOG: String = "user://net_client_engine.log"
+
+## Plus longue image de l'hôte (ms) : un fil principal bloqué trop longtemps coupe la connexion.
+var _worst_frame_ms: int = 0
+var _last_frame: int = 0
+
 
 func run(tree: SceneTree) -> void:
 	var net: Node = tree.root.get_node("Net")
 	DirAccess.remove_absolute(ProjectSettings.globalize_path("user://net_client.log"))
+	DirAccess.remove_absolute(ProjectSettings.globalize_path(NetTestUtil.DOOR_FILE))
 	tree.root.get_node("CharacterSync").call(&"choose", 1)
 	net.call(&"host_enet", "127.0.0.1")
 	check(bool(net.call(&"is_online")), "l'hôte ENet n'a pas démarré")
 	var args: PackedStringArray = ["--headless", "--path", ProjectSettings.globalize_path("res://"),
-		"--fixed-fps", "120", "-s", "res://tests/net_client.gd"]
+		"--fixed-fps", "120", "--log-file", ProjectSettings.globalize_path(ENGINE_LOG), "-s", "res://tests/net_client.gd"]
 	var pid: int = OS.create_process(OS.get_executable_path(), args)
 	check(pid > 0, "client non lancé")
 	if pid <= 0:
 		net.call(&"leave", false)
 		return
+	_last_frame = Time.get_ticks_msec()
+	tree.process_frame.connect(_measure_frame)
 
 	var joined: bool = await NetTestUtil.wait_until(tree, func() -> bool:
 		var roster: Dictionary = net.get(&"roster")
@@ -47,6 +57,8 @@ func run(tree: SceneTree) -> void:
 	# Porte choisie avant que le client ne puisse agir (il attend de sortir de la camionnette).
 	var door: HouseDoor = NetTestUtil.first_closed_door(world)
 	check(door != null, "aucune porte fermée chez l'hôte")
+	if door != null:
+		FileAccess.open(NetTestUtil.DOOR_FILE, FileAccess.WRITE).store_string(str(main.get_path_to(door)))
 	var out_of_van: bool = await NetTestUtil.wait_until(tree, func() -> bool: return not bool(main.call(&"in_van")), 30.0)
 	check(out_of_van, "l'hôte ne descend pas de la camionnette alors que les deux mondes sont prêts")
 
@@ -69,9 +81,19 @@ func run(tree: SceneTree) -> void:
 	await _finish(tree, net, pid)
 
 
+func _measure_frame() -> void:
+	var now: int = Time.get_ticks_msec()
+	if now - _last_frame > 2000:
+		print("hôte : image de %d ms" % (now - _last_frame))
+	_worst_frame_ms = maxi(_worst_frame_ms, now - _last_frame)
+	_last_frame = now
+
+
 ## Ferme la session (le client quitte alors) et récupère son code de sortie.
 func _finish(tree: SceneTree, net: Node, pid: int) -> void:
 	await physics_frames(tree, 30)
+	tree.process_frame.disconnect(_measure_frame)
+	print("hôte : pire image %d ms" % _worst_frame_ms)
 	tree.root.get_node("CharacterSync").call(&"choose", 0)
 	net.call(&"leave", false)
 	if tree.current_scene != null:
@@ -85,4 +107,8 @@ func _finish(tree: SceneTree, net: Node, pid: int) -> void:
 	for line: String in log_text.split("\n", false):
 		print("  [client] " + line)
 	var code: int = OS.get_process_exit_code(pid)
+	if code != 0:
+		var lines: PackedStringArray = FileAccess.get_file_as_string(ENGINE_LOG).split("\n", false)
+		for i: int in range(maxi(lines.size() - 40, 0), lines.size()):
+			print("  [client moteur] " + lines[i])
 	check(code == 0, "le client a échoué (code %d, voir les lignes « CLIENT » ci-dessus)" % code)

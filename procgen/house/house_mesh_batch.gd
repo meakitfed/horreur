@@ -108,10 +108,10 @@ static func bake_many(batches: Array[HouseMeshBatch], ctx: HouseContext) -> void
 			todo.append(b)
 	if todo.is_empty():
 		return
-	var task: int = WorkerThreadPool.add_group_task(func(i: int) -> void: todo[i].bake(), todo.size(), -1, true, "Maison : maillages")
+	var task: int = WorkerTasks.group(func(i: int) -> void: todo[i].bake(), todo.size(), "Maison : maillages")
 	while ctx != null and ctx.is_async() and not WorkerThreadPool.is_group_task_completed(task):
 		await ctx.wait_task()
-	WorkerThreadPool.wait_for_group_task_completion(task)
+	WorkerTasks.finish_group(task)
 
 
 ## Ajoute sous parent un MeshInstance3D du lot (rien s'il est vide). visible_end > 0 : distance

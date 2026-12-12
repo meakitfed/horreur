@@ -4,8 +4,11 @@ extends TestCase
 
 
 func run(tree: SceneTree) -> void:
+	var was: bool = VanIntro.mission_enabled
+	VanIntro.mission_enabled = true  # Ici on teste le vrai déroulé, message radio compris.
 	_check_build(tree)
 	await _check_main(tree)
+	VanIntro.mission_enabled = was
 
 
 func _check_build(tree: SceneTree) -> void:

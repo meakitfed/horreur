@@ -29,6 +29,9 @@ const FADE_BACK: float = 1.0
 const STATIC_DB: float = -14.0
 const STATIC_DUCKED_DB: float = -24.0
 
+## Faux : pas de message de mission (tests : il dure ≈ 1 min de temps réel et bloquerait le départ).
+static var mission_enabled: bool = true
+
 var interior: VanInterior
 ## Vrai quand le message de la radio est fini (ou s'il n'y en a pas).
 var radio_done: bool = true
@@ -107,6 +110,8 @@ func leave(on_black: Callable) -> void:
 
 ## Enregistrement de la mission s'il existe (null sinon).
 static func mission_stream() -> AudioStream:
+	if not mission_enabled:
+		return null
 	for path: String in MISSION_PATHS:
 		if ResourceLoader.exists(path):
 			return load(path) as AudioStream

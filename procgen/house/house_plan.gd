@@ -449,7 +449,7 @@ static func _distribute(zones: Array[Rect2], total: int) -> Array[int]:
 		var k: int = _rooms_needed(z)
 		counts.append(k)
 		sum += k
-	while sum < total:
+	while sum < total and not zones.is_empty():  # Niveau sans zone (emprise dégénérée) : rien.
 		var best: int = 0
 		for i: int in zones.size():
 			if zones[i].get_area() / counts[i] > zones[best].get_area() / counts[best]:

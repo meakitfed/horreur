@@ -12,18 +12,19 @@ config_version=5
 
 config/name="Horreur"
 config/description="Démo d'ambiance horreur 1re personne : déplacement, son, lumière."
-run/main_scene="res://menu/main_menu.tscn"
 config/version="0.1.0"
+run/main_scene="res://menu/main_menu.tscn"
 config/features=PackedStringArray("4.7", "Forward Plus")
+
+[audio]
+
+buses/default_bus_layout="res://audio/bus_layout.tres"
 
 [autoload]
 
 Net="*res://net/net.gd"
 CharacterSync="*res://net/character_sync.gd"
-
-[audio]
-
-buses/default_bus_layout="res://audio/bus_layout.tres"
+WorkerTaskGuard="*res://core/worker_tasks.gd"
 
 [debug]
 

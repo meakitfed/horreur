@@ -134,10 +134,10 @@ static func merge(ctx: HouseContext, items: Dictionary, out: Node3D, set_range: 
 		all.append_array(groups[gk][1] as Array[Job])
 	if all.is_empty():
 		return
-	var task: int = WorkerThreadPool.add_group_task(func(i: int) -> void: all[i].run(), all.size(), -1, true, "Maison : fusion des ouvertures")
+	var task: int = WorkerTasks.group(func(i: int) -> void: all[i].run(), all.size(), "Maison : fusion des ouvertures")
 	while ctx.is_async() and not WorkerThreadPool.is_group_task_completed(task):
 		await ctx.wait_task()
-	WorkerThreadPool.wait_for_group_task_completion(task)
+	WorkerTasks.finish_group(task)
 	var k: int = 0
 	for gk: String in groups:
 		var g: Array = groups[gk]

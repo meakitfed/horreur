@@ -77,10 +77,10 @@ static func _warm(ctx: HouseContext, dp: DecorPlan) -> void:
 	if not DecorTextures.prepared() and not ctx.is_async():
 		DecorTextures.prepare()
 	elif not DecorTextures.prepared():
-		var task: int = WorkerThreadPool.add_task(DecorTextures.prepare, true, "Décor : textures")
+		var task: int = WorkerTasks.task(DecorTextures.prepare, "Décor : textures")
 		while not WorkerThreadPool.is_task_completed(task):
 			await ctx.wait_task()
-		WorkerThreadPool.wait_for_task_completion(task)
+		WorkerTasks.finish_task(task)
 	var keys: Array[StringName] = []
 	var paths: PackedStringArray = []
 	for it: DecorItem in dp.items:
@@ -99,19 +99,20 @@ static func _warm(ctx: HouseContext, dp: DecorPlan) -> void:
 
 
 ## Charge des ressources sur des threads de travail en rendant la main (génération étalée) ;
-## en génération synchrone, rien : elles seront chargées à la demande.
+## en génération synchrone, rien : elles seront chargées à la demande. Sans affichage (tests, CI)
+## non plus : le rendu factice crée mal les textures depuis plusieurs threads (« Parameter "t" is
+## null » dans texture_2d_initialize), mémoire corrompue -> violation d'accès plus tard.
 static func _load_threaded(ctx: HouseContext, paths: PackedStringArray) -> void:
-	if not ctx.is_async():
+	if not ctx.is_async() or DisplayServer.get_name() == "headless":
 		return
 	var todo: PackedStringArray = []
 	for path: String in paths:
-		if not ResourceLoader.has_cached(path):
-			ResourceLoader.load_threaded_request(path)
+		if not ResourceLoader.has_cached(path) and WorkerTasks.request_load(path):
 			todo.append(path)
 	for path: String in todo:
 		while ResourceLoader.load_threaded_get_status(path) == ResourceLoader.THREAD_LOAD_IN_PROGRESS:
 			await ctx.wait_task()
-		ResourceLoader.load_threaded_get(path)
+		WorkerTasks.finish_load(path)
 
 
 static func _pick_decor(ctx: HouseContext, catalog_room: StringName, rng: RandomNumberGenerator) -> RoomDecor:
