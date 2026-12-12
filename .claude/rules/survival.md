@@ -22,6 +22,9 @@ Plan et contrats : `docs/survie/PLAN.md`. Module autonome ; ancrages : `main.gd`
   interrompue si la main change) -> `on_consume(ConsumeContext)` ; maladies (`DiseaseDef` à stades,
   `DiseaseCarrier`, vaccin = effet au `vaccine_tag`), pilules (tag `pilule`, mélange). `recipes/` :
   `ItemRecipe` + `RecipeAction` ; `SurvivalRecipes` (« Recipes », invite « Cuire x » via `verb_providers`).
+- `shelter/` : `ShelterCriterion` (`passes(maison)`, lit ce que la maison publie) ; `ShelterEvaluator`
+  -> `ShelterReport` ; `SurvivalShelter` (« Shelter » : `is_protected` DEHORS/SOUS_TOIT/ABRI, demandes
+  barricade/unbarricade) ; `FrontDoor` (visée « Barricader », planches qui bloquent la porte).
 - `net/survival_sync.gd` : `request(action, args)` -> `on_request` hôte ; `broadcast(kind, args)` ->
   `on_public` ; `on_late_join(callable)` ; profil + vitales -> propriétaire (4 Hz max, au changement).
 
@@ -30,7 +33,8 @@ Ajouter : effet = `effects/defs/<id>.tres` + 1 ligne `EFFECTS` ; objet = `items/
 maladie = `diseases/defs/<id>.tres` (stades inline) + 1 ligne `DISEASES` + `DiseaseChance` dans un
 `FoodComponent` ; pilule = `items/defs/pills/<id>.tres` (Food + Consume, effet inline) + 1 ligne `ITEMS` ;
 recette = `recipes/defs/<id>.tres` + 1 ligne `RECIPES` (action : `recipes/actions/<nom>.gd`) ;
-stat = constante + `BASE`/`BOUNDS` dans `ids.gd` ; comportement = `extends EffectBehavior` référencé par `behavior`. Nouvelle liste du registre :
+critère de maison sûre = `shelter/criteria/<nom>.gd` + `shelter/defs/<id>.tres` + 1 ligne `CRITERIA` ;
+objet de barricade = un objet avec un `BarricadeComponent` ; stat = constante + `BASE`/`BOUNDS` dans `ids.gd` ; comportement = `extends EffectBehavior` référencé par `behavior`. Nouvelle liste du registre :
 la déclarer dans `all_lists()` (test_survival_registry vérifie defs/ et ids).
 Réseau : hôte = autorité ; client -> `request`, jamais d'effet direct. Aléatoire de jeu : RNG de l'hôte.
 Touches : G réservée (regenerate_world), X lâcher, clic gauche utiliser, 1-8/molette main. Tests : `test_survival_*`.

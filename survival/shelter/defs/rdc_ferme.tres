@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="GroundSealedCriterion" format=3]
+
+[ext_resource type="Script" path="res://survival/shelter/criteria/rdc_ferme.gd" id="1_crit"]
+
+[resource]
+script = ExtResource("1_crit")
+id = &"rdc_ferme"
+name = "Rez-de-chaussée fermé"
+reason = "ouverture béante au rez-de-chaussée"
+breach_max_bottom = 1.2
+broken_windows = true
+window_missing_fraction = 1.0
+max_open = 0

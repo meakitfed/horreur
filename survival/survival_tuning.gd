@@ -20,6 +20,10 @@ extends Resource
 @export var sun_dps_roofed: float = 1.0
 ## Pose d'une barricade sur la porte d'entrée (s).
 @export var barricade_seconds: float = 5.0
+## Retrait d'une barricade, de l'intérieur (s) ; l'objet revient dans l'inventaire.
+@export var unbarricade_seconds: float = 2.0
+## Distance maximale (m) entre le joueur et la porte qu'il barricade (vérifiée par l'hôte).
+@export var barricade_range: float = 3.0
 
 @export_group("Statistiques")
 @export var max_health: float = 100.0

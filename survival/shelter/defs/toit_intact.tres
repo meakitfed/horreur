@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="RoofIntactCriterion" format=3]
+
+[ext_resource type="Script" path="res://survival/shelter/criteria/toit_intact.gd" id="1_crit"]
+
+[resource]
+script = ExtResource("1_crit")
+id = &"toit_intact"
+name = "Toit intact"
+reason = "toit troué"
+allow_leaks = true
+max_holes = 0

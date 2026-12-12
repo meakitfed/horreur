@@ -6,7 +6,8 @@ extends Node
 ## - réseau : SurvivalSync (« Sync »). main.gd appelle send_all_to(peer) quand un monde est prêt ;
 ## - objets : SurvivalItems (« Items » : inventaires, ramassage, lâcher, butin des maisons), barre
 ##   rapide (Hotbar). Le butin suit chaque monde généré par le nœud frère « World » (World.generated) ;
-## - nourriture et maladies : SurvivalFood (« Food ») ; recettes (cuire au réchaud) : SurvivalRecipes.
+## - nourriture et maladies : SurvivalFood (« Food ») ; recettes (cuire au réchaud) : SurvivalRecipes ;
+## - maisons sûres et barricade de la porte d'entrée : SurvivalShelter (« Shelter », is_protected).
 ## Les phases suivantes ajoutent leurs systèmes ici (enfants), jamais dans main.gd.
 
 const NODE_NAME: StringName = &"Survival"
@@ -22,6 +23,7 @@ var items: SurvivalItems
 var hotbar: Hotbar
 var food: SurvivalFood
 var recipes: SurvivalRecipes
+var shelter: SurvivalShelter
 
 
 ## Crée le module pour ce nœud de joueurs (à ajouter comme enfant de la scène de partie).
@@ -56,15 +58,24 @@ func _ready() -> void:
 	recipes = SurvivalRecipes.new()
 	recipes.game = self
 	add_child(recipes)
+	shelter = SurvivalShelter.new()
+	shelter.game = self
+	add_child(shelter)
 	var world: Node = get_parent().get_node_or_null(^"World") if get_parent() != null else null
 	if world != null and world.has_signal(&"generated"):
-		world.connect(&"generated", func(_ctx: Variant) -> void: items.bind_world(world))
+		world.connect(&"generated", func(_ctx: Variant) -> void: bind_world(world))
 		if world.get(&"ctx") != null:
-			items.bind_world(world)
+			bind_world(world)
 	if players != null:
 		for p: Node in players.get_children():
 			_attach(p)
 		players.child_entered_tree.connect(func(p: Node) -> void: _attach.call_deferred(p))
+
+
+## Nouveau monde (racine de sa génération) : butin, maisons sûres.
+func bind_world(world_root: Node) -> void:
+	items.bind_world(world_root)
+	shelter.bind_world(world_root)
 
 
 ## Ajoute ses stats à un joueur (une fois) ; branche le rendu local sur le joueur local.

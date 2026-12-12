@@ -383,6 +383,33 @@ Objectifs :
 Tests : test_survival_shelter (voir plan). Commit « Survie : maison sûre et barricade ».
 ```
 
+### API livrée par la phase 4 (contrat pour les phases suivantes)
+- `SurvivalGame.shelter` (`SurvivalShelter`, « Shelter », chez tous) : `is_protected(joueur) ->
+  ShelterQuery.Level` (`DEHORS` / `SOUS_TOIT` : dans une maison non sûre ou non barricadée / `ABRI` : maison
+  sûre ET porte d'entrée barricadée), `house_at(pos)`, `report_of(maison)`, `is_barricaded(graine)`,
+  `barricades` (graine -> id de l'objet), `door_of(graine)`, signal `barricade_changed(graine, objet)`.
+  Demandes `barricade [graine]` (objet à `BarricadeComponent` en main, joueur DEDANS à `barricade_range`,
+  porte fermée ; `BarricadeComponent.seconds` ou `barricade_seconds`, interrompue si la main change, s'il
+  s'éloigne ou si la porte s'ouvre ; 1 exemplaire consommé), `unbarricade [graine]` (`unbarricade_seconds`,
+  objet rendu). Diffusions `barricade [graine, id|&""]`, `shelter_state` à l'arrivée tardive.
+  `SurvivalGame.bind_world(racine)` branche butin et abris sur chaque monde.
+- Critères : `ShelterCriterion` (`id`, `name`, `reason`, `passes(maison) -> bool`, `evaluate -> {ok, reason}`),
+  scripts `shelter/criteria/*.gd`, paramètres `shelter/defs/<id>.tres`, `SurvivalRegistry.CRITERIA`.
+  Livrés : `porte_entree` (`FrontDoorCriterion` : battant de la porte d'entrée ouvert/entrouvert/fermé),
+  `toit_intact` (`RoofIntactCriterion` : `DamageData.sky` vide, `allow_leaks`, `max_holes`), `rdc_ferme`
+  (`GroundSealedCriterion` : murs extérieurs du RDC sans brèche basse `breach_max_bottom`, autre porte
+  extérieure qui se ferme, fenêtre aux carreaux absents >= `window_missing_fraction` (1.0) sans planches ni
+  volets fermés). Pure fonction de la graine : aucune synchro. ~40 % de maisons sûres.
+- `ShelterEvaluator` (`report(maison)` en cache par graine, `evaluate` statique) -> `ShelterReport`
+  (`passed`, `reasons`, `total`, `score()`, `ok()`, `score_text()` « 2/3 », `describe()` « Maison peu sûre
+  (2/3) : toit troué »). `ShelterQuery` : `Level`, `LEVEL_NAMES`, `contains(maison, pos)`, `level_in`.
+- `FrontDoor` (« FrontDoorShelter » sous la maison) : visée intérieure « Barricader (2/3 critères) » active
+  seulement planches en main ; planches = `StaticBody3D` couche 1 contre la face intérieure (le battant bute,
+  joueurs et créatures bloqués), invite « Retirer la barricade » (de l'intérieur seulement).
+  Joueur local : en entrant dans une maison, message « Maison sûre (3/3) » / « Maison peu sûre … ».
+- Réglages : `unbarricade_seconds`, `barricade_range`. Test : `test_survival_shelter` (dont mondes 1 et 42 :
+  maison sûre à moins de 150 m du départ). Écart : `passes()` au lieu de `evaluate(house_info)` à surcharger.
+
 ### Phase 5 — Jour/nuit, soleil, mort, victoire
 `DayCycle` (hôte : phase NUIT / AUBE / JOUR / CRÉPUSCULE, n° du jour, horloge diffusée) ; rendu du jour
 (lumière éblouissante qui filtre par les ouvertures, sans casser la météo) ; `SunExposure` (dégâts selon

@@ -2,7 +2,7 @@ class_name SurvivalRegistry
 extends RefCounted
 ## Registre de la survie : listes de preload (1 fichier + 1 ligne). test_survival_registry échoue si un
 ## .tres d'un dossier defs/ n'est pas enregistré ici ou si un id est dupliqué.
-## Les phases suivantes ajoutent EVENTS, CRITERIA sur ce modèle
+## Les phases suivantes ajoutent EVENTS sur ce modèle
 ## (et les déclarent dans all_lists()).
 
 const TUNING: SurvivalTuning = preload("res://survival/data/tuning.tres")
@@ -40,6 +40,13 @@ const RECIPES: Array[ItemRecipe] = [
 const LOOT: Array[LootTable] = [
 	preload("res://survival/loot/defs/cuisine.tres"),
 	preload("res://survival/loot/defs/autre.tres"),
+]
+
+## Critères de maison sûre (shelter/defs/<id>.tres, script dans shelter/criteria/), tous évalués.
+const CRITERIA: Array[ShelterCriterion] = [
+	preload("res://survival/shelter/defs/porte_entree.tres"),
+	preload("res://survival/shelter/defs/toit_intact.tres"),
+	preload("res://survival/shelter/defs/rdc_ferme.tres"),
 ]
 
 static var _items_by_id: Dictionary[StringName, ItemDef] = {}
@@ -90,4 +97,5 @@ static func all_lists() -> Dictionary[String, Array]:
 		"LOOT": LOOT,
 		"DISEASES": DISEASES,
 		"RECIPES": RECIPES,
+		"CRITERIA": CRITERIA,
 	}

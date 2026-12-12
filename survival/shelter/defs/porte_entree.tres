@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="FrontDoorCriterion" format=3]
+
+[ext_resource type="Script" path="res://survival/shelter/criteria/porte_entree.gd" id="1_crit"]
+
+[resource]
+script = ExtResource("1_crit")
+id = &"porte_entree"
+name = "Porte d'entrée"
+reason = "porte d'entrée cassée ou absente"
