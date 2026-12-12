@@ -31,21 +31,42 @@ var carried_by: ProcMonster = null
 var on_ceiling: bool = false
 ## Temps de construction (ms), pour les mesures de la visionneuse et des tests.
 var build_ms: float = 0.0
+## Part de ce temps passée sur le fil principal (assemblage des nœuds).
+var main_thread_ms: float = 0.0
+## Marionnette : la position est posée de l'extérieur (réseau), pas intégrée ici.
+var puppet: bool = false
 
 var _eye_material: StandardMaterial3D
 
 
 func setup(g: PMGenome, w: PMWorld = null, shared_bank: Dictionary = {}) -> void:
+	setup_prebuilt(prebuild(g), w, shared_bank)
+
+
+## Partie lourde et sans nœud de la construction (phénotype, corps, maillage) : peut tourner sur
+## un fil de travail. Résultat à passer à setup_prebuilt() sur le fil principal.
+static func prebuild(g: PMGenome) -> Dictionary:
 	var t0: int = Time.get_ticks_usec()
-	genome = g
+	var ph: PMPhenotype = PMPhenotypeBuilder.build(g)
+	var sp: PMBodySpec = PMBodyPlanner.build(ph)
+	var mesh: ArrayMesh = PMMeshBuilder.build(sp)
+	return {&"genome": g, &"phen": ph, &"spec": sp, &"mesh": mesh,
+			&"ms": float(Time.get_ticks_usec() - t0) / 1000.0}
+
+
+## Assemble les nœuds depuis prebuild(). with_brain = false : marionnette pilotée de l'extérieur
+## (réseau) ; le monde sert alors seulement au sol.
+func setup_prebuilt(data: Dictionary, w: PMWorld = null, shared_bank: Dictionary = {}, with_brain: bool = true) -> void:
+	var t0: int = Time.get_ticks_usec()
+	genome = data[&"genome"]
 	world = w
-	phen = PMPhenotypeBuilder.build(g)
-	spec = PMBodyPlanner.build(phen)
-	name = StringName("Monstre_%d" % g.seed_id)
+	phen = data[&"phen"]
+	spec = data[&"spec"]
+	name = StringName("Monstre_%d" % genome.seed_id)
 	pivot = Node3D.new()
 	pivot.name = &"Pivot"
 	add_child(pivot)
-	_build_skeleton()
+	_build_skeleton(data[&"mesh"])
 	animator = PMAnimator.new()
 	animator.name = &"Animator"
 	add_child(animator)
@@ -58,16 +79,19 @@ func setup(g: PMGenome, w: PMWorld = null, shared_bank: Dictionary = {}) -> void
 	audio.voice_anchor = _voice_point
 	if phen.has_fx(&"spores"):
 		pivot.add_child(PMSpores.make(phen, spec))
-	if world != null:
+	if world != null and world.uneven_ground:
+		animator.gait.ground = world.ground_at
+	if world != null and with_brain:
 		brain = PMBrain.new()
 		brain.name = &"Brain"
 		add_child(brain)
 		brain.setup(self)
 	animator.pose_now()
-	build_ms = float(Time.get_ticks_usec() - t0) / 1000.0
+	main_thread_ms = float(Time.get_ticks_usec() - t0) / 1000.0
+	build_ms = main_thread_ms + float(data[&"ms"])
 
 
-func _build_skeleton() -> void:
+func _build_skeleton(mesh: ArrayMesh) -> void:
 	skeleton = Skeleton3D.new()
 	skeleton.name = &"Skeleton3D"
 	pivot.add_child(skeleton)
@@ -79,7 +103,6 @@ func _build_skeleton() -> void:
 	skeleton.reset_bone_poses()
 	body_mesh = MeshInstance3D.new()
 	body_mesh.name = &"Body"
-	var mesh: ArrayMesh = PMMeshBuilder.build(spec)
 	mesh.surface_set_material(0, PMMaterials.make_skin(phen))
 	_eye_material = PMMaterials.make_eyes(phen)
 	mesh.surface_set_material(1, _eye_material)
@@ -132,14 +155,14 @@ func _process(delta: float) -> void:
 		global_position = carried_by.animator.back_world()
 		rotation.y = lerp_angle(rotation.y, carried_by.rotation.y, minf(delta * 3.0, 1.0))
 		velocity = carried_by.velocity
+	elif puppet:
+		pass  # position, cap et vitesse posés par la synchronisation réseau
 	elif not frozen:
 		var accel: float = 6.0 + excitement * 10.0
 		velocity = velocity.move_toward(Vector3(desired_velocity.x, 0.0, desired_velocity.z), accel * delta)
 		global_position += velocity * delta
 		if world != null:
-			var clamped: Vector3 = world.clamp_to_bounds(global_position, radius() * 0.6)
-			clamped.y = 0.0
-			global_position = clamped
+			global_position = world.settle(self, global_position, radius() * 0.6)
 		var dir: Vector3 = velocity
 		if has_face_point:
 			dir = face_point - global_position

@@ -64,7 +64,11 @@ static func build_buffers(spec: PMBodySpec) -> Array[Buf]:
 
 
 static func build(spec: PMBodySpec) -> ArrayMesh:
-	var bufs: Array[Buf] = build_buffers(spec)
+	return from_buffers(build_buffers(spec))
+
+
+## Maillage depuis des tampons déjà construits (utilisable sur un fil de travail).
+static func from_buffers(bufs: Array[Buf]) -> ArrayMesh:
 	var mesh := ArrayMesh.new()
 	for buf: Buf in bufs:
 		if buf.verts.is_empty():

@@ -69,7 +69,7 @@ static func act(b: PMBrain, delta: float) -> float:
 		R.PACK:
 			var side: Vector3 = o.global_transform.basis.x.normalized() * (gap + 0.4) * (1.0 if b.p.genome.seed_id % 2 == 0 else -1.0)
 			m.desired_velocity = b.seek(them + side, maxf(b.p.speed, o.phen.speed), 0.3) + o.velocity * 0.5
-			m.look_at_point(b.w.player_eye(), b.awareness)
+			m.look_at_point(b.w.eye_for(m.global_position), b.awareness)
 			return 0.3
 		R.FIGHT, R.HUNT:
 			b.orbit += delta * (0.9 if b.relation == R.FIGHT else 0.3)
@@ -106,7 +106,7 @@ static func act(b: PMBrain, delta: float) -> float:
 					m.carried_by = o
 			else:
 				m.desired_velocity = Vector3.ZERO
-				m.look_at_point(b.w.player_eye(), 0.6)
+				m.look_at_point(b.w.eye_for(m.global_position), 0.6)
 			return 0.2
 		R.DANCE:
 			b.orbit += delta * 1.6

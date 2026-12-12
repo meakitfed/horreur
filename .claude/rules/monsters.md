@@ -16,5 +16,7 @@ Ajouter un monstre :
 4. Tests dans `tests/test_<nom>.gd` (`test_monster_registry` vérifie déjà l'apparition).
 
 `procedural/` : monstres procéduraux (graine → génome → phénotype + combos → corps → maillage skinné,
-animation, voix synthétisée, cerveau), module à part, pas encore branché sur la partie.
+animation, voix synthétisée, cerveau), module à part. En partie : `procedural/game/` (`PMSpawner`
+« ProcMonsters » sous main : toutes les 30 s à ~40 m d'un joueur, graine aléatoire diffusée par l'hôte,
+`PMGameWorld` = vrais joueurs/lampes/pas, sol réel, navmesh ; `PMSpawnSync` = réseau).
 Plan et points d'extension : `procedural/PLAN.md` ; visionneuse : `procedural/viewer/monster_viewer.tscn`.

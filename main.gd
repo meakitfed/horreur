@@ -11,6 +11,8 @@ extends Node3D
 ## L'hôte donne le départ (_rpc_leave_van) quand son monde est prêt, celui de chaque client aussi
 ## (NetPeers.world_ready) et que le message radio est fini ; chaque machine part quand elle a reçu le
 ## départ et fini son propre monde : fondu au noir, puis point d'apparition.
+## Monstres procéduraux : PMSpawner (« ProcMonsters ») en fait apparaître pendant la partie, à
+## partir de la sortie de la camionnette (décision de l'hôte, construits chez chacun).
 
 const PLAYER_SCENE: PackedScene = preload("res://player/player.tscn")
 const PAUSE_SCENE: PackedScene = preload("res://menu/pause_menu.tscn")
@@ -37,6 +39,8 @@ var _van: VanIntro
 var _van_world_ready: bool = false
 var _van_go: bool = false
 var _van_wait_over: bool = false
+## Apparitions de monstres procéduraux pendant la partie.
+var _pm_spawner: PMSpawner
 
 @onready var _wind: AudioStreamPlayer = $Wind
 @onready var _world: World = $World
@@ -57,6 +61,9 @@ func _ready() -> void:
 	_net_interact.players = _players
 	add_child(_net_interact)
 	Interactable.router = _net_interact.route
+	_pm_spawner = PMSpawner.new()
+	_pm_spawner.name = &"ProcMonsters"
+	add_child(_pm_spawner)
 
 	_roster_ids = [multiplayer.get_unique_id()]
 	if _net != null and bool(_net.get(&"in_game")):
@@ -155,6 +162,7 @@ func _rpc_world_ready(seed_value: int) -> void:
 	if seed_value != world_seed or NetPeers.world_ready.has(id):
 		return
 	NetPeers.world_ready.append(id)
+	_pm_spawner.send_all_to(id)
 	if WeatherController.active != null and WeatherController.active.target != null:
 		_rpc_weather.rpc_id(id, WeatherController.active.target.display_name)
 	_try_leave_van()
@@ -187,7 +195,9 @@ func _generate_local(new_seed: int) -> void:
 		# La camionnette s'affiche d'abord ; la génération (et son préchargement) vient ensuite.
 		await get_tree().process_frame
 		await get_tree().process_frame
+	_pm_spawner.clear()
 	await _world.generate(new_seed)
+	_pm_spawner.bind_world(_world.ctx)
 	# player_caught : on garde le comportement par défaut du module (vue rendue au joueur).
 	for monster: Monster in _world.ctx.monsters:
 		monster.attack.auto_release = true
@@ -217,6 +227,7 @@ func _place_at_spawn() -> void:
 	# L'ancienne zone intérieure a disparu avec l'ancien monde : ambiance extérieure.
 	IndoorAudio.set_player_indoor(local_player, false)
 	local_player.process_mode = Node.PROCESS_MODE_INHERIT
+	_pm_spawner.start()
 
 
 # --------------------------------------------------------------------------- camionnette (intro)

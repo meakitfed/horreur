@@ -28,6 +28,10 @@ static func _leg(an: PMAnimator, limb: PMBodySpec.Limb, k: int, inv: Transform3D
 	var rest_toe: Vector3 = spec.tails_pos[b2]
 	var lift: float = foot.y
 	foot.y = 0.0
+	if an.gait.ground.is_valid() and an.gait.initialized:
+		# Sol réel : l'appui garde sa hauteur (repère du corps), la levée vient du pas.
+		lift = an.gait.lift[k]
+		foot.y = an.gait.foot_local(k, inv).y - lift
 	# Appui de repos -> cheville : même décalage qu'au repos, levé pendant le pas.
 	var ankle: Vector3 = foot + (rest_wrist - limb.home) + Vector3.UP * lift
 	var toe: Vector3 = foot + (rest_toe - limb.home) + Vector3.UP * lift * 0.7

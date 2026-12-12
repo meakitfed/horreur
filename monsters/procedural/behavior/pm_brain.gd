@@ -81,9 +81,9 @@ func _process(delta: float) -> void:
 	_update_echo(delta)
 	var exposure: float = w.light_exposure(m.head_world())
 	m.light_exposure = exposure
-	var player: Vector3 = w.player_ground()
+	var player: Vector3 = w.ground_for(m.global_position)
 	var dist: float = _flat(m.global_position).distance_to(player)
-	var noticing: float = 1.0 if dist < 4.0 + p.curiosity * 4.0 or exposure > 0.15 else 0.0
+	var noticing: float = 1.0 if dist < 4.0 + p.curiosity * 4.0 + w.notice_bonus or exposure > 0.15 else 0.0
 	awareness = move_toward(awareness, noticing, delta * (0.6 if noticing > 0.0 else 0.15))
 	_react_to_light(exposure)
 	_think -= delta
@@ -102,7 +102,7 @@ func _react_to_light(exposure: float) -> void:
 					_enter(State.FROZEN)
 			L.FLEE:
 				if state != State.FLEE:
-					flee_from = w.light_origin()
+					flee_from = w.light_origin_for(m.global_position)
 					_enter(State.FLEE)
 					if p.has_fx(&"light_panic") and not _panic_done:
 						m.play_action(&"scream")
@@ -130,7 +130,7 @@ func _decide(dist: float) -> void:
 	if state == State.FLEE and state_time < 2.5:
 		return
 	# Bruit frais.
-	if w.noise_age() < 0.5 and w.noise_time != _noise_seen:
+	if w.noise_age() < 0.5 and w.noise_time != _noise_seen and w.hears_noise(m.global_position):
 		_noise_seen = w.noise_time
 		if p.noise_attraction > 0.5:
 			target = w.noise_position
@@ -155,7 +155,7 @@ func _decide(dist: float) -> void:
 			_enter(State.ATTACK)
 			return
 		if p.timidity > 0.65 and dist < 3.5:
-			flee_from = w.player_ground()
+			flee_from = w.ground_for(m.global_position)
 			_enter(State.FLEE)
 			return
 		if p.curiosity > 0.5 and state != State.APPROACH and state != State.STARE:
@@ -180,7 +180,7 @@ func _decide(dist: float) -> void:
 
 
 func _act(delta: float, dist: float, exposure: float) -> void:
-	var eye: Vector3 = w.player_eye()
+	var eye: Vector3 = w.eye_for(m.global_position)
 	var excite: float = 0.0
 	m.look_at_point(eye, awareness * 0.8)
 	match state:
@@ -193,13 +193,13 @@ func _act(delta: float, dist: float, exposure: float) -> void:
 			m.look_at_point(target + Vector3.UP * 1.0, maxf(awareness * 0.8, 0.25))
 		State.APPROACH:
 			var stop: float = 1.6 + m.radius()
-			m.desired_velocity = seek(w.player_ground(), p.speed * 0.85, stop)
+			m.desired_velocity = seek(w.ground_for(m.global_position), p.speed * 0.85, stop)
 			if dist < stop + 0.2:
 				_enter(State.STARE)
 			excite = 0.3
 		State.STARE:
 			m.desired_velocity = Vector3.ZERO
-			m.face_point = w.player_ground()
+			m.face_point = w.ground_for(m.global_position)
 			m.has_face_point = true
 			m.look_at_point(eye, 1.0)
 			m.animator.curious = 1.0
@@ -217,10 +217,10 @@ func _act(delta: float, dist: float, exposure: float) -> void:
 		State.FROZEN:
 			m.desired_velocity = Vector3.ZERO
 		State.MOTH:
-			var center: Vector3 = _flat(w.light_origin())
+			var center: Vector3 = _flat(w.light_origin_for(m.global_position))
 			orbit += delta * p.speed / 1.6
 			m.desired_velocity = seek(center + Vector3(cos(orbit), 0.0, sin(orbit)) * 1.6, p.speed * 1.2)
-			m.look_at_point(w.light_origin(), 1.0)
+			m.look_at_point(w.light_origin_for(m.global_position), 1.0)
 			excite = 0.6 + exposure * 0.4
 		State.INVESTIGATE:
 			m.desired_velocity = seek(target, p.speed * (1.3 if p.has_fx(&"sniffer") else 0.9), 0.6)
@@ -242,12 +242,12 @@ func _act(delta: float, dist: float, exposure: float) -> void:
 
 func _attack(dist: float) -> void:
 	var reach: float = 1.0 + m.radius() + p.arm_len * 0.4
-	m.look_at_point(w.player_eye(), 1.0)
+	m.look_at_point(w.eye_for(m.global_position), 1.0)
 	if dist > reach:
-		m.desired_velocity = seek(w.player_ground(), p.speed * (1.4 if not p.has_fx(&"statue") else 2.2), reach * 0.8)
+		m.desired_velocity = seek(w.ground_for(m.global_position), p.speed * (1.4 if not p.has_fx(&"statue") else 2.2), reach * 0.8)
 	else:
 		m.desired_velocity = Vector3.ZERO
-		m.face_point = w.player_ground()
+		m.face_point = w.ground_for(m.global_position)
 		m.has_face_point = true
 		if attack_cooldown <= 0.0:
 			m.play_action(&"attack")
@@ -260,11 +260,12 @@ func _attack(dist: float) -> void:
 
 ## Vitesse voulue vers un point, avec arrivée douce et séparation des autres monstres.
 func seek(point: Vector3, speed: float, arrive: float = 0.3) -> Vector3:
-	var to: Vector3 = _flat(point) - _flat(m.global_position)
-	var d: float = to.length()
+	var d: float = _flat(point).distance_to(_flat(m.global_position))
+	# Direction : prochain point de passage (navigation du monde) ; arrivée : vraie cible.
+	var to: Vector3 = _flat(w.steer_point(m, point)) - _flat(m.global_position)
 	var v: Vector3 = Vector3.ZERO
-	if d > arrive:
-		v = to / d * speed * clampf((d - arrive) / 0.8, 0.2, 1.0)
+	if d > arrive and to.length() > 0.001:
+		v = to.normalized() * speed * clampf((d - arrive) / 0.8, 0.2, 1.0)
 	for other: Node3D in w.monsters:
 		if other == m or not is_instance_valid(other) or other == m.carried_by:
 			continue
@@ -310,8 +311,7 @@ func _update_echo(delta: float) -> void:
 
 
 func _random_point() -> Vector3:
-	var r: Rect2 = w.bounds.grow(-1.0)
-	return Vector3(rng.randf_range(r.position.x, r.end.x), 0.0, rng.randf_range(r.position.y, r.end.y))
+	return w.pick_wander_point(rng, m.global_position)
 
 
 static func _flat(v: Vector3) -> Vector3:
