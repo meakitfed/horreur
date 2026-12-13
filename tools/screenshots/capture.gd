@@ -6,8 +6,12 @@ extends SceneTree
 ## Usage :
 ##   godot --path . --resolution 1600x900 -s res://tools/screenshots/capture.gd -- <dossier_sortie> [filtre]
 ## filtre (facultatif) : « menu », « viewer », « world » pour ne faire qu'une partie.
+## « audit » (seulement sur demande) : audit des monstres procéduraux (monster_audit_shots.gd),
+## graines facultatives après le filtre, sinon celles de tools/audit_settings.tres :
+##   godot --path . --resolution 1600x900 --fixed-fps 60 -s res://tools/screenshots/capture.gd -- <dossier> audit [graines…]
 
 const WorldShots := preload("res://tools/screenshots/world_shots.gd")
+const MonsterAuditShots := preload("res://tools/screenshots/monster_audit_shots.gd")
 const SIZE := Vector2i(1600, 900)
 const VIEWER_SCENE := "res://monsters/procedural/viewer/monster_viewer.tscn"
 const MENU_SCENE := "res://menu/main_menu.tscn"
@@ -17,6 +21,8 @@ const VIEWER_SEEDS: Array[int] = [11, 157, 3021]
 var out_dir: String = ""
 var filter: String = ""
 var saved: PackedStringArray = []
+## Référence gardée pendant tout l'audit (sinon la coroutine du helper peut perdre son instance).
+var _audit: MonsterAuditShots
 
 
 func _initialize() -> void:
@@ -39,6 +45,11 @@ func _run() -> void:
 		var w := WorldShots.new(self, out_dir, saved)
 		await w.run()
 		saved = w.saved
+	if filter == "audit":
+		var args: PackedStringArray = OS.get_cmdline_user_args()
+		_audit = MonsterAuditShots.new(self, out_dir, saved, args.slice(2))
+		await _audit.run()
+		saved = _audit.saved
 	print("CAPTURES : %d image(s) dans %s" % [saved.size(), out_dir])
 	for f: String in saved:
 		print("  ", f)

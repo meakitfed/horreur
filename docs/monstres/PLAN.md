@@ -222,6 +222,69 @@ Acceptation : les deux scripts tournent sans erreur ; AUDIT.md contient les chif
 utilisés comme « avant » par les phases suivantes. Commit `[skip ci]`, pull --rebase, push.
 ```
 
+**État : outils codés sans exécution le 13/12/2026 — à valider :** `-- test_pm_audit_tools` (compile les
+4 scripts, mesures headless sur 2 graines, détection d'un flash synthétique), puis `pm_audit.gd` et le mode
+`audit` sur 1-2 graines avant la série complète ; regarder une planche (cadrage, légendes lisibles).
+Reste du point 3 (lancer, regarder, écrire `AUDIT.md`, garder 6 captures) : à faire quand Godot pourra tourner.
+
+Outils livrés (identiques « avant » et « après » : seulement l'API commune à `main` et à la branche ;
+`PMEyeGlow`, `set_mood`, archétype lus par nom) :
+- `tools/audit_settings.gd` + `.tres` (sans `class_name`) : graines (1000..1019 par défaut), délais max,
+  cadrage, seuils de flash, durées simulées.
+- `tools/pm_audit.gd` (+ `tools/pm_audit_measures.gd`), headless, une ligne par graine et par famille :
+  `AUDIT` (primitives, os, sommets, triangles, maillages, construction totale / fil principal → phases 3, 4, 9),
+  `PIEDS` (glissement max et moyen d'un appui planté, cheville voulue/atteinte, images avec une jambe hors
+  de portée, extension max → phase 6), `EMISSION` (émission des yeux max et saut max par image sous la lampe
+  de la visionneuse qui balaie la tête, excitation en échelon → phase 1), `VOIX` (60 s, 6 humeurs/excitations :
+  vocalises, identiques consécutives = même flux, même catégorie consécutive, flux distincts, catégorie
+  dominante et sa part → phase 7) ; puis `RÉSUMÉ <mesure> : moyenne, médiane, max` ; CSV facultatif.
+- `capture.gd -- <dossier> audit [graines…]` → `tools/screenshots/monster_audit_shots.gd` (+ `audit_flash.gd`,
+  `audit_sheet.gd`) : par graine, face lampe / profil lampe / face sans lampe (→ `planche_XX.png`, une colonne
+  par graine, légende graine · archétype / plan / nom), gros plan tête (→ `planche_tete_XX.png`, phase 4),
+  mesure des flashs (lampe allumée puis balayée ±25° pendant 3 s, excitation en échelon, luminance par
+  case 32×18 : ligne `FLASH graine N : sauts=… pire=…`, `flash.csv`, `FLASH RÉSUMÉ` → phase 1), et pour les
+  3 premières graines 6 images d'une marche de profil (→ `marche_graine_N.png`, phase 6) ; vues seules
+  réduites dans `graines/`. Cerveaux coupés (pose reproductible), ampoules de la box figées (leur
+  grésillement serait compté comme flash), exposition à la lampe recalculée par l'outil.
+- Robustesse (le premier essai s'arrêtait après la 1re graine sans message) : helper gardé en variable
+  membre de `capture.gd` ; chaque graine = coroutine surveillée ; attente explicite du **nouveau** monstre
+  construit (maillage posé, délai `build_timeout_s`) ; délai max par graine (`seed_timeout_s`) avec
+  `ÉCHEC graine N : délai … dépassé à l'étape « … »` puis graine suivante ; journal `AUDIT graine N : début /
+  construit / fin` ; `AUDIT CAPTURES : n/N graine(s) OK, échecs : […]` en fin. Même principe dans `pm_audit.gd`.
+
+**Procédure avant / après** (PowerShell, dans le dépôt principal ; l'utilisateur ne joue pas, éditeur
+fermé, un seul Godot ; `godot` = l'exécutable *console* de Godot 4.7 pour voir et rediriger la sortie).
+Les deux séries utilisent les mêmes outils et les mêmes graines ; seules les graines changent si on en
+passe après `audit` / après le CSV.
+```powershell
+cd C:\Users\natha\Documents\Godot\Workspace\horreur
+git status --short                                   # vide, sur main (code d'origine)
+# 1. AVANT : outils de la branche posés sur le code d'origine, sans toucher à l'index
+git restore --source=monstres-refonte --worktree -- tools/audit_settings.gd tools/audit_settings.tres tools/pm_audit.gd tools/pm_audit_measures.gd tools/screenshots
+godot --headless --path . --import
+New-Item -ItemType Directory -Force docs/monstres/captures/avant | Out-Null
+godot --headless --path . --fixed-fps 60 -s res://tools/pm_audit.gd -- res://docs/monstres/captures/avant/audit.csv | Tee-Object docs/monstres/captures/avant/audit.txt
+godot --path . --resolution 1600x900 --fixed-fps 60 -s res://tools/screenshots/capture.gd -- res://docs/monstres/captures/avant audit | Tee-Object docs/monstres/captures/avant/captures.txt
+git restore --worktree -- tools/screenshots          # remet capture.gd de main
+git clean -f -- tools/audit_settings.* tools/pm_audit* tools/screenshots/audit_* tools/screenshots/monster_audit_shots.*
+# 2. APRÈS : code de la branche (détaché : la branche est déjà extraite dans le worktree des agents)
+git switch --detach monstres-refonte
+git rev-parse --short HEAD > docs/monstres/captures/apres_commit.txt
+godot --headless --path . --import
+New-Item -ItemType Directory -Force docs/monstres/captures/apres | Out-Null
+godot --headless --path . --fixed-fps 60 -s res://tools/pm_audit.gd -- res://docs/monstres/captures/apres/audit.csv | Tee-Object docs/monstres/captures/apres/audit.txt
+godot --path . --resolution 1600x900 --fixed-fps 60 -s res://tools/screenshots/capture.gd -- res://docs/monstres/captures/apres audit | Tee-Object docs/monstres/captures/apres/captures.txt
+# 3. Retour
+git switch main
+godot --headless --path . --import                  # avant de rouvrir l'éditeur
+```
+Lire : `Select-String "ÉCHEC|RÉSUMÉ|FLASH" docs/monstres/captures/*/audit.txt, docs/monstres/captures/*/captures.txt`.
+Les sorties restent non suivies dans le dépôt principal ; en garder dans la branche (worktree des agents,
+`docs/` extrait) : `audit.txt`, `audit.csv`, `flash.csv`, `planche_*.png`, `marche_graine_*.png` et 6 vues
+de `graines/` par série (pas tout `graines/`, ~80 images : disque presque plein). Puis écrire
+`docs/monstres/AUDIT.md` (chiffres « avant » + 1 ligne par graine, colonne « après » remplie phase par phase).
+Les captures se font fenêtre visible : à lancer seulement quand l'utilisateur ne joue pas.
+
 ### Phase 1 : suppression des flashs de lumière
 **Prompt agent**
 ```

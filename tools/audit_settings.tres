@@ -1,0 +1,47 @@
+[gd_resource type="Resource" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://tools/audit_settings.gd" id="1_audit"]
+
+[resource]
+script = ExtResource("1_audit")
+first_seed = 1000
+count = 20
+seed_timeout_s = 90.0
+build_timeout_s = 20.0
+bank_timeout_s = 30.0
+settle_s = 0.6
+spawn_settle_s = 1.2
+sheet_grid = Vector2i(4, 3)
+frame_margin = 1.15
+camera_pitch = -0.12
+head_distance_factor = 6.0
+head_min_distance = 0.6
+save_singles = true
+single_width = 960
+flash_seconds = 3.0
+flash_warmup_s = 0.5
+flash_sweep_deg = 25.0
+flash_sweep_hz = 0.5
+flash_grid = Vector2i(32, 18)
+flash_cell_jump = 0.08
+flash_mean_jump = 0.02
+flash_fps = 60.0
+flash_excite_at = 0.5
+walk_seeds = 3
+walk_frames = 6
+walk_interval_s = 0.15
+walk_warmup_s = 1.2
+walk_start_x = -4.0
+sim_fps = 60.0
+walk_seconds = 6.0
+walk_skip_frames = 3
+reach_tolerance = 0.001
+sprint_mult = 1.6
+turn_yaw = 2.4
+emission_seconds = 5.0
+lamp_position = Vector3(0, 1.6, 6)
+emission_sweep_deg = 45.0
+emission_sweep_hz = 1.3
+voice_seconds = 60.0
+voice_moods = PackedStringArray("calm", "curious", "hunt", "attack", "flee", "pain")
+voice_excitement = PackedFloat32Array(0, 0.3, 0.8, 1, 0.6, 0.2)
