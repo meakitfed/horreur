@@ -376,6 +376,61 @@ Avant/après : planches audit ; acceptation : plus aucune jonction visible ni c�
 20 graines (le dire graine par graine). Commit `[skip ci]`, pull --rebase, push.
 ```
 
+**État : codé sans exécution le 13/12/2026 — à valider :**
+- `godot --headless --path . --import` : nouvelles classes `PMSdfField`, `PMSurfaceNets`, `PMSdfSkin`,
+  `PMSdfMesher`, `PMMeshTuning` (+ `tuning/pm_mesh_tuning.tres`).
+- Tests : `-- test_pm_sdf_mesh` seul (sphère, deux capsules soudées, puis **banc** sur `bench_seeds` = 50
+  graines : lire les lignes « banc corps soudé », « triangles soudés », « moyenne : champ / grille / peau »),
+  puis `-- test_procedural_monster` (body avec le constructeur actif, anim, viewer), `-- test_procedural_spawner`,
+  `-- test_pm_materials` (phase 5, lit `COLOR.a`/`CUSTOM0`), `-- test_code_size`.
+- Captures : planches `audit` 20 graines ; dire graine par graine s'il reste une jonction ou un cône de bout.
+- **Si le banc échoue** (médiane ≥ 150 ms ou max ≥ 400 ms) : d'abord régler `pm_mesh_tuning.tres`
+  (`target_triangles` plus bas, `block_cells`, `tube_subdivisions` 1, `ao_samples` 2) ; sinon écrire le
+  constat dans `docs/monstres/AUDIT.md` et remettre le repli : `builder = 1` (LEGACY) dans
+  `tuning/pm_mesh_tuning.tres` (une ligne, rien d'autre à toucher). Pas de GDExtension sans accord.
+
+Écarts / choix :
+- Pas de « tubes à 16 côtés + anneaux fusionnés » écrit : le repli est le constructeur historique tel quel,
+  sélectionnable par `PMMeshTuning.builder` (le banc ne pouvait pas tourner avant d'écrire le reste).
+- Taille de cellule **adaptative** : déduite de la surface estimée des primitives et de `target_triangles`
+  (9000 par défaut), bornée par `cell_min`/`cell_max`/`max_points_axis` : les petits et grands monstres ont
+  un nombre de triangles comparable.
+- Primitives plus fines que `thin_cells` × cellule (griffes, dents, lambeaux, petits pédoncules) : **pas
+  soudées**, maillées à part comme avant (rigides, ancien tube) dans la surface de peau, sinon elles
+  disparaîtraient de la grille. La phase 4 les remplace par ses pièces (`Prim.detached` force ce chemin).
+- Les cellules voisines d'une arête qui change de signe sont calculées à la demande : maillage fermé même si
+  le tri des blocs se trompe. Les arêtes non manifold (2 nappes dans une cellule) sont tolérées à 1 %.
+- Normales = gradient de l'interpolation trilinéaire (pas d'évaluation en plus) ; occlusion échantillonnée
+  sur la grille déjà calculée (trilinéaire), pas sur le champ.
+- `test_procedural_monster_body` : 50 graines et seuil `bench_max_ms` en corps soudé, 220 graines et 60 ms
+  en repli.
+
+#### API livrée par la phase 3 (pour la phase 4 et suivantes)
+- **Entrée inchangée** : `PMMeshBuilder.build(spec)` / `build_buffers(spec)` → `[peau, yeux]`
+  (`PMMeshBuilder.Buf`) ; `ProcMonster.prebuild` n'a pas changé. La bascule est lue dans
+  `PMMeshTuning.shared().builder` (`SDF` / `LEGACY`) ; `PMMeshTuning.override(t)` pour les tests
+  (`null` = recharger la ressource). Repli seul : `PMMeshBuilder.build_buffers_legacy(spec)`.
+- **Ajouter au corps soudé** = ajouter des `PMBodySpec.Prim` comme avant (`add_tube`, `add_spike`,
+  `add_ellipsoid`) : tubes → chaînes de cônes-capsules (Catmull-Rom, `tube_subdivisions` par segment,
+  section aplatie `ellipse` gérée), ellipsoïdes → ellipsoïdes SDF. Champs nouveaux de `Prim` :
+  `op` (`Prim.Op.UNION` par défaut, `Prim.Op.SUBTRACT` = **soustraction douce** : orbites, plaies,
+  ventre creux), `blend` (rayon de raccord imposé en m, < 0 = auto : `blend_ratio` × rayon moyen,
+  `keratin_blend_ratio` si `mask < 0.5`), `detached` (jamais soudé : pièce rigide à part).
+  Les soustractions sont appliquées après toutes les unions, quel que soit leur ordre dans `spec.prims`.
+  Une soustraction n'a pas de poids de peau : la paroi creusée prend les os des unions voisines.
+- **Sculpt (côtes, colonne, arcade, plis, bruit à 2 échelles)** : nouvelles formes d'élément dans
+  `PMSdfField` (`Elem.type`, `dist()`), et bruit de déplacement à appliquer dans `PMSdfField.eval()`
+  après le repli des éléments (rester Lipschitz ≈ 1 : amplitude bornée, sinon trous ou tri des blocs faux ;
+  `block_margin` à relever si besoin). Réglages dans `PMMeshTuning` ou une ressource de sculpt à part.
+- **Pièces rigides (PMPart)** : à ajouter à `bufs[0]` (même matériau, surface peau) avec
+  `Buf.add(pos, normal, color, mask, os, os2, poids2)` (`COLOR.a` = 1, `CUSTOM0` = 0 automatiquement),
+  ou une surface à part si leur matière diffère. Le point d'attache sur la peau : `spec.surface_point`.
+- **Mesures** : `PMSdfMesher.build_report(spec, tuning, report)` remplit `PMSdfMesher.Report`
+  (ms par étape, cellule, éléments, pièces, évaluations du champ, blocs raffinés,
+  `welded_vertices`/`welded_triangles` = début de `bufs[0]`, le reste étant les pièces).
+- **Canaux** : voir la convention ci-dessous (`COLOR.a` occlusion, `CUSTOM0.x` humidité, `UV2.y` masque).
+  Poids de peau : 4 os par sommet, somme 1 (`Buf.add_skinned`).
+
 #### Convention des canaux du maillage de peau (proposée par la phase 5, lue par `pm_skin.gdshader`)
 - `UV.xy` + `UV2.x` : position de repos (x, y, z), en mètres du corps (motifs et relief triplanaire stables).
 - `UV2.y` : masque de matière (0 = kératine/os, ~0,5 = tissu, 1 = chair). **Seule source du masque** pour le shader.
@@ -395,6 +450,10 @@ Avant/après : planches audit ; acceptation : plus aucune jonction visible ni c�
 - Phase 3 retire `cull_disabled` de `pm_skin.gdshader` (maillage fermé, normales sortantes, ordre
   des sommets « horaire vu de l'extérieur » comme le reste de Godot) : une seule ligne, faite au
   début de la phase 3 ; la phase 5 garde la main sur le reste du shader.
+- **Lu par la phase 5** : `wet_local = CUSTOM0.x` (vertex), humidité locale = `max(CUSTOM0.x, 1 - COLOR.a) × wet_cavity`.
+- **Surface des yeux** (phase 5) : `COLOR.rgb` = direction locale sur le globe × 0,5 + 0,5 (z local =
+  regard, x local = haut), écrite par `PMMeshBuilder._ellipsoid` quand `surface == 1` ; le globe est
+  orienté par `PMPlannerHeads.eyeball` (`Basis(f.z, f.x, f.y)`). Un nouveau mailleur d'yeux doit garder ça.
 
 ### Phase 4 : sculpt et pièces de détail (« plus intéressant que des formes simples »)
 **Prompt agent**
@@ -439,6 +498,59 @@ sans légende, plus aucun aspect « plastique » hors matière plastique.
 Perf : mesurer le coût GPU (8 monstres plein écran dans la visionneuse, groupe) avant/après.
 Commit `[skip ci]`, pull --rebase, push.
 ```
+
+**État : codé sans exécution le 13/12/2026 — à valider :**
+- `godot --headless --path . --import` : nouvelles classes `PMSkinPreset`, `PMSkinRegistry`, `PMEyeTuning`,
+  8 matières `materials/<id>.tres`, `tuning/pm_eye_tuning.tres`, include `body/pm_noise.gdshaderinc` ;
+  shaders `pm_skin.gdshader` (réécrit) et `pm_eyes.gdshader` : **aucune erreur de compilation de shader**
+  (regarder la sortie : `grep -E "ERROR|SHADER"`).
+- Tests : `-- test_pm_materials` seul (si la ligne « uniformes des shaders indisponibles » s'affiche, la
+  compilation n'est vérifiée que par la scène : aucune ligne ERROR attendue), puis `-- test_pm_flashes`
+  (non-régression phase 1), `-- test_procedural_monster` (body : yeux orientés), `-- test_pm_sdf_mesh`, `-- test_code_size`.
+- Captures `audit` lampe allumée ET éteinte, 20 graines : chaque matière reconnaissable sans légende
+  (pâle à pores, chair striée humide, écorce sillonnée, moisissure en plaques duveteuses, plastique lisse
+  à coutures, cire à coulures translucide, cendre craquelée rougeoyante, noyé marbré ridé) ; creux plus
+  sombres (avec la cavité de la phase 3) ; bouche/orbites humides, peau sèche ailleurs ; yeux : iris,
+  pupille ronde ou fendue, qui se contracte sous la lampe ; **aucun scintillement du relief** en
+  s'éloignant (atténuation `pm_lod_fade`) ni de la cornée ; pas de halo sur la cendre.
+- Perf GPU : 8 monstres plein écran dans la visionneuse, avant/après (le bruit cellulaire 27 cellules et
+  les fbm sont le coût principal ; chaque couche est sautée quand son poids est 0).
+- Réglages à l'œil ensuite : `materials/*.tres` (profondeurs `relief_depth`, fréquences), `pm_eye_tuning.tres`.
+
+Écarts / choix :
+- Relief **sans NORMAL_MAP ni tangentes** : hauteur procédurale (bruit 3D sur la position de repos,
+  donc sans couture ni étirement, mieux qu'un triplanaire pour du bruit) appliquée à `NORMAL` par
+  « surface gradient » (dérivées écran, Mikkelsen 2010 : marche sur maillage skinné). Le triplanaire
+  sert seulement à la future texture de hauteur (poids = normale du modèle déjà skinnée : léger
+  glissement du mélange quand un membre tourne ; si gênant, stocker la normale de repos dans `CUSTOM1`).
+- Couleurs des matières (`cavity_color`, `patch_color`, `transmission_color`, `crack_emission`,
+  `keratin_tint`) : **linéaires**, sans conversion sRGB (comme les littéraux de l'ancien shader).
+- Liseré : vient de `PMSkinPreset.rim` (mêmes valeurs que la phase 1) ; `PMLightTuning.skin_rim` reste un repli.
+  Émission : `material_emission_cap` (matière) puis `emission_cap` (PMLightTuning), plafond **par la teinte**
+  (plus de cendre qui vire au jaune en saturant un canal).
+- Humidité : le gène `wetness` n'est plus global (×0,8 partout) : `wet_base` en global, le reste dans la
+  bouche (`CUSTOM0.x`), les cavités, le sang et les creux fins.
+- Yeux : changement de maillage (globe orienté dans `pm_planner_heads.gd`, direction locale en
+  `COLOR.rgb` dans `pm_mesh_builder.gd`) ; la pupille suit le niveau lissé de `PMEyeGlow` (ressort), le
+  reflet passe surtout par la pupille (énergie ≤ celle de la phase 1, plafond inchangé) ; cornée en
+  clearcoat à rugosité plancher 0,3. Forme de pupille : flux `pm_eye_pupil:<graine>` (`PMEyeTuning.slit_chance`).
+- Ajouter une matière = `materials/<id>.tres` + 1 ligne dans `PMSkinRegistry.LIST`, **mais** pour qu'un
+  monstre la tire il faut aussi l'id dans `PMArchetype.SKIN_IDS` + `PMGeneTable.SkinKind`/`SKIN_NAMES` et
+  ses couleurs dans `PMPhenotypeBuilder.SKIN_BASE` (génome de la phase 2, pas généralisé ici).
+- Le combo Lanterne garde son émission (`inner_glow`), toujours sous `emission_cap`.
+
+**Textures CC0 de relief à ajouter plus tard** (rien téléchargé : disque plein). Une carte de hauteur
+(« Displacement », niveaux de gris, canal R) **1k max** par matière, dans
+`assets/textures/monsters/<id>_height_1k.png`, branchée par `detail_texture` dans `materials/<id>.tres`
+(`detail_tex_scale` ≈ 3-6, `detail_tex_strength` ≈ 0,3-0,6), créditée dans `assets/CREDITS.md`.
+Candidates (vérifier le nom exact et la licence CC0 sur le site) :
+- `pale`, `drowned` : cuir à pores fins — ambientCG « Leather » (série `Leather0xx`) ou Poly Haven « leather ».
+- `raw` : fibres / chair — ambientCG « Fabric » à côtes fines, ou rien (les stries procédurales suffisent).
+- `bark` : ambientCG « Bark » (`Bark00x`) ou Poly Haven « bark_brown » / « pine_bark ».
+- `mold` : ambientCG « Moss » / « Lichen ».
+- `ash` : ambientCG « Ground » craquelé (boue sèche) ou « Rock » volcanique ; Poly Haven « dry_ground ».
+- `wax`, `plastic` : pas de texture (lisses par nature).
+Budget : 6 textures × ~1 Mo ; mipmaps et filtre linéaire déjà demandés par le shader (`repeat_enable`).
 
 ### Phase 6 : locomotion propre
 **Prompt agent**
