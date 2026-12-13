@@ -102,19 +102,9 @@ func light_origin_for(point: Vector3) -> Vector3:
 	return at
 
 
+## Exposition douce (pas de bord franc au cône ni en fin de portée) : voir PMLightExposure.
 func _exposure(light: SpotLight3D, point: Vector3) -> float:
-	if light == null or not light.is_visible_in_tree() or light.light_energy < 0.05:
-		return 0.0
-	var to: Vector3 = point - light.global_position
-	var dist: float = to.length()
-	if dist < 0.01 or dist > light.spot_range:
-		return 0.0
-	var axis: Vector3 = -light.global_transform.basis.z
-	var angle: float = rad_to_deg(axis.angle_to(to / dist))
-	var cone: float = light.spot_angle * 1.3
-	if angle > cone:
-		return 0.0
-	return (1.0 - angle / cone) * clampf(1.2 - dist / light.spot_range, 0.0, 1.0)
+	return PMLightExposure.of_spot(light, point)
 
 
 ## Chaque image (appelé par le gestionnaire) : horloge, bruit des pas des joueurs.

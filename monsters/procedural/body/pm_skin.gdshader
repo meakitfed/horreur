@@ -15,6 +15,13 @@ uniform float inner_glow = 0.0;     // combo Lanterne
 uniform vec3 glow_color : source_color = vec3(1.0, 0.4, 0.2);
 uniform float pattern_scale = 1.0;
 uniform float seed_offset = 0.0;
+// Anti-flash (réglages PMLightTuning, posés par PMMaterials).
+uniform float roughness_min = 0.3;  // rugosité plancher
+uniform float specular_aa = 1.5;    // AA spéculaire géométrique (variation de la normale à l'écran)
+uniform float rim = 0.0;            // liseré seulement si la matière le demande
+uniform float emission_cap = 0.35;  // plafond de l'émission (cendre, Lanterne), par canal
+uniform float pulse_hz = 0.2;       // pulsation lente de cette émission
+uniform float pulse_depth = 0.35;
 
 varying vec3 rest_pos;
 varying float mask;
@@ -113,11 +120,17 @@ void fragment() {
 	rough = mix(rough, 0.45, keratin);
 	float wet = clamp(wetness + bl * 0.6, 0.0, 1.0) * (1.0 - keratin);
 	ALBEDO = col * mix(1.0, 0.85, wet);
-	ROUGHNESS = mix(rough, 0.12, wet);
+	// Rugosité plancher + AA spéculaire : les petits reflets ne scintillent plus d'une image à l'autre.
+	vec3 dn = fwidth(NORMAL);
+	float geo_rough = clamp(length(dn) * specular_aa, 0.0, 1.0);
+	ROUGHNESS = max(max(mix(rough, 0.12, wet), roughness_min), geo_rough);
 	SPECULAR = mix(0.4, 0.7, wet);
-	RIM = 0.35;
+	RIM = rim;
 	RIM_TINT = 0.4;
 	BACKLIGHT = base_color * vec3(1.0, 0.45, 0.4) * translucency * flesh;
 	SSS_STRENGTH = 0.15 + translucency * 0.6;
-	EMISSION = emit + glow_color * inner_glow * flesh * (0.25 + 0.75 * smoothstep(0.5, 0.9, v)) * 0.6;
+	vec3 glow = emit + glow_color * inner_glow * flesh * (0.25 + 0.75 * smoothstep(0.5, 0.9, v)) * 0.6;
+	// Émission bornée sous le seuil du bloom et pulsée lentement (pas de clignotement).
+	float pulse = 1.0 - pulse_depth * (0.5 + 0.5 * sin(TIME * 6.2831853 * pulse_hz + seed_offset));
+	EMISSION = min(glow, vec3(emission_cap)) * pulse;
 }

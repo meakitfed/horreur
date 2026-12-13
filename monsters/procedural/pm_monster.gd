@@ -36,7 +36,8 @@ var main_thread_ms: float = 0.0
 ## Marionnette : la position est posée de l'extérieur (réseau), pas intégrée ici.
 var puppet: bool = false
 
-var _eye_material: StandardMaterial3D
+## Reflet des yeux (tapetum lissé, PMEyeGlow) ; eye_glow.energy = émission courante.
+var eye_glow: PMEyeGlow
 
 
 func setup(g: PMGenome, w: PMWorld = null, shared_bank: Dictionary = {}) -> void:
@@ -105,8 +106,8 @@ func _build_skeleton(mesh: ArrayMesh) -> void:
 	body_mesh = MeshInstance3D.new()
 	body_mesh.name = &"Body"
 	mesh.surface_set_material(0, PMMaterials.make_skin(phen))
-	_eye_material = PMMaterials.make_eyes(phen)
-	mesh.surface_set_material(1, _eye_material)
+	eye_glow = PMMaterials.make_eyes(phen)
+	mesh.surface_set_material(1, eye_glow.material)
 	body_mesh.mesh = mesh
 	body_mesh.skin = skin
 	body_mesh.skeleton = NodePath("..")
@@ -189,8 +190,8 @@ func _process(delta: float) -> void:
 	animator.excitement = excitement
 	animator.speaking = audio.speaking()
 	audio.set_excitement(excitement)
-	if _eye_material != null:
-		_eye_material.emission_energy_multiplier = phen.eye_glow * (1.0 + light_exposure * 2.5 + excitement * 1.5)
+	if eye_glow != null:
+		eye_glow.update(delta, light_exposure, excitement)
 
 
 func _voice_point() -> Vector3:

@@ -42,6 +42,10 @@ hauteur des hanches **déduite de la portée des jambes** (pieds au sol par cons
   tableaux bruts (pas de SurfaceTool) pour la vitesse. Position de repos dans UV/UV2 → motifs stables.
 - `pm_skin.gdshader` : bruit 3D procédural : veines, taches, écorce, moisissure, cire, humidité,
   translucidité (transmission), coulures de sang. Le canal alpha de couleur = masque chair/kératine.
+- Lumière sans flash (`tuning/pm_light_tuning.tres`, `PMLightTuning`) : yeux = reflet tapetum
+  (`pm_eyes.gdshader` + `PMEyeGlow`, ressort amorti et vitesse bornée, sous le seuil du bloom) ;
+  exposition à la lampe à bord doux (`behavior/pm_light_exposure.gd`, partagé jeu / visionneuse) ;
+  peau : rugosité plancher + AA spéculaire, liseré par matière, émission plafonnée et pulsée lentement.
 
 ## Animation procédurale (`PMAnimator` + modules)
 - Tous les os sont racines : chaque image, on calcule une transformation « repos → posé » par os.

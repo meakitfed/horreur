@@ -20,15 +20,17 @@ static func make_skin(p: PMPhenotype) -> ShaderMaterial:
 	mat.set_shader_parameter(&"glow_color", p.eye_color)
 	mat.set_shader_parameter(&"pattern_scale", 1.0 / maxf(p.scale, 0.3))
 	mat.set_shader_parameter(&"seed_offset", float(p.genome.seed_id % 997) * 0.37)
+	# Anti-flash (PMLightTuning) : rugosité plancher, liseré selon la matière, émission bornée et lente.
+	var t: PMLightTuning = PMLightTuning.shared()
+	mat.set_shader_parameter(&"roughness_min", t.skin_roughness_min)
+	mat.set_shader_parameter(&"specular_aa", t.skin_specular_aa)
+	mat.set_shader_parameter(&"rim", t.rim_for(p.skin_type))
+	mat.set_shader_parameter(&"emission_cap", t.skin_emission_cap)
+	mat.set_shader_parameter(&"pulse_hz", t.skin_pulse_hz)
+	mat.set_shader_parameter(&"pulse_depth", t.skin_pulse_depth)
 	return mat
 
 
-static func make_eyes(p: PMPhenotype) -> StandardMaterial3D:
-	var mat := StandardMaterial3D.new()
-	mat.albedo_color = p.eye_color.darkened(0.6)
-	mat.emission_enabled = true
-	mat.emission = p.eye_color
-	mat.emission_energy_multiplier = p.eye_glow
-	mat.roughness = 0.08
-	mat.metallic_specular = 0.9
-	return mat
+## Yeux : reflet tapetum lissé (shader pm_eyes + PMEyeGlow, à mettre à jour à chaque image).
+static func make_eyes(p: PMPhenotype) -> PMEyeGlow:
+	return PMEyeGlow.new(p)

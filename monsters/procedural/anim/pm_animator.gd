@@ -95,6 +95,8 @@ func _process(delta: float) -> void:
 	walk_phase += dt * (speed / maxf(gait.stride, 0.2)) * PI
 	var fps: float = p.fx(&"stop_motion", 0.0)
 	if fps > 0.0:
+		# Poses sautées gardées, mais jamais sous la cadence minimale (sinon on dirait un clignotement).
+		fps = maxf(fps, PMLightTuning.shared().stop_motion_min_fps)
 		_stop_motion_acc += delta
 		if _stop_motion_acc < 1.0 / fps:
 			return
