@@ -43,6 +43,7 @@ const PATH: String = "res://monsters/procedural/tuning/pm_light_tuning.tres"
 ## Anti-aliasing spéculaire géométrique : rugosité ajoutée selon la variation de la normale à l'écran.
 @export_range(0.0, 4.0) var skin_specular_aa: float = 1.5
 ## Liseré (RIM) par type de peau (indice = PMGeneTable.SkinKind) : 0 = pas de liseré.
+## Depuis la phase 5, la peau prend le liseré de sa matière (PMSkinPreset.rim) ; ceci reste un repli.
 @export var skin_rim: PackedFloat32Array = PackedFloat32Array([0.0, 0.0, 0.0, 0.2, 0.0, 0.15, 0.0, 0.0])
 ## Plafond de l'émission de la peau (craquelures de cendre, combo Lanterne), par canal.
 @export_range(0.0, 2.0) var skin_emission_cap: float = 0.35

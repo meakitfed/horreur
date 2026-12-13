@@ -15,6 +15,11 @@ var level_speed: float = 0.0
 ## Énergie d'émission courante (lueur propre + reflet de face), bornée par eye_emission_cap.
 var energy: float = 0.0
 
+## Aspect (phase 5) : iris, pupille ronde ou fendue ; ouverture de la pupille (1 = dilatée).
+var style: PMEyeTuning
+var slit: bool = false
+var pupil_open: float = 1.0
+
 var _reflect_max: float = 0.0
 
 
@@ -31,6 +36,8 @@ func _init(p: PMPhenotype, t: PMLightTuning = null) -> void:
 	material.set_shader_parameter(&"emission_cap", tuning.eye_emission_cap)
 	material.set_shader_parameter(&"eye_roughness", tuning.eye_roughness)
 	material.set_shader_parameter(&"eye_specular", tuning.eye_specular)
+	material.set_shader_parameter(&"specular_aa", tuning.skin_specular_aa)
+	_apply_style(p)
 	energy = _energy_for(0.0)
 	_apply()
 
@@ -60,3 +67,29 @@ func _energy_for(l: float) -> float:
 func _apply() -> void:
 	# Le shader ajoute la lueur propre ; on lui passe seulement la part « reflet ».
 	material.set_shader_parameter(&"reflect_energy", maxf(energy - tuning.eye_idle, 0.0))
+	# La pupille suit le niveau lissé (ressort) : elle se contracte sous la lampe, sans saut.
+	pupil_open = clampf(1.0 - level * style.constrict_by_light, 0.0, 1.0)
+	material.set_shader_parameter(&"pupil_open", pupil_open)
+
+
+## Sclère, iris, forme de pupille (déterministe par la graine), cornée : PMEyeTuning.
+func _apply_style(p: PMPhenotype) -> void:
+	style = PMEyeTuning.shared()
+	var seed_id: int = p.genome.seed_id if p.genome != null else 0
+	slit = style.is_slit(seed_id)
+	var m: ShaderMaterial = material
+	m.set_shader_parameter(&"sclera_color", style.sclera_color)
+	m.set_shader_parameter(&"sclera_veins", style.sclera_veins)
+	m.set_shader_parameter(&"iris_radius", style.iris_radius)
+	m.set_shader_parameter(&"iris_ring", style.iris_ring)
+	m.set_shader_parameter(&"iris_fibers", style.iris_fibers)
+	var size := Vector2(style.slit_width, style.slit_height) if slit else Vector2.ONE * style.round_radius
+	m.set_shader_parameter(&"pupil_size", size)
+	m.set_shader_parameter(&"pupil_dilate", style.dilate_max)
+	m.set_shader_parameter(&"pupil_dilate_height", 0.0 if slit else 1.0)
+	m.set_shader_parameter(&"glow_pupil", style.glow_pupil)
+	m.set_shader_parameter(&"glow_iris", style.glow_iris)
+	m.set_shader_parameter(&"glow_sclera", style.glow_sclera)
+	m.set_shader_parameter(&"cornea_clearcoat", style.cornea_clearcoat)
+	m.set_shader_parameter(&"cornea_roughness", style.cornea_roughness)
+	m.set_shader_parameter(&"seed_offset", float(seed_id % 997) * 0.37)

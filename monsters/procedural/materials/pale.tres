@@ -1,0 +1,30 @@
+[gd_resource type="Resource" script_class="PMSkinPreset" format=3]
+
+[ext_resource type="Script" path="res://monsters/procedural/materials/pm_skin_preset.gd" id="1_skin"]
+
+[resource]
+script = ExtResource("1_skin")
+id = &"pale"
+display_name = "peau pâle"
+saturation = 0.75
+ramp_low = 0.72
+ramp_high = 1.08
+ramp_contrast = 0.9
+relief_tone = 0.35
+roughness = 0.55
+roughness_wet = 0.3
+specular = 0.35
+specular_wet = 0.55
+wet_base = 0.25
+wet_cavity = 0.6
+sss_strength = 0.25
+transmission = 0.1
+transmission_color = Color(1, 0.5, 0.45, 1)
+cavity_color = Color(0.35, 0.22, 0.22, 1)
+relief_freq = 30.0
+relief_depth = 0.0015
+relief_bumps = 0.4
+relief_pores = 0.5
+cell_freq = 2.5
+pore_size = 0.12
+pore_darken = 0.15

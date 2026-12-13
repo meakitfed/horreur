@@ -1,0 +1,36 @@
+[gd_resource type="Resource" script_class="PMSkinPreset" format=3]
+
+[ext_resource type="Script" path="res://monsters/procedural/materials/pm_skin_preset.gd" id="1_skin"]
+
+[resource]
+script = ExtResource("1_skin")
+id = &"raw"
+display_name = "chair à vif"
+saturation = 0.95
+ramp_low = 0.6
+ramp_high = 1.12
+ramp_contrast = 1.2
+relief_tone = 0.5
+roughness = 0.45
+roughness_wet = 0.25
+specular = 0.5
+specular_wet = 0.65
+wet_base = 0.5
+wet_cavity = 0.9
+wet_blood = 0.8
+wet_crease = 0.4
+sss_strength = 0.45
+transmission = 0.35
+transmission_color = Color(1, 0.3, 0.25, 1)
+cavity_strength = 0.8
+cavity_color = Color(0.25, 0.04, 0.04, 1)
+relief_freq = 12.0
+relief_depth = 0.003
+relief_bumps = 0.5
+groove_strength = 0.6
+groove_freq = 160.0
+groove_axis = Vector3(0, 1, 0)
+groove_warp = 1.0
+groove_warp_freq = 3.0
+groove_sharpness = 0.3
+groove_darken = 0.35

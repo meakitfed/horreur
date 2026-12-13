@@ -1,0 +1,40 @@
+[gd_resource type="Resource" script_class="PMSkinPreset" format=3]
+
+[ext_resource type="Script" path="res://monsters/procedural/materials/pm_skin_preset.gd" id="1_skin"]
+
+[resource]
+script = ExtResource("1_skin")
+id = &"bark"
+display_name = "écorce"
+saturation = 0.8
+ramp_low = 0.45
+ramp_high = 1.1
+ramp_contrast = 1.4
+relief_tone = 0.6
+roughness = 0.95
+roughness_wet = 0.8
+specular = 0.25
+specular_wet = 0.35
+wet_base = 0.1
+wet_cavity = 0.3
+wet_crease = 0.1
+sss_strength = 0.0
+sss_translucency = 0.2
+cavity_strength = 0.85
+cavity_color = Color(0.15, 0.1, 0.07, 1)
+micro_cavity = 0.8
+relief_freq = 10.0
+relief_depth = 0.008
+relief_bumps = 0.6
+groove_strength = 0.9
+groove_freq = 56.0
+groove_axis = Vector3(0.707, 0, 0.707)
+groove_warp = 8.0
+groove_warp_freq = 3.0
+groove_sharpness = 0.4
+groove_darken = 0.55
+crack_strength = 0.4
+crack_freq = 6.0
+crack_width = 0.04
+crack_darken = 0.4
+keratin_relief = 0.5

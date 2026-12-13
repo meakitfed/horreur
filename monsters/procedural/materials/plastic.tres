@@ -1,0 +1,32 @@
+[gd_resource type="Resource" script_class="PMSkinPreset" format=3]
+
+[ext_resource type="Script" path="res://monsters/procedural/materials/pm_skin_preset.gd" id="1_skin"]
+
+[resource]
+script = ExtResource("1_skin")
+id = &"plastic"
+display_name = "plastique"
+saturation = 0.9
+ramp_low = 0.95
+ramp_high = 1.02
+ramp_contrast = 0.2
+relief_tone = 0.1
+roughness = 0.3
+roughness_wet = 0.25
+specular = 0.5
+specular_wet = 0.55
+wet_base = 0.1
+wet_cavity = 0.2
+wet_crease = 0.0
+sss_strength = 0.0
+sss_translucency = 0.2
+cavity_strength = 0.4
+micro_cavity = 0.2
+relief_freq = 8.0
+relief_depth = 0.0005
+relief_bumps = 0.05
+groove_strength = 0.5
+groove_freq = 9.42
+groove_axis = Vector3(0, 1, 0)
+groove_sharpness = 1.0
+groove_darken = 0.5

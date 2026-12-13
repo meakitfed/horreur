@@ -1,0 +1,34 @@
+[gd_resource type="Resource" script_class="PMSkinPreset" format=3]
+
+[ext_resource type="Script" path="res://monsters/procedural/materials/pm_skin_preset.gd" id="1_skin"]
+
+[resource]
+script = ExtResource("1_skin")
+id = &"drowned"
+display_name = "noyé"
+saturation = 0.55
+ramp_low = 0.7
+ramp_high = 1.06
+relief_tone = 0.35
+roughness = 0.4
+roughness_wet = 0.22
+specular = 0.5
+specular_wet = 0.7
+wet_base = 0.7
+wet_cavity = 0.8
+wet_crease = 0.5
+sss_strength = 0.4
+transmission = 0.25
+transmission_color = Color(0.7, 0.8, 0.9, 1)
+cavity_color = Color(0.2, 0.22, 0.3, 1)
+relief_freq = 20.0
+relief_depth = 0.002
+relief_bumps = 0.7
+relief_cells = 0.3
+cell_freq = 0.6
+cell_edge_width = 0.15
+patch_strength = 0.6
+patch_color = Color(0.35, 0.4, 0.55, 1)
+patch_freq = 3.0
+patch_relief = 0.0
+patch_roughness = 0.35

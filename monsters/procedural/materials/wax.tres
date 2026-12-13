@@ -1,0 +1,30 @@
+[gd_resource type="Resource" script_class="PMSkinPreset" format=3]
+
+[ext_resource type="Script" path="res://monsters/procedural/materials/pm_skin_preset.gd" id="1_skin"]
+
+[resource]
+script = ExtResource("1_skin")
+id = &"wax"
+display_name = "cire"
+saturation = 0.8
+ramp_low = 0.85
+ramp_high = 1.08
+ramp_contrast = 0.6
+relief_tone = 0.3
+roughness = 0.45
+roughness_wet = 0.35
+specular = 0.45
+specular_wet = 0.55
+rim = 0.15
+wet_base = 0.15
+sss_strength = 0.6
+transmission = 0.3
+transmission_color = Color(1, 0.75, 0.45, 1)
+cavity_strength = 0.5
+cavity_color = Color(0.45, 0.3, 0.2, 1)
+relief_freq = 6.0
+relief_depth = 0.004
+relief_bumps = 0.3
+drip_strength = 1.0
+drip_freq = 9.0
+drip_lighten = 0.15

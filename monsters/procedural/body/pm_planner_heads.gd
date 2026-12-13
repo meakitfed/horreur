@@ -219,4 +219,6 @@ static func eyeball(pl: PMBodyPlanner, bone: int, pos: Vector3, normal: Vector3,
 	var f: Basis = PMBodySpec.frame_for(normal, Vector3.UP if absf(normal.y) < 0.9 else Vector3.BACK)
 	var socket := Basis(f.x * size * 1.45, f.y * size * 0.6, f.z * size * 1.25)
 	pl.spec.add_ellipsoid(bone, pos, socket, pl.dark.darkened(0.6))
-	pl.spec.add_ellipsoid(bone, pos + normal * size * 0.25, Basis.from_scale(Vector3.ONE * size), Color.WHITE, 1)
+	# Globe orienté : z local = direction du regard, x local = haut (iris et pupille du shader d'œil).
+	var globe := Basis(f.z * size, f.x * size, f.y * size)
+	pl.spec.add_ellipsoid(bone, pos + normal * size * 0.25, globe, Color.WHITE, 1)

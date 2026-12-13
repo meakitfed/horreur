@@ -1,0 +1,38 @@
+[gd_resource type="Resource" script_class="PMSkinPreset" format=3]
+
+[ext_resource type="Script" path="res://monsters/procedural/materials/pm_skin_preset.gd" id="1_skin"]
+
+[resource]
+script = ExtResource("1_skin")
+id = &"ash"
+display_name = "cendre"
+saturation = 0.4
+ramp_low = 0.5
+ramp_high = 1.15
+ramp_contrast = 1.5
+relief_tone = 0.6
+roughness = 1.0
+roughness_wet = 0.9
+specular = 0.2
+specular_wet = 0.3
+wet_base = 0.0
+wet_cavity = 0.1
+wet_blood = 0.3
+wet_crease = 0.0
+sss_strength = 0.0
+sss_translucency = 0.1
+cavity_strength = 0.9
+cavity_color = Color(0.1, 0.1, 0.1, 1)
+micro_cavity = 0.8
+relief_freq = 14.0
+relief_depth = 0.004
+relief_bumps = 0.6
+relief_cells = 0.4
+cell_freq = 0.8
+cell_edge_width = 0.08
+crack_strength = 0.8
+crack_freq = 5.0
+crack_width = 0.05
+crack_darken = 0.6
+crack_emission = Color(1, 0.35, 0.08, 1)
+emission_cap = 0.35
