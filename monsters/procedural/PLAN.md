@@ -7,9 +7,12 @@ pourra porter un `ProcMonster` comme modèle animé + voix (voir « Intégration
 
 ## Chaîne de données (pures, déterministes)
 ```
-seed ─► PMGenome (≈60 gènes flottants 0..1, ordre fixe) ─► PMPhenotype (valeurs utiles + cohérence
-      + traits + combos + nom + rareté) ─► PMBodySpec (os, membres, têtes, primitives) ─► maillage
+seed ─► PMArchetypeRegistry.pick ─► PMGenome (≈60 gènes 0..1 tirés dans les plages de l'archétype)
+      ─► PMPhenotype (valeurs utiles + cohérence + budget de détails + traits + combos + nom + rareté) ─► PMBodySpec (os, membres, têtes, primitives) ─► maillage
 ```
+- **Archétypes** (phase 2, `archetypes/`, détail dans `docs/monstres/ARCHETYPES.md`) : 8 idées dirigées ;
+  plans, matières, démarches permis + plages de gènes ; budget de détails `PMDetails` (1 signature +
+  ≤ 2 secondaires) ; rareté `PMRarity`. Ajouter un archétype : `archetypes/<id>.tres` + 1 ligne dans le registre.
 - Tout l'aléatoire vient de `RandomNumberGenerator` seedé (`PMGenome.from_seed`, mutations seedées).
 - Les gènes sont des flottants 0..1 : mutation/croisement génériques ; c'est le phénotype qui les
   traduit (choix pondérés, plages, queues rares). Ajouter un gène = 1 ligne dans `PMGeneTable`.

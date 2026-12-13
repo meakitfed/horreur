@@ -297,6 +297,58 @@ Avant/après : planches audit 20 graines ; dans le compte rendu, dire pour chaqu
 est lisible. Acceptation : ≥ 15/20 lisibles à l'œil. Commit `[skip ci]`, pull --rebase, push.
 ```
 
+**État : codé sans exécution le 13/12/2026 — à valider :**
+- `godot --headless --path . --import` : nouvelles classes `PMArchetype`, `PMArchetypeRegistry`,
+  `PMDetails`, `PMDetailBudget`, `PMRarity`, `PMRarityTuning`, 8 `.tres` d'archétypes, 2 `.tres` de réglage.
+- Tests : `-- test_pm_archetypes` seul, puis `-- test_procedural_monster` (genome, body, anim, viewer),
+  `-- test_procedural_spawner`, `-- test_survival_director` (filtre de gènes du rôdeur) et `-- test_code_size`.
+  Lire les lignes imprimées : répartition des archétypes, plans, rangs de rareté, combos distincts.
+- Captures : planches `audit` 20 graines (mode de la phase 0) ; dire graine par graine si le concept est
+  lisible (acceptation ≥ 15/20). Régler ensuite les plages des `.tres` et `pm_rarity_tuning.tres`
+  (seuils de rang fixés à l'estime).
+
+Écarts / choix :
+- Mutation et croisement : algorithme inchangé, mais le résultat est **ramené dans les plages** de
+  l'archétype (`PMArchetype.clamp_genes`) ; sinon une macro-mutation ressortait un « trop particulier ».
+- `PMCoherence` : serpent et rampant gardent leur démarche si elle est déjà permise (avant : remappage
+  `gait % 3` qui transformait « se tord » en « glisse »).
+- L'archétype « Grand Maigre penché » a l'id `grand_maigre` (même mot que le monstre fait main
+  `monsters/grand_maigre/`, registres distincts ; aligné sur les profils de voix de la phase 7).
+- Test `test_procedural_monster_genome` : seuls les plans permis par les archétypes sortent (6 sur 10 :
+  hexapode, mille-pattes, flottant et tripode n'ont pas d'archétype) ; seuils abaissés à 15 combos
+  distincts et 3 rangs de rareté. Le combo « Lanterne vivante » ne peut plus sortir (`eye_glow` ≤ 0,25).
+- Pièces « pièce seule » (`jaw_teeth`, `long_fingers`, `ball_joints`) : noms réservés, construites en phase 4.
+
+#### API livrée par la phase 2 (pour les phases 3 à 8)
+- **Génome** : `PMGenome.from_seed(s)` = `from_seed_in(s, PMArchetypeRegistry.pick(s))` ;
+  `genome.archetype_id: StringName` (vide = génome libre, ancien comportement) ; `genome.get_archetype()`.
+  L'empreinte (`fingerprint()`) commence par l'id d'archétype. Réseau : toujours la graine seule.
+- **`PMArchetype`** (`monsters/procedural/archetypes/pm_archetype.gd`, Resource) :
+  `id: StringName` (stable), `display_name`, `idea`, `weight`, `plans: PackedInt32Array` (`PMGeneTable.Plan`),
+  `gene_ranges: Dictionary[StringName, Vector2]` (gène absent = 0..1), `signature_parts` / `secondary_parts:
+  PackedStringArray` (noms de détails), `skins: PackedStringArray` (ids `PMArchetype.SKIN_IDS` : pale, raw,
+  bark, mold, plastic, wax, ash, drowned — **la phase 5 nomme ses `PMSkinPreset` pareil**),
+  `gaits: PackedInt32Array` (`PMGeneTable.Gait`), `voice_profile: StringName` (= id, clé de
+  `PMVoiceProfiles.BY_ARCHETYPE`), `gait_tuning: Dictionary[StringName, float]` (libre, à lire par la phase 6 :
+  lean, stillness, stride, crouch, lunge, weight, sway, scuttle, bounce, roll, wave, jerk_bias, stop_motion),
+  `signature_combos: PackedStringArray` (combos toujours actifs). Méthodes : `range_of`, `sample`,
+  `clamp_genes`, `position_in_range`, `skin_kinds()`.
+- **`PMArchetypeRegistry`** : `LIST`, `pick(seed)`, `pick_weighted(t)`, `get_by_id(id)`, `total_weight()`, `max_weight()`.
+  Ajouter un archétype : `archetypes/<id>.tres` + 1 ligne dans `LIST` (+ profil de voix `audio/profiles/<id>.tres`).
+- **Phénotype** : `p.archetype: PMArchetype` (null possible), `p.archetype_name()`,
+  `p.signature_detail: StringName`, `p.details: Array[StringName]` (signature en tête, puis ≤ 2 secondaires).
+  **La phase 4 choisit ses pièces dans `p.details`** ; un nom de `PMDetails.PART_ONLY` = une pièce à construire.
+- **`PMDetails`** (`genome/pm_details.gd`) : `PHENOTYPE_DETAILS` (horns, spikes, growths, tentacles,
+  body_mouths, eyes, rags, extra_limb, tail, extra_heads : gènes remis à 0 hors budget), `PART_ONLY`
+  (à remplacer par `PMPartRegistry` en phase 4), `has_detail(p, d)`, `count_present(p)`, `is_known(d)`.
+  Réglages : `tuning/pm_detail_budget.tres` (`PMDetailBudget` : max_secondary, minimums de la signature...).
+- **Ordre du constructeur** : gènes → plan/matière/démarche parmi ceux de l'archétype → `PMCoherence` →
+  `PMDetails` → `PMCombos.apply(p, archetype.signature_combos)` → `PMTraits` → `PMRarity.rate` → `PMNaming`.
+- **Rareté** : `PMRarity.rate(p, aberration)` ; barème `tuning/pm_rarity_tuning.tres` (aberration × 0,5,
+  archétype rare, combos émergents, gènes de forme au bord des plages). La phase 8 (score qualité) est
+  distincte : la rareté reste un affichage.
+- Description des 8 archétypes : `docs/monstres/ARCHETYPES.md`.
+
 ### Phase 3 : corps soudé (SDF + Surface Nets + poids de peau)
 **Prompt agent**
 ```

@@ -21,4 +21,6 @@ animation, voix synthétisée, cerveau), module à part. En partie : `procedural
 de la survie : `auto_spawn`, `spawn_interval`, `spawn_near`), graine aléatoire diffusée par l'hôte,
 `PMGameWorld` = vrais joueurs/lampes/pas, sol réel, navmesh ; `PMSpawnSync` = réseau).
 Plan et points d'extension : `procedural/PLAN.md` ; visionneuse : `procedural/viewer/monster_viewer.tscn`.
+Archétypes (la graine choisit d'abord un archétype, gènes tirés dans ses plages) : `procedural/archetypes/<id>.tres`
++ 1 ligne dans `PMArchetypeRegistry.LIST` ; budget de détails `PMDetails` ; réglages dans `procedural/tuning/*.tres`.
 Refonte « haute qualité » (archétypes, corps SDF, pièces, matières, locomotion, audio, score) : `docs/monstres/PLAN.md`.
