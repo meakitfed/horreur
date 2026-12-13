@@ -23,4 +23,6 @@ de la survie : `auto_spawn`, `spawn_interval`, `spawn_near`), graine aléatoire 
 Plan et points d'extension : `procedural/PLAN.md` ; visionneuse : `procedural/viewer/monster_viewer.tscn`.
 Archétypes (la graine choisit d'abord un archétype, gènes tirés dans ses plages) : `procedural/archetypes/<id>.tres`
 + 1 ligne dans `PMArchetypeRegistry.LIST` ; budget de détails `PMDetails` ; réglages dans `procedural/tuning/*.tres`.
+Maillage : corps soudé SDF + Surface Nets (`body/pm_sdf_*.gd`, `pm_surface_nets.gd`), repli historique par
+`PMMeshTuning.builder` (`tuning/pm_mesh_tuning.tres`) ; ajouter au corps = ajouter des `PMBodySpec.Prim` (`op` = soustraction douce).
 Refonte « haute qualité » (archétypes, corps SDF, pièces, matières, locomotion, audio, score) : `docs/monstres/PLAN.md`.

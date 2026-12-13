@@ -43,6 +43,11 @@ hauteur des hanches **déduite de la portée des jambes** (pieds au sol par cons
   primitives : tubes lissés (Catmull-Rom, transport parallèle) le long des chaînes d'os, ellipsoïdes.
 - `PMMeshBuilder` : un seul `ArrayMesh` skinné par monstre (2 surfaces : peau, yeux), construit en
   tableaux bruts (pas de SurfaceTool) pour la vitesse. Position de repos dans UV/UV2 → motifs stables.
+  Bascule `tuning/pm_mesh_tuning.tres` (`PMMeshTuning.builder`) : **corps soudé** (défaut) ou repli
+  historique (pile de primitives). Corps soudé : `PMSdfField` (cônes-capsules, ellipsoïdes, union et
+  soustraction douces) → `PMSurfaceNets` (bande étroite, blocs triés par AABB) → `PMSdfSkin` (poids
+  4 os, teinte, masque, occlusion `COLOR.a`, humidité `CUSTOM0.x`) ; orchestré par `PMSdfMesher`.
+  Primitives trop fines (griffes, dents, lambeaux) maillées à part. Détail : `docs/monstres/PLAN.md` phase 3.
 - `pm_skin.gdshader` : bruit 3D procédural : veines, taches, écorce, moisissure, cire, humidité,
   translucidité (transmission), coulures de sang. Le canal alpha de couleur = masque chair/kératine.
 - Lumière sans flash (`tuning/pm_light_tuning.tres`, `PMLightTuning`) : yeux = reflet tapetum
