@@ -25,4 +25,6 @@ Archétypes (la graine choisit d'abord un archétype, gènes tirés dans ses pla
 + 1 ligne dans `PMArchetypeRegistry.LIST` ; budget de détails `PMDetails` ; réglages dans `procedural/tuning/*.tres`.
 Maillage : corps soudé SDF + Surface Nets (`body/pm_sdf_*.gd`, `pm_surface_nets.gd`), repli historique par
 `PMMeshTuning.builder` (`tuning/pm_mesh_tuning.tres`) ; ajouter au corps = ajouter des `PMBodySpec.Prim` (`op` = soustraction douce).
+Matières de peau : `procedural/materials/<id>.tres` (`PMSkinPreset`) + 1 ligne dans `PMSkinRegistry.LIST`
+(shader générique `body/pm_skin.gdshader`, aucune branche par matière) ; yeux réglés par `tuning/pm_eye_tuning.tres`.
 Refonte « haute qualité » (archétypes, corps SDF, pièces, matières, locomotion, audio, score) : `docs/monstres/PLAN.md`.
