@@ -68,6 +68,7 @@ static func _pod(an: PMAnimator, pod: int, i: int) -> void:
 	var hop_rate: float = 1.6 + float(i % 3) * 0.5 + an.speed * 2.0
 	var ph: float = an.time * hop_rate * TAU * 0.5 + float(i) * 1.7
 	var hop: float = absf(sin(ph)) * (0.04 + 0.12 * clampf(an.speed, 0.0, 1.0) + 0.05 * an.excitement) * an.p.scale
+	hop *= 1.0 + an.arch_bounce * an.gait.tuning.arch_boost  # archétype rebondissant
 	var drift := Vector3(PMPose.wobble(an.time * 0.5, float(i)), 0.0, PMPose.wobble(an.time * 0.45, float(i) + 3.0)) * 0.08 * an.p.scale
 	# Les petits corps traînent derrière quand la colonie avance.
 	var lag: Vector3 = -an.velocity_local * 0.12

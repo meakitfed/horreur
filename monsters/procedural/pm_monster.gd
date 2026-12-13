@@ -175,6 +175,7 @@ func _integrate_velocity(delta: float) -> void:
 	if target.length() > v_max:
 		target = target.normalized() * v_max
 	var max_accel: float = tu.accel_base + excitement * tu.accel_excited
+	max_accel *= 1.0 - clampf(PMGaitTuning.arch_value(phen, &"weight"), 0.0, 1.0) * tu.arch_weight_accel  # lourd : démarre lentement
 	var wanted: Vector3 = ((target - velocity) * tu.accel_gain).limit_length(max_accel)
 	_accel = _accel.lerp(wanted, 1.0 - exp(-delta * tu.accel_response))
 	velocity += _accel * delta

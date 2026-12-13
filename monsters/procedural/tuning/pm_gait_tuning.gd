@@ -125,6 +125,19 @@ const PATH: String = "res://monsters/procedural/tuning/pm_gait_tuning.tres"
 @export_range(0.0, 6.0) var life_head: float = 2.0
 @export_range(0.0, 2.0) var life_arm: float = 1.0
 
+@export_group("Archétype (PMArchetype.gait_tuning)")
+## Clés lues dans PMArchetype.gait_tuning (absente = 0) : stride (× foulée, 0 = 1), scuttle (pas plus
+## vifs), stillness (calme la couche de vie, 1 = immobile), weight (rebond plus lourd, démarrage plus
+## lent), lean (penché vers l'avant), sway (roulis × (1 + sway)), crouch (bassin plus bas), lunge,
+## wave, bounce (× (1 + valeur × arch_boost)), stop_motion (pantin), jerk_bias (pas brusques 0..1).
+## Clé non lue pour l'instant : roll.
+@export_range(0.0, 0.9) var arch_scuttle: float = 0.4
+@export_range(0.0, 1.0) var arch_lean: float = 0.3
+@export_range(0.0, 0.5) var arch_crouch: float = 0.15
+@export_range(0.0, 3.0) var arch_weight_bob: float = 1.0
+@export_range(0.0, 0.9) var arch_weight_accel: float = 0.4
+@export_range(0.0, 2.0) var arch_boost: float = 0.5
+
 static var _shared: PMGaitTuning = null
 
 
@@ -135,3 +148,10 @@ static func shared() -> PMGaitTuning:
 		if _shared == null:
 			_shared = PMGaitTuning.new()
 	return _shared
+
+
+## Valeur d'un réglage de démarche de l'archétype du monstre (0 sans archétype ni clé).
+static func arch_value(p: PMPhenotype, key: StringName) -> float:
+	if p == null or p.archetype == null:
+		return 0.0
+	return float(p.archetype.gait_tuning.get(key, 0.0))

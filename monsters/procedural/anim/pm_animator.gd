@@ -56,6 +56,16 @@ var life_breath: float = 0.0
 ## distance hanche-cheville / portée (tests de locomotion).
 var leg_error: PackedFloat32Array = []
 var leg_stretch: PackedFloat32Array = []
+## Réglages de démarche de l'archétype (PMArchetype.gait_tuning, 0 si absent), lus une fois.
+var arch_bounce: float = 0.0
+
+var _arch_stillness: float = 0.0
+var _arch_weight: float = 0.0
+var _arch_lean: float = 0.0
+var _arch_sway: float = 0.0
+var _arch_crouch: float = 0.0
+var _arch_lunge: float = 0.0
+var _arch_wave: float = 0.0
 
 var _stop_motion_acc: float = 0.0
 var _seed_f: float = 0.0
@@ -73,6 +83,14 @@ func setup(body_spec: PMBodySpec, phen: PMPhenotype, skel: Skeleton3D, pivot_nod
 	gait.setup(spec, p, tuning)
 	gait.footfall.connect(_on_gait_footfall)
 	actions.setup(p)
+	_arch_stillness = clampf(PMGaitTuning.arch_value(p, &"stillness"), 0.0, 1.0)
+	_arch_weight = PMGaitTuning.arch_value(p, &"weight")
+	_arch_lean = PMGaitTuning.arch_value(p, &"lean")
+	_arch_sway = PMGaitTuning.arch_value(p, &"sway")
+	_arch_crouch = PMGaitTuning.arch_value(p, &"crouch")
+	_arch_lunge = PMGaitTuning.arch_value(p, &"lunge")
+	_arch_wave = PMGaitTuning.arch_value(p, &"wave")
+	arch_bounce = PMGaitTuning.arch_value(p, &"bounce")
 	anim_speed = p.fx(&"anim_speed", 1.0)
 	_seed_f = float(p.genome.seed_id % 1000) * 0.13
 	deltas.resize(spec.bone_count())
@@ -176,7 +194,7 @@ func reset_springs() -> void:
 ## réglée par PMGaitTuning, augmentée par le gène de tremblement). Pas d'empilement de bruits.
 func _update_life() -> void:
 	life_breath = sin(time * p.breath_rate * TAU)
-	var amp: float = tuning.life_amp * (1.0 + p.tremor * tuning.life_tremor_gain)
+	var amp: float = tuning.life_amp * (1.0 + p.tremor * tuning.life_tremor_gain) * (1.0 - _arch_stillness)
 	var f: float = time * tuning.life_freq
 	life = Vector3(PMPose.wobble(f, _seed_f), 0.0, PMPose.wobble(f * 0.8, _seed_f + 2.0)) * amp
 	# Le tremblement nerveux reste la signature du pantin.
@@ -184,7 +202,7 @@ func _update_life() -> void:
 
 
 func _on_gait_footfall(_limb: int, _world_pos: Vector3, weight: float) -> void:
-	_bob_v -= tuning.bob_impulse * weight * p.scale  # le corps encaisse le posé
+	_bob_v -= tuning.bob_impulse * weight * p.scale * (1.0 + _arch_weight * tuning.arch_weight_bob)  # le corps encaisse le posé
 
 
 ## Hauteur et pente (tangage, roulis) des appuis réels, espace squelette. Sol plat : rien.
@@ -253,23 +271,27 @@ func _body_pose(inv: Transform3D) -> void:
 	if horizontal:
 		pivot_pt = (joints[0] + joints[joints.size() - 1]) * 0.5
 	var moving: float = clampf(speed / maxf(p.speed, 0.3), 0.0, 1.5)
+	var lunge: float = act.lunge * (1.0 + _arch_lunge * tuning.arch_boost)
 	var sup: Vector3 = springs.follow(SPRING_SUPPORT, _support_target(inv), tuning.support_omega, pose_dt)
 	# Hauteur : appuis réels, rebond des posés, bond, respiration, se tasse / se cabre.
 	var y: float = sup.x + _bob + gait.hop_air * tuning.hop_body
 	y += life_breath * tuning.breath_amp * s * (1.0 + excitement * 2.0)
 	y -= act.crouch * spec.hip_height * 0.28
+	y -= _arch_crouch * tuning.arch_crouch * spec.hip_height  # archétype tassé (bassin plus bas)
 	y += act.rear * 0.12 * s
 	if p.plan == P.FLOATER:
 		y += sin(time * 0.9 + _seed_f) * 0.1 * s
 	if p.has_fx(&"melt"):
 		y -= (0.5 + 0.5 * sin(time * 0.3)) * 0.04 * s
 	# Inclinaison avant (positive = penché / museau bas), roulis, lacet.
-	var pitch: float = moving * 0.08 + act.lunge * 0.35 - act.rear * 0.45 + act.sniff * 0.3 + act.crouch * 0.15
+	var pitch: float = moving * 0.08 + lunge * 0.35 - act.rear * 0.45 + act.sniff * 0.3 + act.crouch * 0.15
+	pitch += _arch_lean * tuning.arch_lean  # archétype penché
 	pitch += sup.y - gait.pitch_hint * tuning.gait_pitch  # pieds avant levés : museau levé
 	if p.plan == P.FLOATER:
 		pitch += clampf(velocity_local.z, -1.0, 1.0) * 0.25
 	# Roulis : le poids passe sur les pieds posés (côté levé qui remonte), couche de vie.
 	var roll_gain: float = tuning.gait_roll * (0.5 + p.sway) * (tuning.stagger_roll if p.gait == GA.STAGGER else 1.0)
+	roll_gain *= 1.0 + _arch_sway
 	var roll: float = act.sway + sup.z - gait.roll_hint * roll_gain + life.x * tuning.life_roll + tremor_noise
 	if p.has_fx(&"stilts"):
 		roll += sin(time * 1.1) * 0.07  # funambule : balancier lent, sa signature
@@ -279,7 +301,7 @@ func _body_pose(inv: Transform3D) -> void:
 	if gait.puppet:
 		yaw = act.tic_body * 0.25 * signf(sin(time * 13.0 + _seed_f))  # saccade de pantin
 	var rot := Basis(Vector3.UP, yaw) * Basis(Vector3.BACK, roll) * Basis(Vector3.RIGHT, pitch)
-	var offset := Vector3(0.0, y, act.lunge * 0.35 * s)
+	var offset := Vector3(0.0, y, lunge * 0.35 * s)
 	body = Transform3D(rot, pivot_pt + offset - rot * pivot_pt)
 	# Onde latérale (serpent, mille-pattes, se tord) et torsion de la colonne.
 	var wave_amp: float = 0.0
@@ -287,6 +309,7 @@ func _body_pose(inv: Transform3D) -> void:
 		wave_amp = 0.18 * s * (0.35 + moving)
 	elif p.plan == P.CENTIPEDE or p.gait == GA.WRITHE:
 		wave_amp = 0.06 * s * (0.3 + moving)
+	wave_amp *= 1.0 + _arch_wave * tuning.arch_boost
 	var wave_phase: float = time * (1.5 + moving * 4.0)
 	var n: int = joints.size()
 	var posed := PackedVector3Array()

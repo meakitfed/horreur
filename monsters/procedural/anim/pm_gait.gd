@@ -57,6 +57,8 @@ var _jitter: PackedVector3Array = []       ## titube : décalage du pas en cours
 var _to_y: PackedFloat32Array = []         ## hauteur du sol visée par le pas en cours
 var _probed: Array[bool] = []              ## sol re-sondé à mi-pas
 var _stride_scale: float = 1.0
+var _snap: float = 0.0                     ## 0 pas lissés .. 1 pas brusques
+var _min_step: float = 0.1                 ## durée mini d'un pas (archétype « scuttle » compris)
 
 
 func setup(body: PMBodySpec, phen: PMPhenotype, tun: PMGaitTuning = null) -> void:
@@ -64,7 +66,10 @@ func setup(body: PMBodySpec, phen: PMPhenotype, tun: PMGaitTuning = null) -> voi
 	p = phen
 	tuning = tun if tun != null else PMGaitTuning.shared()
 	rng.seed = hash("pm_gait:%d" % p.genome.seed_id)
-	puppet = p.has_fx(&"stop_motion")
+	puppet = p.has_fx(&"stop_motion") or PMGaitTuning.arch_value(p, &"stop_motion") > 0.0
+	_snap = 1.0 if puppet else clampf(PMGaitTuning.arch_value(p, &"jerk_bias"), 0.0, 1.0)
+	_min_step = tuning.min_step_time * (1.0 - tuning.arch_scuttle * clampf(PMGaitTuning.arch_value(p, &"scuttle"), 0.0, 1.0))
+	var arch_stride: float = PMGaitTuning.arch_value(p, &"stride")
 	for i: int in spec.limbs.size():
 		if spec.limbs[i].walking:
 			walking.append(i)
@@ -97,7 +102,7 @@ func setup(body: PMBodySpec, phen: PMPhenotype, tun: PMGaitTuning = null) -> voi
 	pattern = _pick_pattern()
 	_assign_offsets()
 	var reach: float = spec.limbs[walking[0]].lengths[0] + spec.limbs[walking[0]].lengths[1] if n > 0 else 0.5
-	base_stride = clampf(reach * tuning.stride_reach, tuning.stride_min, tuning.stride_max)
+	base_stride = clampf(reach * tuning.stride_reach * (arch_stride if arch_stride > 0.0 else 1.0), tuning.stride_min, tuning.stride_max)
 	stride = base_stride
 	duty = _duty_for(0.0)
 	if (p.has_fx(&"limp") or p.gait == GA.DRAG) and n > 0:
@@ -164,7 +169,7 @@ func max_speed() -> float:
 	if walking.is_empty():
 		return INF
 	var long_stride: float = base_stride * tuning.stride_run_mult * minf(_stride_scale, 1.0)
-	return long_stride * (1.0 - _duty_for(1.0)) / tuning.min_step_time * tuning.speed_margin
+	return long_stride * (1.0 - _duty_for(1.0)) / _min_step * tuning.speed_margin
 
 
 ## Point de contact au repos du membre k (espace squelette).
@@ -221,9 +226,11 @@ func _current(k: int) -> Vector3:
 
 
 func _ease(x: float) -> float:
-	if puppet:
-		return clampf(x * tuning.puppet_snap, 0.0, 1.0)  # pas brusques : le pied claque et attend
-	return x * x * (3.0 - 2.0 * x)
+	var smooth: float = x * x * (3.0 - 2.0 * x)
+	if _snap <= 0.0:
+		return smooth
+	# Pas brusques (pantin, ou penchant « jerk_bias » de l'archétype) : le pied claque et attend.
+	return lerpf(smooth, clampf(x * tuning.puppet_snap, 0.0, 1.0), _snap)
 
 
 func _reset(pivot: Transform3D) -> void:
@@ -261,7 +268,7 @@ func update(dt: float, pivot: Transform3D, _velocity: Vector3, speed_scale: floa
 	var run: float = clampf(v_eff / (base_stride * tuning.run_cadence), 0.0, 1.0)
 	duty = _duty_for(run)
 	stride = base_stride * lerpf(1.0, tuning.stride_run_mult, run) * _stride_scale
-	cadence = minf(v_eff / stride, (1.0 - duty) / tuning.min_step_time)
+	cadence = minf(v_eff / stride, (1.0 - duty) / _min_step)
 	var lead_time: float = duty * 0.5 / cadence if cadence > 1e-3 else 0.0
 	var settling: bool = false
 	for k: int in n:
@@ -322,13 +329,13 @@ func _lift_off(k: int, urgent: bool) -> void:
 	_probed[k] = false
 	from[k] = planted[k]
 	var swing: float = (1.0 - duty) / maxf(cadence, 1e-3)
-	dur[k] = tuning.min_step_time if urgent else clampf(swing, tuning.min_step_time, tuning.max_step_time)
+	dur[k] = _min_step if urgent else clampf(swing, _min_step, tuning.max_step_time)
 	if k == dragging:
 		dur[k] *= tuning.drag_slow
 	_jitter[k] = Vector3.ZERO
 	if p.gait == GA.STAGGER:
 		var j: float = tuning.stagger_time_jitter
-		dur[k] = maxf(dur[k] * rng.randf_range(1.0 - j, 1.0 + j), tuning.min_step_time)
+		dur[k] = maxf(dur[k] * rng.randf_range(1.0 - j, 1.0 + j), _min_step)
 		var side: Vector3 = Vector3(_home_vel[k].z, 0.0, -_home_vel[k].x).normalized()
 		_jitter[k] = side * rng.randf_range(-1.0, 1.0) * tuning.stagger_side_jitter * stride
 	to[k] = _on_ground(_goal(k))
