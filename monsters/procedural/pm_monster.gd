@@ -22,6 +22,8 @@ var brain: PMBrain
 
 var desired_velocity: Vector3 = Vector3.ZERO
 var velocity: Vector3 = Vector3.ZERO
+## Accélération lissée du corps (m/s²), voir _integrate_velocity.
+var _accel: Vector3 = Vector3.ZERO
 var face_point: Vector3 = Vector3.ZERO
 var has_face_point: bool = false
 var frozen: bool = false
@@ -161,7 +163,22 @@ func set_on_ceiling(value: bool, height: float) -> void:
 	on_ceiling = value
 	pivot.position = Vector3(0.0, height, 0.0) if value else Vector3.ZERO
 	pivot.rotation = Vector3(0.0, 0.0, PI) if value else Vector3.ZERO
-	animator.gait.initialized = false
+	animator.reset_springs()
+
+
+## Vitesse du corps : cible bornée par ce que la démarche peut suivre (PMGait.max_speed),
+## accélération voulue plafonnée puis lissée (pas d'à-coup quand le cerveau change d'avis).
+func _integrate_velocity(delta: float) -> void:
+	var tu: PMGaitTuning = animator.tuning
+	var target := Vector3(desired_velocity.x, 0.0, desired_velocity.z)
+	var v_max: float = animator.gait.max_speed()
+	if target.length() > v_max:
+		target = target.normalized() * v_max
+	var max_accel: float = tu.accel_base + excitement * tu.accel_excited
+	var wanted: Vector3 = ((target - velocity) * tu.accel_gain).limit_length(max_accel)
+	_accel = _accel.lerp(wanted, 1.0 - exp(-delta * tu.accel_response))
+	velocity += _accel * delta
+	velocity.y = 0.0
 
 
 func _process(delta: float) -> void:
@@ -172,8 +189,7 @@ func _process(delta: float) -> void:
 	elif puppet:
 		pass  # position, cap et vitesse posés par la synchronisation réseau
 	elif not frozen:
-		var accel: float = 6.0 + excitement * 10.0
-		velocity = velocity.move_toward(Vector3(desired_velocity.x, 0.0, desired_velocity.z), accel * delta)
+		_integrate_velocity(delta)
 		global_position += velocity * delta
 		if world != null:
 			global_position = world.settle(self, global_position, radius() * 0.6)
@@ -187,6 +203,7 @@ func _process(delta: float) -> void:
 			rotation.y = rotate_toward(rotation.y, yaw, turn)
 	else:
 		velocity = Vector3.ZERO
+		_accel = Vector3.ZERO
 	animator.velocity = velocity
 	animator.frozen = frozen
 	animator.excitement = excitement

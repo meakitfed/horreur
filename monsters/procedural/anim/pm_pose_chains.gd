@@ -1,6 +1,8 @@
 class_name PMPoseChains
 extends RefCounted
 ## Chaînes FK (queue, tentacules, jambes traînées, pédoncules) et petits corps de colonie.
+## Chaque segment suit sa direction voulue par ressort amorti en espace monde, plus mou vers le
+## bout : la queue traîne derrière un virage puis revient, sans bruit sinusoïdal ajouté.
 
 const K := PMBodySpec.Kind
 
@@ -18,8 +20,12 @@ static func _chain(an: PMAnimator, ch: PMBodySpec.Chain) -> void:
 	var n: int = ch.bones.size()
 	var pt: Vector3 = anchor * spec.heads_pos[ch.bones[0]]
 	var ref: Basis = anchor.basis
+	var tu: PMGaitTuning = an.gait.tuning
 	var speed_k: float = 1.0 + an.speed * 1.5
 	var amp: float = ch.amplitude * (1.0 + an.excitement)
+	if ch.kind == K.TAIL or ch.kind == K.DRAG:
+		# Queue au repos : ondulation réduite (elle pend, suit le corps) ; pleine en mouvement.
+		amp *= lerpf(tu.tail_idle_wave, 1.0, clampf(an.speed / maxf(an.p.speed, 0.3), 0.0, 1.0))
 	if an.actions.reach > 0.0 and ch.kind == K.TENTACLE and an.p.has_fx(&"tentacle_grab"):
 		amp *= 0.3  # les tentacules se raidissent vers la cible
 	for k: int in n:
@@ -42,6 +48,11 @@ static func _chain(an: PMAnimator, ch: PMBodySpec.Chain) -> void:
 				dir = dir.rotated(up, sin(phase) * amp * f).rotated(side, cos(phase * 0.8) * amp * f)
 		if an.actions.reach > 0.0 and ch.kind == K.TENTACLE and an.p.has_fx(&"tentacle_grab") and an.look_weight > 0.0:
 			dir = dir.slerp((an.look_local - pt).normalized(), an.actions.reach * 0.8)
+		# Retard : ressort plus raide à la base, plus mou au bout.
+		var omega: float = lerpf(tu.chain_omega_base, tu.chain_omega_tip, f)
+		var lag: Vector3 = an.pivot_inv_basis * an.springs.follow(b, an.pivot_basis * dir, omega, an.pose_dt)
+		if lag.length_squared() > 1e-8:
+			dir = lag.normalized()
 		var nxt: Vector3 = pt + dir * rest_seg.length()
 		if ch.ground_clamp:
 			nxt.y = maxf(nxt.y, spec.radius_b[b] * 0.9)
