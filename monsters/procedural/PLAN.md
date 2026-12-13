@@ -48,8 +48,13 @@ hauteur des hanches **déduite de la portée des jambes** (pieds au sol par cons
   soustraction douces) → `PMSurfaceNets` (bande étroite, blocs triés par AABB) → `PMSdfSkin` (poids
   4 os, teinte, masque, occlusion `COLOR.a`, humidité `CUSTOM0.x`) ; orchestré par `PMSdfMesher`.
   Primitives trop fines (griffes, dents, lambeaux) maillées à part. Détail : `docs/monstres/PLAN.md` phase 3.
-- `pm_skin.gdshader` : bruit 3D procédural : veines, taches, écorce, moisissure, cire, humidité,
-  translucidité (transmission), coulures de sang. Le canal alpha de couleur = masque chair/kératine.
+- Matières (phase 5) : `materials/<id>.tres` (`PMSkinPreset`, registre `PMSkinRegistry`, ids de
+  `PMArchetype.SKIN_IDS`) ; `pm_skin.gdshader` combine des couches génériques pondérées par la matière
+  (rampe d'albédo, relief procédural bosses/cellules/pores/sillons/craquelures/plaques/coulures appliqué
+  à la normale, cavité `COLOR.a`, humidité locale `CUSTOM0.x` + cavités, SSS peau, kératine/tissu par
+  le masque `UV2.y`) ; bruits partagés `body/pm_noise.gdshaderinc`. Texture de hauteur CC0 facultative
+  (`detail_texture`, triplanaire). Yeux : `pm_eyes.gdshader` (iris, pupille ronde/fendue qui se
+  contracte sous la lampe, cornée) réglé par `tuning/pm_eye_tuning.tres`. Canaux : `docs/monstres/PLAN.md`.
 - Lumière sans flash (`tuning/pm_light_tuning.tres`, `PMLightTuning`) : yeux = reflet tapetum
   (`pm_eyes.gdshader` + `PMEyeGlow`, ressort amorti et vitesse bornée, sous le seuil du bloom) ;
   exposition à la lampe à bord doux (`behavior/pm_light_exposure.gd`, partagé jeu / visionneuse) ;
