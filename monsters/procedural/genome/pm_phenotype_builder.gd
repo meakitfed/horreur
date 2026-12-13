@@ -1,7 +1,8 @@
 class_name PMPhenotypeBuilder
 extends RefCounted
 ## Génome -> phénotype : traduit chaque gène 0..1 en valeur utile (plages, choix pondérés, queues
-## rares), selon le plan de corps. Puis cohérence, traits, combos, nom, rareté.
+## rares), selon le plan de corps. Plan, matière et démarche sont choisis parmi ceux que permet
+## l'archétype. Puis cohérence, budget de détails, combos (+ combos signature), traits, nom, rareté.
 
 const P := PMGeneTable.Plan
 
@@ -25,6 +26,7 @@ const SKIN_BASE: Array[Color] = [
 static func build(genome: PMGenome) -> PMPhenotype:
 	var p := PMPhenotype.new()
 	p.genome = genome
+	p.archetype = genome.get_archetype()
 	_forme(p, genome)
 	_membres(p, genome)
 	_tete(p, genome)
@@ -33,7 +35,8 @@ static func build(genome: PMGenome) -> PMPhenotype:
 	_voix(p, genome)
 	_esprit(p, genome)
 	PMCoherence.apply(p)
-	PMCombos.apply(p)
+	PMDetails.apply(p, p.archetype)
+	PMCombos.apply(p, p.archetype.signature_combos if p.archetype != null else PackedStringArray())
 	PMTraits.describe(p)
 	PMNaming.name_monster(p)
 	return p
@@ -55,6 +58,13 @@ static func pick(g: float, n: int) -> int:
 	return mini(int(g * float(n)), n - 1)
 
 
+## Choix parmi les valeurs permises par l'archétype (liste vide : fallback).
+static func pick_allowed(g: float, allowed: PackedInt32Array, fallback: int) -> int:
+	if allowed.is_empty():
+		return fallback
+	return allowed[pick(g, allowed.size())]
+
+
 ## Valeur entre a et b ; au-delà de tail_from, le gène pousse jusqu'à tail_max (queue rare).
 static func ranged(g: float, a: float, b: float, tail_from: float = 2.0, tail_max: float = 0.0) -> float:
 	if g > tail_from:
@@ -64,6 +74,8 @@ static func ranged(g: float, a: float, b: float, tail_from: float = 2.0, tail_ma
 
 static func _forme(p: PMPhenotype, g: PMGenome) -> void:
 	p.plan = pick_weighted(g.get_gene(&"plan"), PMGeneTable.PLAN_WEIGHTS)
+	if p.archetype != null:
+		p.plan = pick_allowed(g.get_gene(&"plan"), p.archetype.plans, p.plan)
 	p.scale = ranged(g.get_gene(&"scale"), 0.6, 1.45, 0.94, 2.1)
 	p.girth = lerpf(0.09, 0.26, g.get_gene(&"girth")) * p.scale
 	p.fat = smoothstep(0.62, 1.0, g.get_gene(&"girth"))
@@ -166,6 +178,8 @@ static func _tete(p: PMPhenotype, g: PMGenome) -> void:
 
 static func _peau(p: PMPhenotype, g: PMGenome) -> void:
 	p.skin_type = pick(g.get_gene(&"skin_type"), PMGeneTable.SKIN_NAMES.size())
+	if p.archetype != null:
+		p.skin_type = pick_allowed(g.get_gene(&"skin_type"), p.archetype.skin_kinds(), p.skin_type)
 	var hue_shift: float = (g.get_gene(&"skin_hue") - 0.5) * 0.14
 	p.skin_color = _shift(SKIN_BASE[p.skin_type * 2], hue_shift)
 	p.skin_dark = _shift(SKIN_BASE[p.skin_type * 2 + 1], hue_shift)
@@ -188,6 +202,8 @@ static func _mouvement(p: PMPhenotype, g: PMGenome) -> void:
 	p.speed = lerpf(0.5, 2.4, g.get_gene(&"speed")) * sqrt(p.scale)
 	p.jerk = pow(g.get_gene(&"jerk"), 1.5)
 	p.gait = pick(g.get_gene(&"gait"), PMGeneTable.GAIT_NAMES.size())
+	if p.archetype != null:
+		p.gait = pick_allowed(g.get_gene(&"gait"), p.archetype.gaits, p.gait)
 	p.tremor = pow(g.get_gene(&"tremor"), 2.0)
 	p.tic_rate = pow(g.get_gene(&"tic_rate"), 2.0) * 0.8
 	p.idle_style = pick(g.get_gene(&"idle_style"), PMGeneTable.IDLE_NAMES.size())

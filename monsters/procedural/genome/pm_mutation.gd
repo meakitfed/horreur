@@ -25,6 +25,7 @@ static func mutate(source: PMGenome, mutation_seed: int, strength: float = 0.35)
 		var visible: PackedStringArray = ["head_count", "eye_count", "horns", "tentacles", "skin_type", "arm_pairs"]
 		var gene: StringName = StringName(visible[rng.randi_range(0, visible.size() - 1)])
 		g.set_gene(gene, rng.randf())
+	_keep_in_archetype(g)
 	return g
 
 
@@ -39,6 +40,7 @@ static func crossover(a: PMGenome, b: PMGenome, cross_seed: int) -> PMGenome:
 	var g := PMGenome.new()
 	g.seed_id = hash("%d×%d:%d" % [a.seed_id, b.seed_id, cross_seed]) & 0x7fffffff
 	g.lineage = "hybride (%s × %s)" % [a.lineage, b.lineage]
+	g.archetype_id = a.archetype_id  # un hybride garde l'archétype du premier parent
 	g.genes.resize(a.genes.size())
 	for i: int in a.genes.size():
 		var family: int = PMGeneTable.family_of(i)
@@ -48,4 +50,12 @@ static func crossover(a: PMGenome, b: PMGenome, cross_seed: int) -> PMGenome:
 		if rng.randf() < 0.15:
 			v = lerpf(main, other, rng.randf())  # gène « intermédiaire »
 		g.genes[i] = clampf(v + rng.randfn(0.0, 0.02), 0.0, 1.0)
+	_keep_in_archetype(g)
 	return g
+
+
+## Le mutant / l'hybride reste dans les plages de son archétype (pas de retour au « trop particulier »).
+static func _keep_in_archetype(g: PMGenome) -> void:
+	var arch: PMArchetype = g.get_archetype()
+	if arch != null:
+		arch.clamp_genes(g)

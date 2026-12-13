@@ -34,11 +34,11 @@ static func apply(p: PMPhenotype) -> void:
 	# Démarches possibles selon le plan.
 	match p.plan:
 		P.SERPENT:
-			p.gait = [G.WRITHE, G.CRAWL, G.GLIDE][p.gait % 3]
+			p.gait = _keep(p.gait, [G.WRITHE, G.CRAWL, G.GLIDE])
 		P.FLOATER:
 			p.gait = G.GLIDE
 		P.CRAWLER:
-			p.gait = [G.CRAWL, G.DRAG, G.WRITHE][p.gait % 3]
+			p.gait = _keep(p.gait, [G.CRAWL, G.DRAG, G.WRITHE])
 		P.COLONY:
 			p.gait = G.HOP
 		P.ARACHNID, P.HEXAPOD, P.CENTIPEDE:
@@ -69,3 +69,8 @@ static func apply(p: PMPhenotype) -> void:
 	if p.plan == P.FLOATER:
 		p.speed = minf(p.speed, 1.4)
 	p.rags = p.rags and (p.plan == P.BIPED or p.plan == P.CRAWLER or p.plan == P.TRIPOD or p.plan == P.FLOATER)
+
+
+## Démarche gardée si elle est permise (choix de l'archétype), sinon ramenée dans la liste.
+static func _keep(gait: int, allowed: Array[int]) -> int:
+	return gait if allowed.has(gait) else allowed[gait % allowed.size()]

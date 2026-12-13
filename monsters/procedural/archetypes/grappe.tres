@@ -1,0 +1,40 @@
+[gd_resource type="Resource" script_class="PMArchetype" format=3]
+
+[ext_resource type="Script" path="res://monsters/procedural/archetypes/pm_archetype.gd" id="1_arch"]
+
+[resource]
+script = ExtResource("1_arch")
+id = &"grappe"
+display_name = "La Grappe de chair"
+idea = "Amas de petits corps soudés qui sautillent ensemble, couverts de boursouflures et de bouches."
+weight = 0.7
+plans = PackedInt32Array(8)
+gene_ranges = Dictionary[StringName, Vector2]({
+&"scale": Vector2(0, 0.3),
+&"girth": Vector2(0.4, 1),
+&"spine_segs": Vector2(0.3, 1),
+&"eye_count": Vector2(0.1, 0.53),
+&"eye_hue": Vector2(0, 0.57),
+&"eye_glow": Vector2(0, 0.25),
+&"body_mouths": Vector2(0.7, 1),
+&"growths": Vector2(0.62, 1),
+&"tentacles": Vector2(0.6, 1),
+&"skin_hue": Vector2(0.35, 0.65),
+&"veins": Vector2(0.3, 1),
+&"wetness": Vector2(0.4, 1),
+&"blood": Vector2(0.4, 1),
+&"speed": Vector2(0.1, 0.6),
+&"jerk": Vector2(0, 0.5),
+&"tremor": Vector2(0, 0.6),
+&"pitch": Vector2(0.3, 1)
+})
+signature_parts = PackedStringArray("growths")
+secondary_parts = PackedStringArray("tentacles", "eyes")
+skins = PackedStringArray("raw", "mold")
+gaits = PackedInt32Array(2)
+voice_profile = &"grappe"
+gait_tuning = Dictionary[StringName, float]({
+&"bounce": 1,
+&"roll": 0.6
+})
+signature_combos = PackedStringArray()

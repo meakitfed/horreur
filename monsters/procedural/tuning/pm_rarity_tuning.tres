@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="PMRarityTuning" format=3]
+
+[ext_resource type="Script" path="res://monsters/procedural/tuning/pm_rarity_tuning.gd" id="1_rarity"]
+
+[resource]
+script = ExtResource("1_rarity")
+aberration_weight = 0.5
+archetype_points = 1.5
+combo_points = 0.6
+extreme_points = 0.4
+extreme_margin = 0.05
+extreme_min_width = 0.1
+tier_limits = PackedFloat32Array(1.5, 2.6, 3.6, 4.8)

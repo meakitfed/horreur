@@ -1,0 +1,50 @@
+[gd_resource type="Resource" script_class="PMArchetype" format=3]
+
+[ext_resource type="Script" path="res://monsters/procedural/archetypes/pm_archetype.gd" id="1_arch"]
+
+[resource]
+script = ExtResource("1_arch")
+id = &"rampant"
+display_name = "Le Rampant désarticulé"
+idea = "Se traîne sur de longs bras, jambes mortes derrière lui, articulations pliées dans le mauvais sens."
+weight = 1
+plans = PackedInt32Array(4)
+gene_ranges = Dictionary[StringName, Vector2]({
+&"scale": Vector2(0.3, 0.8),
+&"girth": Vector2(0, 0.4),
+&"hunch": Vector2(0.6, 1),
+&"asym": Vector2(0.6, 1),
+&"leg_len": Vector2(0.3, 1),
+&"knee_invert": Vector2(0.62, 1),
+&"arm_pairs": Vector2(0, 0.79),
+&"arm_len": Vector2(0.7, 1),
+&"extra_limb": Vector2(0.86, 1),
+&"claws": Vector2(0.4, 1),
+&"head_count": Vector2(0.06, 1),
+&"neck_len": Vector2(0.2, 0.88),
+&"head_size": Vector2(0.1, 0.6),
+&"jaw": Vector2(0.3, 1),
+&"eye_count": Vector2(0, 0.53),
+&"eye_place": Vector2(0, 0.46),
+&"eye_hue": Vector2(0, 0.57),
+&"eye_glow": Vector2(0, 0.25),
+&"skin_hue": Vector2(0.35, 0.65),
+&"speed": Vector2(0.3, 0.8),
+&"jerk": Vector2(0.2, 0.55),
+&"tremor": Vector2(0.1, 0.6),
+&"tic_rate": Vector2(0.4, 1),
+&"pitch": Vector2(0.3, 1),
+&"click": Vector2(0.4, 1),
+&"voice_chaos": Vector2(0.4, 1)
+})
+signature_parts = PackedStringArray("extra_limb")
+secondary_parts = PackedStringArray("rags", "spikes", "extra_heads")
+skins = PackedStringArray("pale", "wax", "ash", "raw")
+gaits = PackedInt32Array(4, 1, 5)
+voice_profile = &"rampant"
+gait_tuning = Dictionary[StringName, float]({
+&"crouch": 1,
+&"jerk_bias": 0.5,
+&"stillness": 0.7
+})
+signature_combos = PackedStringArray()

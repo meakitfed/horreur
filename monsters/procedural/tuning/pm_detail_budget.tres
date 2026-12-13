@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="PMDetailBudget" format=3]
+
+[ext_resource type="Script" path="res://monsters/procedural/tuning/pm_detail_budget.gd" id="1_budget"]
+
+[resource]
+script = ExtResource("1_budget")
+max_secondary = 2
+part_only_chance = 0.5
+signature_minimum = Dictionary[StringName, float]({
+&"body_mouths": 1.0,
+&"extra_heads": 2.0,
+&"eyes": 6.0,
+&"growths": 3.0,
+&"horns": 2.0,
+&"spikes": 0.6,
+&"tail": 0.8,
+&"tentacles": 4.0
+})
+many_eyes_from = 3
+many_eyes_size_factor = 0.65
+plain_eye_count = 2
+hydra_neck_min = 0.25

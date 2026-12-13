@@ -1,0 +1,57 @@
+[gd_resource type="Resource" script_class="PMArchetype" format=3]
+
+[ext_resource type="Script" path="res://monsters/procedural/archetypes/pm_archetype.gd" id="1_arch"]
+
+[resource]
+script = ExtResource("1_arch")
+id = &"noye"
+display_name = "Le Noyé"
+idea = "Cadavre gonflé d'eau, peau translucide et cloques, qui titube en traînant ses haillons."
+weight = 1
+plans = PackedInt32Array(0, 4)
+gene_ranges = Dictionary[StringName, Vector2]({
+&"scale": Vector2(0.3, 0.8),
+&"girth": Vector2(0.75, 1),
+&"hunch": Vector2(0.3, 0.8),
+&"asym": Vector2(0, 0.5),
+&"tail": Vector2(0, 0.5),
+&"leg_len": Vector2(0, 0.5),
+&"leg_thick": Vector2(0.5, 1),
+&"arm_pairs": Vector2(0.1, 0.79),
+&"arm_len": Vector2(0.2, 0.6),
+&"extra_limb": Vector2(0, 0.85),
+&"head_count": Vector2(0.1, 0.85),
+&"neck_len": Vector2(0, 0.3),
+&"head_size": Vector2(0.4, 0.8),
+&"head_shape": Vector2(0.6, 0.79),
+&"jaw": Vector2(0.4, 0.8),
+&"eye_count": Vector2(0.06, 0.47),
+&"eye_size": Vector2(0.5, 1),
+&"eye_place": Vector2(0, 0.46),
+&"eye_hue": Vector2(0, 0.14),
+&"eye_glow": Vector2(0, 0.2),
+&"growths": Vector2(0.62, 1),
+&"skin_hue": Vector2(0.4, 0.6),
+&"veins": Vector2(0.5, 1),
+&"wetness": Vector2(0.7, 1),
+&"translucency": Vector2(0.5, 0.9),
+&"rags": Vector2(0.5, 1),
+&"speed": Vector2(0, 0.35),
+&"jerk": Vector2(0, 0.3),
+&"tremor": Vector2(0, 0.5),
+&"sway": Vector2(0.5, 1),
+&"pitch": Vector2(0, 0.4),
+&"rasp": Vector2(0.4, 1),
+&"breath_rate": Vector2(0, 0.4)
+})
+signature_parts = PackedStringArray("growths")
+secondary_parts = PackedStringArray("rags", "tentacles")
+skins = PackedStringArray("drowned")
+gaits = PackedInt32Array(6, 1)
+voice_profile = &"noye"
+gait_tuning = Dictionary[StringName, float]({
+&"weight": 1,
+&"sway": 0.8,
+&"stillness": 0.5
+})
+signature_combos = PackedStringArray("drowned")

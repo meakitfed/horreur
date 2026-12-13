@@ -1,11 +1,11 @@
 class_name PMTraits
 extends RefCounted
-## Traits lisibles (panneau de la visionneuse) et rareté (points d'aberration).
+## Traits lisibles (panneau de la visionneuse) et points d'aberration, convertis en rareté par
+## PMRarity (barème de la phase 2 : l'aberration seule ne suffit plus).
 
 const P := PMGeneTable.Plan
 
 const PLAN_RARITY: PackedFloat32Array = [0.0, 0.0, 0.4, 0.5, 0.6, 0.6, 0.8, 1.0, 1.2, 1.0]
-const TIER_LIMITS: PackedFloat32Array = [1.5, 2.8, 4.2, 6.0]
 
 
 static func describe(p: PMPhenotype) -> void:
@@ -100,13 +100,8 @@ static func describe(p: PMPhenotype) -> void:
 		t.append("imitateur")
 	if p.scale > 1.8 or p.scale < 0.65:
 		score += 0.6
-	score += 0.35 * float(p.combos.size())
 	p.traits = t
-	p.rarity_score = score
-	p.rarity = 0
-	for limit: float in TIER_LIMITS:
-		if score >= limit:
-			p.rarity += 1
+	PMRarity.rate(p, score)
 
 
 static func _mood(p: PMPhenotype) -> String:

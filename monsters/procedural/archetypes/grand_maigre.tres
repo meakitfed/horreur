@@ -1,0 +1,61 @@
+[gd_resource type="Resource" script_class="PMArchetype" format=3]
+
+[ext_resource type="Script" path="res://monsters/procedural/archetypes/pm_archetype.gd" id="1_arch"]
+
+[resource]
+script = ExtResource("1_arch")
+id = &"grand_maigre"
+display_name = "Le Grand Maigre penché"
+idea = "Très grand, très maigre, voûté au-dessus de sa proie ; bras trop longs, petite tête, doigts interminables."
+weight = 1.2
+plans = PackedInt32Array(0)
+gene_ranges = Dictionary[StringName, Vector2]({
+&"scale": Vector2(0.55, 1),
+&"girth": Vector2(0, 0.25),
+&"hunch": Vector2(0.75, 1),
+&"asym": Vector2(0, 0.5),
+&"tail": Vector2(0, 0.5),
+&"leg_len": Vector2(0.6, 1),
+&"leg_thick": Vector2(0, 0.3),
+&"knee_invert": Vector2(0, 0.6),
+&"arm_pairs": Vector2(0.1, 0.79),
+&"arm_len": Vector2(0.75, 1),
+&"extra_limb": Vector2(0, 0.85),
+&"missing_limb": Vector2(0, 0.9),
+&"claws": Vector2(0.5, 1),
+&"head_count": Vector2(0.1, 0.85),
+&"neck_len": Vector2(0.3, 0.7),
+&"head_size": Vector2(0, 0.35),
+&"head_shape": Vector2(0, 0.6),
+&"jaw": Vector2(0, 0.5),
+&"eye_count": Vector2(0, 0.47),
+&"eye_size": Vector2(0, 0.5),
+&"eye_place": Vector2(0, 0.46),
+&"eye_hue": Vector2(0, 0.14),
+&"eye_glow": Vector2(0, 0.25),
+&"skin_hue": Vector2(0.4, 0.6),
+&"wetness": Vector2(0, 0.4),
+&"translucency": Vector2(0, 0.5),
+&"blood": Vector2(0, 0.6),
+&"speed": Vector2(0.1, 0.45),
+&"jerk": Vector2(0, 0.4),
+&"tremor": Vector2(0, 0.4),
+&"tic_rate": Vector2(0, 0.5),
+&"sway": Vector2(0.3, 0.8),
+&"pitch": Vector2(0, 0.4),
+&"breath_rate": Vector2(0, 0.4),
+&"whisper": Vector2(0.5, 1),
+&"voice_chaos": Vector2(0, 0.5)
+})
+signature_parts = PackedStringArray("long_fingers")
+secondary_parts = PackedStringArray("rags", "horns")
+skins = PackedStringArray("pale", "ash", "bark")
+gaits = PackedInt32Array(0, 6, 1)
+voice_profile = &"grand_maigre"
+gait_tuning = Dictionary[StringName, float]({
+&"lean": 0.7,
+&"stillness": 0.8,
+&"stride": 1.4,
+&"weight": 0.6
+})
+signature_combos = PackedStringArray()

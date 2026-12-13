@@ -9,6 +9,8 @@ const RARITY_COLORS: Array[Color] = [Color(0.75, 0.75, 0.72), Color(0.45, 0.8, 0
 		Color(0.4, 0.6, 1.0), Color(0.75, 0.4, 0.95), Color(1.0, 0.3, 0.25)]
 
 var genome: PMGenome
+## Archétype du génome (null : génome libre, ancien comportement).
+var archetype: PMArchetype
 
 # Forme
 var plan: int = 0
@@ -100,6 +102,9 @@ var combos: Array[StringName] = []
 var combo_titles: PackedStringArray = []
 ## Effets des combos, lus par l'animation, la voix et le comportement (clé -> valeur).
 var effects: Dictionary = {}
+## Budget de détails (PMDetails) : détail signature et liste des détails gardés (signature en tête).
+var signature_detail: StringName = &""
+var details: Array[StringName] = []
 
 
 func fx(key: StringName, default_value: float = 0.0) -> float:
@@ -125,3 +130,7 @@ func rarity_name() -> String:
 
 func plan_name() -> String:
 	return PMGeneTable.PLAN_NAMES[plan]
+
+
+func archetype_name() -> String:
+	return archetype.display_name if archetype != null else "sans archétype"

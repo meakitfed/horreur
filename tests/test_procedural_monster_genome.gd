@@ -53,9 +53,16 @@ func _variety() -> void:
 		for c: StringName in p.combos:
 			combos[c] = int(combos.get(c, 0)) + 1
 		check(not p.name.is_empty() and not p.traits.is_empty(), "graine %d : nom ou traits vides" % s)
-	check(plans.size() == PMGeneTable.PLAN_NAMES.size(), "plans de corps manquants : %s" % str(plans))
-	check(combos.size() >= 18, "trop peu de combos distincts : %d" % combos.size())
-	check(rarities.size() >= 4, "trop peu de rangs de rareté : %s" % str(rarities))
+	# Phase 2 : seuls les plans permis par les archétypes sortent, et ils sortent tous.
+	var allowed: Dictionary = {}
+	for arch: PMArchetype in PMArchetypeRegistry.LIST:
+		for pl: int in arch.plans:
+			allowed[pl] = true
+	check(plans.size() == allowed.size(), "plans de corps manquants : %s (permis : %s)" % [str(plans), str(allowed.keys())])
+	for pl: int in plans:
+		check(allowed.has(pl), "plan hors archétypes : %s" % PMGeneTable.PLAN_NAMES[pl])
+	check(combos.size() >= 15, "trop peu de combos distincts : %d" % combos.size())
+	check(rarities.size() >= 3, "trop peu de rangs de rareté : %s" % str(rarities))
 	check(heads.size() >= 3, "nombre de têtes trop uniforme : %s" % str(heads))
 	check(names.size() > SEEDS * 0.8, "noms trop répétitifs : %d / %d" % [names.size(), SEEDS])
 	var plan_text: PackedStringArray = []

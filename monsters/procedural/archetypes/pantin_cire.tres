@@ -1,0 +1,52 @@
+[gd_resource type="Resource" script_class="PMArchetype" format=3]
+
+[ext_resource type="Script" path="res://monsters/procedural/archetypes/pm_archetype.gd" id="1_arch"]
+
+[resource]
+script = ExtResource("1_arch")
+id = &"pantin_cire"
+display_name = "Le Pantin de cire"
+idea = "Poupée de cire à taille humaine, visage lisse et yeux noirs, qui bouge image par image."
+weight = 0.8
+plans = PackedInt32Array(0)
+gene_ranges = Dictionary[StringName, Vector2]({
+&"scale": Vector2(0.1, 0.6),
+&"girth": Vector2(0, 0.5),
+&"hunch": Vector2(0, 0.5),
+&"asym": Vector2(0, 0.4),
+&"tail": Vector2(0, 0.5),
+&"leg_len": Vector2(0.2, 0.8),
+&"knee_invert": Vector2(0.65, 1),
+&"arm_pairs": Vector2(0.1, 0.79),
+&"arm_len": Vector2(0.3, 0.8),
+&"head_count": Vector2(0.1, 0.85),
+&"head_size": Vector2(0.3, 0.7),
+&"head_shape": Vector2(0, 0.19),
+&"jaw": Vector2(0, 0.4),
+&"eye_count": Vector2(0.12, 0.47),
+&"eye_size": Vector2(0.5, 1),
+&"eye_place": Vector2(0, 0.46),
+&"eye_hue": Vector2(0.86, 1),
+&"eye_glow": Vector2(0, 0.15),
+&"skin_hue": Vector2(0.45, 0.55),
+&"wetness": Vector2(0, 0.3),
+&"translucency": Vector2(0.6, 0.9),
+&"rags": Vector2(0.72, 1),
+&"speed": Vector2(0.2, 0.6),
+&"jerk": Vector2(0.7, 1),
+&"tremor": Vector2(0.65, 1),
+&"tic_rate": Vector2(0.5, 1),
+&"idle_style": Vector2(0.43, 0.57),
+&"pitch": Vector2(0.6, 1),
+&"click": Vector2(0.5, 1)
+})
+signature_parts = PackedStringArray("ball_joints")
+secondary_parts = PackedStringArray("rags")
+skins = PackedStringArray("wax", "plastic")
+gaits = PackedInt32Array(6, 0)
+voice_profile = &"pantin_cire"
+gait_tuning = Dictionary[StringName, float]({
+&"stop_motion": 1,
+&"stillness": 0.9
+})
+signature_combos = PackedStringArray("puppet")

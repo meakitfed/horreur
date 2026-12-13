@@ -1,0 +1,48 @@
+[gd_resource type="Resource" script_class="PMArchetype" format=3]
+
+[ext_resource type="Script" path="res://monsters/procedural/archetypes/pm_archetype.gd" id="1_arch"]
+
+[resource]
+script = ExtResource("1_arch")
+id = &"mere_araignee"
+display_name = "La Mère-araignée"
+idea = "Corps gonflé sur huit longues pattes, bras de femme repliés devant, grappe d'yeux noirs."
+weight = 1
+plans = PackedInt32Array(3)
+gene_ranges = Dictionary[StringName, Vector2]({
+&"scale": Vector2(0.35, 0.8),
+&"girth": Vector2(0.3, 0.8),
+&"spine_len": Vector2(0.3, 0.8),
+&"asym": Vector2(0, 0.3),
+&"tail": Vector2(0, 0.5),
+&"leg_len": Vector2(0.5, 1),
+&"leg_thick": Vector2(0, 0.4),
+&"arm_pairs": Vector2(0.75, 1),
+&"arm_len": Vector2(0.3, 0.8),
+&"head_count": Vector2(0.1, 0.85),
+&"head_size": Vector2(0.2, 0.6),
+&"eye_count": Vector2(0.65, 1),
+&"eye_size": Vector2(0.2, 0.7),
+&"eye_place": Vector2(0.47, 0.66),
+&"eye_hue": Vector2(0.86, 1),
+&"eye_glow": Vector2(0, 0.25),
+&"growths": Vector2(0.5, 1),
+&"skin_hue": Vector2(0.4, 0.6),
+&"wetness": Vector2(0, 0.6),
+&"speed": Vector2(0.3, 0.8),
+&"jerk": Vector2(0, 0.55),
+&"tremor": Vector2(0, 0.3),
+&"pitch": Vector2(0.4, 1),
+&"click": Vector2(0.6, 1)
+})
+signature_parts = PackedStringArray("eyes")
+secondary_parts = PackedStringArray("growths", "spikes", "body_mouths")
+skins = PackedStringArray("pale", "mold", "ash")
+gaits = PackedInt32Array(0)
+voice_profile = &"mere_araignee"
+gait_tuning = Dictionary[StringName, float]({
+&"stride": 1,
+&"stillness": 0.6,
+&"scuttle": 1
+})
+signature_combos = PackedStringArray()

@@ -109,6 +109,7 @@ static func describe(monsters: Array[ProcMonster], build_ms: float) -> String:
 	var t: String = "[font_size=24][b]%s[/b][/font_size]\n[i]%s[/i]\n" % [p.name, p.title]
 	t += "[color=#%s][b]%s[/b][/color]  (%.1f pts)   graine [b]%d[/b]\n" % [col, p.rarity_name(), p.rarity_score, p.genome.seed_id]
 	t += "[color=#888888]%s · %d os · construit en %.0f ms[/color]\n" % [p.genome.lineage.left(90), m.spec.bone_count(), build_ms]
+	t += _archetype_line(p)
 	if not p.combo_titles.is_empty():
 		t += "\n[b]Combos[/b] : [color=#ffb347]%s[/color]\n" % " · ".join(p.combo_titles)
 	t += "\n[b]Traits[/b]\n" + " · ".join(p.traits) + "\n"
@@ -129,4 +130,17 @@ static func describe(monsters: Array[ProcMonster], build_ms: float) -> String:
 			fam = PMGeneTable.family_of(i)
 			t += "\n[color=#9ab]%s[/color] " % PMGeneTable.FAMILY_NAMES[fam]
 		t += "%s %.2f  " % [PMGeneTable.gene_name(i), p.genome.genes[i]]
+	return t
+
+
+## Archétype (phase 2) : nom, idée, détail signature et détails gardés par le budget.
+static func _archetype_line(p: PMPhenotype) -> String:
+	var t: String = "\n[b]Archétype[/b] : [color=#c9a26b]%s[/color]\n" % p.archetype_name()
+	if p.archetype != null:
+		t += "[i]%s[/i]\n" % p.archetype.idea
+	if not p.details.is_empty():
+		var names: PackedStringArray = []
+		for d: StringName in p.details:
+			names.append(String(d))
+		t += "Signature : [b]%s[/b] · détails : %s\n" % [p.signature_detail, ", ".join(names)]
 	return t

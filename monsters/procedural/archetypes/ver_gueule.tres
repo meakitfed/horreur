@@ -1,0 +1,40 @@
+[gd_resource type="Resource" script_class="PMArchetype" format=3]
+
+[ext_resource type="Script" path="res://monsters/procedural/archetypes/pm_archetype.gd" id="1_arch"]
+
+[resource]
+script = ExtResource("1_arch")
+id = &"ver_gueule"
+display_name = "Le Ver-gueule"
+idea = "Long ver aveugle dont toute la tête est une gueule fendue en quatre, bordée de dents."
+weight = 0.8
+plans = PackedInt32Array(5)
+gene_ranges = Dictionary[StringName, Vector2]({
+&"scale": Vector2(0.4, 0.94),
+&"girth": Vector2(0.4, 1),
+&"spine_len": Vector2(0.3, 1),
+&"head_count": Vector2(0.06, 1),
+&"head_size": Vector2(0.6, 1),
+&"head_shape": Vector2(0.8, 1),
+&"jaw": Vector2(0.85, 1),
+&"eye_count": Vector2(0, 0.05),
+&"eye_glow": Vector2(0, 0.25),
+&"skin_hue": Vector2(0.4, 0.6),
+&"wetness": Vector2(0.5, 1),
+&"blood": Vector2(0.3, 1),
+&"speed": Vector2(0.3, 0.8),
+&"jerk": Vector2(0, 0.5),
+&"tremor": Vector2(0, 0.3),
+&"pitch": Vector2(0, 0.4),
+&"rasp": Vector2(0.5, 1)
+})
+signature_parts = PackedStringArray("jaw_teeth")
+secondary_parts = PackedStringArray("spikes", "growths", "extra_heads")
+skins = PackedStringArray("raw", "mold", "pale")
+gaits = PackedInt32Array(5, 4)
+voice_profile = &"ver_gueule"
+gait_tuning = Dictionary[StringName, float]({
+&"wave": 1,
+&"lunge": 1
+})
+signature_combos = PackedStringArray("sniffer")

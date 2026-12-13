@@ -109,10 +109,11 @@ static func _rules() -> Array[Dictionary]:
 	]
 
 
-static func apply(p: PMPhenotype) -> void:
+## forced : combos signature de l'archétype (ids), actifs même si leur test échoue.
+static func apply(p: PMPhenotype, forced: PackedStringArray = PackedStringArray()) -> void:
 	for rule: Dictionary in _rules():
 		var test: Callable = rule.test
-		if not bool(test.call(p)):
+		if not forced.has(str(rule.id)) and not bool(test.call(p)):
 			continue
 		p.combos.append(rule.id)
 		p.combo_titles.append(String(rule.title))
