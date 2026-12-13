@@ -43,6 +43,7 @@ class Chain:
 
 class Prim:
 	enum Type { TUBE, ELLIPSOID }
+	enum Op { UNION, SUBTRACT }
 	var type: int = Type.TUBE
 	var surface: int = 0                 ## 0 peau, 1 yeux (émissifs)
 	var points: PackedVector3Array = []  ## tube : points de passage ; ellipsoïde : [centre]
@@ -59,6 +60,12 @@ class Prim:
 	var rings: int = 4                   ## anneaux par segment
 	var cap_start: bool = true
 	var cap_end: bool = true
+	## Corps soudé (PMSdfField) : opération sur le champ (union douce ou soustraction douce :
+	## orbites, plaies, ventre creux…) et rayon de raccord imposé (< 0 : automatique, PMMeshTuning).
+	var op: int = Op.UNION
+	var blend: float = -1.0
+	## true : jamais soudé, toujours maillé à part (rigide) même si la primitive est épaisse.
+	var detached: bool = false
 
 
 var names: PackedStringArray = []

@@ -1,14 +1,21 @@
 extends TestCase
-## Monstres procéduraux : corps et maillage sur 220 graines (temps, cohérence, déterminisme).
+## Monstres procéduraux : corps et maillage (temps, cohérence, déterminisme), avec le constructeur
+## choisi par PMMeshTuning.builder : 220 graines en repli historique, bench_seeds graines en corps
+## soudé (plus lent ; le banc de performance détaillé est dans test_pm_sdf_mesh).
 
-const SEEDS: int = 220
+const SEEDS_LEGACY: int = 220
+## Temps moyen admis (ms) avec le repli historique.
+const LEGACY_AVG_MS: float = 60.0
 
 
 func run(_tree: SceneTree) -> void:
+	var t: PMMeshTuning = PMMeshTuning.shared()
+	var seeds: int = t.bench_seeds if t.use_sdf() else SEEDS_LEGACY
+	var limit_ms: float = t.bench_max_ms if t.use_sdf() else LEGACY_AVG_MS
 	var total_us: int = 0
 	var max_us: int = 0
 	var total_verts: int = 0
-	for s: int in SEEDS:
+	for s: int in seeds:
 		var t0: int = Time.get_ticks_usec()
 		var p: PMPhenotype = PMPhenotypeBuilder.build(PMGenome.from_seed(s))
 		var spec: PMBodySpec = PMBodyPlanner.build(p)
@@ -18,10 +25,10 @@ func run(_tree: SceneTree) -> void:
 		max_us = maxi(max_us, us)
 		total_verts += bufs[0].verts.size() + bufs[1].verts.size()
 		_check_body(s, p, spec, bufs)
-	var avg_ms: float = float(total_us) / float(SEEDS) / 1000.0
-	print("  génome + corps + maillage : %.2f ms en moyenne, %.1f ms au pire, %d sommets en moyenne" % [
-			avg_ms, float(max_us) / 1000.0, total_verts / SEEDS])
-	check(avg_ms < 60.0, "génération trop lente : %.1f ms en moyenne" % avg_ms)
+	var avg_ms: float = float(total_us) / float(seeds) / 1000.0
+	print("  génome + corps + maillage (%s) : %.2f ms en moyenne, %.1f ms au pire, %d sommets en moyenne" % [
+			"corps soudé" if t.use_sdf() else "repli", avg_ms, float(max_us) / 1000.0, total_verts / seeds])
+	check(avg_ms < limit_ms, "génération trop lente : %.1f ms en moyenne" % avg_ms)
 	_determinism()
 	_array_mesh()
 

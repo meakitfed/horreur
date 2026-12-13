@@ -1,0 +1,33 @@
+[gd_resource type="Resource" script_class="PMMeshTuning" format=3]
+
+[ext_resource type="Script" path="res://monsters/procedural/tuning/pm_mesh_tuning.gd" id="1_mesh"]
+
+[resource]
+script = ExtResource("1_mesh")
+builder = 0
+target_triangles = 9000
+triangles_per_cell_area = 3.0
+visible_area_ratio = 0.7
+cell_min = 0.008
+cell_max = 0.06
+max_points_axis = 200
+block_cells = 4
+block_margin = 1.3
+padding_cells = 2
+tube_subdivisions = 2
+blend_ratio = 0.55
+blend_min = 0.012
+blend_max = 0.1
+keratin_blend_ratio = 0.15
+thin_cells = 0.9
+weight_spread_ratio = 1.2
+weight_spread_min_cells = 1.5
+wet_gain = 1.0
+ao_samples = 4
+ao_step_cells = 1.5
+ao_strength = 1.0
+bench_seeds = 50
+bench_median_ms = 150.0
+bench_max_ms = 400.0
+bench_triangles_min = 6000
+bench_triangles_max = 15000

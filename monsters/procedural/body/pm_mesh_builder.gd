@@ -17,6 +17,10 @@ class Buf:
 	var bones := PackedInt32Array()
 	var weights := PackedFloat32Array()
 	var indices := PackedInt32Array()
+	## Humidité locale par sommet (CUSTOM0.x, format R_FLOAT) : écrite seulement si has_wet
+	## (corps soudé) ; les sommets ajoutés par add() y reçoivent 0.
+	var has_wet: bool = false
+	var custom0 := PackedFloat32Array()
 
 	func add(pos: Vector3, normal: Vector3, color: Color, mask: float, b0: int, b1: int, w1: float) -> void:
 		verts.append(pos)
@@ -24,12 +28,33 @@ class Buf:
 		colors.append(Color(color.r, color.g, color.b, 1.0))
 		uv.append(Vector2(pos.x, pos.y))
 		uv2.append(Vector2(pos.z, mask))
+		if has_wet:
+			custom0.append(0.0)
 		if b1 >= 0 and w1 > 0.0:
 			bones.append_array([b0, b1, 0, 0])
 			weights.append_array([1.0 - w1, w1, 0.0, 0.0])
 		else:
 			bones.append_array([b0, 0, 0, 0])
 			weights.append_array([1.0, 0.0, 0.0, 0.0])
+
+	## Sommet à 4 os (corps soudé) : color.a = occlusion, wet = humidité locale (si has_wet).
+	func add_skinned(pos: Vector3, normal: Vector3, color: Color, mask: float, b4: PackedInt32Array,
+			w4: PackedFloat32Array, wet: float) -> void:
+		verts.append(pos)
+		normals.append(normal)
+		colors.append(color)
+		uv.append(Vector2(pos.x, pos.y))
+		uv2.append(Vector2(pos.z, mask))
+		if has_wet:
+			custom0.append(wet)
+		bones.append_array(b4)
+		weights.append_array(w4)
+
+	## Drapeaux de format pour add_surface_from_arrays (CUSTOM0 en R_FLOAT si présent).
+	func format_flags() -> int:
+		if has_wet and custom0.size() == verts.size():
+			return Mesh.ARRAY_CUSTOM_R_FLOAT << Mesh.ARRAY_FORMAT_CUSTOM0_SHIFT
+		return 0
 
 	func tri(a: int, b: int, c: int) -> void:
 		indices.append(a)
@@ -47,20 +72,34 @@ class Buf:
 		arrays[Mesh.ARRAY_BONES] = bones
 		arrays[Mesh.ARRAY_WEIGHTS] = weights
 		arrays[Mesh.ARRAY_INDEX] = indices
+		if format_flags() != 0:
+			arrays[Mesh.ARRAY_CUSTOM0] = custom0
 		return arrays
 
 
 ## Construit les tampons (peau, yeux) sans créer de ressource (tests, mesures).
+## Bascule PMMeshTuning.builder : corps soudé (PMSdfMesher) ou repli historique ci-dessous.
 static func build_buffers(spec: PMBodySpec) -> Array[Buf]:
+	if PMMeshTuning.shared().use_sdf():
+		return PMSdfMesher.build_buffers(spec)
+	return build_buffers_legacy(spec)
+
+
+## Constructeur historique : une pile de primitives qui se chevauchent (repli).
+static func build_buffers_legacy(spec: PMBodySpec) -> Array[Buf]:
 	var skin := Buf.new()
 	var eyes := Buf.new()
 	for pr: Prim in spec.prims:
-		var buf: Buf = eyes if pr.surface == 1 else skin
-		if pr.type == Prim.Type.TUBE:
-			_tube(buf, pr)
-		else:
-			_ellipsoid(buf, pr)
+		add_prim(eyes if pr.surface == 1 else skin, pr)
 	return [skin, eyes]
+
+
+## Une primitive maillée seule (tube ou ellipsoïde), rigide sur ses os.
+static func add_prim(buf: Buf, pr: Prim) -> void:
+	if pr.type == Prim.Type.TUBE:
+		_tube(buf, pr)
+	else:
+		_ellipsoid(buf, pr)
 
 
 static func build(spec: PMBodySpec) -> ArrayMesh:
@@ -77,7 +116,7 @@ static func from_buffers(bufs: Array[Buf]) -> ArrayMesh:
 			buf.add(Vector3.ZERO, Vector3.UP, Color.BLACK, 0.0, 0, -1, 0.0)
 			buf.add(Vector3.ZERO, Vector3.UP, Color.BLACK, 0.0, 0, -1, 0.0)
 			buf.tri(0, 1, 2)
-		mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, buf.to_arrays())
+		mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, buf.to_arrays(), [], {}, buf.format_flags())
 	return mesh
 
 
@@ -184,7 +223,9 @@ static func _ellipsoid(buf: Buf, pr: Prim) -> void:
 		for s: int in sides + 1:
 			var theta: float = float(s) / float(sides) * TAU
 			var unit := Vector3(sin(phi) * sin(theta), cos(phi), sin(phi) * cos(theta))
-			buf.add(center + axes * unit, (normal_basis * unit).normalized(), pr.color_a, pr.mask, bone, pr.blend_bone, w)
+			# Yeux : COLOR.rgb = direction locale sur le globe (z = regard), lue par pm_eyes.gdshader.
+			var col: Color = Color(unit.x * 0.5 + 0.5, unit.y * 0.5 + 0.5, unit.z * 0.5 + 0.5) if pr.surface == 1 else pr.color_a
+			buf.add(center + axes * unit, (normal_basis * unit).normalized(), col, pr.mask, bone, pr.blend_bone, w)
 	for r: int in rings:
 		for s: int in sides:
 			var a: int = start + r * (sides + 1) + s
