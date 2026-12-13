@@ -52,15 +52,22 @@ hauteur des hanches **déduite de la portée des jambes** (pieds au sol par cons
 
 ## Animation procédurale (`PMAnimator` + modules)
 - Tous les os sont racines : chaque image, on calcule une transformation « repos → posé » par os.
-- Colonne : balancement, respiration, inclinaison selon la vitesse, onde latérale (serpent).
-- Marche : pieds plantés dans le monde, pas déclenchés à distance de la position d'appui, groupes
-  alternés (bipède, trot, tétrapode, onde du mille-pattes), arc de levée, IK deux os, pieds à plat.
-  Démarches : sautille (tous ensemble + bond), traîne (une jambe glisse), titube (seuils aléatoires).
-- Cou/têtes : rotation de visée répartie sur le cou, bornée ; tics (claquements), tête penchée,
-  mâchoire (souffle, cri, mâchonnement) ; têtes multiples qui se disputent.
-- Bras : balancier, gestes d'attaque (armer, frapper), se gratter, compter ses doigts.
-- Queue, tentacules, jambes traînées : chaînes FK ondulantes, collées au-dessus du sol.
-- Image par image saccadée (« pantin ») : pose figée N fois par seconde.
+- Colonne : hauteur et pente tirées des appuis réels (sol non plat), rebond aux posés de pieds,
+  bassin abaissé si une jambe dépasse 95 % de sa portée, une seule couche de vie au repos
+  (respiration + micro-mouvements), onde latérale (serpent).
+- Marche (`PMGait`) pilotée par phase : cycle global à cadence = vitesse / foulée, phase de chaque
+  membre selon le motif (alterné / trot en paires diagonales, onde, galop, saut) ; pas de secours
+  planifié si un appui est trop loin (pas de téléportation) ; vitesse du corps bornée par
+  `PMGait.max_speed()` et accélération lissée (`ProcMonster`). Cible raccourcie avant l'IK deux os,
+  pied incliné selon la normale du sol. Démarches : sautille, traîne (une jambe glisse), titube.
+- Ressorts amortis critiques (`PMSpring`, banque `animator.springs`) : regard, mâchoire, queue,
+  tentacules suivent leur cible avec retard au lieu de bruits sinusoïdaux.
+- Cou/têtes : rotation de visée répartie sur le cou, bornée ; tête penchée ; têtes multiples qui se
+  disputent ; tics bruts seulement chez le pantin (sinon coups d'œil lissés).
+- Bras : balancier calé sur le cycle de pas, gestes d'attaque, se gratter, compter ses doigts.
+- Queue, tentacules, jambes traînées : chaînes FK, collées au-dessus du sol.
+- Pantin (combo `puppet` / archétype `stop_motion`) : haut du corps figé N fois par seconde, pieds
+  toujours plantés. Réglages : `tuning/pm_gait_tuning.tres` (+ `PMArchetype.gait_tuning`).
 
 ## Sons (`audio/`, synthèse hors fil principal, 22 050 Hz)
 `PMVoiceBank` : N variantes par catégorie (grognement, cri, râle, cliquetis, souffle, pas, chuchotement,

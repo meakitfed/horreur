@@ -466,6 +466,26 @@ pantin). Comparer aux chiffres de référence de la phase 0 (tools/pm_audit.gd).
 Avant/après : capture d'une séquence de 6 images d'un monstre qui marche (mode audit).
 Commit `[skip ci]`, pull --rebase, push.
 ```
+État : codé sans exécution le 13/12/2026 — à valider : `test_pm_locomotion` (seuils et pires
+valeurs affichées), `test_procedural_monster_anim`, `test_procedural_monster_viewer`,
+`test_procedural_spawner`, `test_code_size` ; capture « avant/après » de 6 images d'un monstre qui
+marche (mode audit de la phase 0) ; regarder en visionneuse un pantin (stop motion), un mille-pattes
+(onde), un galopeur, un monstre en jeu sur pente (pente du bassin, pied incliné).
+API : `PMGait` (cycle, `cadence`, `stride`, `duty`, `pattern`, `max_speed()`, `home_of(k)`,
+`support_local`, `normal_local`, `puppet`), `PMSpring` (+ `PMSpring.Bank`, `animator.springs`),
+`PMAnimator.leg_error` / `leg_stretch` (mesures), `life` / `life_breath` (couche de vie unique),
+`reset_springs()` ; `PMPoseLimbs.pelvis_drop`, `apply_legs` ; `ProcMonster._integrate_velocity`.
+Réglages : `tuning/pm_gait_tuning.tres` (`PMGaitTuning.shared()`), plus `PMArchetype.gait_tuning`
+lu via `PMGaitTuning.arch_value` (stride, scuttle, stillness, weight, lean, sway, crouch, lunge,
+wave, bounce, stop_motion, jerk_bias ; `roll` pas encore lu).
+Écarts : `tools/pm_audit.gd` (phase 0) absent → le test affiche ses pires valeurs « [mesures] » pour
+comparaison ultérieure ; sommets sous le sol mesurés par skinning processeur (repli : axes des os)
+avec tolérance = 3 cm + rayon du pied (le bout du pied repose sur le sol, sa peau s'y enfonce) ;
+la vitesse du corps est désormais bornée par la démarche (petits monstres à pattes courtes et motif
+onde plus lents en sprint : régler `min_step_time`, `duty_wave`, `stride_run_mult` si gênant) ; les
+pas suivent le temps réel (plus `anim_speed`, qui ne modifie que la foulée, bornée) ; ondulation des
+tentacules et oscillation des pédoncules gardées comme cible (lissée par ressort), pédoncules de
+colonie inchangés ; `stilts` garde un balancier lent unique comme signature.
 
 ### Phase 7 : audio varié
 **Prompt agent**
