@@ -1,7 +1,7 @@
 // Peau procédurale des monstres procéduraux : bruit 3D sur la position de repos (UV.xy, UV2.x),
 // masque chair / tissu / kératine dans UV2.y. Aucune texture : rien à générer par monstre.
 shader_type spatial;
-render_mode cull_disabled, diffuse_burley, specular_schlick_ggx;
+render_mode cull_back, diffuse_burley, specular_schlick_ggx;
 
 uniform vec3 base_color : source_color = vec3(0.7, 0.68, 0.64);
 uniform vec3 dark_color : source_color = vec3(0.3, 0.28, 0.27);

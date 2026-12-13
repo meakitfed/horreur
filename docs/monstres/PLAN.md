@@ -385,6 +385,16 @@ Avant/après : planches audit ; acceptation : plus aucune jonction visible ni c�
   Avant la phase 5, `COLOR.a` dupliquait le masque : ne plus l'y mettre.
 - Humidité locale (bouche, yeux, plaies) : `CUSTOM0.x` n'est pas utilisé ; le shader la déduit du
   masque (tissu) et de la cavité. Si une phase ajoute un vrai canal d'humidité, l'écrire ici.
+- **Accord phase 3 (13/12/2026)** : convention acceptée telle quelle. Le corps soudé (`PMSdfMesher`)
+  écrit `COLOR.rgb` = teinte mêlée des primitives dominantes, `COLOR.a` = occlusion SDF (1 exposé,
+  0 creux), `UV2.y` = masque mêlé. Le constructeur historique (`PMMeshBuilder`, repli) écrit
+  désormais `COLOR.a = 1.0`. En plus, le corps soudé écrit **`CUSTOM0.x` = humidité locale** 0..1
+  (format `Mesh.ARRAY_CUSTOM_R_FLOAT`, proximité des os `MOUTH`/`JAW`) ; le repli n'écrit pas
+  `CUSTOM0` (le shader lit alors 0). Le shader peut prendre `max(CUSTOM0.x, sa déduction)` ;
+  côté shader : `varying float wet_local; ... wet_local = CUSTOM0.x;` dans `vertex()`.
+- Phase 3 retire `cull_disabled` de `pm_skin.gdshader` (maillage fermé, normales sortantes, ordre
+  des sommets « horaire vu de l'extérieur » comme le reste de Godot) : une seule ligne, faite au
+  début de la phase 3 ; la phase 5 garde la main sur le reste du shader.
 
 ### Phase 4 : sculpt et pièces de détail (« plus intéressant que des formes simples »)
 **Prompt agent**
