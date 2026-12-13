@@ -1,10 +1,10 @@
 class_name PMSynth
 extends RefCounted
-## Petite synthèse sonore hors ligne (tampons PackedFloat32Array à 16 kHz) : bruit, source voisée,
+## Petite synthèse sonore hors ligne (tampons PackedFloat32Array à 22 050 Hz) : bruit, source voisée,
 ## filtres à variables d'état, enveloppes, conversion en AudioStreamWAV.
 ## Déterministe : le bruit vient d'un RandomNumberGenerator seedé fourni par l'appelant.
 
-const RATE: int = 16000
+const RATE: int = 22050
 
 
 static func samples(seconds: float) -> int:
@@ -23,6 +23,12 @@ static func noise(n: int, rng: RandomNumberGenerator) -> PackedFloat32Array:
 ## gigue aléatoire (chaos), sous-harmonique (voix « double » des grosses bêtes).
 static func voiced(n: int, f_start: float, f_end: float, vibrato: float, jitter: float, sub: float,
 		rng: RandomNumberGenerator) -> PackedFloat32Array:
+	return voiced3(n, f_start, (f_start + f_end) * 0.5, f_end, vibrato, jitter, sub, rng)
+
+
+## Comme voiced(), avec un contour de hauteur en trois points (début, milieu, fin).
+static func voiced3(n: int, f_a: float, f_b: float, f_c: float, vibrato: float, jitter: float, sub: float,
+		rng: RandomNumberGenerator) -> PackedFloat32Array:
 	var out := PackedFloat32Array()
 	out.resize(n)
 	var phase: float = 0.0
@@ -33,7 +39,8 @@ static func voiced(n: int, f_start: float, f_end: float, vibrato: float, jitter:
 		var u: float = float(i) / float(n)
 		if i % 64 == 0:
 			drift = clampf(drift + (rng.randf() - 0.5) * jitter * 0.3, -jitter, jitter)
-		var f: float = lerpf(f_start, f_end, u) * (1.0 + vibrato * sin(float(i) * inv_rate * TAU * 5.5) + drift)
+		var base: float = lerpf(f_a, f_b, u * 2.0) if u < 0.5 else lerpf(f_b, f_c, u * 2.0 - 1.0)
+		var f: float = base * (1.0 + vibrato * sin(float(i) * inv_rate * TAU * 5.5) + drift)
 		phase = fmod(phase + f * inv_rate, 1.0)
 		sub_phase = fmod(sub_phase + f * 0.5 * inv_rate, 1.0)
 		# Impulsion : montée lente, chute brusque (spectre riche, plus doux qu'une dent de scie pure).
@@ -73,6 +80,41 @@ static func formant(input: PackedFloat32Array, vowel: int, shift: float) -> Pack
 	out.resize(input.size())
 	for i: int in input.size():
 		out[i] = a[i] + b[i] * 0.6 + c[i] * 0.25
+	return out
+
+
+## Formants qui glissent de la voyelle a à la voyelle b au fil du tampon.
+static func formant_glide(input: PackedFloat32Array, vowel_a: int, vowel_b: int, shift: float) -> PackedFloat32Array:
+	if vowel_a == vowel_b:
+		return formant(input, vowel_a, shift)
+	var a: PackedFloat32Array = formant(input, vowel_a, shift)
+	var b: PackedFloat32Array = formant(input, vowel_b, shift)
+	var n: int = input.size()
+	for i: int in n:
+		a[i] = lerpf(a[i], b[i], smoothstep(0.0, 1.0, float(i) / float(n)))
+	return a
+
+
+## Hache le tampon en `pulses` impulsions régulières (rythme) ; duty = part ouverte de chaque impulsion.
+static func gate(buf: PackedFloat32Array, pulses: int, duty: float) -> void:
+	var n: int = buf.size()
+	var d: float = clampf(duty, 0.05, 1.0)
+	for i: int in n:
+		var ph: float = fmod(float(i) / float(n) * float(pulses), 1.0)
+		buf[i] *= sin(ph / d * PI) if ph < d else 0.0
+
+
+## Lecture à vitesse `rate` (interpolation linéaire) : rate > 1 = plus aigu et plus court.
+static func resample(buf: PackedFloat32Array, rate: float) -> PackedFloat32Array:
+	var out := PackedFloat32Array()
+	var r: float = maxf(rate, 0.05)
+	out.resize(maxi(1, int(float(buf.size()) / r)))
+	for i: int in out.size():
+		var x: float = float(i) * r
+		var j: int = int(x)
+		var a: float = buf[mini(j, buf.size() - 1)]
+		var b: float = buf[mini(j + 1, buf.size() - 1)]
+		out[i] = lerpf(a, b, x - float(j))
 	return out
 
 

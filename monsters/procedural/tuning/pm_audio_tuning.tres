@@ -1,0 +1,66 @@
+[gd_resource type="Resource" script_class="PMAudioTuning" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://monsters/procedural/audio/pm_audio_tuning.gd" id="1_tun"]
+
+[resource]
+script = ExtResource("1_tun")
+variants_per_category = 4
+breath_variants = 3
+step_variants = 4
+layers_min = 2
+layers_max = 3
+max_voices = 4
+mood_weights = {
+"attack": {
+"growl": 2.0,
+"scream": 2.0
+},
+"calm": {
+"chitter": 1.0,
+"click": 1.5,
+"giggle": 1.0,
+"growl": 1.0,
+"rale": 2.0,
+"whisper": 1.5
+},
+"curious": {
+"chitter": 2.0,
+"click": 3.0,
+"giggle": 1.5,
+"growl": 0.5,
+"rale": 0.5,
+"whisper": 2.0
+},
+"flee": {
+"rale": 2.0,
+"scream": 1.0,
+"whisper": 0.5
+},
+"hunt": {
+"chitter": 1.0,
+"click": 1.0,
+"growl": 3.0,
+"rale": 1.0,
+"scream": 0.3
+},
+"pain": {
+"rale": 3.0,
+"scream": 1.5
+}
+}
+mood_interval = {
+"attack": Vector2(0.8, 2),
+"calm": Vector2(3, 8),
+"curious": Vector2(2, 5),
+"flee": Vector2(1.5, 4),
+"hunt": Vector2(1.5, 3.5),
+"pain": Vector2(0.6, 1.5)
+}
+default_interval = Vector2(2.5, 7)
+excitement_speedup = 2.0
+play_pitch_jitter = 0.06
+play_gain_jitter_db = 2.0
+play_offset_jitter = 0.04
+test_sim_seconds = 60.0
+test_min_distinct = 8
+test_spectral_min_distance = 0.1

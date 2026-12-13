@@ -62,9 +62,10 @@ func _check_pose(s: int, m: ProcMonster) -> void:
 func _voice() -> void:
 	var t0: int = Time.get_ticks_usec()
 	for s: int in 5:
-		var bank: Dictionary = PMVoice.build_bank(PMPhenotypeBuilder.build(PMGenome.from_seed(900 + s)))
+		var bank: Dictionary = PMVoiceBank.build(PMPhenotypeBuilder.build(PMGenome.from_seed(900 + s)))
 		check(bank.has(&"breath") and bank.has(&"scream") and bank.has(&"step"), "banque de sons incomplète")
-		var a: AudioStreamWAV = bank[&"growl"]
+		var growls: Array = bank[&"growl"]
+		var a: AudioStreamWAV = (growls[0] as PMVoiceVariant).stems[0]
 		check(a.data.size() > 1000, "grognement vide")
 	print("  banque de sons : %.0f ms par monstre (fil de travail)" % (float(Time.get_ticks_usec() - t0) / 5000.0))
 

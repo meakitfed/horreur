@@ -485,6 +485,27 @@ Avant/après : comparer au chiffre « vocalisations identiques consécutives » 
 Commit `[skip ci]`, pull --rebase, push.
 ```
 
+**État : codé sans exécution le 13/12/2026 — à valider :** `run_all.gd -- test_pm_voice_variety`
+(regarder les lignes imprimées : temps de la banque complète, vocalises / variantes distinctes en 60 s,
+distance spectrale moyenne et plus proche entre archétypes ; caler `test_min_distinct` et
+`test_spectral_min_distance` dans `tuning/pm_audio_tuning.tres` sur ces chiffres),
+`-- test_procedural_monster_anim` (banque migrée vers `PMVoiceBank`), `-- test_procedural_spawner`,
+`-- test_code_size` ; écoute dans la visionneuse (bouton son) de 2-3 archétypes.
+Fait : `audio/` = `PMVoiceBank` (catégorie -> variantes `PMVoiceVariant`, 22 050 Hz, fil de travail),
+`PMVoiceRecipes` (table des catégories : growl, scream, rale, click, chitter, whisper, giggle, breath,
+step, slither), `PMVoiceLayer` + `PMVoiceRegistry` + `layers/` (voiced, noise, transient, click,
+gurgle, grain), `PMVoiceDirector` + `PMShuffleBag` (catégorie par humeur `PMVoiceMood` depuis
+`PMBrain.state`, sac mélangé par catégorie), `PMVoiceProfile` / `PMVoiceProfiles` (id d'archétype ->
+`audio/profiles/<id>.tres`, `default.tres` si inconnu ; lit `PMArchetype.voice_profile` puis `id`),
+`PMVoiceSpectrum`, réglages `tuning/pm_audio_tuning.tres` (`PMAudioTuning`, dont `max_voices` global).
+`PMVoice` supprimé. `ProcMonster` : humeur passée à l'audio, « flinch » joue un râle.
+Écarts : pas d'échantillon CC0 (disque presque plein) : la couche `grain` granule une voix synthétisée ;
+crochet `PMLayerGrain.sample_sources` (script `layers/pm_layer_grain.gd`) prêt pour des tampons CC0 à
+charger plus tard (ex. OpenGameArt « 80 CC0 creature SFX », licence à vérifier fichier par fichier,
+crédits dans `assets/CREDITS.md`). Les marionnettes réseau (sans cerveau) restent en humeur « calme ».
+Coût et mémoire de la banque (4 variantes × ~8 catégories × 2-3 couches) à mesurer en phase 9.
+Pas de chiffre « avant » de la phase 0 pour les répétitions (ancien code : ~80 % de `click`, même tampon).
+
 ### Phase 8 : score qualité et rejet des graines ratées (« le bon devient la norme »)
 **Prompt agent**
 ```

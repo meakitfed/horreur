@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="PMVoiceProfile" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://monsters/procedural/audio/pm_voice_profile.gd" id="1_vp"]
+
+[resource]
+script = ExtResource("1_vp")
+id = &"ver_gueule"
+pitch_scale = 0.5
+pitch_range = Vector2(30, 300)
+rasp_range = Vector2(0.5, 0.9)
+chaos_range = Vector2(0.1, 0.5)
+vowels = PackedInt32Array(1, 2)
+formant_shift = 0.7
+sub_amount = 0.7
+tempo = 0.8
+layers = PackedStringArray("voiced", "noise", "gurgle", "transient")
+category_bias = {
+"growl": 2.5,
+"scream": 0.5,
+"click": 0.3
+}

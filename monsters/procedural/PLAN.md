@@ -62,10 +62,14 @@ hauteur des hanches **déduite de la portée des jambes** (pieds au sol par cons
 - Queue, tentacules, jambes traînées : chaînes FK ondulantes, collées au-dessus du sol.
 - Image par image saccadée (« pantin ») : pose figée N fois par seconde.
 
-## Sons (`PMVoice` + `PMSynth`, synthèse hors fil principal)
-Banque générée par monstre (AudioStreamWAV 16 kHz) : souffle en boucle, grognement à formants,
-cri (voix multiples désaccordées si plusieurs têtes), cliquetis, pas (poids → grave), chuchotement,
-rire, glissement. Taille → plus grave ; raucité → bruit modulé ; chaos → vibrato instable.
+## Sons (`audio/`, synthèse hors fil principal, 22 050 Hz)
+`PMVoiceBank` : N variantes par catégorie (grognement, cri, râle, cliquetis, souffle, pas, chuchotement,
+rire, stridulation, glissement ; recettes dans `PMVoiceRecipes`), chacune faite de 2-3 couches
+(`PMVoiceLayer`, registre `PMVoiceRegistry`) combinées au moment de jouer par `PMAudio`.
+`PMVoiceDirector` choisit la catégorie selon l'humeur (`PMVoiceMood`, depuis l'état du cerveau) et la
+variante dans un sac mélangé. Profil de voix par archétype : `PMVoiceProfiles` (`audio/profiles/<id>.tres`).
+Réglages : `tuning/pm_audio_tuning.tres`. Extension : couche = `audio/layers/pm_layer_<nom>.gd` + 1 ligne
+dans `PMVoiceRegistry` ; profil = `audio/profiles/<id>.tres` + 1 ligne dans `PMVoiceProfiles.BY_ARCHETYPE`.
 
 ## Comportements (`PMBrain`, `PMSocial`)
 États : idle, balade, approche, fuite, observe, attaque, figé, papillon (tourne autour de la lampe),

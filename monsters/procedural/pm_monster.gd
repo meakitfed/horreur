@@ -122,7 +122,9 @@ func play_action(action: StringName) -> void:
 	if action == &"attack" or action == &"scream":
 		audio.play(&"scream")
 	elif action == &"dispute":
-		audio.play(&"growl2", 1.15)
+		audio.play(&"growl", 1.15)
+	elif action == &"flinch":
+		audio.play(&"rale", 1.1)
 	action_started.emit(action)
 
 
@@ -190,6 +192,8 @@ func _process(delta: float) -> void:
 	animator.excitement = excitement
 	animator.speaking = audio.speaking()
 	audio.set_excitement(excitement)
+	if brain != null:
+		audio.set_mood(PMVoiceMood.from_brain_state(brain.state))
 	if eye_glow != null:
 		eye_glow.update(delta, light_exposure, excitement)
 

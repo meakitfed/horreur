@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="PMVoiceProfile" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://monsters/procedural/audio/pm_voice_profile.gd" id="1_vp"]
+
+[resource]
+script = ExtResource("1_vp")
+id = &"mere_araignee"
+pitch_scale = 1.4
+rasp_range = Vector2(0.1, 0.4)
+chaos_range = Vector2(0.3, 0.7)
+vowels = PackedInt32Array(3, 4)
+formant_shift = 1.15
+tempo = 1.5
+layers = PackedStringArray("click", "transient", "noise", "grain")
+extra_categories = PackedStringArray("chitter")
+category_bias = {
+"click": 3.0,
+"chitter": 3.0,
+"growl": 0.5
+}
