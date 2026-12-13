@@ -7,7 +7,8 @@ const MOODS: Array[StringName] = [PMVoiceMood.CALM, PMVoiceMood.CURIOUS, PMVoice
 const VOCAL: Array[StringName] = [&"growl", &"scream", &"rale", &"click"]
 
 
-func run(_tree: SceneTree) -> void:
+func run(tree: SceneTree) -> void:
+	await _voice_limit_release(tree)
 	_shuffle_bag()
 	_profiles()
 	_moods()
@@ -18,6 +19,37 @@ func run(_tree: SceneTree) -> void:
 
 func _phen(seed_value: int) -> PMPhenotype:
 	return PMPhenotypeBuilder.build(PMGenome.from_seed(seed_value))
+
+
+## Un monstre libéré en pleine vocalise rend sa place dans la limite globale (dans l'arbre ou non).
+func _voice_limit_release(tree: SceneTree) -> void:
+	var base: int = PMAudio.active_voices
+	var a := PMAudio.new()
+	a.set_process(false)  # pas de banque à construire ici
+	tree.root.add_child(a)
+	a._hold_voice(5.0)
+	a._hold_voice(5.0)
+	check(PMAudio.active_voices == base + 1, "limite de voix : une vocalise comptée deux fois")
+	tree.root.remove_child(a)
+	check(PMAudio.active_voices == base, "limite de voix : non libérée à la sortie de l'arbre")
+	a._release_voice()
+	a.free()
+	check(PMAudio.active_voices == base, "limite de voix : libération non idempotente")
+	var b := PMAudio.new()
+	b._hold_voice(5.0)
+	b.free()
+	check(PMAudio.active_voices == base, "limite de voix : non libérée par free() hors de l'arbre")
+	for i: int in 3:
+		var c := PMAudio.new()
+		c.set_process(false)
+		tree.root.add_child(c)
+		c._hold_voice(5.0)
+		c.queue_free()
+	await tree.process_frame
+	await tree.process_frame
+	check(PMAudio.active_voices == base, "limite de voix : non libérée par queue_free() (%d au lieu de %d)" % [
+			PMAudio.active_voices, base])
+	check(PMAudio.active_voices >= 0, "limite de voix : compteur négatif")
 
 
 func _shuffle_bag() -> void:

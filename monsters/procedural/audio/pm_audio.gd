@@ -219,6 +219,7 @@ func _hold_voice(seconds: float) -> void:
 	_voice_left = maxf(_voice_left, seconds)
 
 
+## Idempotent : ne décrémente qu'une fois par vocalise comptée, jamais sous zéro.
 func _release_voice() -> void:
 	if _counted:
 		active_voices = maxi(active_voices - 1, 0)
@@ -259,8 +260,15 @@ func _process(delta: float) -> void:
 	play(cat)
 
 
+## Sortie de l'arbre (monstre libéré ou retiré) : la voix en cours ne compte plus dans la limite.
 func _exit_tree() -> void:
 	if _task >= 0:
 		WorkerThreadPool.wait_for_task_completion(_task)
 		_task = -1
 	_release_voice()
+
+
+## Libéré hors de l'arbre (jamais ajouté, ou déjà retiré) : même libération (idempotente).
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_PREDELETE:
+		_release_voice()
