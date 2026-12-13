@@ -2,8 +2,8 @@ class_name PMMeshBuilder
 extends RefCounted
 ## Primitives d'un PMBodySpec -> un ArrayMesh skinné unique (surface 0 peau, surface 1 yeux).
 ## Tableaux bruts (bien plus rapide que SurfaceTool en GDScript). Position de repos dans UV (x, y)
-## et UV2.x, masque chair/kératine dans UV2.y et COLOR.a : les motifs du shader ne glissent pas
-## quand le corps bouge.
+## et UV2.x, masque chair/kératine dans UV2.y : les motifs du shader ne glissent pas quand le corps
+## bouge. COLOR.a = occlusion de cavité (1 = neutre ici ; convention : docs/monstres/PLAN.md, phase 3).
 
 const Prim := PMBodySpec.Prim
 
@@ -21,7 +21,7 @@ class Buf:
 	func add(pos: Vector3, normal: Vector3, color: Color, mask: float, b0: int, b1: int, w1: float) -> void:
 		verts.append(pos)
 		normals.append(normal)
-		colors.append(Color(color.r, color.g, color.b, mask))
+		colors.append(Color(color.r, color.g, color.b, 1.0))
 		uv.append(Vector2(pos.x, pos.y))
 		uv2.append(Vector2(pos.z, mask))
 		if b1 >= 0 and w1 > 0.0:

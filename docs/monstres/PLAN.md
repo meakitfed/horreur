@@ -376,6 +376,16 @@ Avant/après : planches audit ; acceptation : plus aucune jonction visible ni c�
 20 graines (le dire graine par graine). Commit `[skip ci]`, pull --rebase, push.
 ```
 
+#### Convention des canaux du maillage de peau (proposée par la phase 5, lue par `pm_skin.gdshader`)
+- `UV.xy` + `UV2.x` : position de repos (x, y, z), en mètres du corps (motifs et relief triplanaire stables).
+- `UV2.y` : masque de matière (0 = kératine/os, ~0,5 = tissu, 1 = chair). **Seule source du masque** pour le shader.
+- `COLOR.rgb` : teinte d'albédo (sRGB, comme avant).
+- `COLOR.a` : **occlusion de cavité** (1 = surface exposée, valeur neutre ; 0 = creux le plus profond).
+  La phase 3 l'écrit depuis la SDF ; sans elle, le constructeur écrit 1,0 (le shader reste correct).
+  Avant la phase 5, `COLOR.a` dupliquait le masque : ne plus l'y mettre.
+- Humidité locale (bouche, yeux, plaies) : `CUSTOM0.x` n'est pas utilisé ; le shader la déduit du
+  masque (tissu) et de la cavité. Si une phase ajoute un vrai canal d'humidité, l'écrire ici.
+
 ### Phase 4 : sculpt et pièces de détail (« plus intéressant que des formes simples »)
 **Prompt agent**
 ```
