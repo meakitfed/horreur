@@ -110,6 +110,12 @@ float tex_height(vec3 p, vec3 n) {
 	return texture(detail_tex, q.zy).r * w.x + texture(detail_tex, q.xz).r * w.y + texture(detail_tex, q.xy).r * w.z;
 }
 
+// Plafonne une émission en gardant sa teinte (aucun canal au-dessus de cap).
+vec3 cap_hue(vec3 c, float cap) {
+	float m = max(max(c.r, c.g), c.b);
+	return m > cap ? c * (cap / m) : c;
+}
+
 void fragment() {
 	vec3 p = rest_pos;
 	float mask = UV2.y;
@@ -214,8 +220,8 @@ void fragment() {
 	SSS_STRENGTH = (sss_strength + translucency * sss_translucency) * flesh;
 
 	// --- Émission (cendre, Lanterne) : bornée sous le seuil du bloom et pulsée lentement ---
-	vec3 glow = min(crack_emission * crack * flesh, vec3(material_emission_cap));
+	vec3 glow = cap_hue(crack_emission * crack * flesh, material_emission_cap);
 	glow += glow_color * inner_glow * flesh * (0.25 + 0.75 * smoothstep(0.5, 0.9, v)) * 0.6;
 	float pulse = 1.0 - pulse_depth * (0.5 + 0.5 * sin(TIME * 6.2831853 * pulse_hz + seed_offset));
-	EMISSION = min(glow, vec3(emission_cap)) * pulse;
+	EMISSION = cap_hue(glow, emission_cap) * pulse;
 }
