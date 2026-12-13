@@ -248,6 +248,28 @@ critère : 0 saut au-dessus du seuil hors allumage de la lampe. Regarder les pla
 Lancer le test seul, puis test_procedural_monster_*. Commit `[skip ci]`, pull --rebase, push.
 ```
 
+**État : codé sans exécution le 13/12/2026 — à valider :**
+- `godot --headless --path . --import` (nouvelles classes `PMLightTuning`, `PMEyeGlow`, `PMLightExposure`,
+  nouveau shader `pm_eyes.gdshader`, ressource `tuning/pm_light_tuning.tres`) : aucune erreur de compilation.
+- Tests : `-- test_pm_flashes` seul, puis `-- test_procedural_monster` (anim, body, genome, viewer) et
+  `-- test_procedural_spawner`.
+- Captures (phase 0 pas encore faite, donc pas de « avant » chiffré) : quand le mode `audit` existera,
+  compter les lignes « FLASH graine N » sur les 20 graines (critère : 0 saut hors allumage de la lampe),
+  regarder les planches : yeux qui reflètent doucement de face, pas d'ampoule ; plus de halo de bloom
+  sur les yeux ni sur la cendre / Lanterne ; peau mouillée sans scintillement ; Pantin sans clignotement.
+- En jeu (plus tard, à 2 joueurs) : balayage de lampe sur un monstre chez l'hôte ET chez le client.
+
+Écarts / choix :
+- `pm_spawn_sync.gd` non modifié : l'exposition reçue en escalier est lissée côté client par
+  `PMEyeGlow.update()` (appelé à chaque image par `ProcMonster._process`, marionnettes comprises).
+- Le gène `eye_glow` ne règle plus l'intensité absolue (0,25-3,0) mais un facteur 0,6-1,0 du reflet
+  (`eye_gene_min_factor`) ; `phen.eye_glow` reste utilisé par le combo qui le teste.
+- Le bord doux du cône change aussi les seuils vus par `PMBrain` (> 0,3 / < 0,1) : un peu plus
+  sensible près du centre du faisceau, un peu moins au bord ; à surveiller.
+- La fin de portée de la lampe est aussi adoucie (avant : 0,2 puis 0 d'un coup à `spot_range`).
+- `stop_motion` : cadence minimale 12 i/s (le combo à 9 passe à 12).
+- Non traité : bloom de la visionneuse (`viewer_room.gd`, ampoules à 6,0), hors monstres.
+
 ### Phase 2 : archétypes (direction artistique, fin du « trop particulier »)
 **Prompt agent**
 ```
