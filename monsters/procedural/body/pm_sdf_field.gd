@@ -50,6 +50,13 @@ var pieces: Array[Prim] = []    ## maillées à part (rigides), dans la surface 
 var eyes: Array[Prim] = []      ## surface 1
 var cell: float = 0.02          ## taille de cellule choisie pour la grille
 var bounds: AABB = AABB()
+## Bruit de déplacement à 2 échelles (phase 4, PMSculpt) : appliqué dans eval() seulement près de
+## la surface (|d| < noise_band). Amplitudes bornées par PMSculptTuning (reste ≈ Lipschitz 1).
+var noise_amp: Vector2 = Vector2.ZERO
+var noise_freq: Vector2 = Vector2.ONE
+var noise_warp: float = 0.0
+var noise_offset: Vector3 = Vector3.ZERO
+var noise_band: float = 0.0
 
 
 static func from_spec(spec: PMBodySpec, t: PMMeshTuning) -> PMSdfField:
@@ -63,7 +70,7 @@ static func from_spec(spec: PMBodySpec, t: PMMeshTuning) -> PMSdfField:
 		if pr.surface == 1:
 			f.eyes.append(pr)
 			continue
-		if pr.detached or (pr.op == Prim.Op.UNION and _thickness(pr) < thin):
+		if pr.detached or (pr.op == Prim.Op.UNION and not pr.weld and _thickness(pr) < thin):
 			f.pieces.append(pr)
 			continue
 		var out: Array[Elem] = subs if pr.op == Prim.Op.SUBTRACT else unions
@@ -78,6 +85,13 @@ static func from_spec(spec: PMBodySpec, t: PMMeshTuning) -> PMSdfField:
 	for e: Elem in unions:
 		f.bounds = e.box if first else f.bounds.merge(e.box)
 		first = false
+	if spec.noise_amp.x + spec.noise_amp.y > 0.0 and spec.noise_freq.x > 0.0 and spec.noise_freq.y > 0.0:
+		f.noise_amp = spec.noise_amp
+		f.noise_freq = spec.noise_freq
+		f.noise_warp = spec.noise_warp
+		f.noise_offset = spec.noise_offset
+		# Bande : au-delà, le bruit ne peut pas changer le signe ; marge pour les arêtes de grille.
+		f.noise_band = 2.0 * (spec.noise_amp.x + spec.noise_amp.y) + 3.0 * maxf(f.cell, t.cell_max)
 	return f
 
 
@@ -134,7 +148,7 @@ static func _add_tube(spec: PMBodySpec, pr: Prim, index: int, t: PMMeshTuning, o
 	var n: int = pts.size()
 	if n < 2:
 		return
-	var sub: int = maxi(t.tube_subdivisions, 1)
+	var sub: int = maxi(pr.subdivisions if pr.subdivisions > 0 else t.tube_subdivisions, 1)
 	var total: int = (n - 1) * sub
 	var mean_r: float = 0.0
 	for r: float in pr.radii:
@@ -294,7 +308,25 @@ func eval(p: Vector3, list: PackedInt32Array) -> float:
 		cur_op = e.op
 	if cur_prim >= 0:
 		d = _fold(d, cur, cur_k, cur_op)
+	if noise_band > 0.0 and absf(d) < noise_band:
+		d += displacement(p)
 	return d
+
+
+## Bruit de déplacement : gyroïde à 2 échelles (grande bosse, grain fin) dans un domaine déformé
+## (domain warp), valeurs dans ±(noise_amp.x + noise_amp.y). Bon marché : 15 sinus/cosinus.
+func displacement(p: Vector3) -> float:
+	var q: Vector3 = p + noise_offset
+	var wf: float = noise_freq.x * 0.5
+	var w := Vector3(sin(q.z * wf + 1.3), sin(q.x * wf + 2.1), sin(q.y * wf + 0.7)) * noise_warp
+	var q1: Vector3 = q * noise_freq.x + w
+	var q2: Vector3 = q * noise_freq.y + w * 0.5 + Vector3(1.7, 4.2, 2.9)
+	return noise_amp.x * _gyroid(q1) + noise_amp.y * _gyroid(q2)
+
+
+## Gyroïde normalisée dans [-1, 1].
+static func _gyroid(q: Vector3) -> float:
+	return (sin(q.x) * cos(q.y) + sin(q.y) * cos(q.z) + sin(q.z) * cos(q.x)) / 1.5
 
 
 static func _fold(d: float, di: float, k: float, op: int) -> float:

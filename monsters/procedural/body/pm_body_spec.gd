@@ -66,6 +66,10 @@ class Prim:
 	var blend: float = -1.0
 	## true : jamais soudé, toujours maillé à part (rigide) même si la primitive est épaisse.
 	var detached: bool = false
+	## true : toujours soudé même si plus fin que la grille (sculpt : côtes, arcade, sillons).
+	var weld: bool = false
+	## Sous-segments Catmull-Rom dans la SDF (0 : PMMeshTuning.tube_subdivisions). 1 = bon marché.
+	var subdivisions: int = 0
 
 
 var names: PackedStringArray = []
@@ -88,6 +92,16 @@ var hip_height: float = 1.0
 var bone_profile: Dictionary = {}
 var bone_ellipse: Dictionary = {}
 var bounds: AABB = AABB()
+## Corps avant les pièces de détail (phase 4) : sert à vérifier qu'une pièce reste près du corps.
+var body_bounds: AABB = AABB()
+## Pièces de détail construites (PMPartRegistry) : id -> Vector2i(première primitive, fin exclue).
+var parts: Dictionary[StringName, Vector2i] = {}
+## Bruit de déplacement du corps soudé (PMSculpt -> PMSdfField) : amplitudes (grande, fine) en m,
+## fréquences angulaires (rad/m), déformation du domaine (rad) et décalage propre à la graine.
+var noise_amp: Vector2 = Vector2.ZERO
+var noise_freq: Vector2 = Vector2.ZERO
+var noise_warp: float = 0.0
+var noise_offset: Vector3 = Vector3.ZERO
 
 
 func bone_count() -> int:

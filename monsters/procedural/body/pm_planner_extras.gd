@@ -1,7 +1,7 @@
 class_name PMPlannerExtras
 extends RefCounted
-## Ajouts : queue, tentacules, jambes traînées, bouches sur le corps, cornes, épines,
-## excroissances, haillons, petits corps de colonie.
+## Ajouts : queue, tentacules, jambes traînées, bouches sur le corps, excroissances, petits corps
+## de colonie. Cornes, épines, plaques et haillons : pièces de détail (parts/, PMPartRegistry).
 
 const P := PMGeneTable.Plan
 const K := PMBodySpec.Kind
@@ -19,14 +19,8 @@ static func add_all(pl: PMBodyPlanner) -> void:
 		_tentacles(pl)
 	for i: int in p.body_mouths:
 		_body_mouth(pl)
-	if p.horns > 0:
-		_horns(pl)
-	if p.spikes > 0.0:
-		_spikes(pl)
 	for i: int in p.growths:
 		_growth(pl)
-	if p.rags:
-		_rags(pl)
 
 
 ## Chaîne FK (queue, tentacule, jambe traînée) : os + tube effilé.
@@ -137,48 +131,6 @@ static func _body_mouth(pl: PMBodyPlanner) -> void:
 			spec.add_spike(mb, at, at - f.x * lip * size * 0.32, size * 0.06, pl.tooth)
 
 
-static func _horn_bone(pl: PMBodyPlanner) -> int:
-	if not pl.spec.heads.is_empty():
-		return pl.spec.heads[0].head
-	return pl.chest_bone
-
-
-static func _horns(pl: PMBodyPlanner) -> void:
-	var p: PMPhenotype = pl.p
-	var length: float = (0.12 + 0.35 * pl.rng.randf()) * p.scale
-	var bones: Array[int] = []
-	for h: PMBodySpec.Head in pl.spec.heads:
-		bones.append(h.head)
-	if bones.is_empty():
-		bones.append(pl.chest_bone)
-	for b: int in bones:
-		var thetas: PackedFloat32Array = [0.0]
-		if p.horns == 2:
-			thetas = PackedFloat32Array([-0.6, 0.6])
-		elif p.horns >= 3:
-			thetas = PackedFloat32Array([-0.5, 0.5, -1.1, 1.1])
-		for i: int in thetas.size():
-			var t: float = 0.35 if i < 2 else 0.15
-			var sp: Array[Vector3] = pl.spec.surface_point(b, t, thetas[i], -0.15)
-			var dir: Vector3 = (sp[1] + Vector3.UP * 0.3 - pl.spec.bone_dir(b) * 0.5).normalized()
-			var l: float = length * pl.asym_factor() * (0.7 if i >= 2 else 1.0)
-			var curve: Vector3 = (-pl.spec.bone_dir(b) * 0.6 + Vector3.DOWN * 0.2) * l * 0.4
-			pl.spec.add_spike(b, sp[0], sp[0] + dir * l, l * 0.16, pl.horn, curve)
-
-
-static func _spikes(pl: PMBodyPlanner) -> void:
-	var p: PMPhenotype = pl.p
-	var length: float = (0.04 + 0.16 * p.spikes) * p.scale
-	for b: int in pl.spec.spine:
-		var count: int = maxi(1, int(pl.spec.bone_len(b) / (0.12 * p.scale)))
-		for k: int in count:
-			var t: float = (float(k) + 0.5) / float(count)
-			var theta: float = 0.0
-			var sp: Array[Vector3] = pl.spec.surface_point(b, t, theta + pl.rng.randf_range(-0.2, 0.2), -0.1)
-			var l: float = length * lerpf(0.6, 1.2, pl.rng.randf())
-			pl.spec.add_spike(b, sp[0], sp[0] + (sp[1] - pl.spec.bone_dir(b) * 0.4).normalized() * l, l * 0.2, pl.horn)
-
-
 static func _growth(pl: PMBodyPlanner) -> void:
 	var p: PMPhenotype = pl.p
 	var candidates: PackedInt32Array = pl.spec.spine.duplicate()
@@ -195,24 +147,6 @@ static func _growth(pl: PMBodyPlanner) -> void:
 	pl.spec.add_ellipsoid(b, sp[0] + sp[1] * r * 0.4, Basis.from_scale(Vector3(r, r * 0.85, r * 1.1)), col)
 	if pl.rng.randf() < 0.5:
 		pl.spec.add_ellipsoid(b, sp[0] + sp[1] * r * 0.9, Basis.from_scale(Vector3.ONE * r * 0.45), col.lightened(0.15))
-
-
-static func _rags(pl: PMBodyPlanner) -> void:
-	var p: PMPhenotype = pl.p
-	var cloth := Color(0.2, 0.18, 0.15).lerp(Color(0.32, 0.3, 0.27), pl.rng.randf())
-	var b: int = pl.spec.spine[0]
-	var count: int = 7 + pl.rng.randi_range(0, 5)
-	for i: int in count:
-		var a: float = TAU * float(i) / float(count) + pl.rng.randf_range(-0.2, 0.2)
-		var sp: Array[Vector3] = pl.spec.surface_point(b, pl.rng.randf_range(0.3, 0.9), a, 0.05)
-		var length: float = (0.2 + 0.35 * pl.rng.randf()) * p.scale
-		var bottom: Vector3 = sp[0] + sp[1] * 0.04 + Vector3.DOWN * length
-		bottom.y = maxf(bottom.y, 0.05)
-		var strip: PMBodySpec.Prim = pl.spec.add_tube(PackedVector3Array([sp[0], sp[0].lerp(bottom, 0.5) + sp[1] * 0.03, bottom]),
-				PackedFloat32Array([0.07 * p.scale, 0.06 * p.scale, 0.03 * p.scale]), PackedInt32Array([b, b]),
-				cloth, cloth.darkened(0.3), 5, 2, 0.5)
-		strip.ellipse = Vector2(1.0, 0.12)
-		strip.up = sp[1]
 
 
 static func _pods(pl: PMBodyPlanner) -> void:

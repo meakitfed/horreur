@@ -1,6 +1,7 @@
 class_name PMPlannerHeads
 extends RefCounted
-## Cous, têtes (5 formes), mâchoires (ou mandibules), dents et yeux (5 placements).
+## Cous, têtes (5 formes), mâchoires (ou mandibules) et yeux (5 placements). Les dents et les
+## pédoncules oculaires sont des pièces (parts/pm_part_jaw_teeth.gd, pm_part_eye_stalk.gd).
 
 const K := PMBodySpec.Kind
 const E := PMGeneTable.Eyes
@@ -99,8 +100,6 @@ static func _add_jaws(pl: PMBodyPlanner, head: PMBodySpec.Head, hstart: Vector3,
 	var p: PMPhenotype = pl.p
 	var spec: PMBodySpec = pl.spec
 	var f: Basis = spec.bone_frame(head.head)
-	var teeth: int = 4 + int(p.jaw * 7.0)
-	var tooth_len: float = hr * lerpf(0.15, 0.45, p.jaw)
 	if p.head_shape == HS.SPLIT:
 		# Mandibles latérales qui s'écartent.
 		for side: float in [-1.0, 1.0]:
@@ -110,9 +109,6 @@ static func _add_jaws(pl: PMBodyPlanner, head: PMBodySpec.Head, hstart: Vector3,
 			var m: PMBodySpec.Prim = spec.add_tube(PackedVector3Array([hinge, hinge.lerp(tip, 0.5) + f.x * side * hr * 0.25, tip]),
 					PackedFloat32Array([hr * 0.25, hr * 0.18, 0.0]), PackedInt32Array([jb, jb]), pl.dark, pl.claw, 8, 3, 0.0)
 			m.cap_start = true
-			for k: int in teeth / 2:
-				var at: Vector3 = hinge.lerp(tip, 0.2 + 0.7 * float(k) / float(maxi(1, teeth / 2)))
-				spec.add_spike(jb, at, at - f.x * side * tooth_len, hr * 0.05, pl.tooth)
 			head.jaws.append(jb)
 			head.jaw_axes.append(f.z * side)
 		return
@@ -124,17 +120,9 @@ static func _add_jaws(pl: PMBodyPlanner, head: PMBodySpec.Head, hstart: Vector3,
 			PackedFloat32Array([jaw_r, jaw_r * 0.85, jaw_r * 0.45]), PackedInt32Array([jaw_bone, jaw_bone]),
 			pl.gum.lerp(pl.dark, 0.5), pl.dark, 10, 3)
 	jaw_tube.ellipse = Vector2(1.25, 0.55)
-	# Intérieur de la bouche (sombre) et dents en haut et en bas.
+	# Intérieur de la bouche (sombre) ; les dents sont posées par la pièce jaw_teeth.
 	spec.add_ellipsoid(head.head, hstart.lerp(htip, 0.55) - f.z * hr * 0.3,
 			Basis(f.x * hr * 0.65, f.y * hl_half(hstart, htip), f.z * hr * 0.2), pl.gum.darkened(0.6))
-	for k: int in teeth:
-		var u: float = 0.25 + 0.7 * float(k) / float(teeth)
-		var side2: float = -1.0 if k % 2 == 0 else 1.0
-		var wobble: float = 1.0 + (pl.rng.randf() - 0.5) * 0.6
-		var up_at: Vector3 = hstart.lerp(htip, u) - f.z * hr * 0.42 + f.x * side2 * hr * 0.45 * (1.1 - u * 0.5)
-		spec.add_spike(head.head, up_at, up_at - f.z * tooth_len * wobble, hr * 0.05, pl.tooth)
-		var low_at: Vector3 = hinge2.lerp(jtip, u) + f.z * jaw_r * 0.4 + f.x * side2 * jaw_r * 0.8 * (1.1 - u * 0.5)
-		spec.add_spike(jaw_bone, low_at, low_at + f.z * tooth_len * 0.8 * wobble, hr * 0.05, pl.tooth)
 	head.jaws.append(jaw_bone)
 	head.jaw_axes.append(f.x)
 
@@ -168,32 +156,8 @@ static func _add_eyes_on_head(pl: PMBodyPlanner, head: PMBodySpec.Head, count: i
 				t = pl.rng.randf_range(0.2, 0.9)
 				theta = pl.rng.randf_range(-2.2, 2.2)
 			E.STALKS:
-				_add_stalk_eye(pl, head, i, count)
-				continue
+				continue  # pièce eye_stalk (pédoncule + globe)
 		_add_eye(pl, b, t, theta, p.eye_size * pl.asym_factor())
-
-
-static func _add_stalk_eye(pl: PMBodyPlanner, head: PMBodySpec.Head, i: int, count: int) -> void:
-	var p: PMPhenotype = pl.p
-	var spec: PMBodySpec = pl.spec
-	var theta: float = (float(i) - float(count - 1) * 0.5) * 0.5
-	var sp: Array[Vector3] = spec.surface_point(head.head, 0.55, theta)
-	var length: float = (0.1 + 0.25 * pl.rng.randf()) * p.scale
-	var dir: Vector3 = (sp[1] + Vector3.UP * 0.8).normalized()
-	var tip: Vector3 = sp[0] + dir * length
-	var sb: int = spec.add_bone("stalk", K.STALK, sp[0], tip, head.head, p.eye_size * 0.35, p.eye_size * 0.3)
-	var ch := PMBodySpec.Chain.new()
-	ch.bones = PackedInt32Array([sb])
-	ch.anchor = head.head
-	ch.kind = K.STALK
-	ch.amplitude = 0.35
-	ch.frequency = 1.3 + pl.rng.randf()
-	ch.phase = pl.rng.randf() * TAU
-	ch.ground_clamp = false
-	spec.chains.append(ch)
-	spec.add_tube(PackedVector3Array([sp[0], tip]), PackedFloat32Array([p.eye_size * 0.4, p.eye_size * 0.3]),
-			PackedInt32Array([sb]), pl.skin, pl.dark, 6, 3)
-	eyeball(pl, sb, tip + dir * p.eye_size * 0.6, dir, p.eye_size * 1.1)
 
 
 static func _add_eyes_on_body(pl: PMBodyPlanner, count: int) -> void:
@@ -222,3 +186,7 @@ static func eyeball(pl: PMBodyPlanner, bone: int, pos: Vector3, normal: Vector3,
 	# Globe orienté : z local = direction du regard, x local = haut (iris et pupille du shader d'œil).
 	var globe := Basis(f.z * size, f.x * size, f.y * size)
 	pl.spec.add_ellipsoid(bone, pos + normal * size * 0.25, globe, Color.WHITE, 1)
+	pl.eye_bones.append(bone)
+	pl.eye_pos.append(pos)
+	pl.eye_nrm.append(normal)
+	pl.eye_sizes.append(size)

@@ -1,0 +1,57 @@
+[gd_resource type="Resource" script_class="PMPartTuning" format=3]
+
+[ext_resource type="Script" path="res://monsters/procedural/tuning/pm_part_tuning.gd" id="1_part"]
+
+[resource]
+script = ExtResource("1_part")
+signature_scale = 1.6
+secondary_scale = 1.15
+bounds_margin_scale = 1.2
+teeth_min = 5
+teeth_per_jaw = 8
+tooth_len_min = 0.16
+tooth_len_max = 0.46
+tooth_width = 0.07
+tooth_irregularity = 0.45
+tooth_missing_chance = 0.12
+tooth_broken_chance = 0.1
+fang_scale = 1.7
+inner_row_scale = 0.6
+gum_radius = 0.07
+fingers_min = 3
+fingers_max = 5
+finger_len = 0.8
+long_fingers_scale = 2.6
+finger_radius = 0.2
+finger_curl = 0.32
+claw_len_min = 0.02
+claw_len_claws = 0.1
+toes_min = 3
+toes_max = 4
+toe_len = 0.55
+hoof_chance = 0.4
+hoof_claws_max = 0.3
+horn_len_min = 0.12
+horn_len_rand = 0.35
+horn_points = 15
+horn_curl_min = 0.5
+horn_curl_max = 2.2
+horn_ring_depth = 0.13
+horn_base_ratio = 0.17
+spine_len_min = 0.04
+spine_len_spikes = 0.18
+spine_spacing = 0.12
+plate_height = 0.13
+plate_spacing = 0.15
+plate_weight = 0.6
+ball_scale = 1.2
+seam_ratio = 0.09
+stalk_len_min = 0.1
+stalk_len_rand = 0.25
+stalk_points = 6
+rag_count_min = 7
+rag_count_rand = 5
+rag_len_min = 0.2
+rag_len_rand = 0.4
+rag_width = 0.07
+rag_arm_share = 0.3

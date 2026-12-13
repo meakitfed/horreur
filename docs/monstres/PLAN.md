@@ -539,6 +539,56 @@ Avant/après : planches audit, gros plans tête et mains ; acceptation : chaque 
 une pièce signature lisible et une tête avec orbites/dents. Commit `[skip ci]`, pull --rebase, push.
 ```
 
+**État : codé sans exécution le 13/12/2026 — à valider :**
+- `godot --headless --path . --import` : nouvelles classes `PMPart`, `PMPartRegistry`, `PMPartTuning`,
+  `PMSculpt`, `PMSculptTuning` (+ `tuning/pm_part_tuning.tres`, `tuning/pm_sculpt_tuning.tres`), 9 pièces
+  `parts/pm_part_*.gd` (sans `class_name`), champ `sculpt` ajouté aux 8 archétypes `.tres`.
+- Tests : `-- test_pm_parts` seul (lire « pièce X : N graines », la répartition des pièces, « sculpt :
+  maillage … ms sans, … ms avec »), puis `-- test_pm_sdf_mesh` (**banc** : le sculpt et le bruit ajoutent
+  des éléments et 15 trigonométries par évaluation près de la surface), `-- test_procedural_monster`,
+  `-- test_pm_archetypes`, `-- test_procedural_spawner`, `-- test_pm_materials`, `-- test_code_size`.
+- Si le banc dépasse : baisser `elem_budget` (48) et `noise_slope_max`/amplitudes dans
+  `pm_sculpt_tuning.tres`, ou mettre `noise` à 0 dans les archétypes ; les pièces (maillées à part,
+  hors SDF) ne coûtent presque rien.
+- Captures : planches `audit` 20 graines + gros plans tête et mains ; dire graine par graine si la pièce
+  signature est lisible et si la tête montre orbites et dents. Régler ensuite `pm_part_tuning.tres`,
+  `pm_sculpt_tuning.tres` et les dictionnaires `sculpt` des archétypes (valeurs fixées à l'estime).
+
+Écarts / choix :
+- Pièces = primitives `Prim.detached` (tubes / ellipsoïdes rigides, maillés à part par
+  `PMMeshBuilder.add_prim`) : marchent aussi avec le repli historique, aucun nouveau mailleur. Les formes
+  viennent des profils (rayons alternés lissés par Catmull-Rom : anneaux de corne, jointures de doigts,
+  vertèbres ; `Prim.ellipse` : plaques, haillons).
+- Ce qui était codé dans les planificateurs est déplacé dans les pièces : dents (têtes), griffes (membres),
+  cornes / épines / haillons (ajouts), pédoncules oculaires (têtes). Les dents des bouches sur le corps
+  restent dans `PMPlannerExtras`.
+- Pièces structurelles (dents, mains, pieds, pédoncules) toujours construites quand le corps s'y prête ;
+  leur détail (`jaw_teeth`, `long_fingers`, `eyes`) les amplifie (`signature_scale` / `secondary_scale`).
+  `ball_joints`, `horns`, `rags`, `spikes` : seulement si le détail est dans le budget. Épines OU plaques
+  (groupe exclusif « dorsal », poids `plate_weight`).
+- Sculpt seulement avec le corps soudé (`PMMeshTuning.builder = SDF`) ; le repli ignore les soustractions.
+  Ordre de priorité dans le budget : orbites, arcades, côtes, colonne, clavicules, ventre, plaies, plis.
+  Reliefs fins : `Prim.weld` (soudé même sous `thin_cells`), rayon ≥ `min_cells` × cellule ;
+  `Prim.subdivisions = 1` (moitié moins d'éléments qu'un tube normal).
+- Plaies : creux seulement (une soustraction n'a pas de couleur) ; c'est la cavité (`COLOR.a`) et
+  l'humidité déduite par le shader (`1 - COLOR.a`) qui les rendent sombres et humides.
+- Pas de pièce CC0 externe (disque presque plein ; le procédural suffit pour l'instant).
+
+#### API livrée par la phase 4
+- **Pièce** : `parts/pm_part_<nom>.gd` (`extends PMPart`) + 1 ligne dans `PMPartRegistry.LIST`. À surcharger :
+  `id()`, `detail()` (nom `PMDetails`, vide = aucun), `structural()`, `group()` / `group_weight(pl)`,
+  `fits(pl)`, `build(pl, ctx: PMPart.Ctx)` (`ctx.rng` flux propre, `ctx.signature`, `ctx.present`,
+  `ctx.scale`). Aides : `rigid_tube`, `rigid_ellipsoid`, `perp`, `jitter` ; masques `KERATIN`/`TISSUE`/`FLESH`.
+- **Registre** : `make_all()`, `get_by_id(id)`, `details()`, `wanted(part, pl)`, `choose(pl)`,
+  `build_one(part, pl)`, `build_all(pl)`. Résultat : `spec.parts` (id → `Vector2i` plage de primitives),
+  `spec.body_bounds` (corps avant pièces).
+- **Planificateur** : `PMBodyPlanner.build(p)` = `build_base(p)` (colonne, membres, têtes, ajouts) puis
+  pièces, sculpt, sol, bornes. Yeux posés : `pl.eye_bones/eye_pos/eye_nrm/eye_sizes`.
+- **Sculpt** : `PMSculpt.apply(pl)` ; intensités `PMArchetype.sculpt` (orbits, brow, ribs, clavicles,
+  spine_ridge, belly_hollow, folds, wounds, noise), défauts et tailles `PMSculptTuning`. Bruit :
+  `spec.noise_amp/noise_freq/noise_warp/noise_offset` → `PMSdfField.displacement(p)` dans `eval()`.
+- **Prim** : `weld` (toujours soudé), `subdivisions` (sous-segments SDF, 0 = réglage global).
+
 ### Phase 5 : matériaux
 **Prompt agent**
 ```

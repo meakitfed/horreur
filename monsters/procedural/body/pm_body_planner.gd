@@ -1,7 +1,8 @@
 class_name PMBodyPlanner
 extends RefCounted
 ## Phénotype -> PMBodySpec (corps au repos). Construit la colonne selon le plan de corps, puis
-## délègue membres (PMPlannerLimbs), têtes (PMPlannerHeads) et ajouts (PMPlannerExtras).
+## délègue membres (PMPlannerLimbs), têtes (PMPlannerHeads) et ajouts (PMPlannerExtras), puis
+## les pièces de détail (PMPartRegistry, phase 4) et le sculpt du corps soudé (PMSculpt).
 ## Pieds au sol par construction : la hauteur des hanches découle de la portée des jambes.
 
 const P := PMGeneTable.Plan
@@ -28,15 +29,28 @@ var tail_dir: Vector3 = Vector3.BACK
 var joints: PackedVector3Array = []   ## articulations de la colonne (n + 1 points)
 var spine_radii: PackedFloat32Array = []
 var hover: float = 0.0          ## flottant : hauteur du bas du corps
+## Yeux posés (PMPlannerHeads.eyeball) : os, centre, normale, taille. Lus par le sculpt (orbites).
+var eye_bones := PackedInt32Array()
+var eye_pos := PackedVector3Array()
+var eye_nrm := PackedVector3Array()
+var eye_sizes := PackedFloat32Array()
 
 
 static func build(phen: PMPhenotype) -> PMBodySpec:
 	var planner := PMBodyPlanner.new()
-	planner._run(phen)
+	planner._base(phen)
+	planner._finish()
 	return planner.spec
 
 
-func _run(phen: PMPhenotype) -> void:
+## Planificateur arrêté avant les pièces de détail et le sculpt (tests des pièces).
+static func build_base(phen: PMPhenotype) -> PMBodyPlanner:
+	var planner := PMBodyPlanner.new()
+	planner._base(phen)
+	return planner
+
+
+func _base(phen: PMPhenotype) -> void:
 	p = phen
 	spec = PMBodySpec.new()
 	rng = RandomNumberGenerator.new()
@@ -50,14 +64,24 @@ func _run(phen: PMPhenotype) -> void:
 	PMPlannerLimbs.add_all(self)
 	PMPlannerHeads.add_all(self)
 	PMPlannerExtras.add_all(self)
+	spec.compute_bounds()
+	spec.body_bounds = spec.bounds
+
+
+## Pièces de détail, sculpt (corps soudé seulement), sol, bornes.
+func _finish() -> void:
+	PMPartRegistry.build_all(self)
+	if PMMeshTuning.shared().use_sdf():
+		PMSculpt.apply(self)
 	_lift_above_ground()
 	spec.compute_bounds()
 
 
 ## Les ellipsoïdes (bedaine, tumeurs, bouches, yeux) ne traversent pas le sol.
+## Les creux sculptés (soustractions) restent où ils sont.
 func _lift_above_ground() -> void:
 	for pr: PMBodySpec.Prim in spec.prims:
-		if pr.type != PMBodySpec.Prim.Type.ELLIPSOID:
+		if pr.type != PMBodySpec.Prim.Type.ELLIPSOID or pr.op == PMBodySpec.Prim.Op.SUBTRACT:
 			continue
 		var extent: float = Vector3(pr.axes.x.y, pr.axes.y.y, pr.axes.z.y).length()
 		if pr.points[0].y < extent:

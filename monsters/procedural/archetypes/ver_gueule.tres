@@ -38,3 +38,14 @@ gait_tuning = Dictionary[StringName, float]({
 &"lunge": 1
 })
 signature_combos = PackedStringArray("sniffer")
+sculpt = Dictionary[StringName, float]({
+&"orbits": 0.0,
+&"brow": 0.0,
+&"ribs": 0.4,
+&"clavicles": 0.0,
+&"spine_ridge": 0.6,
+&"belly_hollow": 0.0,
+&"folds": 1.0,
+&"wounds": 0.2,
+&"noise": 0.6
+})

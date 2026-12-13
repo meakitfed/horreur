@@ -48,6 +48,11 @@ hauteur des hanches **déduite de la portée des jambes** (pieds au sol par cons
   soustraction douces) → `PMSurfaceNets` (bande étroite, blocs triés par AABB) → `PMSdfSkin` (poids
   4 os, teinte, masque, occlusion `COLOR.a`, humidité `CUSTOM0.x`) ; orchestré par `PMSdfMesher`.
   Primitives trop fines (griffes, dents, lambeaux) maillées à part. Détail : `docs/monstres/PLAN.md` phase 3.
+- Pièces de détail (phase 4) : `parts/pm_part_<nom>.gd` (`extends PMPart`) + 1 ligne dans
+  `PMPartRegistry.LIST` (dents, mains, pieds/sabots, cornes annelées, épines, plaques, pédoncules,
+  haillons, articulations de poupée) ; rigides, maillées à part ; réglages `tuning/pm_part_tuning.tres`.
+  Sculpt du corps soudé `body/pm_sculpt.gd` (orbites, arcades, côtes, colonne, plis, plaies, bruit) :
+  intensités `PMArchetype.sculpt`, réglages `tuning/pm_sculpt_tuning.tres`.
 - Matières (phase 5) : `materials/<id>.tres` (`PMSkinPreset`, registre `PMSkinRegistry`, ids de
   `PMArchetype.SKIN_IDS`) ; `pm_skin.gdshader` combine des couches génériques pondérées par la matière
   (rampe d'albédo, relief procédural bosses/cellules/pores/sillons/craquelures/plaques/coulures appliqué

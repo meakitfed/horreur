@@ -1,6 +1,7 @@
 class_name PMPlannerLimbs
 extends RefCounted
-## Jambes porteuses et bras : points d'attache, appuis au repos, IK de repos, maillage, griffes.
+## Jambes porteuses et bras : points d'attache, appuis au repos, IK de repos, maillage.
+## Mains, pieds et griffes : pièces (parts/pm_part_hand.gd, pm_part_foot.gd).
 
 const P := PMGeneTable.Plan
 const K := PMBodySpec.Kind
@@ -206,7 +207,6 @@ static func _make_limb(pl: PMBodyPlanner, d: Dictionary, is_leg: bool) -> void:
 
 
 static func _limb_mesh(pl: PMBodyPlanner, limb: PMBodySpec.Limb, root: Vector3, elbow: Vector3, wrist: Vector3, toe: Vector3) -> void:
-	var p: PMPhenotype = pl.p
 	var t: float = limb.thick
 	var tube: PMBodySpec.Prim = pl.spec.add_tube(PackedVector3Array([root, elbow, wrist, toe]),
 			PackedFloat32Array([t, t * 0.72, t * 0.48, t * 0.32]), limb.bones,
@@ -225,20 +225,6 @@ static func _limb_mesh(pl: PMBodyPlanner, limb: PMBodySpec.Limb, root: Vector3, 
 	# Articulation noueuse.
 	pl.spec.add_ellipsoid(limb.bones[1], elbow, Basis.from_scale(Vector3.ONE * t * 0.85), pl.skin.lerp(pl.dark, 0.2), 0, limb.bones[0])
 	pl.spec.add_ellipsoid(limb.bones[0], root, Basis.from_scale(Vector3.ONE * t * 1.15), pl.skin, 0, limb.anchor)
-	# Griffes / doigts au bout.
-	var dir: Vector3 = (toe - wrist).normalized()
-	var side_axis: Vector3 = dir.cross(Vector3.UP)
-	if side_axis.length_squared() < 1e-4:
-		side_axis = Vector3.RIGHT
-	side_axis = side_axis.normalized()
-	var count: int = 3 if not limb.foot_down else 1
-	var claw_len: float = (0.03 + p.claws * 0.14) * p.scale * (0.6 if limb.foot_down else 1.0)
-	for f: int in count:
-		var off: float = (float(f) - float(count - 1) * 0.5) * t * 0.55
-		var base: Vector3 = toe + side_axis * off
-		var tip: Vector3 = base + (dir + side_axis * off * 2.0).normalized() * claw_len
-		tip.y = maxf(tip.y, 0.0)
-		pl.spec.add_spike(limb.bones[2], base, tip, t * 0.22, pl.claw, Vector3.DOWN * claw_len * 0.25)
 
 
 ## Moignon : court tube terminé par une plaie.

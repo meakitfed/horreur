@@ -36,6 +36,9 @@ const SKIN_IDS: PackedStringArray = ["pale", "raw", "bark", "mold", "plastic", "
 @export var gait_tuning: Dictionary[StringName, float] = {}
 ## Combos signature : toujours actifs pour cet archétype (ids de PMCombos), même si leur test échoue.
 @export var signature_combos: PackedStringArray = PackedStringArray()
+## Sculpt du corps soudé (phase 4, PMSculpt) : intensité 0..1 par opération (orbits, brow, ribs,
+## clavicles, spine_ridge, belly_hollow, folds, wounds, noise). Clé absente : PMSculptTuning.defaults.
+@export var sculpt: Dictionary[StringName, float] = {}
 
 
 ## Plage du gène (0..1 si l'archétype ne la borne pas).

@@ -90,6 +90,8 @@ static func build_buffers_legacy(spec: PMBodySpec) -> Array[Buf]:
 	var skin := Buf.new()
 	var eyes := Buf.new()
 	for pr: Prim in spec.prims:
+		if pr.op == Prim.Op.SUBTRACT:
+			continue  # creux sculptés : n'existent que dans le corps soudé
 		add_prim(eyes if pr.surface == 1 else skin, pr)
 	return [skin, eyes]
 

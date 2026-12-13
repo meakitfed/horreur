@@ -1,0 +1,42 @@
+[gd_resource type="Resource" script_class="PMSculptTuning" format=3]
+
+[ext_resource type="Script" path="res://monsters/procedural/tuning/pm_sculpt_tuning.gd" id="1_sculpt"]
+
+[resource]
+script = ExtResource("1_sculpt")
+defaults = Dictionary[StringName, float]({
+&"orbits": 0.8,
+&"brow": 0.5,
+&"ribs": 0.4,
+&"clavicles": 0.4,
+&"spine_ridge": 0.4,
+&"belly_hollow": 0.0,
+&"folds": 0.3,
+&"wounds": 0.0,
+&"noise": 0.4
+})
+elem_budget = 48
+min_cells = 1.1
+max_orbits = 6
+orbit_radius = 1.35
+orbit_depth = 0.9
+brow_length = 1.7
+brow_thickness = 0.5
+max_brows = 4
+max_rib_pairs = 5
+rib_radius = 0.075
+rib_zone = 0.55
+clavicle_radius = 0.1
+max_vertebrae = 10
+vertebra_radius = 0.12
+belly_radius = 0.75
+max_folds = 3
+fold_radius = 0.07
+max_wounds = 3
+wound_length = 0.6
+noise_wavelength_large = 0.3
+noise_wavelength_fine = 0.08
+noise_amp_large = 0.008
+noise_amp_fine = 0.0025
+noise_warp = 0.8
+noise_slope_max = 0.6
