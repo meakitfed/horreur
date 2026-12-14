@@ -1,0 +1,123 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+AUDIT : 20 graine(s) [1000, 1001, 1002, 1003, 1004, 1005, 1006, 1007, 1008, 1009, 1010, 1011, 1012, 1013, 1014, 1015, 1016, 1017, 1018, 1019]
+AUDIT graine 1000 [L'Écorché / quadrupède / Vorhul] : construction 799.8 ms (fil principal 8.2), primitives 142, os 21, sommets 10446, triangles 18354, maillages 1
+PIEDS graine 1000 : jambes 4, glissement max 0.0009 m, moyen 0.0001 m (67 appuis), cheville/appui max 0.1048 m, hors portée 0/360 images (extension max 0.947)
+EMISSION graine 1000 : max 0.083, saut max 0.0041 /image (exposition max 0.88)
+VOIX graine 1000 : vocalises 62, identiques consécutives 0, même catégorie consécutive 27, flux distincts 16, catégories 4, dominante growl (37 %)
+AUDIT graine 1000 : terminé en 1872 ms (ok)
+AUDIT graine 1001 [La Grappe de chair / colonie / Tataine] : construction 316.4 ms (fil principal 0.6), primitives 106, os 11, sommets 7423, triangles 12968, maillages 1
+PIEDS graine 1001 : jambes 0, glissement max 0.0000 m, moyen 0.0000 m (0 appuis), cheville/appui max 0.0000 m, hors portée 0/360 images (extension max 0.000)
+EMISSION graine 1001 : max 0.084, saut max 0.0042 /image (exposition max 0.92)
+VOIX graine 1001 : vocalises 59, identiques consécutives 0, même catégorie consécutive 23, flux distincts 19, catégories 5, dominante rale (34 %)
+AUDIT graine 1001 : terminé en 1723 ms (ok)
+AUDIT graine 1002 [La Grappe de chair / colonie / Husk] : construction 369.6 ms (fil principal 1.5), primitives 123, os 27, sommets 8253, triangles 14320, maillages 1
+PIEDS graine 1002 : jambes 0, glissement max 0.0000 m, moyen 0.0000 m (0 appuis), cheville/appui max 0.0000 m, hors portée 0/360 images (extension max 0.000)
+EMISSION graine 1002 : max 0.084, saut max 0.0042 /image (exposition max 0.92)
+VOIX graine 1002 : vocalises 60, identiques consécutives 0, même catégorie consécutive 33, flux distincts 19, catégories 5, dominante rale (38 %)
+AUDIT graine 1002 : terminé en 1731 ms (ok)
+AUDIT graine 1003 [L'Écorché / quadrupède / Plihul] : construction 650.7 ms (fil principal 1.2), primitives 155, os 25, sommets 11417, triangles 19884, maillages 1
+PIEDS graine 1003 : jambes 4, glissement max 0.0008 m, moyen 0.0000 m (60 appuis), cheville/appui max 0.1120 m, hors portée 0/360 images (extension max 0.966)
+EMISSION graine 1003 : max 0.079, saut max 0.0039 /image (exposition max 0.87)
+VOIX graine 1003 : vocalises 56, identiques consécutives 0, même catégorie consécutive 29, flux distincts 15, catégories 4, dominante growl (34 %)
+AUDIT graine 1003 : terminé en 1447 ms (ok)
+AUDIT graine 1004 [Le Pantin de cire / bipède / Gluh] : construction 325.2 ms (fil principal 0.9), primitives 110, os 19, sommets 9069, triangles 15516, maillages 1
+PIEDS graine 1004 : jambes 2, glissement max 0.0168 m, moyen 0.0010 m (21 appuis), cheville/appui max 0.1173 m, hors portée 0/360 images (extension max 0.998)
+EMISSION graine 1004 : max 0.081, saut max 0.0040 /image (exposition max 0.91)
+VOIX graine 1004 : vocalises 62, identiques consécutives 0, même catégorie consécutive 34, flux distincts 19, catégories 6, dominante scream (35 %)
+AUDIT graine 1004 : terminé en 1687 ms (ok)
+AUDIT graine 1005 [L'Écorché / quadrupède / Zumuhul] : construction 558.2 ms (fil principal 1.0), primitives 146, os 23, sommets 10733, triangles 18730, maillages 1
+PIEDS graine 1005 : jambes 4, glissement max 0.0011 m, moyen 0.0001 m (64 appuis), cheville/appui max 0.1223 m, hors portée 0/360 images (extension max 0.975)
+EMISSION graine 1005 : max 0.087, saut max 0.0043 /image (exposition max 0.87)
+VOIX graine 1005 : vocalises 57, identiques consécutives 0, même catégorie consécutive 26, flux distincts 15, catégories 5, dominante scream (33 %)
+AUDIT graine 1005 : terminé en 1387 ms (ok)
+AUDIT graine 1006 [L'Écorché / quadrupède / Ultark] : construction 694.5 ms (fil principal 1.0), primitives 148, os 19, sommets 11169, triangles 19516, maillages 1
+PIEDS graine 1006 : jambes 4, glissement max 0.0006 m, moyen 0.0000 m (51 appuis), cheville/appui max 0.1075 m, hors portée 0/360 images (extension max 0.945)
+EMISSION graine 1006 : max 0.085, saut max 0.0042 /image (exposition max 0.89)
+VOIX graine 1006 : vocalises 59, identiques consécutives 0, même catégorie consécutive 33, flux distincts 13, catégories 4, dominante growl (42 %)
+AUDIT graine 1006 : terminé en 1547 ms (ok)
+AUDIT graine 1007 [La Mère-araignée / arachnide / Hutte] : construction 584.7 ms (fil principal 1.7), primitives 147, os 52, sommets 13610, triangles 23566, maillages 1
+PIEDS graine 1007 : jambes 8, glissement max 0.2167 m, moyen 0.0032 m (96 appuis), cheville/appui max 0.2167 m, hors portée 13/360 images (extension max 1.174)
+EMISSION graine 1007 : max 0.082, saut max 0.0041 /image (exposition max 0.88)
+VOIX graine 1007 : vocalises 59, identiques consécutives 0, même catégorie consécutive 28, flux distincts 20, catégories 5, dominante scream (36 %)
+AUDIT graine 1007 : terminé en 1715 ms (ok)
+AUDIT graine 1008 [L'Écorché / quadrupède / Zugotte] : construction 714.3 ms (fil principal 0.9), primitives 130, os 21, sommets 9906, triangles 17536, maillages 1
+PIEDS graine 1008 : jambes 4, glissement max 0.0007 m, moyen 0.0000 m (68 appuis), cheville/appui max 0.1070 m, hors portée 0/360 images (extension max 0.970)
+EMISSION graine 1008 : max 0.085, saut max 0.0042 /image (exposition max 0.88)
+VOIX graine 1008 : vocalises 59, identiques consécutives 0, même catégorie consécutive 32, flux distincts 15, catégories 5, dominante growl (42 %)
+AUDIT graine 1008 : terminé en 1570 ms (ok)
+AUDIT graine 1009 [Le Rampant désarticulé / rampant à bras / Pliruard] : construction 555.4 ms (fil principal 0.9), primitives 110, os 22, sommets 8472, triangles 15111, maillages 1
+PIEDS graine 1009 : jambes 2, glissement max 0.0000 m, moyen 0.0000 m (20 appuis), cheville/appui max 0.3294 m, hors portée 0/360 images (extension max 0.961)
+EMISSION graine 1009 : max 0.085, saut max 0.0042 /image (exposition max 0.91)
+VOIX graine 1009 : vocalises 60, identiques consécutives 0, même catégorie consécutive 30, flux distincts 17, catégories 5, dominante rale (42 %)
+AUDIT graine 1009 : terminé en 1845 ms (ok)
+AUDIT graine 1010 [La Mère-araignée / arachnide / Vorlegne] : construction 630.5 ms (fil principal 1.5), primitives 141, os 37, sommets 11041, triangles 19362, maillages 1
+PIEDS graine 1010 : jambes 8, glissement max 0.0017 m, moyen 0.0001 m (80 appuis), cheville/appui max 0.0045 m, hors portée 0/360 images (extension max 0.950)
+EMISSION graine 1010 : max 0.085, saut max 0.0042 /image (exposition max 0.89)
+VOIX graine 1010 : vocalises 58, identiques consécutives 0, même catégorie consécutive 28, flux distincts 20, catégories 5, dominante scream (34 %)
+AUDIT graine 1010 : terminé en 1936 ms (ok)
+AUDIT graine 1011 [Le Ver-gueule / serpent / Taniine] : construction 807.2 ms (fil principal 0.7), primitives 30, os 18, sommets 6527, triangles 12625, maillages 1
+PIEDS graine 1011 : jambes 0, glissement max 0.0000 m, moyen 0.0000 m (0 appuis), cheville/appui max 0.0000 m, hors portée 0/360 images (extension max 0.000)
+EMISSION graine 1011 : max 0.077, saut max 0.0039 /image (exposition max 0.79)
+VOIX graine 1011 : vocalises 58, identiques consécutives 0, même catégorie consécutive 35, flux distincts 17, catégories 5, dominante growl (47 %)
+AUDIT graine 1011 : terminé en 2098 ms (ok)
+AUDIT graine 1012 [La Grappe de chair / colonie / Mortark] : construction 312.4 ms (fil principal 1.5), primitives 117, os 12, sommets 7770, triangles 13480, maillages 1
+PIEDS graine 1012 : jambes 0, glissement max 0.0000 m, moyen 0.0000 m (0 appuis), cheville/appui max 0.0000 m, hors portée 0/360 images (extension max 0.000)
+EMISSION graine 1012 : max 0.085, saut max 0.0042 /image (exposition max 0.92)
+VOIX graine 1012 : vocalises 61, identiques consécutives 0, même catégorie consécutive 32, flux distincts 17, catégories 5, dominante rale (34 %)
+AUDIT graine 1012 : terminé en 1813 ms (ok)
+AUDIT graine 1013 [Le Rampant désarticulé / rampant à bras / Brarugne] : construction 619.3 ms (fil principal 0.8), primitives 89, os 22, sommets 8039, triangles 14715, maillages 1
+PIEDS graine 1013 : jambes 2, glissement max 0.0000 m, moyen 0.0000 m (17 appuis), cheville/appui max 0.2381 m, hors portée 0/360 images (extension max 0.871)
+EMISSION graine 1013 : max 0.085, saut max 0.0042 /image (exposition max 0.91)
+VOIX graine 1013 : vocalises 62, identiques consécutives 0, même catégorie consécutive 29, flux distincts 17, catégories 5, dominante scream (31 %)
+AUDIT graine 1013 : terminé en 1845 ms (ok)
+AUDIT graine 1014 [La Mère-araignée / arachnide / Zusk] : construction 634.9 ms (fil principal 1.4), primitives 161, os 39, sommets 12894, triangles 22462, maillages 1
+PIEDS graine 1014 : jambes 8, glissement max 0.1699 m, moyen 0.0027 m (92 appuis), cheville/appui max 0.1699 m, hors portée 12/360 images (extension max 1.121)
+EMISSION graine 1014 : max 0.082, saut max 0.0040 /image (exposition max 0.90)
+VOIX graine 1014 : vocalises 60, identiques consécutives 0, même catégorie consécutive 31, flux distincts 20, catégories 5, dominante scream (38 %)
+AUDIT graine 1014 : terminé en 2602 ms (ok)
+AUDIT graine 1015 [L'Écorché / quadrupède / Morrux] : construction 703.3 ms (fil principal 0.9), primitives 132, os 20, sommets 10197, triangles 18016, maillages 1
+PIEDS graine 1015 : jambes 4, glissement max 0.0005 m, moyen 0.0000 m (60 appuis), cheville/appui max 0.1158 m, hors portée 0/360 images (extension max 0.970)
+EMISSION graine 1015 : max 0.089, saut max 0.0044 /image (exposition max 0.87)
+VOIX graine 1015 : vocalises 59, identiques consécutives 0, même catégorie consécutive 30, flux distincts 15, catégories 4, dominante growl (39 %)
+AUDIT graine 1015 : terminé en 1527 ms (ok)
+AUDIT graine 1016 [L'Écorché / quadrupède / Ulniard] : construction 673.6 ms (fil principal 0.9), primitives 136, os 19, sommets 10606, triangles 18679, maillages 1
+PIEDS graine 1016 : jambes 4, glissement max 0.0007 m, moyen 0.0000 m (75 appuis), cheville/appui max 0.1094 m, hors portée 0/360 images (extension max 0.934)
+EMISSION graine 1016 : max 0.086, saut max 0.0043 /image (exposition max 0.88)
+VOIX graine 1016 : vocalises 61, identiques consécutives 0, même catégorie consécutive 28, flux distincts 14, catégories 4, dominante growl (44 %)
+AUDIT graine 1016 : terminé en 1374 ms (ok)
+AUDIT graine 1017 [Le Grand Maigre penché / bipède / Skomueb] : construction 674.8 ms (fil principal 0.8), primitives 89, os 20, sommets 7475, triangles 13658, maillages 1
+PIEDS graine 1017 : jambes 2, glissement max 0.0013 m, moyen 0.0001 m (17 appuis), cheville/appui max 0.1972 m, hors portée 0/360 images (extension max 0.989)
+EMISSION graine 1017 : max 0.083, saut max 0.0041 /image (exposition max 0.87)
+VOIX graine 1017 : vocalises 59, identiques consécutives 0, même catégorie consécutive 29, flux distincts 16, catégories 5, dominante rale (39 %)
+AUDIT graine 1017 : terminé en 2061 ms (ok)
+AUDIT graine 1018 [L'Écorché / quadrupède / Grurutte] : construction 582.3 ms (fil principal 0.9), primitives 140, os 21, sommets 10594, triangles 18566, maillages 1
+PIEDS graine 1018 : jambes 4, glissement max 0.0006 m, moyen 0.0000 m (62 appuis), cheville/appui max 0.1179 m, hors portée 0/360 images (extension max 0.968)
+EMISSION graine 1018 : max 0.090, saut max 0.0045 /image (exposition max 0.87)
+VOIX graine 1018 : vocalises 58, identiques consécutives 0, même catégorie consécutive 35, flux distincts 14, catégories 4, dominante growl (47 %)
+AUDIT graine 1018 : terminé en 1244 ms (ok)
+AUDIT graine 1019 [Le Noyé / rampant à bras / Plitaard] : construction 697.5 ms (fil principal 0.7), primitives 67, os 19, sommets 8164, triangles 15276, maillages 1
+PIEDS graine 1019 : jambes 2, glissement max 0.0010 m, moyen 0.0001 m (20 appuis), cheville/appui max 0.1491 m, hors portée 2/360 images (extension max 1.010)
+EMISSION graine 1019 : max 0.080, saut max 0.0040 /image (exposition max 0.90)
+VOIX graine 1019 : vocalises 60, identiques consécutives 0, même catégorie consécutive 38, flux distincts 17, catégories 5, dominante rale (42 %)
+AUDIT graine 1019 : terminé en 2000 ms (ok)
+RÉSUMÉ : 20/20 graine(s) mesurée(s)
+RÉSUMÉ build_ms : moyenne 595.2189, médiane 634.9250, max 807.1960 (n=20)
+RÉSUMÉ main_ms : moyenne 1.4047, médiane 0.9500, max 8.2110 (n=20)
+RÉSUMÉ prims : moyenne 120.9500, médiane 132.0000, max 161.0000 (n=20)
+RÉSUMÉ bones : moyenne 23.3500, médiane 21.0000, max 52.0000 (n=20)
+RÉSUMÉ verts : moyenne 9690.2500, médiane 10197.0000, max 13610.0000 (n=20)
+RÉSUMÉ tris : moyenne 17117.0000, médiane 18016.0000, max 23566.0000 (n=20)
+RÉSUMÉ slip_max : moyenne 0.0207, médiane 0.0007, max 0.2167 (n=20)
+RÉSUMÉ slip_mean : moyenne 0.0004, médiane 0.0000, max 0.0032 (n=20)
+RÉSUMÉ foot_err_max : moyenne 0.1159, médiane 0.1158, max 0.3294 (n=20)
+RÉSUMÉ reach_frames : moyenne 1.3500, médiane 0.0000, max 13.0000 (n=20)
+RÉSUMÉ stretch_max : moyenne 0.7874, médiane 0.9660, max 1.1737 (n=20)
+RÉSUMÉ emission_max : moyenne 0.0838, médiane 0.0846, max 0.0897 (n=20)
+RÉSUMÉ emission_step_max : moyenne 0.0042, médiane 0.0042, max 0.0045 (n=20)
+RÉSUMÉ vocal_count : moyenne 59.4500, médiane 59.0000, max 62.0000 (n=20)
+RÉSUMÉ same_stream : moyenne 0.0000, médiane 0.0000, max 0.0000 (n=20)
+RÉSUMÉ same_kind : moyenne 30.5000, médiane 30.0000, max 38.0000 (n=20)
+RÉSUMÉ distinct_streams : moyenne 16.7500, médiane 17.0000, max 20.0000 (n=20)
+RÉSUMÉ top_share : moyenne 0.3845, médiane 0.3833, max 0.4655 (n=20)
+CSV : C:/Users/natha/Documents/Godot/Workspace/horreur/docs/monstres/captures/apres/audit.csv

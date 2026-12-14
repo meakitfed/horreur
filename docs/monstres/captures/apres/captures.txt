@@ -1,0 +1,272 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+Vulkan 1.4.312 - Forward+ - Using Device #0: NVIDIA - NVIDIA GeForce RTX 3070 Ti Laptop GPU
+
+AUDIT CAPTURES : 20 graine(s) [1000, 1001, 1002, 1003, 1004, 1005, 1006, 1007, 1008, 1009, 1010, 1011, 1012, 1013, 1014, 1015, 1016, 1017, 1018, 1019] -> res://docs/monstres/captures/apres
+AUDIT graine 1000 (1/20) : début
+AUDIT graine 1000 [L'Écorché / quadrupède / Vorhul] : construit en 697.3 ms
+capture : res://docs/monstres/captures/apres/graines/graine_1000_face.png
+capture : res://docs/monstres/captures/apres/graines/graine_1000_profil.png
+capture : res://docs/monstres/captures/apres/graines/graine_1000_face_sans_lampe.png
+capture : res://docs/monstres/captures/apres/graines/graine_1000_tete.png
+FLASH graine 1000 : sauts=0 pire=0.049 (moyenne pire=0.000, 180 images ; bruts 18)
+capture : res://docs/monstres/captures/apres/marche_graine_1000.png
+AUDIT graine 1000 : fin (33982 ms)
+AUDIT graine 1001 (2/20) : début
+AUDIT graine 1001 [La Grappe de chair / colonie / Tataine] : construit en 298.8 ms
+capture : res://docs/monstres/captures/apres/graines/graine_1001_face.png
+capture : res://docs/monstres/captures/apres/graines/graine_1001_profil.png
+capture : res://docs/monstres/captures/apres/graines/graine_1001_face_sans_lampe.png
+capture : res://docs/monstres/captures/apres/graines/graine_1001_tete.png
+FLASH graine 1001 : sauts=0 pire=0.054 (moyenne pire=0.001, 180 images ; bruts 62)
+capture : res://docs/monstres/captures/apres/marche_graine_1001.png
+AUDIT graine 1001 : fin (36990 ms)
+AUDIT graine 1002 (3/20) : début
+AUDIT graine 1002 [La Grappe de chair / colonie / Husk] : construit en 393.7 ms
+capture : res://docs/monstres/captures/apres/graines/graine_1002_face.png
+capture : res://docs/monstres/captures/apres/graines/graine_1002_profil.png
+capture : res://docs/monstres/captures/apres/graines/graine_1002_face_sans_lampe.png
+capture : res://docs/monstres/captures/apres/graines/graine_1002_tete.png
+FLASH graine 1002 : sauts=0 pire=0.071 (moyenne pire=0.001, 180 images ; bruts 138)
+capture : res://docs/monstres/captures/apres/marche_graine_1002.png
+AUDIT graine 1002 : fin (37802 ms)
+AUDIT graine 1003 (4/20) : début
+AUDIT graine 1003 [L'Écorché / quadrupède / Plihul] : construit en 626.3 ms
+capture : res://docs/monstres/captures/apres/graines/graine_1003_face.png
+capture : res://docs/monstres/captures/apres/graines/graine_1003_profil.png
+capture : res://docs/monstres/captures/apres/graines/graine_1003_face_sans_lampe.png
+capture : res://docs/monstres/captures/apres/graines/graine_1003_tete.png
+FLASH graine 1003 : sauts=0 pire=0.009 (moyenne pire=0.000, 180 images ; bruts 0)
+AUDIT graine 1003 : fin (31937 ms)
+AUDIT graine 1004 (5/20) : début
+AUDIT graine 1004 [Le Pantin de cire / bipède / Gluh] : construit en 330.6 ms
+capture : res://docs/monstres/captures/apres/graines/graine_1004_face.png
+capture : res://docs/monstres/captures/apres/graines/graine_1004_profil.png
+capture : res://docs/monstres/captures/apres/graines/graine_1004_face_sans_lampe.png
+capture : res://docs/monstres/captures/apres/graines/graine_1004_tete.png
+FLASH graine 1004 : sauts=0 pire=0.063 (moyenne pire=0.001, 180 images ; bruts 24)
+AUDIT graine 1004 : fin (33644 ms)
+AUDIT graine 1005 (6/20) : début
+AUDIT graine 1005 [L'Écorché / quadrupède / Zumuhul] : construit en 554.6 ms
+capture : res://docs/monstres/captures/apres/graines/graine_1005_face.png
+capture : res://docs/monstres/captures/apres/graines/graine_1005_profil.png
+capture : res://docs/monstres/captures/apres/graines/graine_1005_face_sans_lampe.png
+capture : res://docs/monstres/captures/apres/graines/graine_1005_tete.png
+FLASH graine 1005 : sauts=0 pire=0.012 (moyenne pire=0.000, 180 images ; bruts 0)
+AUDIT graine 1005 : fin (31990 ms)
+AUDIT graine 1006 (7/20) : début
+AUDIT graine 1006 [L'Écorché / quadrupède / Ultark] : construit en 658.0 ms
+capture : res://docs/monstres/captures/apres/graines/graine_1006_face.png
+capture : res://docs/monstres/captures/apres/graines/graine_1006_profil.png
+capture : res://docs/monstres/captures/apres/graines/graine_1006_face_sans_lampe.png
+capture : res://docs/monstres/captures/apres/graines/graine_1006_tete.png
+FLASH graine 1006 : sauts=0 pire=0.018 (moyenne pire=0.000, 180 images ; bruts 0)
+AUDIT graine 1006 : fin (32248 ms)
+AUDIT graine 1007 (8/20) : début
+AUDIT graine 1007 [La Mère-araignée / arachnide / Hutte] : construit en 654.4 ms
+capture : res://docs/monstres/captures/apres/graines/graine_1007_face.png
+capture : res://docs/monstres/captures/apres/graines/graine_1007_profil.png
+capture : res://docs/monstres/captures/apres/graines/graine_1007_face_sans_lampe.png
+capture : res://docs/monstres/captures/apres/graines/graine_1007_tete.png
+FLASH graine 1007 : sauts=0 pire=0.008 (moyenne pire=0.000, 180 images ; bruts 0)
+AUDIT graine 1007 : fin (32487 ms)
+AUDIT graine 1008 (9/20) : début
+AUDIT graine 1008 [L'Écorché / quadrupède / Zugotte] : construit en 726.4 ms
+capture : res://docs/monstres/captures/apres/graines/graine_1008_face.png
+capture : res://docs/monstres/captures/apres/graines/graine_1008_profil.png
+capture : res://docs/monstres/captures/apres/graines/graine_1008_face_sans_lampe.png
+capture : res://docs/monstres/captures/apres/graines/graine_1008_tete.png
+FLASH graine 1008 : sauts=0 pire=0.017 (moyenne pire=0.000, 180 images ; bruts 0)
+AUDIT graine 1008 : fin (32395 ms)
+AUDIT graine 1009 (10/20) : début
+AUDIT graine 1009 [Le Rampant désarticulé / rampant à bras / Pliruard] : construit en 517.8 ms
+capture : res://docs/monstres/captures/apres/graines/graine_1009_face.png
+capture : res://docs/monstres/captures/apres/graines/graine_1009_profil.png
+capture : res://docs/monstres/captures/apres/graines/graine_1009_face_sans_lampe.png
+capture : res://docs/monstres/captures/apres/graines/graine_1009_tete.png
+FLASH graine 1009 : sauts=0 pire=0.008 (moyenne pire=0.000, 180 images ; bruts 0)
+AUDIT graine 1009 : fin (31966 ms)
+AUDIT graine 1010 (11/20) : début
+AUDIT graine 1010 [La Mère-araignée / arachnide / Vorlegne] : construit en 650.6 ms
+capture : res://docs/monstres/captures/apres/graines/graine_1010_face.png
+capture : res://docs/monstres/captures/apres/graines/graine_1010_profil.png
+capture : res://docs/monstres/captures/apres/graines/graine_1010_face_sans_lampe.png
+capture : res://docs/monstres/captures/apres/graines/graine_1010_tete.png
+FLASH graine 1010 : sauts=0 pire=0.012 (moyenne pire=0.000, 180 images ; bruts 0)
+AUDIT graine 1010 : fin (32805 ms)
+AUDIT graine 1011 (12/20) : début
+AUDIT graine 1011 [Le Ver-gueule / serpent / Taniine] : construit en 756.6 ms
+capture : res://docs/monstres/captures/apres/graines/graine_1011_face.png
+capture : res://docs/monstres/captures/apres/graines/graine_1011_profil.png
+capture : res://docs/monstres/captures/apres/graines/graine_1011_face_sans_lampe.png
+capture : res://docs/monstres/captures/apres/graines/graine_1011_tete.png
+FLASH graine 1011 : sauts=0 pire=0.010 (moyenne pire=0.000, 180 images ; bruts 0)
+AUDIT graine 1011 : fin (32122 ms)
+AUDIT graine 1012 (13/20) : début
+AUDIT graine 1012 [La Grappe de chair / colonie / Mortark] : construit en 310.2 ms
+capture : res://docs/monstres/captures/apres/graines/graine_1012_face.png
+capture : res://docs/monstres/captures/apres/graines/graine_1012_profil.png
+capture : res://docs/monstres/captures/apres/graines/graine_1012_face_sans_lampe.png
+capture : res://docs/monstres/captures/apres/graines/graine_1012_tete.png
+FLASH graine 1012 : sauts=0 pire=0.017 (moyenne pire=0.000, 180 images ; bruts 0)
+AUDIT graine 1012 : fin (32267 ms)
+AUDIT graine 1013 (14/20) : début
+AUDIT graine 1013 [Le Rampant désarticulé / rampant à bras / Brarugne] : construit en 601.1 ms
+capture : res://docs/monstres/captures/apres/graines/graine_1013_face.png
+capture : res://docs/monstres/captures/apres/graines/graine_1013_profil.png
+capture : res://docs/monstres/captures/apres/graines/graine_1013_face_sans_lampe.png
+capture : res://docs/monstres/captures/apres/graines/graine_1013_tete.png
+FLASH graine 1013 : sauts=0 pire=0.009 (moyenne pire=0.000, 180 images ; bruts 0)
+AUDIT graine 1013 : fin (33202 ms)
+AUDIT graine 1014 (15/20) : début
+AUDIT graine 1014 [La Mère-araignée / arachnide / Zusk] : construit en 648.7 ms
+capture : res://docs/monstres/captures/apres/graines/graine_1014_face.png
+capture : res://docs/monstres/captures/apres/graines/graine_1014_profil.png
+capture : res://docs/monstres/captures/apres/graines/graine_1014_face_sans_lampe.png
+capture : res://docs/monstres/captures/apres/graines/graine_1014_tete.png
+FLASH graine 1014 : sauts=0 pire=0.011 (moyenne pire=0.000, 180 images ; bruts 0)
+AUDIT graine 1014 : fin (33550 ms)
+AUDIT graine 1015 (16/20) : début
+AUDIT graine 1015 [L'Écorché / quadrupède / Morrux] : construit en 681.9 ms
+capture : res://docs/monstres/captures/apres/graines/graine_1015_face.png
+capture : res://docs/monstres/captures/apres/graines/graine_1015_profil.png
+capture : res://docs/monstres/captures/apres/graines/graine_1015_face_sans_lampe.png
+capture : res://docs/monstres/captures/apres/graines/graine_1015_tete.png
+FLASH graine 1015 : sauts=0 pire=0.012 (moyenne pire=0.000, 180 images ; bruts 0)
+AUDIT graine 1015 : fin (33547 ms)
+AUDIT graine 1016 (17/20) : début
+AUDIT graine 1016 [L'Écorché / quadrupède / Ulniard] : construit en 709.6 ms
+capture : res://docs/monstres/captures/apres/graines/graine_1016_face.png
+capture : res://docs/monstres/captures/apres/graines/graine_1016_profil.png
+capture : res://docs/monstres/captures/apres/graines/graine_1016_face_sans_lampe.png
+capture : res://docs/monstres/captures/apres/graines/graine_1016_tete.png
+FLASH graine 1016 : sauts=0 pire=0.017 (moyenne pire=0.000, 180 images ; bruts 0)
+AUDIT graine 1016 : fin (33392 ms)
+AUDIT graine 1017 (18/20) : début
+AUDIT graine 1017 [Le Grand Maigre penché / bipède / Skomueb] : construit en 672.0 ms
+capture : res://docs/monstres/captures/apres/graines/graine_1017_face.png
+capture : res://docs/monstres/captures/apres/graines/graine_1017_profil.png
+capture : res://docs/monstres/captures/apres/graines/graine_1017_face_sans_lampe.png
+capture : res://docs/monstres/captures/apres/graines/graine_1017_tete.png
+FLASH graine 1017 : sauts=0 pire=0.008 (moyenne pire=0.000, 180 images ; bruts 1)
+AUDIT graine 1017 : fin (33377 ms)
+AUDIT graine 1018 (19/20) : début
+AUDIT graine 1018 [L'Écorché / quadrupède / Grurutte] : construit en 590.1 ms
+capture : res://docs/monstres/captures/apres/graines/graine_1018_face.png
+capture : res://docs/monstres/captures/apres/graines/graine_1018_profil.png
+capture : res://docs/monstres/captures/apres/graines/graine_1018_face_sans_lampe.png
+capture : res://docs/monstres/captures/apres/graines/graine_1018_tete.png
+FLASH graine 1018 : sauts=0 pire=0.016 (moyenne pire=0.000, 180 images ; bruts 0)
+AUDIT graine 1018 : fin (33471 ms)
+AUDIT graine 1019 (20/20) : début
+AUDIT graine 1019 [Le Noyé / rampant à bras / Plitaard] : construit en 665.4 ms
+capture : res://docs/monstres/captures/apres/graines/graine_1019_face.png
+capture : res://docs/monstres/captures/apres/graines/graine_1019_profil.png
+capture : res://docs/monstres/captures/apres/graines/graine_1019_face_sans_lampe.png
+capture : res://docs/monstres/captures/apres/graines/graine_1019_tete.png
+FLASH graine 1019 : sauts=0 pire=0.011 (moyenne pire=0.000, 180 images ; bruts 0)
+AUDIT graine 1019 : fin (33314 ms)
+capture : res://docs/monstres/captures/apres/planche_01.png
+capture : res://docs/monstres/captures/apres/planche_02.png
+capture : res://docs/monstres/captures/apres/planche_03.png
+capture : res://docs/monstres/captures/apres/planche_04.png
+capture : res://docs/monstres/captures/apres/planche_05.png
+capture : res://docs/monstres/captures/apres/planche_tete_01.png
+capture : res://docs/monstres/captures/apres/planche_tete_02.png
+CSV : res://docs/monstres/captures/apres/flash.csv
+FLASH RÉSUMÉ : 0 graine(s) sur 20 avec des sauts, 0 saut(s) au total, pire saut de case 0.071
+AUDIT CAPTURES : 20/20 graine(s) OK
+CAPTURES : 90 image(s) dans res://docs/monstres/captures/apres
+  res://docs/monstres/captures/apres/graines/graine_1000_face.png
+  res://docs/monstres/captures/apres/graines/graine_1000_profil.png
+  res://docs/monstres/captures/apres/graines/graine_1000_face_sans_lampe.png
+  res://docs/monstres/captures/apres/graines/graine_1000_tete.png
+  res://docs/monstres/captures/apres/marche_graine_1000.png
+  res://docs/monstres/captures/apres/graines/graine_1001_face.png
+  res://docs/monstres/captures/apres/graines/graine_1001_profil.png
+  res://docs/monstres/captures/apres/graines/graine_1001_face_sans_lampe.png
+  res://docs/monstres/captures/apres/graines/graine_1001_tete.png
+  res://docs/monstres/captures/apres/marche_graine_1001.png
+  res://docs/monstres/captures/apres/graines/graine_1002_face.png
+  res://docs/monstres/captures/apres/graines/graine_1002_profil.png
+  res://docs/monstres/captures/apres/graines/graine_1002_face_sans_lampe.png
+  res://docs/monstres/captures/apres/graines/graine_1002_tete.png
+  res://docs/monstres/captures/apres/marche_graine_1002.png
+  res://docs/monstres/captures/apres/graines/graine_1003_face.png
+  res://docs/monstres/captures/apres/graines/graine_1003_profil.png
+  res://docs/monstres/captures/apres/graines/graine_1003_face_sans_lampe.png
+  res://docs/monstres/captures/apres/graines/graine_1003_tete.png
+  res://docs/monstres/captures/apres/graines/graine_1004_face.png
+  res://docs/monstres/captures/apres/graines/graine_1004_profil.png
+  res://docs/monstres/captures/apres/graines/graine_1004_face_sans_lampe.png
+  res://docs/monstres/captures/apres/graines/graine_1004_tete.png
+  res://docs/monstres/captures/apres/graines/graine_1005_face.png
+  res://docs/monstres/captures/apres/graines/graine_1005_profil.png
+  res://docs/monstres/captures/apres/graines/graine_1005_face_sans_lampe.png
+  res://docs/monstres/captures/apres/graines/graine_1005_tete.png
+  res://docs/monstres/captures/apres/graines/graine_1006_face.png
+  res://docs/monstres/captures/apres/graines/graine_1006_profil.png
+  res://docs/monstres/captures/apres/graines/graine_1006_face_sans_lampe.png
+  res://docs/monstres/captures/apres/graines/graine_1006_tete.png
+  res://docs/monstres/captures/apres/graines/graine_1007_face.png
+  res://docs/monstres/captures/apres/graines/graine_1007_profil.png
+  res://docs/monstres/captures/apres/graines/graine_1007_face_sans_lampe.png
+  res://docs/monstres/captures/apres/graines/graine_1007_tete.png
+  res://docs/monstres/captures/apres/graines/graine_1008_face.png
+  res://docs/monstres/captures/apres/graines/graine_1008_profil.png
+  res://docs/monstres/captures/apres/graines/graine_1008_face_sans_lampe.png
+  res://docs/monstres/captures/apres/graines/graine_1008_tete.png
+  res://docs/monstres/captures/apres/graines/graine_1009_face.png
+  res://docs/monstres/captures/apres/graines/graine_1009_profil.png
+  res://docs/monstres/captures/apres/graines/graine_1009_face_sans_lampe.png
+  res://docs/monstres/captures/apres/graines/graine_1009_tete.png
+  res://docs/monstres/captures/apres/graines/graine_1010_face.png
+  res://docs/monstres/captures/apres/graines/graine_1010_profil.png
+  res://docs/monstres/captures/apres/graines/graine_1010_face_sans_lampe.png
+  res://docs/monstres/captures/apres/graines/graine_1010_tete.png
+  res://docs/monstres/captures/apres/graines/graine_1011_face.png
+  res://docs/monstres/captures/apres/graines/graine_1011_profil.png
+  res://docs/monstres/captures/apres/graines/graine_1011_face_sans_lampe.png
+  res://docs/monstres/captures/apres/graines/graine_1011_tete.png
+  res://docs/monstres/captures/apres/graines/graine_1012_face.png
+  res://docs/monstres/captures/apres/graines/graine_1012_profil.png
+  res://docs/monstres/captures/apres/graines/graine_1012_face_sans_lampe.png
+  res://docs/monstres/captures/apres/graines/graine_1012_tete.png
+  res://docs/monstres/captures/apres/graines/graine_1013_face.png
+  res://docs/monstres/captures/apres/graines/graine_1013_profil.png
+  res://docs/monstres/captures/apres/graines/graine_1013_face_sans_lampe.png
+  res://docs/monstres/captures/apres/graines/graine_1013_tete.png
+  res://docs/monstres/captures/apres/graines/graine_1014_face.png
+  res://docs/monstres/captures/apres/graines/graine_1014_profil.png
+  res://docs/monstres/captures/apres/graines/graine_1014_face_sans_lampe.png
+  res://docs/monstres/captures/apres/graines/graine_1014_tete.png
+  res://docs/monstres/captures/apres/graines/graine_1015_face.png
+  res://docs/monstres/captures/apres/graines/graine_1015_profil.png
+  res://docs/monstres/captures/apres/graines/graine_1015_face_sans_lampe.png
+  res://docs/monstres/captures/apres/graines/graine_1015_tete.png
+  res://docs/monstres/captures/apres/graines/graine_1016_face.png
+  res://docs/monstres/captures/apres/graines/graine_1016_profil.png
+  res://docs/monstres/captures/apres/graines/graine_1016_face_sans_lampe.png
+  res://docs/monstres/captures/apres/graines/graine_1016_tete.png
+  res://docs/monstres/captures/apres/graines/graine_1017_face.png
+  res://docs/monstres/captures/apres/graines/graine_1017_profil.png
+  res://docs/monstres/captures/apres/graines/graine_1017_face_sans_lampe.png
+  res://docs/monstres/captures/apres/graines/graine_1017_tete.png
+  res://docs/monstres/captures/apres/graines/graine_1018_face.png
+  res://docs/monstres/captures/apres/graines/graine_1018_profil.png
+  res://docs/monstres/captures/apres/graines/graine_1018_face_sans_lampe.png
+  res://docs/monstres/captures/apres/graines/graine_1018_tete.png
+  res://docs/monstres/captures/apres/graines/graine_1019_face.png
+  res://docs/monstres/captures/apres/graines/graine_1019_profil.png
+  res://docs/monstres/captures/apres/graines/graine_1019_face_sans_lampe.png
+  res://docs/monstres/captures/apres/graines/graine_1019_tete.png
+  res://docs/monstres/captures/apres/planche_01.png
+  res://docs/monstres/captures/apres/planche_02.png
+  res://docs/monstres/captures/apres/planche_03.png
+  res://docs/monstres/captures/apres/planche_04.png
+  res://docs/monstres/captures/apres/planche_05.png
+  res://docs/monstres/captures/apres/planche_tete_01.png
+  res://docs/monstres/captures/apres/planche_tete_02.png
+WARNING: 3 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+ERROR: 2 resources still in use at exit (run with --verbose for details).
+   at: clear (core/io/resource.cpp:822)

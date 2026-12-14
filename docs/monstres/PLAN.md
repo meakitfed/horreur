@@ -222,7 +222,7 @@ Acceptation : les deux scripts tournent sans erreur ; AUDIT.md contient les chif
 utilisés comme « avant » par les phases suivantes. Commit `[skip ci]`, pull --rebase, push.
 ```
 
-**État : outils codés sans exécution le 13/12/2026 — à valider :** `-- test_pm_audit_tools` (compile les
+**État : outils codés le 13/12/2026, validé en exécution le 14/12/2026** (chiffres et verdict : `docs/monstres/AUDIT.md`). Validation d'origine : `-- test_pm_audit_tools` (compile les
 4 scripts, mesures headless sur 2 graines, détection d'un flash synthétique), puis `pm_audit.gd` et le mode
 `audit` sur 1-2 graines avant la série complète ; regarder une planche (cadrage, légendes lisibles).
 Reste du point 3 (lancer, regarder, écrire `AUDIT.md`, garder 6 captures) : à faire quand Godot pourra tourner.
@@ -311,7 +311,7 @@ critère : 0 saut au-dessus du seuil hors allumage de la lampe. Regarder les pla
 Lancer le test seul, puis test_procedural_monster_*. Commit `[skip ci]`, pull --rebase, push.
 ```
 
-**État : codé sans exécution le 13/12/2026 — à valider :**
+**État : codé le 13/12/2026, validé en exécution le 14/12/2026** (`docs/monstres/AUDIT.md`). Validation d'origine :
 - `godot --headless --path . --import` (nouvelles classes `PMLightTuning`, `PMEyeGlow`, `PMLightExposure`,
   nouveau shader `pm_eyes.gdshader`, ressource `tuning/pm_light_tuning.tres`) : aucune erreur de compilation.
 - Tests : `-- test_pm_flashes` seul, puis `-- test_procedural_monster` (anim, body, genome, viewer) et
@@ -360,7 +360,7 @@ Avant/après : planches audit 20 graines ; dans le compte rendu, dire pour chaqu
 est lisible. Acceptation : ≥ 15/20 lisibles à l'œil. Commit `[skip ci]`, pull --rebase, push.
 ```
 
-**État : codé sans exécution le 13/12/2026 — à valider :**
+**État : codé le 13/12/2026, validé en exécution le 14/12/2026** (`docs/monstres/AUDIT.md`). Validation d'origine :
 - `godot --headless --path . --import` : nouvelles classes `PMArchetype`, `PMArchetypeRegistry`,
   `PMDetails`, `PMDetailBudget`, `PMRarity`, `PMRarityTuning`, 8 `.tres` d'archétypes, 2 `.tres` de réglage.
 - Tests : `-- test_pm_archetypes` seul, puis `-- test_procedural_monster` (genome, body, anim, viewer),
@@ -439,7 +439,7 @@ Avant/après : planches audit ; acceptation : plus aucune jonction visible ni c�
 20 graines (le dire graine par graine). Commit `[skip ci]`, pull --rebase, push.
 ```
 
-**État : codé sans exécution le 13/12/2026 — à valider :**
+**État : codé le 13/12/2026, validé en exécution le 14/12/2026** (`docs/monstres/AUDIT.md`). Validation d'origine :
 - `godot --headless --path . --import` : nouvelles classes `PMSdfField`, `PMSurfaceNets`, `PMSdfSkin`,
   `PMSdfMesher`, `PMMeshTuning` (+ `tuning/pm_mesh_tuning.tres`).
 - Tests : `-- test_pm_sdf_mesh` seul (sphère, deux capsules soudées, puis **banc** sur `bench_seeds` = 50
@@ -539,7 +539,7 @@ Avant/après : planches audit, gros plans tête et mains ; acceptation : chaque 
 une pièce signature lisible et une tête avec orbites/dents. Commit `[skip ci]`, pull --rebase, push.
 ```
 
-**État : codé sans exécution le 13/12/2026 — à valider :**
+**État : codé le 13/12/2026, validé en exécution le 14/12/2026** (`docs/monstres/AUDIT.md`). Validation d'origine :
 - `godot --headless --path . --import` : nouvelles classes `PMPart`, `PMPartRegistry`, `PMPartTuning`,
   `PMSculpt`, `PMSculptTuning` (+ `tuning/pm_part_tuning.tres`, `tuning/pm_sculpt_tuning.tres`), 9 pièces
   `parts/pm_part_*.gd` (sans `class_name`), champ `sculpt` ajouté aux 8 archétypes `.tres`.
@@ -612,7 +612,7 @@ Perf : mesurer le coût GPU (8 monstres plein écran dans la visionneuse, groupe
 Commit `[skip ci]`, pull --rebase, push.
 ```
 
-**État : codé sans exécution le 13/12/2026 — à valider :**
+**État : codé le 13/12/2026, validé en exécution le 14/12/2026** (`docs/monstres/AUDIT.md`). Validation d'origine :
 - `godot --headless --path . --import` : nouvelles classes `PMSkinPreset`, `PMSkinRegistry`, `PMEyeTuning`,
   8 matières `materials/<id>.tres`, `tuning/pm_eye_tuning.tres`, include `body/pm_noise.gdshaderinc` ;
   shaders `pm_skin.gdshader` (réécrit) et `pm_eyes.gdshader` : **aucune erreur de compilation de shader**
@@ -691,7 +691,7 @@ pantin). Comparer aux chiffres de référence de la phase 0 (tools/pm_audit.gd).
 Avant/après : capture d'une séquence de 6 images d'un monstre qui marche (mode audit).
 Commit `[skip ci]`, pull --rebase, push.
 ```
-État : codé sans exécution le 13/12/2026 — à valider : `test_pm_locomotion` (seuils et pires
+**État : codé le 13/12/2026, validé en exécution le 14/12/2026** (`docs/monstres/AUDIT.md`). Validation d'origine : `test_pm_locomotion` (seuils et pires
 valeurs affichées), `test_procedural_monster_anim`, `test_procedural_monster_viewer`,
 `test_procedural_spawner`, `test_code_size` ; capture « avant/après » de 6 images d'un monstre qui
 marche (mode audit de la phase 0) ; regarder en visionneuse un pantin (stop motion), un mille-pattes
@@ -740,7 +740,7 @@ Avant/après : comparer au chiffre « vocalisations identiques consécutives » 
 Commit `[skip ci]`, pull --rebase, push.
 ```
 
-**État : codé sans exécution le 13/12/2026 — à valider :** `run_all.gd -- test_pm_voice_variety`
+**État : codé le 13/12/2026, validé en exécution le 14/12/2026** (`docs/monstres/AUDIT.md`). Validation d'origine : `run_all.gd -- test_pm_voice_variety`
 (regarder les lignes imprimées : temps de la banque complète, vocalises / variantes distinctes en 60 s,
 distance spectrale moyenne et plus proche entre archétypes ; caler `test_min_distinct` et
 `test_spectral_min_distance` dans `tuning/pm_audio_tuning.tres` sur ces chiffres),
