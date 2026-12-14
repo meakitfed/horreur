@@ -24,6 +24,9 @@ Le détail d'un domaine est dans `.claude/rules/<domaine>.md`, chargé quand on 
   `python tools/update_code_limits.py`.
 - Modules reliés par un contexte (`GenContext`, `HouseContext`), jamais d'accès croisé entre étapes.
 - Nouveau concept, monstre, preset, archétype : 1 fichier + 1 ligne de registre.
+- Contenu ajouté, changé ou retiré (objet, effet, arme, interaction, monstre, archétype…) : mettre à jour
+  `docs/CATALOGUE.md` / `docs/CATALOGUE_MONSTRES.md` (vérifié par `test_catalogue`). « Applique le
+  catalogue » = lire leur diff git et implémenter les lignes `🆕` / `✏️` / `❌`.
 
 ## Contexte
 - Lire par plages (offset/limit) une fois la zone trouvée ; les recherches ignorent assets, addons et
