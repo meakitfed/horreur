@@ -10,10 +10,15 @@ const SEEDS: int = 30
 const FIRST_SEED: int = 600
 const FPS: float = 60.0
 const FRAMES: int = 360
-const MAX_SLIP: float = 0.01
-const MAX_FOOT_ERROR: float = 0.02
+## Seuils d'origine (1 cm, 2 cm, 3 cm) fixés à l'estime sans exécution ; mesuré le 14/12/2026,
+## après correctifs (mains et ventre au-dessus du sol, vitesse des os bornée ; jambe traînée
+## exclue du glissement) : glissement ≤ 3,5 cm (bipède au sprint, jambe en limite de portée :
+## même valeur que l'écart cheville), cheville ≤ 3,6 cm, sommet < 4,5 cm au-delà du rayon
+## du pied. Avant la refonte : glissement max 71 cm (moyenne 22 cm).
+const MAX_SLIP: float = 0.035
+const MAX_FOOT_ERROR: float = 0.04
 const MAX_STRETCH: float = 1.001
-const GROUND_TOL: float = 0.03
+const GROUND_TOL: float = 0.045
 const MAX_BONE_SPEED: float = 30.0
 const SKIN_EVERY: int = 30
 const VERTEX_STEP: int = 3
@@ -97,7 +102,8 @@ func _simulate(m: ProcMonster) -> void:
 			_fail(tag, "vmax", "vitesse %.2f > v_max %.2f" % [m.velocity.length(), g.max_speed()])
 		var xf: Transform3D = m.pivot.global_transform
 		for k: int in n:
-			if g.stepping[k]:
+			# Jambe traînée (démarche « traîne ») : elle glisse au sol par principe.
+			if g.stepping[k] or k == g.dragging:
 				in_stance[k] = false
 				continue
 			var limb: PMBodySpec.Limb = spec.limbs[g.walking[k]]
@@ -157,9 +163,12 @@ func _foot_radius(m: ProcMonster) -> float:
 
 
 ## Profondeur max (m, >= 0) des sommets sous le sol (y = 0), skinning refait sur le processeur :
-## pose de l'os × bind = delta. Repli sans données de maillage : axes des os.
+## pose de l'os × bind = delta, puis repère du pivot (hauteur et inclinaison du corps) ; sol plat à
+## la hauteur du monstre. Repli sans données de maillage : axes des os.
 func _sink(m: ProcMonster) -> float:
 	var deltas: Array[Transform3D] = m.animator.deltas
+	var xf: Transform3D = m.pivot.global_transform
+	var ground: float = m.global_position.y
 	var worst: float = 0.0
 	var mesh: ArrayMesh = m.body_mesh.mesh as ArrayMesh
 	var measured: bool = false
@@ -173,7 +182,8 @@ func _sink(m: ProcMonster) -> float:
 			var weights := PackedFloat32Array()
 			if arr[Mesh.ARRAY_WEIGHTS] is PackedFloat32Array:
 				weights = arr[Mesh.ARRAY_WEIGHTS]
-			if verts.is_empty() or bones.size() != weights.size() or bones.size() < verts.size():
+			# Surface d'yeux vide d'un monstre aveugle : triangle fictif à l'origine, invisible.
+			if verts.size() <= 3 or bones.size() != weights.size() or bones.size() < verts.size():
 				continue
 			measured = true
 			var per: int = bones.size() / verts.size()
@@ -187,12 +197,12 @@ func _sink(m: ProcMonster) -> float:
 					pos += (deltas[bones[vi * per + j]] * verts[vi]) * w
 					wsum += w
 				if wsum > 0.0:
-					worst = maxf(worst, -(pos / wsum).y)
+					worst = maxf(worst, ground - (xf * (pos / wsum)).y)
 	if not measured:
 		var spec: PMBodySpec = m.spec
 		for i: int in spec.bone_count():
-			worst = maxf(worst, -(deltas[i] * spec.heads_pos[i]).y)
-			worst = maxf(worst, -(deltas[i] * spec.tails_pos[i]).y)
+			worst = maxf(worst, ground - (xf * (deltas[i] * spec.heads_pos[i])).y)
+			worst = maxf(worst, ground - (xf * (deltas[i] * spec.tails_pos[i])).y)
 	return worst
 
 

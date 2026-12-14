@@ -56,6 +56,10 @@ var life_breath: float = 0.0
 ## distance hanche-cheville / portée (tests de locomotion).
 var leg_error: PackedFloat32Array = []
 var leg_stretch: PackedFloat32Array = []
+## Par os, géométrie de repos (PMPoseLimbs.measure_geometry) : profondeur sous la tête de l'os
+## et rayon maximal. Mains et chaînes restent au-dessus du sol.
+var bone_below: PackedFloat32Array = []
+var bone_thick: PackedFloat32Array = []
 ## Réglages de démarche de l'archétype (PMArchetype.gait_tuning, 0 si absent), lus une fois.
 var arch_bounce: float = 0.0
 
@@ -72,6 +76,11 @@ var _seed_f: float = 0.0
 var _bob: float = 0.0
 var _bob_v: float = 0.0
 var _drop: float = 0.0
+## Rotation de chaque os à l'image précédente (anti-saccade, _limit_bone_speed).
+var _prev_rot: Array[Quaternion] = []
+## Vitesse angulaire maximale d'un os (rad/s) hors pantin : au-delà, l'os rattrape sur plusieurs
+## images (une IK qui bascule de côté ne fait plus claquer le membre en une image).
+const MAX_BONE_SPEED: float = 28.0
 
 
 func setup(body_spec: PMBodySpec, phen: PMPhenotype, skel: Skeleton3D, pivot_node: Node3D) -> void:
@@ -97,6 +106,7 @@ func setup(body_spec: PMBodySpec, phen: PMPhenotype, skel: Skeleton3D, pivot_nod
 	deltas.fill(Transform3D.IDENTITY)
 	leg_error.resize(gait.walking.size())
 	leg_stretch.resize(gait.walking.size())
+	PMPoseLimbs.measure_geometry(self)
 	for mb: int in spec.mouths:
 		var parent: int = spec.parents[mb]
 		mouth_axes.append(PMBodySpec.frame_for(spec.bone_dir(mb), spec.bone_dir(parent)).x.normalized())
@@ -168,6 +178,7 @@ func pose_now() -> void:
 	PMPoseLimbs.apply(self, inv)
 	PMPoseHeads.apply(self)
 	PMPoseChains.apply(self)
+	_limit_bone_speed()
 	_write_bones()
 	pose_dt = 0.0
 
@@ -176,6 +187,30 @@ func pose_now() -> void:
 func pose_legs() -> void:
 	PMPoseLimbs.apply_legs(self, pivot.global_transform.affine_inverse())
 	_write_bones()
+
+
+func _limit_bone_speed() -> void:
+	var n: int = deltas.size()
+	var first: bool = _prev_rot.size() != n
+	if first:
+		_prev_rot.resize(n)
+	var max_step: float = MAX_BONE_SPEED * pose_dt
+	for i: int in n:
+		var d: Transform3D = deltas[i]
+		var sc: Vector3 = d.basis.get_scale()
+		if absf(sc.x - 1.0) > 0.01 or absf(sc.y - 1.0) > 0.01 or absf(sc.z - 1.0) > 0.01:
+			_prev_rot[i] = Quaternion.IDENTITY if first else _prev_rot[i]
+			continue  # os étiré ou écrasé (bouche, cou qui s'allonge, petit corps) : laissé tel quel
+		var q: Quaternion = d.basis.get_rotation_quaternion()
+		if not first and pose_dt > 0.0 and not gait.puppet:
+			var prev: Quaternion = _prev_rot[i]
+			var ang: float = prev.angle_to(q)
+			if ang > max_step and ang > 1e-5:
+				q = prev.slerp(q, max_step / ang)
+				var head: Vector3 = d * spec.heads_pos[i]
+				var b := Basis(q)
+				deltas[i] = Transform3D(b, head - b * spec.heads_pos[i])
+		_prev_rot[i] = q
 
 
 func _write_bones() -> void:
@@ -188,6 +223,7 @@ func _write_bones() -> void:
 func reset_springs() -> void:
 	springs.reset()
 	gait.initialized = false
+	_prev_rot.clear()
 
 
 ## Une seule couche de « vie » au repos : respiration + micro-mouvements lents (amplitude
@@ -303,6 +339,12 @@ func _body_pose(inv: Transform3D) -> void:
 	var rot := Basis(Vector3.UP, yaw) * Basis(Vector3.BACK, roll) * Basis(Vector3.RIGHT, pitch)
 	var offset := Vector3(0.0, y, lunge * 0.35 * s)
 	body = Transform3D(rot, pivot_pt + offset - rot * pivot_pt)
+	# Le ventre ne traverse pas le sol (tassé, penché, rebond) : relevé si besoin.
+	var lift: float = 0.0
+	for k: int in spec.spine.size():
+		lift = maxf(lift, bone_below[spec.spine[k]] - (body * joints[k]).y - 0.005)
+	if lift > 0.0 and p.plan != P.FLOATER:
+		body.origin.y += lift
 	# Onde latérale (serpent, mille-pattes, se tord) et torsion de la colonne.
 	var wave_amp: float = 0.0
 	if p.plan == P.SERPENT:

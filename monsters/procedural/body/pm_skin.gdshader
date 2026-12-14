@@ -172,7 +172,9 @@ void fragment() {
 	NORMAL = pm_bump_normal(NORMAL, VERTEX, h * relief_depth);
 
 	// --- Albédo ---
-	vec3 vc = pow(COLOR.rgb, vec3(2.2)); // teinte de sommet pensée en sRGB
+	// max() : l’interpolation peut donner un infime négatif au bord des petites pièces (ongles),
+	// et pow(négatif) = NaN, que le bloom étale en grosse tache blanche.
+	vec3 vc = pow(max(COLOR.rgb, vec3(0.0)), vec3(2.2)); // teinte de sommet pensée en sRGB
 	vc = mix(vec3(dot(vc, vec3(0.2126, 0.7152, 0.0722))), vc, saturation);
 	float t = clamp(0.5 + (n - 0.47) * ramp_contrast + h * relief_tone, 0.0, 1.0);
 	vec3 col = vc * mix(ramp_low, ramp_high, t);
@@ -202,7 +204,9 @@ void fragment() {
 	float local_wet = max(wet_local, (1.0 - occ)) * wet_cavity;
 	float wet = wetness * wet_base + local_wet * mix(0.5, 1.0, wetness) + bl * wet_blood + max(-h, 0.0) * wet_crease * wetness;
 	wet = clamp(wet, 0.0, 1.0) * (1.0 - keratin) * (1.0 - cloth);
-	ALBEDO = col * mix(1.0, 0.85, wet);
+	// Albédo plafonné (aucune matière réelle ne renvoie plus de ~85 %) : une peau claire sous la
+	// lampe de près ne sature plus en blanc.
+	ALBEDO = min(col * mix(1.0, 0.85, wet), vec3(0.8));
 	float rough = mix(roughness, roughness_wet, wet);
 	rough = mix(rough, patch_roughness, patch_m * flesh);
 	rough = mix(rough, keratin_roughness, keratin);

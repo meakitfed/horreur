@@ -193,6 +193,18 @@ func _calm() -> void:
 		x.light_exposure = 0.0
 
 
+## Fige (ou relance) l'animation de tous les monstres : seule la lumière varie pendant la mesure.
+func _freeze_pose(on: bool) -> void:
+	for x: ProcMonster in viewer.monsters:
+		if not is_instance_valid(x):
+			continue
+		var anim: Node = x.get_node_or_null(^"Animator")
+		if anim != null:
+			anim.process_mode = Node.PROCESS_MODE_DISABLED if on else Node.PROCESS_MODE_INHERIT
+		x.desired_velocity = Vector3.ZERO
+		x.velocity = Vector3.ZERO
+
+
 ## Cadre la caméra sur le corps entier (sphère englobante de spec.bounds) ou sur la tête.
 ## yaw_offset : 0 = de face, PI/2 = de profil.
 func _aim(m: ProcMonster, yaw_offset: float, head: bool) -> void:
@@ -248,11 +260,17 @@ func _apply_lamp() -> void:
 ## Lampe allumée (mise en route ignorée) puis balayée ; excitation en échelon en cours de mesure.
 func _measure_flash(seed_id: int, m: ProcMonster, my_gen: int) -> bool:
 	var flash := AuditFlash.new(s)
+	if OS.get_environment("PM_FLASH_DUMP") == "1":
+		DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path(out_dir.path_join("flash_dbg")))
+		flash.dump_prefix = ProjectSettings.globalize_path(out_dir.path_join("flash_dbg/graine_%d" % seed_id))
 	_aim(m, 0.0, false)
 	_lamp = false
 	if not await _hold(s.settle_s, my_gen, m):
 		return false
 	_lamp = true
+	# Pose figée pendant la mesure : un membre qui bouge devant un fond clair n'est pas un flash
+	# (les saccades d'animation sont mesurées à part : test_pm_locomotion, vitesse des os).
+	_freeze_pose(true)
 	var warm: int = int(s.flash_warmup_s * s.flash_fps)
 	var count: int = int(s.flash_seconds * s.flash_fps)
 	var excite_from: int = warm + int(float(count) * s.flash_excite_at)
@@ -269,11 +287,22 @@ func _measure_flash(seed_id: int, m: ProcMonster, my_gen: int) -> bool:
 		await RenderingServer.frame_post_draw
 		if not _alive(my_gen, m):
 			return false
-		flash.add(cap.root.get_texture().get_image(), f >= warm)
+		var img: Image = cap.root.get_texture().get_image()
+		# Même image, monstres mats : référence « lumière seule » (voir AuditFlash.add).
+		AuditFlash.set_matte(viewer, viewer.monsters, true)
+		await cap.process_frame
+		await RenderingServer.frame_post_draw
+		AuditFlash.set_matte(viewer, viewer.monsters, false)
+		if not _alive(my_gen, m):
+			return false
+		flash.add(img, f >= warm, cap.root.get_texture().get_image())
 	lamp.rotation = Vector3.ZERO
+	_freeze_pose(false)
 	_calm()
-	print("FLASH graine %d : sauts=%d pire=%.3f (moyenne pire=%.3f, %d images)"
-			% [seed_id, flash.jumps, flash.worst_cell, flash.worst_mean, flash.frames])
+	print("FLASH graine %d : sauts=%d pire=%.3f (moyenne pire=%.3f, %d images ; bruts %d)"
+			% [seed_id, flash.jumps, flash.worst_cell, flash.worst_mean, flash.frames, flash.raw_jumps])
+	if flash.jumps > 0:
+		print("FLASH graine %d cases : %s" % [seed_id, " ".join(flash.jump_cells.slice(0, 12))])
 	_flash_rows.append("%d;%s;%d;%.4f;%.4f;%d" % [seed_id, str(_labels.get(seed_id, "")).replace(";", ","),
 			flash.jumps, flash.worst_cell, flash.worst_mean, flash.frames])
 	_flash_total += flash.jumps

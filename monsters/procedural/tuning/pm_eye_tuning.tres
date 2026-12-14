@@ -18,5 +18,5 @@ constrict_by_light = 0.8
 glow_pupil = 1.0
 glow_iris = 0.35
 glow_sclera = 0.05
-cornea_clearcoat = 0.6
+cornea_clearcoat = 0.0
 cornea_roughness = 0.3

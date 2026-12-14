@@ -142,7 +142,9 @@ static func _arm(an: PMAnimator, limb: PMBodySpec.Limb, li: int) -> void:
 	if act.count > 0.0:
 		var face: Vector3 = head_pos + an.deltas[an.spec.spine[0]].basis * Vector3(limb.side * 0.07, -0.05, 0.25 * an.p.scale)
 		hand = hand.lerp(face, act.count)
-	hand.y = maxf(hand.y, 0.04)
+	# Sol : la main (doigts, griffes) ne descend pas plus bas qu'au repos sous le poignet.
+	var floor_y: float = maxf(0.04, an.bone_below[b2] + 0.01) if an.bone_below.size() > b2 else 0.04
+	hand.y = maxf(hand.y, floor_y)
 	# Hors de portée : cible raccourcie avant l'IK.
 	var dist: float = shoulder.distance_to(hand)
 	if dist > reach * 0.999:
@@ -155,8 +157,38 @@ static func _arm(an: PMAnimator, limb: PMBodySpec.Limb, li: int) -> void:
 	# Main dans le prolongement de l'avant-bras, qui pend un peu (respire avec le corps).
 	var rest_hand: Vector3 = (d1.basis * (spec.tails_pos[b2] - spec.heads_pos[b2])).normalized()
 	var droop: Vector3 = Vector3.DOWN * (0.3 + 0.05 * an.life_breath)
-	var tip: Vector3 = wrist + (rest_hand + droop).normalized() * limb.lengths[2]
+	# Près du sol, la main reprend son orientation de repos (posée à plat) : de longs doigts
+	# rigides ne basculent pas à travers le sol quand l'avant-bras pivote.
+	var near: float = clampf(1.0 - (wrist.y - floor_y) / maxf(reach * 0.25, 0.05), 0.0, 1.0)
+	var rest_seg: Vector3 = spec.tails_pos[b2] - spec.heads_pos[b2]
+	var tip_dir: Vector3 = (rest_hand + droop).normalized().slerp(rest_seg.normalized(), near).normalized()
+	# Longueur réelle du segment au repos (le planificateur a pu relever le bout au-dessus du sol).
+	var tip: Vector3 = wrist + tip_dir * rest_seg.length()
 	tip.y = maxf(tip.y, 0.02)
+	var ref_q: Quaternion = Quaternion(d1.basis.orthonormalized()).slerp(Quaternion.IDENTITY, near)
 	an.deltas[b0] = d0
 	an.deltas[b1] = d1
-	an.deltas[b2] = PMPose.seg_delta(spec, b2, wrist, tip, d1.basis)
+	an.deltas[b2] = PMPose.seg_delta(spec, b2, wrist, tip, Basis(ref_q))
+
+
+## Par os : profondeur de sa géométrie de repos sous la tête de l'os (bone_below, m ≥ 0) et rayon
+## maximal autour de lui (bone_thick). Sert à garder mains et chaînes au-dessus du sol.
+static func measure_geometry(an: PMAnimator) -> void:
+	var spec: PMBodySpec = an.spec
+	var n: int = spec.bone_count()
+	an.bone_below.resize(n)
+	an.bone_below.fill(0.0)
+	an.bone_thick.resize(n)
+	an.bone_thick.fill(0.0)
+	for pr: PMBodySpec.Prim in spec.prims:
+		var nb: int = pr.seg_bones.size()
+		if pr.surface == 1 or nb == 0 or pr.op != PMBodySpec.Prim.Op.UNION:
+			continue
+		var ell: float = maxf(pr.axes.x.length(), maxf(pr.axes.y.length(), pr.axes.z.length()))
+		for i: int in pr.points.size():
+			var b: int = pr.seg_bones[mini(i, nb - 1)]
+			if b < 0 or b >= n:
+				continue
+			var r: float = ell if pr.type == PMBodySpec.Prim.Type.ELLIPSOID else (pr.radii[i] if i < pr.radii.size() else 0.0)
+			an.bone_below[b] = maxf(an.bone_below[b], spec.heads_pos[b].y - (pr.points[i].y - r))
+			an.bone_thick[b] = maxf(an.bone_thick[b], r)

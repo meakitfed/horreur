@@ -54,14 +54,18 @@ static func voiced3(n: int, f_a: float, f_b: float, f_c: float, vibrato: float, 
 static func svf(input: PackedFloat32Array, freq: float, q: float, mode: int) -> PackedFloat32Array:
 	var out := PackedFloat32Array()
 	out.resize(input.size())
-	var f: float = 2.0 * sin(PI * minf(freq, float(RATE) * 0.22) / float(RATE))
+	# Suréchantillonné ×2 : le Chamberlin à une passe diverge (NaN) quand la fréquence est haute et
+	# le Q bas (ex. « s » chuchoté, Q 1, 4 kHz) ; à deux passes il reste stable sur toute la plage.
+	var f: float = 2.0 * sin(PI * minf(freq, float(RATE) * 0.22) / float(RATE * 2))
 	var damp: float = 1.0 / maxf(q, 0.5)
 	var low: float = 0.0
 	var band: float = 0.0
+	var high: float = 0.0
 	for i: int in input.size():
-		low += f * band
-		var high: float = input[i] - low - damp * band
-		band += f * high
+		for _pass: int in 2:
+			low += f * band
+			high = input[i] - low - damp * band
+			band += f * high
 		out[i] = low if mode == 0 else (band if mode == 1 else high)
 	return out
 

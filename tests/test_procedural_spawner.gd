@@ -35,7 +35,9 @@ func run(tree: SceneTree) -> void:
 		t[0] += 1.0 / 120.0
 	check(times.size() == 2, "%d apparition(s) en %.0f s (2 attendues)" % [times.size(), t[0]])
 	if times.size() == 2:
-		check(absf(times[1] - times[0] - PMSpawner.SPAWN_INTERVAL) < 1.0, "écart entre apparitions : %.1f s" % (times[1] - times[0]))
+		# Tolérance 2 s : le signal part une fois le corps soudé construit sur un fil de travail
+		# (0,3 à 1,3 s selon la graine, mesuré le 14/12/2026) ; l'écart des demandes reste 30 s.
+		check(absf(times[1] - times[0] - PMSpawner.SPAWN_INTERVAL) < 2.0, "écart entre apparitions : %.1f s" % (times[1] - times[0]))
 
 	# Limite : on force beaucoup d'apparitions, le joueur bouge un peu, les monstres vivent.
 	for k: int in 14:

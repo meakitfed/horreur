@@ -67,7 +67,8 @@ static func _head(an: PMAnimator, head: PMBodySpec.Head, hi: int) -> void:
 	# Le regard suit sa cible avec retard (ressort amorti en espace monde : la tête garde sa
 	# direction quand le corps tourne, puis rattrape).
 	var omega: float = lerpf(tu.head_omega, tu.head_omega_excited, clampf(an.excitement, 0.0, 1.0))
-	var smooth: Vector3 = an.springs.follow(head.head, an.pivot_basis * desired.normalized(), omega, an.pose_dt)
+	an.springs.follow(head.head, an.pivot_basis * desired.normalized(), omega, an.pose_dt)
+	var smooth: Vector3 = an.springs.limit_cone(head.head, (an.pivot_basis * rest_dir).normalized(), MAX_LOOK)
 	desired = an.pivot_inv_basis * smooth
 	if desired.length_squared() < 1e-8:
 		desired = rest_dir

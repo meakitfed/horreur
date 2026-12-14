@@ -19,6 +19,8 @@ static func _chain(an: PMAnimator, ch: PMBodySpec.Chain) -> void:
 	var anchor: Transform3D = an.deltas[ch.anchor]
 	var n: int = ch.bones.size()
 	var pt: Vector3 = anchor * spec.heads_pos[ch.bones[0]]
+	if ch.ground_clamp and an.bone_thick.size() > ch.bones[0]:
+		pt.y = maxf(pt.y, minf(an.bone_thick[ch.bones[0]], spec.heads_pos[ch.bones[0]].y))
 	var ref: Basis = anchor.basis
 	var tu: PMGaitTuning = an.gait.tuning
 	var speed_k: float = 1.0 + an.speed * 1.5
@@ -55,7 +57,9 @@ static func _chain(an: PMAnimator, ch: PMBodySpec.Chain) -> void:
 			dir = lag.normalized()
 		var nxt: Vector3 = pt + dir * rest_seg.length()
 		if ch.ground_clamp:
-			nxt.y = maxf(nxt.y, spec.radius_b[b] * 0.9)
+			# Rayon réel de la géométrie autour de l'os (corps soudé), pas seulement celui de l'os.
+			var thick: float = an.bone_thick[b] if an.bone_thick.size() > b else 0.0
+			nxt.y = maxf(nxt.y, maxf(spec.radius_b[b] * 0.9, thick))
 		var d: Transform3D = PMPose.seg_delta(spec, b, pt, nxt, ref)
 		an.deltas[b] = d
 		ref = d.basis

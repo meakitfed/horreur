@@ -34,5 +34,5 @@ crack_strength = 0.8
 crack_freq = 5.0
 crack_width = 0.05
 crack_darken = 0.6
-crack_emission = Color(1, 0.35, 0.08, 1)
-emission_cap = 0.35
+crack_emission = Color(0, 0, 0, 1)
+emission_cap = 0.0

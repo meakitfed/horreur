@@ -3,6 +3,10 @@ extends TestCase
 ## l'énergie d'émission des yeux ne saute jamais d'une image à l'autre et reste sous son plafond ;
 ## l'exposition au cône n'a plus de bord franc ; même l'exposition « en escalier » reçue par le
 ## réseau (instantanés à 10 Hz) est lissée.
+## Exigence « zéro flash » (14/12/2026) : aucune émission de peau, yeux à reflet faible et lent,
+## rugosité plancher haute, pas de vernis sur la cornée ; et la dernière mesure à l'image des
+## 20 graines d'audit (docs/monstres/captures/apres/flash.csv, mode « audit » de capture.gd)
+## ne compte aucun saut attribué aux monstres.
 
 const SEEDS: int = 30
 const SECONDS: float = 5.0
@@ -15,12 +19,19 @@ const SPOT_RANGE: float = 18.0
 const LAMP_POS: Vector3 = Vector3(0.0, 1.6, 6.0)
 const SWEEP_DEG: float = 45.0
 const SWEEP_HZ: float = 1.3
+## Mesure à l'image (rendu) : headless ne rend rien, on lit le CSV de la dernière série d'audit.
+const FLASH_CSV: String = "res://docs/monstres/captures/apres/flash.csv"
+## Plafonds « zéro flash ».
+const EYE_CAP_MAX: float = 0.3
+const ROUGHNESS_FLOOR_MIN: float = 0.5
 
 
 func run(tree: SceneTree) -> void:
 	var t: PMLightTuning = PMLightTuning.shared()
 	check(t != null, "réglages de lumière introuvables (%s)" % PMLightTuning.PATH)
 	_check_cone_is_soft(t)
+	_check_zero_flash_tuning(t)
+	_check_rendered_audit()
 	var root := Node3D.new()
 	tree.root.add_child(root)
 	var seen_max_exposure: float = 0.0
@@ -103,3 +114,41 @@ func _check_cone_is_soft(t: PMLightTuning) -> void:
 		worst = maxf(worst, absf(e - prev))
 		prev = e
 	check(worst < 0.02, "fin de portée franche : saut d'exposition %.3f" % worst)
+
+
+## Réglages « zéro flash » : rien n'émet sur la peau, yeux faibles, reflets larges et doux.
+func _check_zero_flash_tuning(t: PMLightTuning) -> void:
+	check(t.skin_emission_cap == 0.0, "la peau émet encore (plafond %.2f)" % t.skin_emission_cap)
+	check(t.skin_pulse_depth == 0.0, "la peau pulse encore (%.2f)" % t.skin_pulse_depth)
+	check(t.eye_idle == 0.0, "les yeux luisent dans le noir (%.2f)" % t.eye_idle)
+	check(t.eye_emission_cap <= EYE_CAP_MAX, "reflet des yeux trop fort (%.2f > %.2f)" % [t.eye_emission_cap, EYE_CAP_MAX])
+	check(t.skin_roughness_min >= ROUGHNESS_FLOOR_MIN, "rugosité plancher de peau trop basse (%.2f)" % t.skin_roughness_min)
+	check(t.eye_roughness >= ROUGHNESS_FLOOR_MIN, "rugosité des yeux trop basse (%.2f)" % t.eye_roughness)
+	check(PMEyeTuning.shared().cornea_clearcoat == 0.0, "vernis (clearcoat) sur la cornée")
+	for s: int in 8:
+		var p: PMPhenotype = PMPhenotypeBuilder.build(PMGenome.from_seed(700 + s))
+		var mat: ShaderMaterial = PMMaterials.make_skin(p)
+		var cap: Variant = mat.get_shader_parameter(&"emission_cap")
+		check(cap != null and float(cap) == 0.0, "graine %d : émission de peau non nulle" % (700 + s))
+
+
+## Dernière série d'audit rendue : zéro saut attribué aux monstres, 20 graines au moins.
+func _check_rendered_audit() -> void:
+	var f: FileAccess = FileAccess.open(FLASH_CSV, FileAccess.READ)
+	check(f != null, "mesure à l'image absente (%s) : lancer le mode audit de capture.gd" % FLASH_CSV)
+	if f == null:
+		return
+	var rows: int = 0
+	var total: int = 0
+	var bad: PackedStringArray = []
+	f.get_line()
+	while not f.eof_reached():
+		var cols: PackedStringArray = f.get_line().split(";")
+		if cols.size() < 3 or not cols[0].is_valid_int():
+			continue
+		rows += 1
+		total += cols[2].to_int()
+		if cols[2].to_int() > 0:
+			bad.append("%s (%s)" % [cols[0], cols[2]])
+	check(rows >= 20, "mesure à l'image sur %d graines seulement (20 attendues)" % rows)
+	check(total == 0, "flashs mesurés à l'image : %d saut(s), graines %s" % [total, ", ".join(bad)])

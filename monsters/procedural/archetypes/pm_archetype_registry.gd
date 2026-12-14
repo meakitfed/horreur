@@ -3,15 +3,17 @@ extends RefCounted
 ## Liste des archétypes et choix déterministe par la graine.
 ## Ajouter un archétype = 1 fichier .tres dans archetypes/ + 1 ligne dans LIST.
 
-const LIST: Array[PMArchetype] = [
-	preload("res://monsters/procedural/archetypes/grand_maigre.tres"),
-	preload("res://monsters/procedural/archetypes/ecorche.tres"),
-	preload("res://monsters/procedural/archetypes/mere_araignee.tres"),
-	preload("res://monsters/procedural/archetypes/noye.tres"),
-	preload("res://monsters/procedural/archetypes/rampant.tres"),
-	preload("res://monsters/procedural/archetypes/grappe.tres"),
-	preload("res://monsters/procedural/archetypes/ver_gueule.tres"),
-	preload("res://monsters/procedural/archetypes/pantin_cire.tres"),
+## load() à l'initialisation de la classe, pas preload() : PMArchetype dépend de PMGenome, qui
+## dépend de ce registre ; un preload ici formait un cycle à la compilation (.tres illisibles).
+static var LIST: Array[PMArchetype] = [
+	load("res://monsters/procedural/archetypes/grand_maigre.tres"),
+	load("res://monsters/procedural/archetypes/ecorche.tres"),
+	load("res://monsters/procedural/archetypes/mere_araignee.tres"),
+	load("res://monsters/procedural/archetypes/noye.tres"),
+	load("res://monsters/procedural/archetypes/rampant.tres"),
+	load("res://monsters/procedural/archetypes/grappe.tres"),
+	load("res://monsters/procedural/archetypes/ver_gueule.tres"),
+	load("res://monsters/procedural/archetypes/pantin_cire.tres"),
 ]
 
 
