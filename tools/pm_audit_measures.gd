@@ -6,12 +6,12 @@ extends RefCounted
 ## N'utilise que l'API commune au code d'origine (`main`) et à la refonte : les nouveautés (PMEyeGlow…)
 ## sont lues par nom (get / has_method) pour que les mêmes chiffres sortent « avant » et « après ».
 
-const Settings := preload("res://tools/audit_settings.gd")
+const AuditSettings := preload("res://tools/audit_settings.gd")
 
-var s: Settings
+var s: AuditSettings
 
 
-func _init(settings: Settings) -> void:
+func _init(settings: AuditSettings) -> void:
 	s = settings
 
 

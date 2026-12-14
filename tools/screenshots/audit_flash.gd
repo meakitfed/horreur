@@ -4,9 +4,9 @@ extends RefCounted
 ## la suivante au-dessus du seuil, sur une case (flash local : yeux, reflet) ou sur la moyenne
 ## (flash plein écran : bloom), compte comme un flash. Seuils : tools/audit_settings.tres.
 
-const Settings := preload("res://tools/audit_settings.gd")
+const AuditSettings := preload("res://tools/audit_settings.gd")
 
-var s: Settings
+var s: AuditSettings
 var jumps: int = 0
 var frames: int = 0
 var worst_cell: float = 0.0
@@ -15,7 +15,7 @@ var _prev := PackedFloat32Array()
 var _prev_mean: float = 0.0
 
 
-func _init(settings: Settings) -> void:
+func _init(settings: AuditSettings) -> void:
 	s = settings
 
 

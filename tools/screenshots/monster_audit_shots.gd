@@ -10,7 +10,7 @@ extends RefCounted
 ## Sorties dans <dossier> : planche_XX.png, planche_tete_XX.png, marche_graine_N.png,
 ## graines/graine_N_<vue>.png (si save_singles), flash.csv.
 
-const Settings := preload("res://tools/audit_settings.gd")
+const AuditSettings := preload("res://tools/audit_settings.gd")
 const AuditFlash := preload("res://tools/screenshots/audit_flash.gd")
 const AuditSheet := preload("res://tools/screenshots/audit_sheet.gd")
 const Measures := preload("res://tools/pm_audit_measures.gd")
@@ -23,7 +23,7 @@ const VIEW_FILES: Array[String] = ["face", "profil", "face_sans_lampe"]
 var cap: SceneTree
 var out_dir: String
 var saved: PackedStringArray
-var s: Settings
+var s: AuditSettings
 var viewer: PMMonsterViewer
 var seeds := PackedInt32Array()
 
@@ -50,9 +50,9 @@ func _init(p_cap: SceneTree, p_out_dir: String, p_saved: PackedStringArray, p_ar
 
 
 func run() -> void:
-	s = Settings.load_shared() as Settings
+	s = AuditSettings.load_shared() as AuditSettings
 	if s == null:
-		print("ÉCHEC audit : réglages illisibles (%s)" % Settings.PATH)
+		print("ÉCHEC audit : réglages illisibles (%s)" % AuditSettings.PATH)
 		return
 	seeds = s.seeds_from(_args)
 	if s.save_singles:

@@ -3,7 +3,7 @@ extends TestCase
 ## lisent, les mesures headless de tools/pm_audit.gd tournent sur 2 graines (durées raccourcies)
 ## avec des valeurs finies, et la mesure de luminance des captures détecte bien un flash.
 
-const Settings := preload("res://tools/audit_settings.gd")
+const AuditSettings := preload("res://tools/audit_settings.gd")
 const Measures := preload("res://tools/pm_audit_measures.gd")
 const AuditFlash := preload("res://tools/screenshots/audit_flash.gd")
 const SCRIPTS: Array[String] = ["res://tools/pm_audit.gd", "res://tools/screenshots/capture.gd",
@@ -15,15 +15,15 @@ func run(tree: SceneTree) -> void:
 	for path: String in SCRIPTS:
 		var sc: GDScript = load(path) as GDScript
 		check(sc != null and sc.can_instantiate(), "script d'audit non compilé : " + path)
-	var st: Settings = Settings.load_shared() as Settings
-	check(st != null, "réglages d'audit illisibles : " + Settings.PATH)
+	var st: AuditSettings = AuditSettings.load_shared() as AuditSettings
+	check(st != null, "réglages d'audit illisibles : " + AuditSettings.PATH)
 	if st == null:
 		return
 	check(st.seeds_from(PackedStringArray()).size() == st.count, "liste de graines par défaut incorrecte")
 	check(st.seeds_from(PackedStringArray(["a.csv", "7", "9"])) == PackedInt32Array([7, 9]),
 			"graines de la ligne de commande mal lues")
 	_check_flash(st)
-	var s: Settings = st.duplicate() as Settings
+	var s: AuditSettings = st.duplicate() as AuditSettings
 	s.walk_seconds = 1.5
 	s.emission_seconds = 1.0
 	s.voice_seconds = 6.0
@@ -60,7 +60,7 @@ func run(tree: SceneTree) -> void:
 
 
 ## Image sombre stable : aucun saut ; une case qui devient blanche : un saut.
-func _check_flash(st: Settings) -> void:
+func _check_flash(st: AuditSettings) -> void:
 	var fl := AuditFlash.new(st)
 	var size: Vector2i = st.flash_grid * 2
 	var dark := Image.create(size.x, size.y, false, Image.FORMAT_RGBA8)

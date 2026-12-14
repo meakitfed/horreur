@@ -10,7 +10,7 @@ extends SceneTree
 ## Robuste : délai max par graine (une graine bloquée ou en erreur est signalée « ÉCHEC graine N »
 ## et on passe à la suivante), journal de chaque étape.
 
-const Settings := preload("res://tools/audit_settings.gd")
+const AuditSettings := preload("res://tools/audit_settings.gd")
 const Measures := preload("res://tools/pm_audit_measures.gd")
 const COLUMNS: Array[StringName] = [&"seed", &"label", &"build_ms", &"main_ms", &"prims", &"bones",
 		&"verts", &"tris", &"meshes", &"legs", &"slip_max", &"slip_mean", &"stances", &"foot_err_max",
@@ -18,7 +18,7 @@ const COLUMNS: Array[StringName] = [&"seed", &"label", &"build_ms", &"main_ms", 
 		&"vocal_count", &"same_stream", &"same_kind", &"distinct_streams", &"distinct_kinds",
 		&"top_kind", &"top_share", &"status"]
 
-var settings: Settings
+var settings: AuditSettings
 var measures: Measures
 var rows: Array[Dictionary] = []
 var csv_path: String = ""
@@ -35,9 +35,9 @@ func _initialize() -> void:
 
 
 func _run() -> void:
-	settings = Settings.load_shared() as Settings
+	settings = AuditSettings.load_shared() as AuditSettings
 	if settings == null:
-		print("ÉCHEC : réglages d'audit illisibles (%s)" % Settings.PATH)
+		print("ÉCHEC : réglages d'audit illisibles (%s)" % AuditSettings.PATH)
 		quit(1)
 		return
 	measures = Measures.new(settings)
