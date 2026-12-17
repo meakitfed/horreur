@@ -15,6 +15,8 @@ const LOCAL_LAYER := 1 << 10
 var index: int = -1
 var model: CharacterModel
 var animator: CharacterAnimator
+## Corps, buste, tête et yeux tournés vers le regard (player/character/look/).
+var look: CharacterLook
 var torch: TorchProp
 var fp_arms: FirstPersonArms
 var _hold: ArmHoldModifier
@@ -42,6 +44,7 @@ func set_character(p_index: int) -> void:
 	model = CharacterModel.create(index)
 	add_child(model)
 	animator = CharacterAnimator.create(model, _speeds.x, _speeds.y, _speeds.z)
+	look = CharacterLook.attach(model, get_parent() as Node3D, not _local, hash(get_parent().name) if get_parent() != null else 0)
 	_hold = ArmHoldModifier.new()
 	_hold.name = "HoldTorch"
 	model.skeleton.add_child(_hold)
@@ -68,8 +71,10 @@ func set_character(p_index: int) -> void:
 func update(delta: float, state: int, speed: float, pitch: float, aim: Basis, phase: float, lit: bool) -> void:
 	if model == null:
 		return
+	look.update(delta, (get_parent() as Node3D).rotation.y, pitch, speed, state)
 	animator.set_state(state, speed, delta)
 	_hold.pitch = pitch
+	_hold.yaw = look.body_yaw_offset
 	torch.global_basis = aim
 	torch.set_lit(lit)
 	if fp_arms != null:

@@ -7,6 +7,8 @@ extends AudioStreamPlayer3D
 const SAMPLE_RATE: int = 24000
 const DECODE_BUFFER: int = 20480
 
+## Volume de la voix reçue (0..1), retombe dans le silence : mouvement de tête (CharacterLook).
+var level: float = 0.0
 var _playback: AudioStreamGeneratorPlayback
 
 
@@ -38,6 +40,10 @@ func _ready() -> void:
 	_playback = get_stream_playback() as AudioStreamGeneratorPlayback
 
 
+func _process(delta: float) -> void:
+	level = move_toward(level, 0.0, delta * 3.0)
+
+
 func _exit_tree() -> void:
 	AudioQuiesce.retire(self)  # Générateur gardé le temps que le fil audio lâche la lecture.
 	_playback = null
@@ -64,8 +70,11 @@ func push_pcm16(pcm: PackedByteArray) -> int:
 		return 0
 	var frames := PackedVector2Array()
 	frames.resize(count)
+	var power: float = 0.0
 	for i: int in count:
 		var s: float = pcm.decode_s16(i * 2) / 32768.0
 		frames[i] = Vector2(s, s)
+		power += s * s
+	level = maxf(level, clampf(sqrt(power / count) * 6.0, 0.0, 1.0))
 	_playback.push_buffer(frames)
 	return count

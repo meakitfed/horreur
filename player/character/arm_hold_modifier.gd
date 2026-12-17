@@ -10,6 +10,8 @@ extends SkeletonModifier3D
 @export var side: String = "R"
 ## Tangage du regard (radians, positif vers le haut).
 var pitch: float = 0.0
+## Lacet du regard par rapport au corps (CharacterLook.body_yaw_offset).
+var yaw: float = 0.0
 ## 0 : bras replié qui tient la lampe ; 1 : bras tendu vers l'avant.
 var reach: float = 0.0
 ## Part « vers le bas » du bras qui tient la lampe (plus petite : lampe plus haute, vue subjective).
@@ -49,7 +51,7 @@ func _process_modification_with_delta(_delta: float) -> void:
 		return
 	var out: float = -1.0 if side == "R" else 1.0  # Vers l'extérieur du corps (x du modèle).
 	var p: float = pitch + reach * reach_lift * 0.6
-	var aim := Vector3(0.0, sin(p), cos(p))
+	var aim: Vector3 = Basis(Vector3.UP, yaw) * Vector3(0.0, sin(p), cos(p))
 	var down := Vector3.DOWN
 	var inward := Vector3(-out, 0.0, 0.0)
 	# Bras : vers le bas et l'avant (replié) ou dans l'axe du regard (tendu).

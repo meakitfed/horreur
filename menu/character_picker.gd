@@ -5,11 +5,14 @@ extends VBoxContainer
 ## CharacterSync (diffusé aux autres joueurs) ou, sans lui, directement par CharacterChoice.
 
 const PREVIEW_SIZE := Vector2i(200, 220)
+## Angle (radians) jusqu'où le personnage de l'aperçu suit la caméra des yeux et de la tête.
+const LOOK_ANGLE := 1.2
 
 var _buttons: Array[Button] = []
 var _viewport: SubViewport
 var _turntable: Node3D
 var _model: CharacterModel
+var _look: CharacterLook
 var _shown: int = -1
 
 
@@ -52,6 +55,7 @@ func selected() -> int:
 func _process(delta: float) -> void:
 	if _turntable != null:
 		_turntable.rotation.y += delta * 0.4
+		_follow_camera(delta)
 	if _shown != CharacterChoice.mine:
 		_refresh()
 
@@ -67,6 +71,16 @@ func _refresh() -> void:
 	_model = CharacterModel.create(_shown)
 	_turntable.add_child(_model)
 	_model.anim_player.play(CharacterModel.anim(&"idle"))
+	_look = CharacterLook.attach(_model, null, true, _shown)
+
+
+## Le personnage suit la caméra du regard tant qu'elle est devant lui, puis regarde devant.
+func _follow_camera(delta: float) -> void:
+	if _look == null:
+		return
+	# Le modèle regarde vers -Z : la caméra (+Z) est en face quand le plateau a fait un demi-tour.
+	var yaw: float = wrapf(PI - _turntable.rotation.y, -PI, PI)
+	_look.aim(delta, yaw if absf(yaw) < LOOK_ANGLE else 0.0, 0.0)
 
 
 func _make_preview() -> Control:

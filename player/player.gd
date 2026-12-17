@@ -67,8 +67,7 @@ var can_sprint: bool = true
 
 var _send_timer: float = 0.0
 var _net_pos: Vector3 = Vector3.ZERO
-var _net_yaw: float = 0.0
-var _net_pitch: float = 0.0
+var _net_look := LookStream.new(NetConfig.STATE_RATE)
 var _net_height: float = 1.75
 var _has_net_state: bool = false
 var _net_anim: int = 0
@@ -327,18 +326,25 @@ func _send_state(delta: float) -> void:
 	if _send_timer > 0.0 or NetPeers.loaded.is_empty():
 		return
 	_send_timer = 1.0 / NetConfig.STATE_RATE
-	NetPeers.send(self, NetPeers.loaded, &"_rpc_state", [global_position, rotation.y, _pitch, _current_height, _flashlight.visible, _anim_state])
+	NetPeers.send(self, NetPeers.loaded, &"_rpc_pose", [global_position, LookStream.pack(rotation.y, _pitch), _current_height, _flashlight.visible, _anim_state])
+
+
+## État reçu, regard compact (LookStream.pack).
+@rpc("authority", "unreliable_ordered")
+func _rpc_pose(pos: Vector3, look: int, height: float, light_on: bool, anim: int) -> void:
+	var l: Vector2 = LookStream.unpack(look)
+	_rpc_state(pos, l.x, l.y, height, light_on, anim)
 
 
 ## Pose et état d'animation (anim : CharacterAnimator.STATE_*), sans aucun os.
-@rpc("authority", "unreliable_ordered")
 func _rpc_state(pos: Vector3, yaw: float, pitch: float, height: float, light_on: bool, anim: int = 0) -> void:
 	if not _has_net_state or pos.distance_to(_net_pos) > 6.0:
 		global_position = pos  # Première position ou téléportation (nouveau monde).
+		_net_look.reset(yaw, pitch)
+		_avatar.look.motor.reset(yaw, pitch)
 	_has_net_state = true
 	_net_pos = pos
-	_net_yaw = yaw
-	_net_pitch = pitch
+	_net_look.push(yaw, pitch)
 	_net_height = height
 	_flashlight.visible = light_on
 	_net_anim = anim
@@ -358,8 +364,9 @@ func _update_remote(delta: float) -> void:
 	var before: Vector3 = global_position
 	var w: float = 1.0 - exp(-14.0 * delta)
 	global_position = global_position.lerp(_net_pos, w)
-	rotation.y = lerp_angle(rotation.y, _net_yaw, w)
-	_pitch = lerpf(_pitch, _net_pitch, w)
+	_net_look.sample(delta)
+	rotation.y = wrapf(_net_look.yaw, -PI, PI)
+	_pitch = _net_look.pitch
 	_head.rotation.x = _pitch
 	if not is_equal_approx(_current_height, _net_height):
 		_current_height = lerpf(_current_height, _net_height, w)

@@ -20,7 +20,7 @@ Coop P2P Steam (App ID de test 480, `NetConfig`), 4 joueurs max, vocal de proxim
   adresse stable via un ancêtre `net_route_interact(it) -> [nœud, &"net_méthode", args]`.
 - Personnage : autoload `CharacterSync` (choix -> hôte -> liste diffusée) remplit `CharacterChoice` ;
   le corps (`player/character/PlayerAvatar`) suit son état d'animation (`_rpc_state`, dernier argument)
-  et ses gestes (`_rpc_gesture`), jamais d'os sur le réseau.
+  et ses gestes (`_rpc_gesture`), jamais d'os sur le réseau. Regard : `docs/personnages/REGARD.md`.
 - Voix : `VoiceCapture` (micro ouvert ou V) -> `Net.send_voice` -> `VoicePlayback` (bus `Voice`).
 - Règle : un état visible par tous est soit déterministe (graine), soit envoyé par l'hôte.
 

@@ -1,0 +1,88 @@
+[gd_resource type="Resource" script_class="LookProfile" load_steps=14 format=3]
+
+[ext_resource type="Script" path="res://player/character/look/look_profile.gd" id="1"]
+[ext_resource type="Script" path="res://player/character/look/look_bone.gd" id="2"]
+[ext_resource type="Script" path="res://player/character/look/look_source.gd" id="3"]
+[ext_resource type="Script" path="res://player/character/look/sources/look_source_face.gd" id="4"]
+[ext_resource type="Script" path="res://player/character/look/sources/look_source_interact.gd" id="5"]
+
+[sub_resource type="Resource" id="Hips"]
+script = ExtResource("2")
+bone = "Hips"
+yaw_share = 0.12
+pitch_share = 0.0
+yaw_max = 12.0
+up_max = 4.0
+down_max = 4.0
+smooth = 0.34
+spine = true
+
+[sub_resource type="Resource" id="Abdomen"]
+script = ExtResource("2")
+bone = "Abdomen"
+yaw_share = 0.12
+pitch_share = 0.06
+yaw_max = 10.0
+up_max = 8.0
+down_max = 8.0
+smooth = 0.3
+spine = true
+
+[sub_resource type="Resource" id="Torso"]
+script = ExtResource("2")
+bone = "Torso"
+yaw_share = 0.14
+pitch_share = 0.1
+yaw_max = 12.0
+up_max = 10.0
+down_max = 12.0
+smooth = 0.26
+spine = true
+
+[sub_resource type="Resource" id="Chest"]
+script = ExtResource("2")
+bone = "Chest"
+yaw_share = 0.16
+pitch_share = 0.12
+yaw_max = 14.0
+up_max = 12.0
+down_max = 14.0
+smooth = 0.22
+spine = true
+
+[sub_resource type="Resource" id="Neck"]
+script = ExtResource("2")
+bone = "Neck"
+yaw_share = 0.18
+pitch_share = 0.27
+yaw_max = 25.0
+up_max = 26.0
+down_max = 24.0
+smooth = 0.14
+spine = false
+
+[sub_resource type="Resource" id="Head"]
+script = ExtResource("2")
+bone = "Head"
+yaw_share = 0.28
+pitch_share = 0.45
+yaw_max = 45.0
+up_max = 43.0
+down_max = 40.0
+smooth = 0.09
+spine = false
+
+[sub_resource type="Resource" id="face"]
+script = ExtResource("4")
+priority = 10
+reach = 12.0
+
+[sub_resource type="Resource" id="interact"]
+script = ExtResource("5")
+priority = 5
+reach = 2.5
+
+[resource]
+script = ExtResource("1")
+bones = Array[ExtResource("2")]([SubResource("Hips"), SubResource("Abdomen"), SubResource("Torso"), SubResource("Chest"), SubResource("Neck"), SubResource("Head")])
+sources = Array[ExtResource("3")]([SubResource("face"), SubResource("interact")])
