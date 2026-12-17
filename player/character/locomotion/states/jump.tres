@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="LocoState" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://player/character/locomotion/loco_state.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"jump"
+clip = &"jump_start"
+loop = false
+blend_time = 0.12
+grounded = false

@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="LocomotionSettings" load_steps=8 format=3]
+
+[ext_resource type="Script" path="res://player/character/locomotion/locomotion_settings.gd" id="1"]
+[ext_resource type="Script" path="res://player/character/locomotion/loco_state.gd" id="2"]
+[ext_resource type="Resource" path="res://player/character/locomotion/states/move.tres" id="move"]
+[ext_resource type="Resource" path="res://player/character/locomotion/states/crouch.tres" id="crouch"]
+[ext_resource type="Resource" path="res://player/character/locomotion/states/jump.tres" id="jump"]
+[ext_resource type="Resource" path="res://player/character/locomotion/states/fall.tres" id="fall"]
+[ext_resource type="Resource" path="res://player/character/locomotion/states/land.tres" id="land"]
+
+[resource]
+script = ExtResource("1")
+states = Array[ExtResource("2")]([ExtResource("move"), ExtResource("crouch"), ExtResource("jump"), ExtResource("fall"), ExtResource("land")])

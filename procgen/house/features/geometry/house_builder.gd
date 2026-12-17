@@ -78,6 +78,14 @@ func _body(node_name: String, surface: StringName) -> StaticBody3D:
 	return body
 
 
+func _add_hull(body: StaticBody3D, pts: PackedVector3Array) -> void:
+	var shape := ConvexPolygonShape3D.new()
+	shape.points = pts
+	var cs := CollisionShape3D.new()
+	cs.shape = shape
+	body.add_child(cs)
+
+
 func _room_wall(id: int) -> Material:
 	return pal.room_walls[_fp.rooms[id].uid]
 
@@ -360,6 +368,7 @@ func _build_flight(f: HousePlan.Flight) -> void:
 		var bottom: float = f.y0 if solid else top - rise - 0.08
 		_int.box(mat, Vector3(minf(xa, xc), bottom, z0), Vector3(maxf(xa, xc), top, z1))
 	var body := _body("Stairs%d" % f.lower, &"stone" if basement else &"wood")
+	body.set_meta(&"steps", PackedFloat32Array([xb, up, tread, f.y0, rise, n - 1]))  # vraies marches (GroundProbe)
 	var a := Vector3(xb, f.y0, fr.get_center().y)
 	var b := Vector3(xt, f.y1, fr.get_center().y)
 	if solid:
@@ -368,15 +377,10 @@ func _build_flight(f: HousePlan.Flight) -> void:
 			Vector3(xb, f.y0 - 0.05, z0), Vector3(xb, f.y0 - 0.05, z1),
 			Vector3(xt, f.y0 - 0.05, z0), Vector3(xt, f.y0 - 0.05, z1),
 			Vector3(xt, f.y1, z0), Vector3(xt, f.y1, z1)])
-		var shape := ConvexPolygonShape3D.new()
-		shape.points = pts
-		var cs := CollisionShape3D.new()
-		cs.shape = shape
-		body.add_child(cs)
+		_add_hull(body, pts)
 	else:
 		_add_slab_shape(body, a, b, fr.size.y, RAMP_T, 0.0)
-		# Sous-face de la dalle, vue d'en dessous.
-		var dn := Vector3(0.0, -RAMP_T, 0.0)
+		var dn := Vector3(0.0, -RAMP_T, 0.0)  # sous-face, vue d'en dessous
 		_int.quad(mat, Vector3(xb, f.y0, z0) + dn, Vector3(xt, f.y1, z0) + dn, Vector3(xt, f.y1, z1) + dn, Vector3(xb, f.y0, z1) + dn, Vector3.DOWN)
 	# Main courante côté passage : barreaux, lisse inclinée et collision.
 	var edge: Vector2 = _passage_edge()
@@ -395,11 +399,7 @@ func _build_flight(f: HousePlan.Flight) -> void:
 	var pts := PackedVector3Array()
 	for z: float in [zr - RAIL_T * 0.5, zr + RAIL_T * 0.5]:
 		pts.append_array([Vector3(xb, f.y0, z), Vector3(xt, f.y1, z), Vector3(xt, f.y1 + RAIL_H, z), Vector3(xb, f.y0 + RAIL_H, z)])
-	var rail_shape := ConvexPolygonShape3D.new()
-	rail_shape.points = pts
-	var rail_cs := CollisionShape3D.new()
-	rail_cs.shape = rail_shape
-	_rail_body.add_child(rail_cs)
+	_add_hull(_rail_body, pts)
 
 
 ## Garde-corps autour d'une trémie : le long du passage, et au bout du bas de la volée au dernier

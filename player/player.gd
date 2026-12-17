@@ -43,11 +43,6 @@ const STEP_SOUNDS: Dictionary[StringName, Array] = {
 @export_group("Head bob")
 @export var bob_amplitude: float = 0.035
 
-@export_group("Pas")
-@export var step_distance_walk: float = 0.62
-@export var step_distance_sprint: float = 0.85
-@export var step_distance_crouch: float = 0.5
-
 @export_group("Lampe torche")
 @export var flashlight_lag: float = 14.0
 
@@ -55,8 +50,6 @@ var _gravity: float = ProjectSettings.get_setting("physics/3d/default_gravity", 
 var _pitch: float = 0.0
 var _crouching: bool = false
 var _current_height: float = 1.75
-var _bob_time: float = 0.0
-var _step_accum: float = 0.0
 var _last_step_index: int = -1
 ## Faux pendant un menu (pause) : plus de déplacement ni de souris.
 var input_enabled: bool = true
@@ -207,10 +200,7 @@ func _physics_process(delta: float) -> void:
 
 	var moved: float = Vector2(global_position.x - before.x, global_position.z - before.z).length()
 	if is_on_floor() and moved > 0.0005:
-		_update_footsteps(moved, target_speed)
-		_bob_time += moved
-	else:
-		_step_accum = minf(_step_accum, 0.3)
+		_update_footsteps(target_speed)
 	_update_head_bob(delta, moved > 0.0005 and is_on_floor())
 	_anim_state = _local_anim_state(delta)
 	_send_state(delta)
@@ -223,7 +213,7 @@ func _process(delta: float) -> void:
 	_anim_speed = lerpf(_anim_speed, horizontal, clampf(10.0 * delta, 0.0, 1.0))
 	var state: int = _anim_state if is_local_player() else _net_anim
 	_avatar.update(delta, state, _anim_speed, _pitch, _flashlight_anchor.global_basis,
-			_bob_time * PI / step_distance_walk, _flashlight.visible)
+			_avatar.animator.bob_phase(), _flashlight.visible)
 	# La lampe suit le regard avec un léger retard, depuis la main qui la tient.
 	var target := Transform3D(_flashlight_anchor.global_basis, _avatar.light_origin())
 	var weight: float = clampf(flashlight_lag * delta, 0.0, 1.0)
@@ -278,22 +268,16 @@ func _update_head_bob(delta: float, moving: bool) -> void:
 	if moving:
 		var amp: float = bob_amplitude * (0.6 if _crouching else 1.0)
 		# Un creux par pas, balancement latéral sur deux pas.
-		var phase: float = _bob_time * PI / step_distance_walk
+		var phase: float = _avatar.animator.bob_phase()
 		target.y = -absf(sin(phase)) * amp
 		target.x = sin(phase) * amp * 0.5
 	_camera.position = _camera.position.lerp(target, clampf(10.0 * delta, 0.0, 1.0))
 
 
-func _update_footsteps(moved: float, speed: float) -> void:
-	var stride: float = step_distance_walk
-	if _crouching:
-		stride = step_distance_crouch
-	elif speed >= sprint_speed:
-		stride = step_distance_sprint
-	_step_accum += moved
-	if _step_accum < stride:
+## Bruit de pas quand un pied du corps animé se pose (CharacterAnimator).
+func _update_footsteps(speed: float) -> void:
+	if not _avatar.animator.consume_step():
 		return
-	_step_accum = 0.0
 	var sounds: Array = STEP_SOUNDS.get(_ground_surface(), STEP_SOUNDS[&"mud"])
 	var index: int = randi() % sounds.size()
 	if sounds.size() > 1 and index == _last_step_index:
@@ -381,4 +365,4 @@ func _update_remote(delta: float) -> void:
 	var moved: float = Vector2(global_position.x - before.x, global_position.z - before.z).length()
 	if _ground_ray.is_colliding() and moved > 0.0005:
 		var speed: float = moved / maxf(delta, 0.0001)
-		_update_footsteps(moved, sprint_speed if speed > (walk_speed + sprint_speed) * 0.5 else walk_speed)
+		_update_footsteps(sprint_speed if speed > (walk_speed + sprint_speed) * 0.5 else walk_speed)
