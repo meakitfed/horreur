@@ -121,6 +121,7 @@ func _ready() -> void:
 	_it.gesture = &"door"
 	_it.interacted.connect(func(_by: Node3D) -> void: toggle())
 	add_child(_it)
+	GripPoint.add_door(self)
 	set_physics_process(not is_equal_approx(angle, target))
 
 

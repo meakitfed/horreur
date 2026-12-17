@@ -2,30 +2,29 @@ class_name FirstPersonArms
 extends Node3D
 ## Bras en vue subjective (enfant de la caméra du joueur local) : le modèle du personnage, dont
 ## seul le buste et les bras restent visibles, placé pour que ses yeux soient sur la caméra.
-## Bras droit : tient la lampe devant soi (ArmHoldModifier). Bras gauche : pend hors du champ et
-## se tend pour les gestes (pousser une porte, appuyer sur un interrupteur, saluer).
-## Balancement de marche/course : update(). Rendu sur la couche du joueur local, sans ombre.
+## Mêmes mains que le corps (HandProps, ArmRig, HandActionPlayer partagé) ; seuls changent les
+## décalages de port (CarryPose.view_offset) et le balancement, plus fort (HandSway).
+## La lampe du joueur n'éclaire pas ses propres bras (couche LOCAL_LAYER) : une petite lumière
+## d'appoint, réservée à cette couche, rend la lueur renvoyée par le décor (sinon : silhouette noire).
 
 ## Décalage du modèle par rapport aux yeux : épaules remontées (lampe dans le champ) et buste en
 ## arrière du plan de la caméra (jamais visible).
 const EYE_OFFSET := Vector3(0.0, 0.13, 0.06)
-## Réglage de chaque geste : [part vers le haut du bras tendu, durée de maintien (s)].
-const GESTURES: Dictionary[StringName, Array] = {
-	&"door": [0.05, 0.25],
-	&"switch": [0.35, 0.12],
-	&"wave": [1.6, 0.6],
-	&"strike": [0.2, 0.08],
-}
+## Lumière d'appoint : place (repère de la caméra), portée, énergie lampe allumée / éteinte.
+const FILL_POSITION := Vector3(-0.05, 0.22, 0.05)
+const FILL_RANGE := 1.4
+const FILL_LIT := 0.5
+const FILL_DARK := 0.06
 
 var model: CharacterModel
 var torch: TorchProp
-var _hold: ArmHoldModifier
-var _free: ArmHoldModifier
+var props: HandProps
+var _fill: OmniLight3D
 var _base := Vector3.ZERO
-var _tween: Tween
+var _shift := Vector3.ZERO
 
 
-func set_character(index: int, layers: int) -> void:
+func set_character(index: int, layers: int, actions: HandActionPlayer) -> void:
 	if model != null:
 		model.queue_free()
 	model = CharacterModel.create(index)
@@ -37,58 +36,39 @@ func set_character(index: int, layers: int) -> void:
 	_base = -(Basis(Vector3.UP, PI) * head) + EYE_OFFSET
 	model.position = _base
 	model.anim_player.play(CharacterModel.anim(&"idle"))
-	_hold = _arm("R", 1.0)
-	_hold.hold_down = 0.05
-	_hold.pitch = -0.12
-	_free = _arm("L", 0.0)
-	_free.reach = 1.0
-	var attach := BoneAttachment3D.new()
-	attach.bone_name = "Wrist.R"
-	sk.add_child(attach)
-	torch = TorchProp.create()
-	torch.set_render(layers, GeometryInstance3D.SHADOW_CASTING_SETTING_OFF)
-	attach.add_child(torch)
+	props = HandProps.create(model, true, actions, layers, GeometryInstance3D.SHADOW_CASTING_SETTING_OFF)
+	torch = props.torch
+	if _fill == null:
+		_fill = OmniLight3D.new()
+		_fill.name = "FillLight"
+		_fill.position = FILL_POSITION
+		_fill.omni_range = FILL_RANGE
+		_fill.light_color = Color(1.0, 0.94, 0.84)
+		_fill.light_specular = 0.15
+		_fill.light_volumetric_fog_energy = 0.0
+		_fill.shadow_enabled = false
+		_fill.light_energy = FILL_DARK
+		add_child(_fill)
+	_fill.light_cull_mask = layers
 
 
-func _arm(side: String, influence: float) -> ArmHoldModifier:
-	var m := ArmHoldModifier.new()
-	m.name = "Arm" + side
-	m.side = side
-	m.influence = influence
-	model.skeleton.add_child(m)
-	return m
+## Repère du regard, phase des pas (radians), vitesse horizontale (m/s), lampe allumée.
+func update(delta: float, aim: Basis, phase: float, speed: float, crouching: bool, lit: bool) -> void:
+	if props == null:
+		return
+	props.rig.sway.update(delta, aim, phase, speed, crouching, ArmRig.TUNING)
+	props.update(delta, aim)
+	# Le buste (caché) avance pour que la main atteigne un point visé un peu loin.
+	_shift = _shift.lerp(props.rig.reach_shift, 1.0 - exp(-ArmRig.TUNING.settle_rate * delta))
+	model.position = _base + Basis(Vector3.UP, PI) * _shift  # Repère du squelette (tourné d'un demi-tour).
+	props.rig.view_shift = _shift
+	torch.set_lit(lit)
+	_fill.light_energy = lerpf(_fill.light_energy, FILL_LIT if lit else FILL_DARK, 1.0 - exp(-12.0 * delta))
 
 
-## Balancement : phase des pas (radians) et vitesse horizontale (m/s).
-func update(delta: float, phase: float, speed: float, crouching: bool) -> void:
-	var amp: float = clampf(speed / 4.2, 0.0, 1.0) * (0.022 if speed > 3.0 else 0.014)
-	if crouching:
-		amp *= 0.6
-	var target: Vector3 = _base + Vector3(sin(phase) * amp, -absf(cos(phase)) * amp, 0.0)
-	model.position = model.position.lerp(target, clampf(12.0 * delta, 0.0, 1.0))
-	# La lampe garde l'axe du regard (la caméra), quel que soit le poignet.
-	if torch != null:
-		torch.global_basis = (get_parent() as Node3D).global_basis
-
-
-## Geste de la main gauche ; renvoie le délai (s) avant que la main n'atteigne sa cible.
-func gesture(kind: StringName) -> float:
-	if _free == null or not GESTURES.has(kind):
-		return 0.0
-	var g: Array = GESTURES[kind]
-	_free.reach_lift = g[0]
-	if _tween != null:
-		_tween.kill()
-	_tween = create_tween()
-	_tween.tween_property(_free, ^"influence", 1.0, 0.18).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
-	_tween.tween_interval(g[1])
-	_tween.tween_property(_free, ^"influence", 0.0, 0.3).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
-	return 0.18
-
-
-## Main gauche tendue en ce moment (0..1).
+## Part de l'action dans la pose de la main agissante (0..1).
 func reach_amount() -> float:
-	return _free.influence if _free != null else 0.0
+	return maxf(props.rig.left.act, props.rig.right.act) if props != null else 0.0
 
 
 ## Bout de la lampe (origine du faisceau).

@@ -1,0 +1,46 @@
+[gd_resource type="Resource" script_class="HandAction" load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://player/character/actions/hand_action.gd" id="1"]
+[ext_resource type="Script" path="res://player/character/actions/action_key.gd" id="2"]
+
+[sub_resource type="Resource" id="k0"]
+script = ExtResource("2")
+time = 0.5
+anchor = 1
+part = 2
+style = 0
+offset = Vector3(0.03, 0.2, 0.0)
+rotation_degrees = Vector3(0.0, 60.0, 0.0)
+fingers = 0
+
+[sub_resource type="Resource" id="k1"]
+script = ExtResource("2")
+time = 1.3
+anchor = 1
+part = 2
+style = 0
+offset = Vector3(-0.03, 0.17, 0.02)
+rotation_degrees = Vector3(0.0, 60.0, 0.0)
+fingers = 0
+
+[sub_resource type="Resource" id="k2"]
+script = ExtResource("2")
+time = 2.1
+anchor = 1
+part = 2
+style = 0
+offset = Vector3(0.03, 0.2, 0.0)
+rotation_degrees = Vector3(0.0, 60.0, 0.0)
+fingers = 0
+
+[resource]
+script = ExtResource("1")
+id = &"cook"
+hand = 1
+max_lean = 60.0
+max_drop = 0.5
+duration = 2.5
+contact = 0.5
+loop_from = 0.5
+loop_to = 2.1
+keys = Array[ExtResource("2")]([SubResource("k0"), SubResource("k1"), SubResource("k2")])

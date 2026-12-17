@@ -138,11 +138,17 @@ func anim_state() -> int:
 	return _anim_state
 
 
-## Geste du personnage (wave, door, switch), montré à tous. Renvoie le délai (s) avant que la
-## main n'atteigne sa cible (InteractionRay attend ce délai pour agir).
-func begin_gesture(kind: StringName) -> float:
-	NetPeers.send(self, NetPeers.loaded, &"_rpc_gesture", [kind])
-	return _avatar.gesture(kind)
+## Action du personnage (HandActionLibrary : door, switch, pickup, wave…) vers un point du monde
+## (INF : sans cible), montrée à tous. Renvoie le délai (s) avant que la main n'atteigne sa cible
+## (InteractionRay attend ce délai pour agir). Le réseau ne porte que l'id et le point.
+func begin_gesture(kind: StringName, point: Vector3 = Vector3.INF) -> float:
+	NetPeers.send(self, NetPeers.loaded, &"_rpc_gesture", [kind, point])
+	return play_action(kind, point)
+
+
+## Joue l'action ici seulement (diffusée par ailleurs : travaux de l'hôte, HandJobs).
+func play_action(kind: StringName, point: Vector3 = Vector3.INF) -> float:
+	return _avatar.act(kind, point, _head.global_position, [get_rid()])
 
 
 func _refresh_character() -> void:
@@ -351,9 +357,8 @@ func _rpc_state(pos: Vector3, yaw: float, pitch: float, height: float, light_on:
 
 
 @rpc("authority", "reliable")
-func _rpc_gesture(kind: StringName) -> void:
-	if CharacterAnimator.GESTURES.has(kind):
-		_avatar.gesture(kind)
+func _rpc_gesture(kind: StringName, point: Vector3 = Vector3.INF) -> void:
+	play_action(kind, point)
 
 
 ## Joueur distant : rejoint en douceur le dernier état reçu ; sa vitesse (déduite) sert aux portes,

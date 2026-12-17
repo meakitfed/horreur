@@ -34,7 +34,7 @@ Plan et contrats : `docs/survie/PLAN.md`. Module autonome ; ancrages : `main.gd`
   `actions/`), `DirectorFx` (sons, monstres de base diffusés) ; événements dans `defs/`.
 - `weapons/` : `SurvivalWeapons` (« Weapons », hôte : demande `attack`, corps à corps / lancer, cadence,
   usure, `MonsterHit` via `apply_hit` des deux familles, bruit -> `MonsterTargets.noise`), `WeaponThrow`,
-  `WeaponController` (clic gauche local, geste `strike`), `WeaponFx` ; composant `WeaponComponent`.
+  `WeaponController` (clic gauche local, geste de `GripDef.attack_action`, coup au contact), `WeaponFx` ; composant `WeaponComponent`.
 - `ui/` (style `HudStyle`, au-dessus de `PerceptionFX` sans fond opaque) : `Hotbar`, `StatusHud` (jauges,
   effets via `SurvivorStats.badges()`), `CycleHud` (jour/heure, abri, aube), `Notifications`
   (`items.message`), `InventoryScreen` (Tab : utiliser, combiner/ranger C, lâcher X), `ItemDetails`.

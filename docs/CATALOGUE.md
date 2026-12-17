@@ -99,7 +99,7 @@ Touche E = interagir (invite affichée au centre de l'écran quand on vise).
 | `barricader` | « Barricader (n/3 critères) » | E | Planches en main, côté intérieur de la porte d'entrée, porte fermée, pas déjà barricadée, à 3 m au plus. | 5 s ; 1 planche consommée ; porte bloquée pour joueurs et monstres ; message « abri sûr » ou critères manquants. | `survival/shelter/front_door.gd` | ✅ en jeu |
 | `retirer_barricade` | « Retirer la barricade » | E | Depuis l'intérieur, porte barricadée, place libre dans l'inventaire. | 2 s ; la planche revient dans l'inventaire. | `survival/shelter/front_door.gd` | ✅ en jeu |
 | `utiliser` | (aucune invite) | Clic gauche | Objet consommable en main (nourriture, pilule, vaccin). | Prise en 1,5 s, interrompue si on change d'objet en main. | `survival/food/survival_food.gd` | ✅ en jeu |
-| `attaquer` | (aucune invite) | Clic gauche | Arme en main. | Coup ou lancer (section 4). | `survival/weapons/weapon_controller.gd` | ✅ en jeu |
+| `attaquer` | (aucune invite) | Clic gauche | Arme en main. | Geste tout de suite, coup ou lancer (section 4) au contact de la main (`HandAction.contact`). | `survival/weapons/weapon_controller.gd` | ✅ en jeu |
 | `lacher` | — | X | Objet en main (ou case choisie dans l'inventaire). | L'objet est posé à 0,7 m devant soi. | `survival/items/survival_items.gd` | ✅ en jeu |
 | `inventaire` | « Entrée : … · C : combiner / ranger · X : lâcher · Tab : fermer » | Tab | — | Ouvre l'inventaire : utiliser, combiner ou ranger (C), lâcher (X). | `survival/ui/inventory_screen.gd` | ✅ en jeu |
 | `main` | — | 1 à 8, molette | — | Change l'objet en main (barre rapide). | `survival/ui/hotbar.gd` | ✅ en jeu |

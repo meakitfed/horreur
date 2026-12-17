@@ -2,8 +2,8 @@ class_name WeaponFx
 extends Node3D
 ## Ce qui se voit et s'entend d'un coup, chez tous (« Fx » de SurvivalWeapons), d'après la diffusion
 ## « weapon_fx » [pair, objet, genre, départ, arrivée, touché, vitesse, durée] :
-## - geste du personnage (CharacterAnimator) et arme en main qui frappe, pour les AUTRES joueurs
-##   (le joueur local les a déjà joués à son clic : WeaponController) ;
+## - geste (HandAction de la prise : frappe, estoc, lancer) : déjà parti au clic du joueur
+##   (WeaponController, begin_gesture) ; rejoué ici seulement s'il manque (coup décidé par l'hôte) ;
 ## - corps à corps : son d'impact au point touché (si touché) ;
 ## - lancer : l'objet vole sur la même cloche que celle de l'hôte (WeaponThrow), son à l'arrivée.
 
@@ -27,43 +27,22 @@ func apply(args: Array) -> void:
 	var player: Node3D = weapons._player(peer) if weapons != null else null
 	var local: bool = player != null and player.has_method(&"is_local_player") and bool(player.call(&"is_local_player"))
 	if player != null and not local:
-		play_gesture(player, w)
+		var avatar: PlayerAvatar = player.call(&"avatar") as PlayerAvatar if player.has_method(&"avatar") else null
+		if avatar != null and not avatar.actions.is_playing(action_of(def)):
+			avatar.act(action_of(def))
 	if int(args[2]) == WeaponComponent.Kind.THROW:
 		_launch(def, w, args[3] as Vector3, args[6] as Vector3, float(args[7]))
 	elif bool(args[5]):
 		play_sound(w, args[4] as Vector3)
 
 
-## Geste d'attaque d'un joueur : corps (CharacterAnimator) et objet en main qui frappe.
-static func play_gesture(player: Node3D, w: WeaponComponent) -> void:
-	var avatar: Variant = player.call(&"avatar") if player.has_method(&"avatar") else null
-	if avatar is PlayerAvatar:
-		(avatar as PlayerAvatar).gesture(w.gesture)
-	swing(HeldItemView.held_on(player), w.kind == WeaponComponent.Kind.THROW)
-
-
-## Objet en main qui frappe (élan vers l'avant puis retour) ou qui part (lancer : masqué un instant).
-static func swing(holder: Node3D, thrown: bool) -> void:
-	if holder == null or not holder.is_inside_tree():
-		return
-	if not holder.has_meta(&"weapon_rest"):  # repos d'origine (un coup peut partir en plein élan)
-		holder.set_meta(&"weapon_rest", [holder.position, holder.rotation])
-	var rest: Array = holder.get_meta(&"weapon_rest")
-	var base_pos: Vector3 = rest[0]
-	var base_rot: Vector3 = rest[1]
-	var t: Tween = holder.create_tween()
-	if thrown:
-		t.tween_property(holder, ^"position", base_pos + Vector3(0.0, 0.15, -0.25), 0.12)
-		t.tween_callback(func() -> void: holder.visible = false)
-		t.tween_interval(0.5)
-		t.tween_callback(func() -> void:
-			holder.position = base_pos
-			holder.visible = true)
-		return
-	t.tween_property(holder, ^"rotation", base_rot + Vector3(-1.1, 0.5, 0.0), 0.08).set_ease(Tween.EASE_OUT)
-	t.parallel().tween_property(holder, ^"position", base_pos + Vector3(-0.12, 0.05, -0.22), 0.08)
-	t.tween_property(holder, ^"rotation", base_rot, 0.22).set_trans(Tween.TRANS_SINE)
-	t.parallel().tween_property(holder, ^"position", base_pos, 0.22).set_trans(Tween.TRANS_SINE)
+## Action d'attaque d'un objet : lancer pour une arme de lancer, sinon celle de sa prise.
+static func action_of(def: ItemDef) -> StringName:
+	var w: WeaponComponent = def.component(WeaponComponent) as WeaponComponent if def != null else null
+	if w != null and w.kind == WeaponComponent.Kind.THROW:
+		return &"throw"
+	var g: GripDef = GripLibrary.of(def)
+	return g.attack_action if g != null else &"strike"
 
 
 ## Son d'impact positionné.

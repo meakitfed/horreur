@@ -179,6 +179,7 @@ func _on_barricade(peer: int, args: Array) -> void:
 	var secs: float = comp.seconds if comp.seconds > 0.0 else game.tuning.barricade_seconds
 	jobs[peer] = {"seed": f.house_seed, "on": true, "left": secs, "slot": inv.selected, "stack": stack.copy()}
 	game.items.tell(peer, MSG_WORK)
+	game.hands.start(peer, &"barricade", f.hand_point())
 
 
 func _on_unbarricade(peer: int, args: Array) -> void:
@@ -187,6 +188,7 @@ func _on_unbarricade(peer: int, args: Array) -> void:
 		return
 	jobs[peer] = {"seed": f.house_seed, "on": false, "left": game.tuning.unbarricade_seconds}
 	game.items.tell(peer, MSG_UNDO)
+	game.hands.start(peer, &"unbarricade", f.hand_point())
 
 
 ## Porte visée par une demande, si le joueur est dedans et assez près (sinon message, null).
@@ -217,12 +219,14 @@ func tick(dt: float) -> void:
 		var j: Dictionary = jobs[peer]
 		if not _job_valid(peer, j):
 			jobs.erase(peer)
+			game.hands.stop(peer)
 			game.items.tell(peer, MSG_STOP)
 			continue
 		j["left"] = float(j["left"]) - dt
 		if float(j["left"]) > 0.0:
 			continue
 		jobs.erase(peer)
+		game.hands.stop(peer)
 		_finish(peer, j)
 
 

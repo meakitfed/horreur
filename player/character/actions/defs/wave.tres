@@ -1,0 +1,53 @@
+[gd_resource type="Resource" script_class="HandAction" load_steps=7 format=3]
+
+[ext_resource type="Script" path="res://player/character/actions/hand_action.gd" id="1"]
+[ext_resource type="Script" path="res://player/character/actions/action_key.gd" id="2"]
+
+[sub_resource type="Resource" id="k0"]
+script = ExtResource("2")
+time = 0.25
+anchor = 2
+part = 0
+style = 1
+offset = Vector3(0.08, 0.14, -0.4)
+rotation_degrees = Vector3(0.0, 0.0, -14.0)
+fingers = 1
+
+[sub_resource type="Resource" id="k1"]
+script = ExtResource("2")
+time = 0.45
+anchor = 2
+part = 0
+style = 1
+offset = Vector3(0.15, 0.13, -0.39)
+rotation_degrees = Vector3(0.0, 0.0, 16.0)
+fingers = 1
+
+[sub_resource type="Resource" id="k2"]
+script = ExtResource("2")
+time = 0.65
+anchor = 2
+part = 0
+style = 1
+offset = Vector3(0.07, 0.14, -0.4)
+rotation_degrees = Vector3(0.0, 0.0, -14.0)
+fingers = 1
+
+[sub_resource type="Resource" id="k3"]
+script = ExtResource("2")
+time = 0.85
+anchor = 2
+part = 0
+style = 1
+offset = Vector3(0.15, 0.13, -0.39)
+rotation_degrees = Vector3(0.0, 0.0, 16.0)
+fingers = 1
+
+[resource]
+script = ExtResource("1")
+id = &"wave"
+clip = &"wave"
+body_clip_only = true
+duration = 1.25
+contact = 0.25
+keys = Array[ExtResource("2")]([SubResource("k0"), SubResource("k1"), SubResource("k2"), SubResource("k3")])

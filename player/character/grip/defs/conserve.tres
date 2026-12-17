@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="GripDef" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://player/character/grip/grip_def.gd" id="1"]
+[ext_resource type="Resource" path="res://player/character/grip/poses/one_hand.tres" id="2"]
+
+[resource]
+script = ExtResource("1")
+items = Array[StringName]([&"conserve"])
+use_point = Vector3(0.0, 0.055, 0.0)
+use_action = &"eat"
+carry = ExtResource("2")

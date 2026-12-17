@@ -98,6 +98,9 @@ func _start(peer: int, job: Dictionary) -> void:
 	job["left"] = secs
 	jobs[peer] = job
 	game.items.tell(peer, MSG_START % [r.prompt, ceili(secs)])
+	if job.has("key"):  # Outil posé : l'objet en main est tenu au-dessus.
+		var found: Array = game.items.ground(String(job["key"]))
+		game.hands.start(peer, r.hand_action, found[1] as Vector3)
 
 
 func _physics_process(dt: float) -> void:
@@ -112,11 +115,13 @@ func tick(dt: float) -> void:
 		var tool: ItemStack = _tool_of(peer, job)
 		if tool == null or not _target_kept(peer, job):
 			jobs.erase(peer)
+			game.hands.stop(peer)
 			game.items.tell(peer, MSG_STOP)
 			continue
 		job["left"] = float(job["left"]) - dt
 		if float(job["left"]) <= 0.0:
 			jobs.erase(peer)
+			game.hands.stop(peer)
 			_finish(peer, job, tool)
 
 

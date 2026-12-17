@@ -97,6 +97,11 @@ func center() -> Vector3:
 	return global_transform * (face * Vector3(0.0, size.y * 0.5, 0.0))
 
 
+## Où les mains travaillent : la planche du milieu, face intérieure.
+func hand_point() -> Vector3:
+	return global_transform * (face * Vector3(0.0, size.y * 0.58, GAP + THICKNESS))
+
+
 ## Adresse réseau (NetInteract) : une demande à l'hôte, pas l'interaction rejouée.
 func net_route_interact(_it: Interactable) -> Array:
 	if shelter == null or not is_instance_valid(shelter):

@@ -1,0 +1,44 @@
+[gd_resource type="Resource" script_class="HandAction" load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://player/character/actions/hand_action.gd" id="1"]
+[ext_resource type="Script" path="res://player/character/actions/action_key.gd" id="2"]
+
+[sub_resource type="Resource" id="k0"]
+script = ExtResource("2")
+time = 0.1
+anchor = 2
+part = 0
+style = 0
+offset = Vector3(0.12, 0.2, -0.1)
+rotation_degrees = Vector3(35.0, 0.0, 0.0)
+fingers = 0
+
+[sub_resource type="Resource" id="k1"]
+script = ExtResource("2")
+time = 0.18
+anchor = 2
+part = 0
+style = 0
+offset = Vector3(0.0, 0.16, -0.44)
+rotation_degrees = Vector3(-35.0, 0.0, 0.0)
+fingers = 0
+
+[sub_resource type="Resource" id="k2"]
+script = ExtResource("2")
+time = 0.28
+anchor = 2
+part = 0
+style = 0
+offset = Vector3(-0.08, -0.08, -0.4)
+rotation_degrees = Vector3(-70.0, 0.0, 0.0)
+fingers = 0
+
+[resource]
+script = ExtResource("1")
+id = &"throw"
+hand = 1
+clip = &"strike"
+duration = 0.65
+contact = 0.18
+release_item = 0.5
+keys = Array[ExtResource("2")]([SubResource("k0"), SubResource("k1"), SubResource("k2")])

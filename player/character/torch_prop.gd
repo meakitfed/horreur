@@ -2,6 +2,10 @@ class_name TorchProp
 extends Node3D
 ## Lampe torche tenue en main (maillages générés) : corps cylindrique noir, tête plus large,
 ## verre émissif quand elle est allumée. Axe : -Z (le faisceau part de Tip).
+## Tenue par GripLibrary.TORCH (grip/defs/torch.tres), placée par HandProps.
+
+const BODY_RADIUS := 0.017
+const BODY_LENGTH := 0.16
 
 var tip: Node3D
 var _lens_mat := StandardMaterial3D.new()
@@ -14,12 +18,19 @@ static func create() -> TorchProp:
 	return t
 
 
+## Forme du corps de la lampe pour la prise (boîte : le cylindre est couché sur -Z).
+static func grip_shape() -> GripShape:
+	var s := GripShape.new()
+	s.size = Vector3(BODY_RADIUS * 2.0, BODY_RADIUS * 2.0, BODY_LENGTH)
+	return s
+
+
 func _build() -> void:
 	var body_mat := StandardMaterial3D.new()
 	body_mat.albedo_color = Color(0.06, 0.06, 0.065)
 	body_mat.roughness = 0.5
 	body_mat.metallic = 0.6
-	_add_cylinder(0.017, 0.017, 0.16, Vector3(0.0, 0.0, 0.0), body_mat)
+	_add_cylinder(BODY_RADIUS, BODY_RADIUS, BODY_LENGTH, Vector3(0.0, 0.0, 0.0), body_mat)
 	_add_cylinder(0.026, 0.019, 0.05, Vector3(0.0, 0.0, -0.1), body_mat)
 	_lens_mat.albedo_color = Color(1.0, 0.95, 0.85)
 	_lens_mat.emission = Color(1.0, 0.93, 0.8)

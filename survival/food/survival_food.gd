@@ -59,6 +59,7 @@ func _on_item_used(peer: int, slot: int, stack: ItemStack) -> void:
 		return
 	eating[peer] = {"slot": slot, "stack": stack.copy(), "left": game.tuning.eat_seconds}
 	game.items.tell(peer, MSG_EATING % stack.def().name)
+	game.hands.start(peer, HandJobs.use_action(stack.def()))
 
 
 func _physics_process(dt: float) -> void:
@@ -76,11 +77,13 @@ func tick(dt: float) -> void:
 		var current: ItemStack = inv.get_slot(slot)
 		if current == null or inv.selected != slot or not current.can_merge(e["stack"] as ItemStack):
 			eating.erase(peer)
+			game.hands.stop(peer)
 			game.items.tell(peer, MSG_STOP)
 			continue
 		e["left"] = float(e["left"]) - dt
 		if float(e["left"]) <= 0.0:
 			eating.erase(peer)
+			game.hands.stop(peer)
 			var one: ItemStack = inv.remove(slot, 1)
 			game.items.inventory_changed(peer)
 			consume(peer, one)

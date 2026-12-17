@@ -1,0 +1,87 @@
+[gd_resource type="Resource" script_class="HandAction" load_steps=10 format=3]
+
+[ext_resource type="Script" path="res://player/character/actions/hand_action.gd" id="1"]
+[ext_resource type="Script" path="res://player/character/actions/action_key.gd" id="2"]
+
+[sub_resource type="Resource" id="k0"]
+script = ExtResource("2")
+time = 0.45
+anchor = 1
+part = 2
+style = 0
+offset = Vector3(0.0, 0.0, 0.04)
+rotation_degrees = Vector3(0.0, 0.0, 0.0)
+fingers = 0
+
+[sub_resource type="Resource" id="k1"]
+script = ExtResource("2")
+time = 1.15
+anchor = 1
+part = 2
+style = 0
+offset = Vector3(0.0, 0.0, 0.04)
+rotation_degrees = Vector3(0.0, 0.0, 0.0)
+fingers = 0
+
+[sub_resource type="Resource" id="o0"]
+script = ExtResource("2")
+time = 0.45
+anchor = 1
+part = 0
+style = 0
+offset = Vector3(-0.16, 0.0, 0.24)
+rotation_degrees = Vector3(0.0, 0.0, 0.0)
+fingers = 5
+
+[sub_resource type="Resource" id="o1"]
+script = ExtResource("2")
+time = 0.6
+anchor = 1
+part = 0
+style = 0
+offset = Vector3(-0.16, 0.02, 0.15)
+rotation_degrees = Vector3(0.0, 0.0, 0.0)
+fingers = 5
+
+[sub_resource type="Resource" id="o2"]
+script = ExtResource("2")
+time = 0.75
+anchor = 1
+part = 0
+style = 0
+offset = Vector3(-0.16, 0.0, 0.24)
+rotation_degrees = Vector3(0.0, 0.0, 0.0)
+fingers = 5
+
+[sub_resource type="Resource" id="o3"]
+script = ExtResource("2")
+time = 0.95
+anchor = 1
+part = 0
+style = 0
+offset = Vector3(-0.1, 0.02, 0.15)
+rotation_degrees = Vector3(0.0, 0.0, 0.0)
+fingers = 5
+
+[sub_resource type="Resource" id="o4"]
+script = ExtResource("2")
+time = 1.15
+anchor = 1
+part = 0
+style = 0
+offset = Vector3(-0.16, 0.0, 0.24)
+rotation_degrees = Vector3(0.0, 0.0, 0.0)
+fingers = 5
+
+[resource]
+script = ExtResource("1")
+id = &"barricade"
+hand = 1
+max_lean = 35.0
+max_drop = 0.1
+duration = 1.5
+contact = 0.6
+loop_from = 0.45
+loop_to = 1.15
+keys = Array[ExtResource("2")]([SubResource("k0"), SubResource("k1")])
+other_keys = Array[ExtResource("2")]([SubResource("o0"), SubResource("o1"), SubResource("o2"), SubResource("o3"), SubResource("o4")])

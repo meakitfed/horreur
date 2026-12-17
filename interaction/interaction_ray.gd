@@ -18,6 +18,8 @@ signal target_changed(target: Interactable)
 @export var show_prompt: bool = true
 
 var target: Interactable
+## Point touché par le dernier rayon (la main s'y tend).
+var hit_point := Vector3.INF
 var prompt: InteractionPrompt
 var _user: Node3D
 var _exclude: Array[RID] = []
@@ -44,12 +46,14 @@ func _physics_process(_delta: float) -> void:
 		use(target)
 
 
-## Interagit avec it : le personnage joue son geste (méthode begin_gesture(geste) -> délai en s
-## du joueur), puis la demande part quand la main arrive (aussitôt sans geste).
+## Interagit avec it : le personnage tend la main vers le point visé (méthode du joueur
+## begin_gesture(geste[, point]) -> délai en s), puis la demande part quand la main arrive (aussitôt
+## sans geste).
 func use(it: Interactable) -> void:
 	var delay: float = 0.0
 	if not it.gesture.is_empty() and _user.has_method(&"begin_gesture"):
-		delay = _user.call(&"begin_gesture", it.gesture)
+		var args: Array = [it.gesture, hit_point]
+		delay = _user.callv(&"begin_gesture", args.slice(0, _user.get_method_argument_count(&"begin_gesture")))
 	if delay > 0.0:
 		await get_tree().create_timer(delay).timeout
 		if not is_instance_valid(it) or not is_instance_valid(_user) or not it.enabled:
@@ -75,6 +79,7 @@ func probe() -> Interactable:
 		hit = space.intersect_ray(q)
 	if hit.is_empty():
 		return null
+	hit_point = hit["position"]
 	var it: Interactable = Interactable.of(hit["collider"])
 	if it != null and it.max_distance > 0.0 and from.distance_to(hit["position"]) > it.max_distance:
 		return null

@@ -17,6 +17,8 @@ extends Resource
 ## doit être posé au sol (X) et visé.
 @export var in_inventory: bool = false
 @export var actions: Array[RecipeAction] = []
+## Geste pendant le travail sur un outil posé (HandActionLibrary).
+@export var hand_action: StringName = &"cook"
 
 
 func matches(tool: ItemStack, target: ItemStack) -> bool:

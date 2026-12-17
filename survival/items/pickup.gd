@@ -42,10 +42,12 @@ func _ready() -> void:
 	shape.position.y = box.size.y * 0.5
 	add_child(shape)
 	interactable = Interactable.new()
+	interactable.gesture = &"pickup"
 	interactable.prompt = PROMPT % (stack.label() if stack != null else "")
 	interactable.interacted.connect(_on_interacted)
 	interactable.focus_changed.connect(func(focused: bool) -> void: set_process(focused))
 	add_child(interactable)
+	GripPoint.add(self, Transform3D(Basis.IDENTITY, Vector3(0.0, size.y * 0.6, 0.0)), ActionKey.Style.NEUTRAL, true)
 	set_process(false)
 
 

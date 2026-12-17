@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="CarryPose" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://player/character/grip/carry_pose.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+body_offset = Vector3(0.04, -0.17, -0.3)
+view_offset = Vector3(0.06, -0.085, -0.45)
+rotation_degrees = Vector3(0.0, 0.0, 0.0)
+aim_item = true
+centered = false
+pitch_follow = 0.7

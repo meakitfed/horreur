@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="GripDef" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://player/character/grip/grip_def.gd" id="1"]
+[ext_resource type="Resource" path="res://player/character/grip/poses/one_hand.tres" id="2"]
+
+[resource]
+script = ExtResource("1")
+items = Array[StringName]([&"vaccin_digestif"])
+tags = Array[StringName]([&"vaccine"])
+use_point = Vector3(0.0, -0.06, 0.0)
+use_action = &"inject"
+carry = ExtResource("2")

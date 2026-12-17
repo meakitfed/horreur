@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="GripDef" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://player/character/grip/grip_def.gd" id="1"]
+[ext_resource type="Resource" path="res://player/character/grip/poses/blade.tres" id="2"]
+
+[resource]
+script = ExtResource("1")
+items = Array[StringName]([&"couteau"])
+point = Vector3(0.0, 0.0, 0.075)
+thumb = Vector3(0.0, 0.0, -1.0)
+fingers = Vector3(0.0, -1.0, 0.0)
+use_point = Vector3(0.0, 0.0, -0.13)
+attack_action = &"stab"
+carry = ExtResource("2")

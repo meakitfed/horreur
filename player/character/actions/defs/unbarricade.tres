@@ -1,0 +1,45 @@
+[gd_resource type="Resource" script_class="HandAction" load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://player/character/actions/hand_action.gd" id="1"]
+[ext_resource type="Script" path="res://player/character/actions/action_key.gd" id="2"]
+
+[sub_resource type="Resource" id="k0"]
+script = ExtResource("2")
+time = 0.35
+anchor = 1
+part = 0
+style = 2
+offset = Vector3(-0.1, 0.0, 0.05)
+rotation_degrees = Vector3(0.0, 0.0, 0.0)
+fingers = 3
+
+[sub_resource type="Resource" id="k1"]
+script = ExtResource("2")
+time = 0.7
+anchor = 1
+part = 0
+style = 2
+offset = Vector3(-0.1, 0.01, 0.11)
+rotation_degrees = Vector3(0.0, 0.0, 0.0)
+fingers = 3
+
+[sub_resource type="Resource" id="k2"]
+script = ExtResource("2")
+time = 1.05
+anchor = 1
+part = 0
+style = 2
+offset = Vector3(-0.1, 0.0, 0.05)
+rotation_degrees = Vector3(0.0, 0.0, 0.0)
+fingers = 3
+
+[resource]
+script = ExtResource("1")
+id = &"unbarricade"
+max_lean = 35.0
+max_drop = 0.1
+duration = 1.4
+contact = 0.35
+loop_from = 0.35
+loop_to = 1.05
+keys = Array[ExtResource("2")]([SubResource("k0"), SubResource("k1"), SubResource("k2")])

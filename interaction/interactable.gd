@@ -26,7 +26,8 @@ signal focus_changed(focused: bool)
 ## Verbe de l'invite (« Ouvrir », « Allumer »...). Peut changer à tout moment.
 @export var prompt: String = "Utiliser"
 @export var enabled: bool = true
-## Geste joué par le personnage qui interagit (« door », « switch » ; vide : aucun).
+## Action jouée par le personnage qui interagit (id de HandActionLibrary : « door », « switch »,
+## « pickup »… ; vide : aucune). La main vise un GripPoint enfant du corps, sinon le point visé.
 @export var gesture: StringName = &""
 ## Portée maximale (m) ; 0 = celle du rayon.
 @export var max_distance: float = 0.0

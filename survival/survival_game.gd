@@ -6,6 +6,7 @@ extends Node
 ## - réseau : SurvivalSync (« Sync »). main.gd appelle send_all_to(peer) quand un monde est prêt ;
 ## - objets : SurvivalItems (« Items » : inventaires, ramassage, lâcher, butin des maisons), barre
 ##   rapide (Hotbar). Le butin suit chaque monde généré par le nœud frère « World » (World.generated) ;
+## - HandJobs (« Hands ») : travaux des mains montrés à tous (manger, cuire, barricader…) ;
 ## - nourriture et maladies : SurvivalFood (« Food ») ; recettes (cuire au réchaud) : SurvivalRecipes ;
 ## - maisons sûres et barricade de la porte d'entrée : SurvivalShelter (« Shelter », is_protected) ;
 ## - cycle jour/nuit : DayCycle (« Cycle », démarre à la sortie de la camionnette), soleil mortel
@@ -30,6 +31,7 @@ var perception_fx: PerceptionFX
 var audio_fx: AudioFX
 var body_fx: BodyFX
 var items: SurvivalItems
+var hands: HandJobs
 var hotbar: Hotbar
 var food: SurvivalFood
 var recipes: SurvivalRecipes
@@ -73,6 +75,9 @@ func _ready() -> void:
 	items = SurvivalItems.new()
 	items.game = self
 	add_child(items)
+	hands = HandJobs.new()
+	hands.game = self
+	add_child(hands)
 	hotbar = Hotbar.new(items)
 	add_child(hotbar)
 	food = SurvivalFood.new()
@@ -157,6 +162,9 @@ func _attach(p: Node) -> void:
 	if stats == null:
 		stats = SurvivorStats.new(tuning)
 		p.add_child(stats)
+	# Joueur apparu après l'état « held » (arrivée en cours de partie) : son objet revient en main.
+	if String(p.name).is_valid_int():
+		HeldItemView.show_on(p, items.held.get(int(String(p.name)), &""))
 	if bool(p.call(&"is_local_player")):
 		perception_fx.stats = stats
 		audio_fx.stats = stats
