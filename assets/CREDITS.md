@@ -1,6 +1,7 @@
 # Crédits des assets
 
-Tous les assets tiers sont sous licence **CC0** : domaine public, aucune attribution requise.
+Tous les assets tiers sont sous licence **CC0** : domaine public, aucune attribution requise, sauf ceux de la
+section « Fab (Megascans) » en fin de fichier.
 
 | Asset | Source |
 |---|---|
@@ -20,3 +21,13 @@ Tous les assets tiers sont sous licence **CC0** : domaine public, aucune attribu
 | Animations `assets/characters/source/ual_standard.glb` (reciblées dans `assets/characters/anims/` par `tools/bake_character_anims.gd`) | « Universal Animation Library » (version gratuite Standard) de [Quaternius](https://quaternius.com/packs/universalanimationlibrary.html) (CC0) |
 
 Monstres (`monsters/`) : aucun asset tiers, tout est généré (CC0). Détails dans `monsters/grand_maigre/CREDITS.md`.
+
+## Fab (Megascans)
+
+Licence **Fab Standard License (Megascans)** (pas CC0) : usage dans le jeu exporté autorisé, redistribution des fichiers
+sources interdite. Importés par `tools/assets/import_fab.gd` (skill `/import-asset`).
+
+| Asset | Dossier | Source | Licence |
+|---|---|---|---|
+| Mine Rock Tunnel A `mine_rock_tunnel_a` | `assets/library/models/mine/mine_rock_tunnel_a` | [Fab](https://www.fab.com/listings/dc4dc139-f3a3-4375-875f-d1831506953e) | Fab Standard License (Megascans) |
+| Mine Rock Tunnel B `mine_rock_tunnel_b` | `assets/library/models/mine/mine_rock_tunnel_b` | [Fab](https://www.fab.com/listings/dc4dc139-f3a3-4375-875f-d1831506953e) | Fab Standard License (Megascans) |

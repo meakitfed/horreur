@@ -72,14 +72,14 @@ func _discover(items: Array[Dictionary]) -> int:
 	for cat: String in DirAccess.get_directories_at(LIB + "/models"):
 		for aid: String in DirAccess.get_directories_at("%s/models/%s" % [LIB, cat]):
 			var p: String = "%s/models/%s/%s/%s.gltf" % [LIB, cat, aid, aid]
-			if FileAccess.file_exists(p) and not known.has(p):
+			if FileAccess.file_exists(p) and not known.has(p) and not _local_only(p.get_base_dir()):
 				items.append({"id": aid.to_lower(), "kind": "model", "category": cat, "path": p,
 					"tags": ["place:floor", "room:any", "state:worn"]})
 				added += 1
 	for cat: String in DirAccess.get_directories_at(LIB + "/textures"):
 		for aid: String in DirAccess.get_directories_at("%s/textures/%s" % [LIB, cat]):
 			var p: String = "%s/textures/%s/%s/%s.tres" % [LIB, cat, aid, aid]
-			if not known.has(p) and not _find_map("%s/textures/%s/%s" % [LIB, cat, aid], "_diff").is_empty():
+			if not known.has(p) and not _find_map(p.get_base_dir(), "_diff").is_empty() and not _local_only(p.get_base_dir()):
 				items.append({"id": aid.to_lower(), "kind": "material", "category": cat, "path": p,
 					"tags": ["room:any", "state:worn"], "real_size": [1.0, 1.0]})
 				added += 1
@@ -136,6 +136,16 @@ func _build(d: Dictionary) -> AssetEntry:
 			push_error("kind inconnu pour " + String(e.id))
 			return null
 	return e
+
+
+## Asset Fab gardé hors git (dépôt public, tools/assets/import_fab.gd) : pas d'entrée automatique,
+## sinon le catalogue commité référencerait des fichiers absents du dépôt.
+func _local_only(dir: String) -> bool:
+	var gi: String = dir.path_join(".gitignore")
+	if FileAccess.file_exists(gi) and FileAccess.get_file_as_string(gi).contains("Asset Fab"):
+		print("ignoré (asset Fab local, hors git) : " + dir)
+		return true
+	return false
 
 
 func _build_material(e: AssetEntry, d: Dictionary) -> bool:

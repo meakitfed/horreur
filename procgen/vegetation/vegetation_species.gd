@@ -8,7 +8,8 @@ enum Layer { TALL, GROUND } ## couche de pose : grands éléments, sol (plus ser
 ## Colonnes : [id, genre, couche, densité [forêt, champ, marais, bâti], dégagement (m), vue (m),
 ##   collision, surface, groupement, lisière, eau].
 ## - genre : spruce, pine (conifères avec LOD lointain), birch, dead (arbres nus), firling, pineling
-##   (jeunes conifères), bush, bramble, grass, ou « model:<nom> » (res://assets/models/<nom>/).
+##   (jeunes conifères), bush, bramble, grass, ou « model:<nom> » (res://assets/models/<nom>/)
+##   ou « model:res://…/<id>.gltf » (bibliothèque, ex. import Fab).
 ## - densité : probabilité de pose par cellule de la couche, par biome.
 ## - vue : distance d'affichage (m) au-delà de la région ; conifères : vue du modèle proche.
 ## - collision : "" aucune, "trunk" cylindre du tronc, "convex" enveloppe du modèle.
@@ -150,7 +151,8 @@ static func _trunk_kit(mesh: Mesh, mat: Material, height: float, radius: float) 
 ## Un modèle composé de plusieurs objets séparés (lot de rochers, de fougères) donne une
 ## variante par objet, recentrée ; un modèle d'un seul tenant donne une variante.
 static func _model_variants(model: String, convex: bool) -> Array[Kit]:
-	var scene: PackedScene = load("res://assets/models/%s/%s.gltf" % [model, model])
+	var path: String = model if model.begins_with("res://") else "res://assets/models/%s/%s.gltf" % [model, model]
+	var scene: PackedScene = load(path)
 	var root: Node = scene.instantiate()
 	var parts: Array[Array] = []
 	for node: Node in root.find_children("*", "MeshInstance3D", true, false):
