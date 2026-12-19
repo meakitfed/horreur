@@ -26,6 +26,8 @@ func run(_tree: SceneTree) -> void:
 		_expect(survie, CATALOGUE, "table de butin", t.id)
 	for c: ShelterCriterion in SurvivalRegistry.CRITERIA:
 		_expect(survie, CATALOGUE, "critère d'abri", c.id)
+	for mod: UndergroundModule in UndergroundModules.LIST:
+		_expect(survie, CATALOGUE, "module souterrain", mod.id)
 	for ev: DirectorEvent in SurvivalRegistry.EVENTS:
 		_expect(monstres, CATALOGUE_MONSTRES, "événement", ev.id)
 	for m: MonsterDef in MonsterRegistry.DEFS:

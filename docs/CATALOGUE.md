@@ -145,3 +145,25 @@ pas de réapparition.
 |---|---|---|---|---|
 | `cuisine` | Cuisine | Cuisines seulement ; 70 % des emplacements remplis. `conserve` poids 3 (≈43 %, 1–3) · `viande_crue` 2 (≈29 %, 1–2) · `rechaud` 0,6 (≈9 %, 1) · `bouteille` 0,6 (≈9 %, 1–2) · `couteau` 0,4 (≈6 %, 1) · `pilule_rouge` 0,3 (≈4 %, 1–2). | `cuisine.tres` | ✅ en jeu |
 | `autre` | Autres pièces | Toutes les pièces sans table propre ; 35 % des emplacements remplis. `planches` poids 2 (≈31 %, 1–2) · `conserve` 1 (≈15 %, 1) · `bouteille` 0,6 (≈9 %, 1–2) · `vaccin_digestif` 0,5 (≈8 %, 1) · `pilule_rouge` 0,5 (≈8 %, 1–3) · `pilule_bleue` 0,5 (≈8 %, 1–3) · `pilule_jaune` 0,5 (≈8 %, 1–3) · `rechaud` 0,3 (≈5 %, 1) · `barre_de_fer` 0,3 (≈5 %, 1) · `couteau` 0,3 (≈5 %, 1). | `autre.tres` | ✅ en jeu |
+
+---
+
+## 6. Souterrains
+
+Galeries de mine boisées sous certains établissements et en pleine nature, avec des entrées en
+surface (tranchées) et des caves de maisons reliées par une trappe et un escalier. Aucune règle de
+jeu propre : on s'y déplace comme ailleurs, sans lumière (la lampe compte), et les monstres y
+naviguent. Registre `UndergroundModules.LIST`, fichiers `procgen/underground/modules/`, réglages
+`procgen/underground/underground_tuning.tres`. Détails : `docs/monde/SOUTERRAINS.md`.
+
+| `id` | Nom affiché | Effet concret | Fichier source | Statut |
+|---|---|---|---|---|
+| `couloir` | Couloir droit | Galerie boisée de 6 m, 2,24 m de large, plafond à 2 m ; voie ferrée décentrée, wagonnet 12 % (obstacle). | `couloir.tres` | ✅ en jeu |
+| `virage` | Virage | Galerie qui tourne d'un quart de tour. | `virage.tres` | ✅ en jeu |
+| `croisement_t` | Croisement en T | Trois galeries se rejoignent. | `croisement_t.tres` | ✅ en jeu |
+| `croisement` | Croisement | Quatre galeries se rejoignent. | `croisement.tres` | ✅ en jeu |
+| `cul_de_sac` | Cul-de-sac | Fin de galerie ; caisses 40 % (obstacle). | `cul_de_sac.tres` | ✅ en jeu |
+| `salle` | Salle | 5 m de large, plafond à 2,8 m ; caisses 70 %, wagonnet 35 % (obstacles). | `salle.tres` | ✅ en jeu |
+| `pente` | Pente | Change de niveau : +1,5 m sur 6 m (14°), rails. Jusqu'à 2 niveaux sous le premier. | `pente.tres` | ✅ en jeu |
+| `tranchee` | Tranchée d'entrée | Entrée en surface : descente à ciel ouvert puis bouche de tunnel boisée. 2 à 3 par réseau. | `tranchee.tres` | ✅ en jeu |
+| `escalier_cave` | Escalier de cave | Trappe dans le sol d'une cave (1,3 m de large, garde-corps), escalier de 34° jusqu'au réseau. 45 % des caves alignées sur un réseau. | `escalier_cave.tres` | ✅ en jeu |

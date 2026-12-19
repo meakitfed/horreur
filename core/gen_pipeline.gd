@@ -7,6 +7,8 @@ const STEPS: Array[Script] = [
 	preload("res://procgen/biomes/biome_step.gd"),
 	preload("res://procgen/settlements/settlement_step.gd"),
 	preload("res://procgen/roads/road_step.gd"),
+	# Souterrains avant les maisons (trappes des caves) et le terrain (trous des tranchées).
+	preload("res://procgen/underground/underground_step.gd"),
 	# Maisons avant le terrain : leurs sous-sols percent le sol (ctx.ground_holes).
 	preload("res://procgen/house/house_step.gd"),
 	preload("res://procgen/terrain/terrain_step.gd"),

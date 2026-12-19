@@ -19,6 +19,11 @@ var biomes: BiomeMap
 var settlements: Array[Settlement] = []
 ## Rempli par roads.
 var roads := RoadNetwork.new()
+## Réseaux souterrains (mines) : rempli par underground, lu par houses (trappes), terrain (via
+## ground_holes) et navigation (via nav_islands).
+var underground: Array[UndergroundNetwork] = []
+## Trappe de cave vers la mine par graine de maison : rempli par underground, lu par houses.
+var mine_hatches: Dictionary[int, MineHatch] = {}
 ## Rempli par spawn : position et orientation du joueur.
 var spawn := Transform3D.IDENTITY
 ## Trous du sol (emprises des sous-sols) : rempli par houses, découpé par terrain

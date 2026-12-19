@@ -1,0 +1,38 @@
+extends GenStep
+## Souterrains : galeries de mine boisées sous certains établissements et en pleine nature,
+## entrées en surface (tranchées) et caves de maisons reliées par une trappe et un escalier.
+## Passe avant les maisons (elles lisent ctx.mine_hatches pour percer le sol de leur cave) et
+## avant le terrain (trous des tranchées dans ctx.ground_holes). Chaque réseau est un îlot de
+## navigation (ctx.nav_islands). Réglages : underground_tuning.tres ; habillage :
+## underground_kit.tres (asset Old Mine s'il est importé, sinon modules provisoires).
+## Doc : docs/monde/SOUTERRAINS.md.
+
+const TUNING: UndergroundTuning = preload("res://procgen/underground/underground_tuning.tres")
+const KIT: UndergroundKit = preload("res://procgen/underground/underground_kit.tres")
+
+
+func id() -> String:
+	return "underground"
+
+
+func run(ctx: GenContext, out: Node3D) -> void:
+	var planner := UndergroundPlanner.new(ctx, TUNING)
+	ctx.underground = planner.plan()
+	await ctx.checkpoint()
+	var runtime := UndergroundRuntime.new()
+	runtime.networks = ctx.underground
+	for n: UndergroundNetwork in ctx.underground:
+		for l: UndergroundNetwork.Link in n.links:
+			ctx.mine_hatches[l.house_seed] = l.hatch
+		var b := UndergroundBuilder.new(n, TUNING, KIT)
+		var root: Node3D = b.build(out)
+		runtime.roots.append(root)
+		var holes: Array[PackedVector2Array] = b.trench_holes()
+		for q: PackedVector2Array in holes:
+			ctx.ground_holes.add_quad(q)
+		ctx.nav_islands.append(b.nav_island(root, holes))
+		await ctx.checkpoint()
+	if not Engine.is_editor_hint():
+		out.add_child(runtime)
+	else:
+		runtime.free()

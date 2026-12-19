@@ -36,6 +36,8 @@ const WATER_MARGIN := 0.4
 ## Tranche de temps (ms) avant de rendre la main pendant une génération étalée.
 const BUILD_BUDGET_MS := 6.0
 
+## Trappe vers la mine dans le sol de la cave (null : aucune), posée par l'étape underground.
+var mine_hatch: MineHatch
 var detail_mode: Detail = Detail.ALWAYS
 ## Faux : _ready ne construit pas, l'appelant lance rebuild_async (génération étalée).
 var build_on_ready: bool = true
@@ -89,6 +91,7 @@ func _run(checkpoint: Callable, budget_ms: float = BUILD_BUDGET_MS) -> void:
 	ctx = HouseContext.new(house_seed)
 	ctx.max_basement_depth = max_basement_depth
 	ctx.furnish = furnish
+	ctx.mine_hatch = mine_hatch
 	ctx.set_budget(checkpoint, budget_ms)
 	_features.clear()
 	for f: HouseFeature in HouseFeatures.create():

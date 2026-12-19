@@ -22,7 +22,8 @@ paths:
 4. Vérifications dans `tests/test_world.gd` ou `tests/test_<concept>.gd`.
 
 ## Ordre
-heightmap -> biomes -> settlements (lots + aplanissement) -> roads (tracé + creusement) -> houses
+heightmap -> biomes -> settlements (lots + aplanissement) -> roads (tracé + creusement) -> underground
+(mines : trappes dans `ctx.mine_hatches`, tranchées dans `ctx.ground_holes`, îlots ; `docs/monde/SOUTERRAINS.md`) -> houses
 (perrons aplanis, sous-sols dans `ctx.ground_holes`, îlots dans `ctx.nav_islands`) -> terrain (maillage,
 splat, collision percés : relief définitif) -> vegetation -> navigation (tuiles autour des routes et
 établissements, cuit `ctx.nav_geometry` ; chaque maison = îlot relié par des liens) -> spawn -> monster.

@@ -13,6 +13,8 @@ const REGION := 64.0
 const EDGE := 8.0 ## pas de pose dans les derniers mètres de la carte
 const CELLS: Array[float] = [3.5, 2.2] ## une tentative de pose par cellule, par couche
 const FAR_VIEW := 80.0 ## vue du LOD lointain des conifères (au-delà de la région)
+## Dégagement autour des trous du terrain (m).
+const HOLE_MARGIN := 0.5
 const YARD_BAND := 1.8 ## bordure intérieure des lots où herbes et buissons peuvent pousser
 
 
@@ -81,6 +83,9 @@ func _place_layer(ctx: GenContext, layer: int, species: Array[VegetationSpecies.
 				custom.b = 0.4 + custom.b * 6.0 if custom.b < 0.06 else 0.0
 			else:
 				custom.b = clampf(custom.b * 0.6 + density.openness(c) * 0.25 - 0.15, 0.0, 1.0)
+			# Trous du terrain (tranchées des entrées de mine) : rien n'y pousse.
+			if ctx.ground_holes.touches(Rect2(p, Vector2.ZERO).grow(clearance + HOLE_MARGIN)):
+				continue
 			var key := Vector3i(int(floor(p.x / REGION)), int(floor(p.y / REGION)), pick * 64 + v)
 			if not placed.has(key):
 				placed[key] = [[], []]

@@ -31,3 +31,8 @@ sources interdite. Importés par `tools/assets/import_fab.gd` (skill `/import-as
 |---|---|---|---|
 | Mine Rock Tunnel A `mine_rock_tunnel_a` | `assets/library/models/mine/mine_rock_tunnel_a` | [Fab](https://www.fab.com/listings/dc4dc139-f3a3-4375-875f-d1831506953e) | Fab Standard License (Megascans) |
 | Mine Rock Tunnel B `mine_rock_tunnel_b` | `assets/library/models/mine/mine_rock_tunnel_b` | [Fab](https://www.fab.com/listings/dc4dc139-f3a3-4375-875f-d1831506953e) | Fab Standard License (Megascans) |
+| Mine Timber Frame `mine_timber_frame` | `assets/library/models/mine/mine_timber_frame` | [Fab](https://www.fab.com/listings/dc4dc139-f3a3-4375-875f-d1831506953e) | Fab Standard License (Megascans) |
+| Mine Rails `mine_rails` | `assets/library/models/mine/mine_rails` | [Fab](https://www.fab.com/listings/dc4dc139-f3a3-4375-875f-d1831506953e) | Fab Standard License (Megascans) |
+| Mine Cart `mine_cart` | `assets/library/models/mine/mine_cart` | [Fab](https://www.fab.com/listings/dc4dc139-f3a3-4375-875f-d1831506953e) | Fab Standard License (Megascans) |
+| Mine Crates `mine_crates` | `assets/library/models/mine/mine_crates` | [Fab](https://www.fab.com/listings/dc4dc139-f3a3-4375-875f-d1831506953e) | Fab Standard License (Megascans) |
+| Mine Ground `mine_ground` | `assets/library/textures/mine/mine_ground` | [Fab](https://www.fab.com/listings/dc4dc139-f3a3-4375-875f-d1831506953e) | Fab Standard License (Megascans) |

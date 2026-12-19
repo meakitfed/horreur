@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="UndergroundModule" format=3]
+
+[ext_resource type="Script" path="res://procgen/underground/underground_module.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"salle"
+display_name = "Salle"
+shape = 1
+any_openings = true
+half_width = 2.5
+ceiling = 2.8
+cart_chance = 0.35
+crate_chance = 0.7

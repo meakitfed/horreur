@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="UndergroundModule" format=3]
+
+[ext_resource type="Script" path="res://procgen/underground/underground_module.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"escalier_cave"
+display_name = "Escalier de cave"
+shape = 4
+openings = 5
+any_openings = true

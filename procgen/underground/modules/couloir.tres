@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="UndergroundModule" format=3]
+
+[ext_resource type="Script" path="res://procgen/underground/underground_module.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"couloir"
+display_name = "Couloir droit"
+shape = 0
+openings = 5
+weight = 3.0
+rails = true
+cart_chance = 0.12

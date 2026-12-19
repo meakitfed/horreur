@@ -7,7 +7,7 @@ paths:
 # Maisons (`procgen/house/`)
 
 Utilisable seule via `ProceduralHouse`. Une maison = features ordonnées (`HouseFeatures.ORDER`) :
-plan -> structure -> openings -> damage -> geometry -> lighting -> furniture -> decor -> loot_spots
+plan -> structure -> mine_hatch (trappe vers la mine, si l’étape underground en pose une) -> openings -> damage -> geometry -> lighting -> furniture -> decor -> loot_spots
 (emplacements de butin publiés pour la survie, sans objets) -> finalize.
 Chacune : `features/<nom>/<nom>_feature.gd` (`extends HouseFeature`), ne communique que par le
 `HouseContext` (plan, style, histoire, palette, catalogue + anti-répétition, murs `HouseWall`, régions
