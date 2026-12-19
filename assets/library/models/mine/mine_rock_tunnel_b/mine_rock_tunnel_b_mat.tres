@@ -1,0 +1,13 @@
+[gd_resource type="ORMMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/library/models/mine/mine_rock_tunnel_b/textures/mine_rock_tunnel_b_diff_2k.jpg" id="1_fab"]
+[ext_resource type="Texture2D" path="res://assets/library/models/mine/mine_rock_tunnel_b/textures/mine_rock_tunnel_b_nor_gl_2k.jpg" id="2_fab"]
+[ext_resource type="Texture2D" path="res://assets/library/models/mine/mine_rock_tunnel_b/textures/mine_rock_tunnel_b_arm_2k.jpg" id="3_fab"]
+
+[resource]
+resource_name = "mine_rock_tunnel_b_mat"
+albedo_texture = ExtResource("1_fab")
+normal_enabled = true
+normal_texture = ExtResource("2_fab")
+orm_texture = ExtResource("3_fab")
+texture_filter = 5
