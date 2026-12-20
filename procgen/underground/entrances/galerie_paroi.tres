@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="UndergroundEntranceType" format=3]
+
+[ext_resource type="Script" path="res://procgen/underground/underground_entrance_type.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"galerie_paroi"
+display_name = "Galerie à flanc de terrain"
+kind = 0
+weight = 1.0

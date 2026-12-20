@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="MineLightSwitch" format=3]
+
+[ext_resource type="Script" path="res://procgen/underground/lights/mine_light_switch.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"lever_box"
+weight = 1.5
+mount = 0
+model = &"lever_box"
+prompt_on = "Abaisser le levier"
+prompt_off = "Relever le levier"
+click_sound = &"click_rotary"
+size = Vector3(0.3, 0.46, 0.22)
+center = Vector3(0, 0, 0.1)

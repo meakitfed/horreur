@@ -69,6 +69,7 @@ var _avatar: PlayerAvatar
 var _char_version: int = -1
 var _anim_state: int = CharacterAnimator.STATE_MOVE
 var _air_time: float = 0.0
+var _ladder := PlayerLadder.new()
 var _jumping: bool = false
 var _anim_speed: float = 0.0
 
@@ -170,6 +171,12 @@ func _physics_process(delta: float) -> void:
 		_update_remote(delta)
 		return
 	_update_crouch(delta)
+	# Échelle (puits de mine) : avancer monte, reculer descend, sans gravité.
+	if input_enabled and _ladder.climb(self, Input.get_vector(&"move_left", &"move_right", &"move_forward", &"move_back")):
+		move_and_slide()
+		_anim_state = _local_anim_state(delta)
+		_send_state(delta)
+		return
 
 	if not is_on_floor():
 		velocity.y -= _gravity * delta

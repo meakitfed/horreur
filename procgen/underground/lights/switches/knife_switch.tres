@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="MineLightSwitch" format=3]
+
+[ext_resource type="Script" path="res://procgen/underground/lights/mine_light_switch.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"knife_switch"
+weight = 1.0
+mount = 0
+model = &"knife_switch"
+prompt_on = "Fermer le sectionneur"
+prompt_off = "Ouvrir le sectionneur"
+click_sound = &"click_toggle"
+size = Vector3(0.34, 0.4, 0.22)
+center = Vector3(0, 0, 0.1)

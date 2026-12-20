@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="UndergroundRoomType" format=3]
+
+[ext_resource type="Script" path="res://procgen/underground/underground_room_type.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"front"
+display_name = "Front de taille"
+weight = 1.0
+size_min = Vector2i(1, 1)
+size_max = Vector2i(1, 1)
+ceiling = 2.7
+arch = 0.6
+wall_amp = 0.45
+heaps_per_cell = 0.5
+heap_height = 0.45
+dead_end = true
+exits = Vector2i(0, 0)
+crate_chance = 0.35
+cart_chance = 0.3

@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="UndergroundRoomType" format=3]
+
+[ext_resource type="Script" path="res://procgen/underground/underground_room_type.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"effondree"
+display_name = "Salle effondrée"
+weight = 1.0
+size_min = Vector2i(2, 2)
+size_max = Vector2i(2, 3)
+ceiling = 3.9
+arch = 1.1
+wall_amp = 0.55
+heaps_per_cell = 0.6
+heap_height = 0.9
+exits = Vector2i(1, 2)
+crate_chance = 0.0
+cart_chance = 0.1

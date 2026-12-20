@@ -42,8 +42,55 @@ func run(ctx: GenContext, out: Node3D) -> void:
 				lot.to_world(r.position), lot.to_world(Vector2(r.end.x, r.position.y)),
 				lot.to_world(r.end), lot.to_world(Vector2(r.position.x, r.end.y))]))
 		_flatten_stoops(ctx, lot, house.plan)
+		_add_cellar(ctx, lot, house)
 		ctx.nav_islands.append(house.make_nav_island(func(p: Vector2) -> float: return ctx.height.sample(p)))
 		await ctx.checkpoint()
+
+
+## Accès à la cave (ctx.cellars) : palier de la trappe vers la mine si elle est posée, sinon
+## palier du rez-de-chaussée en haut de l'escalier du sous-sol, tourné vers la descente.
+func _add_cellar(ctx: GenContext, lot: Lot, house: ProceduralHouse) -> void:
+	var plan: HousePlan = house.plan
+	if plan.basement == HousePlan.Basement.NONE or plan.flights.is_empty():
+		return
+	var spot := CellarSpot.new()
+	spot.house_seed = lot.house_seed
+	var at := Vector2.ZERO
+	var face := Vector2.ZERO
+	var y: float = 0.0
+	var hatch: MineHatch = house.ctx.data(&"mine_hatch") as MineHatch
+	if hatch != null:
+		spot.mine = true
+		at = _landing_strip_center(hatch)
+		face = hatch.hole.get_center() - at
+		y = hatch.floor_y
+	else:
+		at = Vector2(plan.flight_top_x() + plan.flight_up * HousePlan.STAIR_LANDING * 0.5, plan.flight.get_center().y)
+		face = Vector2(-plan.flight_up, 0.0)
+		y = plan.ground().floor_y
+	var p: Vector2 = lot.to_world(at)
+	var d: Vector2 = (lot.to_world(at + face.normalized()) - p).normalized()
+	spot.position = Vector3(p.x, lot.height + y + 0.05, p.y)
+	spot.yaw = atan2(-d.x, -d.y)
+	ctx.cellars.append(spot)
+
+
+## Milieu de la partie du palier hors du trou (MineHatch.landing contient le trou) : la bande la
+## plus large entre le bord du palier et celui du trou.
+static func _landing_strip_center(h: MineHatch) -> Vector2:
+	var l: Rect2 = h.landing
+	var o: Rect2 = h.hole
+	var c: Vector2 = o.get_center()
+	var gaps: Array[float] = [o.position.x - l.position.x, l.end.x - o.end.x, o.position.y - l.position.y, l.end.y - o.end.y]
+	var best: int = 0
+	for i: int in 4:
+		if gaps[i] > gaps[best]:
+			best = i
+	match best:
+		0: return Vector2(l.position.x + gaps[0] * 0.5, c.y)
+		1: return Vector2(o.end.x + gaps[1] * 0.5, c.y)
+		2: return Vector2(c.x, l.position.y + gaps[2] * 0.5)
+		_: return Vector2(c.x, o.end.y + gaps[3] * 0.5)
 
 
 ## Passe avant le terrain : le relief modifié ici est celui que le terrain maille.

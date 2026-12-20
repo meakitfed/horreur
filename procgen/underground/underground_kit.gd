@@ -6,7 +6,8 @@ extends Resource
 ## version provisoire (UndergroundPlaceholders), sans erreur. Convention d'un morceau : le long
 ## de +X, posé au sol (y = 0), centré en travers (z = 0).
 
-## Voûtes de roche (une tirée par case droite) : arc de ~6 m de large, ~3,7 m de haut.
+## Voûtes de roche de l'asset : plus posées (les parois de terre viennent d'UndergroundField),
+## gardées pour un usage futur.
 @export var rock_shells: PackedStringArray = []
 ## Boisage d'un tronçon (poteaux, chapeau, garnissage), ~3 m de long.
 @export var timber: String = ""
@@ -25,6 +26,9 @@ class Piece:
 	var xforms: Array[Transform3D] = []
 	var x0: float = 0.0
 	var length: float = 1.0
+	## Demi-largeur (|z| max) et hauteur (y max) : mise à l'échelle du boisage sur le profil.
+	var half_z: float = 1.0
+	var height: float = 1.0
 	## Vrai si le morceau vient de l'asset (faux : provisoire).
 	var real: bool = false
 
@@ -71,6 +75,8 @@ static func _from_scene(root: Node) -> Piece:
 		return null
 	piece.x0 = box.position.x
 	piece.length = maxf(box.size.x, 0.01)
+	piece.half_z = maxf(absf(box.position.z), absf(box.end.z))
+	piece.height = maxf(box.end.y, 0.01)
 	return piece
 
 

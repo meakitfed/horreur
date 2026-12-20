@@ -16,8 +16,6 @@ const UNDERGROUND_STEP := preload("res://procgen/underground/underground_step.gd
 const CAPSULE_R := 0.32
 const CAPSULE_H := 1.75
 const WALK_LIFT := 0.12
-## Décalage du chemin (repère du réseau) : du côté opposé à la voie et aux wagonnets.
-const WALK_OFFSET := Vector2(-0.55, 0.55)
 const WALK_STEP := 0.5
 ## Montée maximale entre deux pas (m).
 const MAX_STEP_UP := 0.35
@@ -159,7 +157,13 @@ func _check_nav(tree: SceneTree, ctx: GenContext, root: Node3D, s: int, n_houses
 	var region := NavigationRegion3D.new()
 	region.navigation_mesh = NAV_STEP.place_mesh(nm, island.root.global_transform)
 	root.add_child(region)
-	var start: Vector3 = island.links[0][0]
+	# Départ : dans la galerie (bouche d'une entrée à pied, sinon pied d'un escalier de cave).
+	var n0: UndergroundNetwork = ctx.underground[0]
+	var start: Vector3 = n0.links[0].bottom if not n0.links.is_empty() else island.links[0][0]
+	for e: UndergroundNetwork.Entrance in n0.entrances:
+		if e.kind != UndergroundEntranceType.Kind.SHAFT:
+			start = e.inside
+			break
 	var ready: bool = await wait_real(tree, func() -> bool:
 		return NavigationServer3D.map_get_closest_point_owner(map, start) == region.get_rid(), 20.0)
 	check(ready, "graine %d : carte de navigation du réseau 0 pas prête" % s)
@@ -268,8 +272,9 @@ func _near_trench(n: UndergroundNetwork, at: Vector2i) -> bool:
 	return false
 
 
-## Marche d'une capsule de joueur le long du chemin de cases entre deux entrées (ou une entrée et
-## le pied d'un escalier de cave) : sol sous chaque pas, marches franchissables, rien ne bloque.
+## Marche d'une capsule de joueur : entre deux entrées, et depuis le pied de chaque escalier de
+## cave jusqu'à une entrée (ou une autre cave) : sol sous chaque pas, marches franchissables,
+## rien ne bloque.
 func _check_walk(n: UndergroundNetwork, space: PhysicsDirectSpaceState3D, s: int) -> void:
 	var ends: Array[Vector2i] = []
 	for e: UndergroundNetwork.Entrance in n.entrances:
@@ -278,16 +283,27 @@ func _check_walk(n: UndergroundNetwork, space: PhysicsDirectSpaceState3D, s: int
 		ends.append(l.joins)
 	if ends.size() < 2:
 		return
-	var path: Array[Vector2i] = _cell_path(n, ends[0], ends[1])
-	check(not path.is_empty(), "graine %d réseau %d : pas de chemin entre %s et %s" % [s, n.id, ends[0], ends[1]])
+	_walk(n, space, s, ends[0], ends[1])
+	for k: int in range(n.entrances.size(), ends.size()):
+		_walk(n, space, s, ends[k], ends[0] if k != 0 else ends[1])
+
+
+func _walk(n: UndergroundNetwork, space: PhysicsDirectSpaceState3D, s: int, from: Vector2i, to: Vector2i) -> void:
+	var path: Array[Vector2i] = _cell_path(n, from, to)
+	check(not path.is_empty(), "graine %d réseau %d : pas de chemin entre %s et %s" % [s, n.id, from, to])
 	if path.is_empty():
 		return
+	var field := UndergroundField.new(n)
 	var pts: Array[Vector2] = []
 	for i: int in path.size():
-		var c: Vector2 = n.cell_center(path[i]) + WALK_OFFSET
+		var cell: UndergroundNetwork.Cell = n.get_cell(path[i])
 		if i > 0:
-			pts.append((n.cell_center(path[i - 1]) + WALK_OFFSET + c) * 0.5)
-		pts.append(c)
+			# Bord commun, à côté de la voie ferrée s'il y en a une.
+			var side: Vector2 = UndergroundField.beside_rails(cell)
+			if side == Vector2.ZERO:
+				side = UndergroundField.beside_rails(n.get_cell(path[i - 1]))
+			pts.append((n.cell_center(path[i - 1]) + n.cell_center(path[i])) * 0.5 + side)
+		pts.append(n.cell_center(path[i]) + field.walk_point(cell))
 	var capsule := CapsuleShape3D.new()
 	capsule.radius = CAPSULE_R
 	capsule.height = CAPSULE_H

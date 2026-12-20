@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="UndergroundRoomType" format=3]
+
+[ext_resource type="Script" path="res://procgen/underground/underground_room_type.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"depot"
+display_name = "Ancien dépôt"
+weight = 1.5
+size_min = Vector2i(1, 2)
+size_max = Vector2i(2, 2)
+ceiling = 2.9
+arch = 0.5
+wall_amp = 0.4
+exits = Vector2i(0, 1)
+timbered = true
+crate_chance = 0.85
+cart_chance = 0.2

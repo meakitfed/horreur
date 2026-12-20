@@ -155,6 +155,9 @@ func realize(f: Fit, allowed: Dictionary[Vector2i, bool]) -> UndergroundNetwork.
 	var path: Array[Vector2i] = _route(next, lv, f.side)
 	if path.is_empty() and not _joinable(next, lv, f.side):
 		return null
+	# Côté du raccord choisi avant l'écriture : ensuite, les cases du passage (galeries du même
+	# niveau) seraient prises pour la galerie à rejoindre.
+	var join_side: int = f.side if path.is_empty() else _join_side(path.back(), lv)
 	# Écriture : cases de l'escalier, passage jusqu'à la galerie.
 	for at: Vector2i in cells:
 		var c: UndergroundNetwork.Cell = net.add(at)
@@ -171,7 +174,6 @@ func realize(f: Fit, allowed: Dictionary[Vector2i, bool]) -> UndergroundNetwork.
 		var side: int = UndergroundNetwork.DIRS.find(chain[i + 1] - chain[i])
 		net.connect_cells(chain[i], side)
 	var last: Vector2i = chain.back()
-	var join_side: int = f.side if path.is_empty() else _join_side(last, lv)
 	net.connect_cells(last, join_side)
 	var link := UndergroundNetwork.Link.new()
 	link.house_seed = f.lot.house_seed

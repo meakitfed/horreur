@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="MineLightFixture" format=3]
+
+[ext_resource type="Script" path="res://procgen/underground/lights/mine_light_fixture.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"mine_caged_lamp"
+weight = 1.2
+mount = 0
+kind = &"pendant"
+model = "caged_hanging_light"
+zone_kinds = PackedStringArray("room", "junction")
+room_types = PackedStringArray("chambre", "depot", "front")
+drop = Vector2(0.1, 0.4)
+spacing = 6.0
+max_per_zone = 3
+energy = 2.2
+light_range = 7.5

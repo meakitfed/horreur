@@ -94,6 +94,7 @@ Touche E = interagir (invite affichée au centre de l'écran quand on vise).
 |---|---|---|---|---|---|---|
 | `porte` | « Ouvrir la porte » / « Fermer la porte » | E | Viser une porte de maison. Bloquée si une barricade est posée. | Le battant s'ouvre ou se ferme (grincement, loquet). | `procgen/house/features/openings/house_door.gd` | ✅ en jeu |
 | `interrupteur` | « Allumer » / « Éteindre » | E | Viser un interrupteur de maison. | Allume ou éteint les lampes du circuit (clic). | `procgen/house/features/lighting/lighting_runtime.gd` | ✅ en jeu |
+| `commande_mine` | « Abaisser le levier », « Fermer le sectionneur », « Démarrer le groupe électrogène »… | E | Viser la commande d'un circuit de mine (section 6). | Allume ou éteint les luminaires du circuit (salle et galeries câblées), pour tous les joueurs. | `procgen/underground/lights/mine_lights_runtime.gd` | ✅ en jeu |
 | `ramasser` | « Ramasser <objet> » | E | Objet au sol à 3,5 m au plus, place dans l'inventaire (8 cases). | L'objet passe dans l'inventaire. | `survival/items/pickup.gd` | ✅ en jeu |
 | `cuire` | « Cuire <objet> » | E | Réchaud posé au sol visé, objet cru et pas encore cuit en main. | 8 s, puis objet cuit (voir recette `cuire`). | `survival/recipes/survival_recipes.gd` | ✅ en jeu |
 | `barricader` | « Barricader (n/3 critères) » | E | Planches en main, côté intérieur de la porte d'entrée, porte fermée, pas déjà barricadée, à 3 m au plus. | 5 s ; 1 planche consommée ; porte bloquée pour joueurs et monstres ; message « abri sûr » ou critères manquants. | `survival/shelter/front_door.gd` | ✅ en jeu |
@@ -150,20 +151,99 @@ pas de réapparition.
 
 ## 6. Souterrains
 
-Galeries de mine boisées sous certains établissements et en pleine nature, avec des entrées en
-surface (tranchées) et des caves de maisons reliées par une trappe et un escalier. Aucune règle de
-jeu propre : on s'y déplace comme ailleurs, sans lumière (la lampe compte), et les monstres y
-naviguent. Registre `UndergroundModules.LIST`, fichiers `procgen/underground/modules/`, réglages
-`procgen/underground/underground_tuning.tres`. Détails : `docs/monde/SOUTERRAINS.md`.
+Galeries de mine sous certains établissements et en pleine nature, avec des entrées en surface
+(galeries à flanc de terrain, puits à échelle) et des caves de maisons reliées par une trappe et un escalier. Parois, voûtes et sols
+en terre irrégulière (champ de distance bruité, `UndergroundField`), boisage là où la galerie est
+boisée. Aucune règle de jeu propre : on s'y déplace comme ailleurs, sans lumière (la lampe compte),
+et les monstres y naviguent. Registres `UndergroundModules.LIST` (`procgen/underground/modules/`) et
+`UndergroundRoomTypes.LIST` (`procgen/underground/rooms/`), réglages
+`procgen/underground/underground_tuning.tres`. Zones exposées dans `ctx.underground_zones`.
+Détails : `docs/monde/SOUTERRAINS.md`.
 
 | `id` | Nom affiché | Effet concret | Fichier source | Statut |
 |---|---|---|---|---|
-| `couloir` | Couloir droit | Galerie boisée de 6 m, 2,24 m de large, plafond à 2 m ; voie ferrée décentrée, wagonnet 12 % (obstacle). | `couloir.tres` | ✅ en jeu |
-| `virage` | Virage | Galerie qui tourne d'un quart de tour. | `virage.tres` | ✅ en jeu |
-| `croisement_t` | Croisement en T | Trois galeries se rejoignent. | `croisement_t.tres` | ✅ en jeu |
-| `croisement` | Croisement | Quatre galeries se rejoignent. | `croisement.tres` | ✅ en jeu |
-| `cul_de_sac` | Cul-de-sac | Fin de galerie ; caisses 40 % (obstacle). | `cul_de_sac.tres` | ✅ en jeu |
-| `salle` | Salle | 5 m de large, plafond à 2,8 m ; caisses 70 %, wagonnet 35 % (obstacles). | `salle.tres` | ✅ en jeu |
+| `couloir` | Couloir droit | Galerie de 6 m : principale 3,1 à 3,7 m de large sous 2,75 à 3,05 m, secondaire 2,5 à 3 m, étroite 2,5 m sous 2,3 m ; parois de terre bosselées ; boisée 12 à 30 % selon le rang (cadres seulement sur les tronçons droits et les pentes) ; voie ferrée décentrée, wagonnet 12 % (obstacle). | `couloir.tres` | ✅ en jeu |
+| `virage` | Virage | Galerie qui tourne d'un quart de tour, en arc. | `virage.tres` | ✅ en jeu |
+| `croisement_t` | Croisement en T | Trois galeries se rejoignent dans un rond élargi. | `croisement_t.tres` | ✅ en jeu |
+| `croisement` | Croisement | Quatre galeries se rejoignent dans un rond élargi. | `croisement.tres` | ✅ en jeu |
+| `cul_de_sac` | Cul-de-sac | Fin de galerie arrondie ; caisses 40 % (obstacle). Près d'une fois sur deux devient un front de taille. | `cul_de_sac.tres` | ✅ en jeu |
+| `salle` | Salle | Case d'une salle (voir archétypes ci-dessous). | `salle.tres` | ✅ en jeu |
 | `pente` | Pente | Change de niveau : +1,5 m sur 6 m (14°), rails. Jusqu'à 2 niveaux sous le premier. | `pente.tres` | ✅ en jeu |
-| `tranchee` | Tranchée d'entrée | Entrée en surface : descente à ciel ouvert puis bouche de tunnel boisée. 2 à 3 par réseau. | `tranchee.tres` | ✅ en jeu |
-| `escalier_cave` | Escalier de cave | Trappe dans le sol d'une cave (1,3 m de large, garde-corps), escalier de 34° jusqu'au réseau. 45 % des caves alignées sur un réseau. | `escalier_cave.tres` | ✅ en jeu |
+| `tranchee` | Bouche à ciel ouvert | ✏️ Une seule case plate à ciel ouvert devant la bouche d'une galerie en paroi, murs de terre qui suivent le terrain, sans cadre de bois. | `tranchee.tres` | ✅ en jeu |
+| `escalier_cave` | Escalier de cave | Trappe dans le sol d'une cave (1,3 m de large, garde-corps), escalier de 34° cuvelé de planches jusqu'au réseau, cadre de planches à l'arrivée. 45 % des caves alignées sur un réseau. | `escalier_cave.tres` | ✅ en jeu |
+
+Entrées depuis la surface (registre `UndergroundEntranceTypes.LIST`, `procgen/underground/entrances/`),
+2 à 3 par réseau ; un réseau sans cave reliée a toujours au moins une galerie en paroi (les monstres
+n'entrent qu'à pied). L'eau du monde n'est jamais dessinée au-dessus des galeries (masque).
+
+| `id` | Nom affiché | Effet concret | Fichier source | Statut |
+|---|---|---|---|---|
+| `galerie_paroi` | 🆕 Galerie à flanc de terrain | Montée couverte puis bouche directement dans le talus : une case plate à ciel ouvert, parvis aplani au niveau du sol devant (déblai jusqu'à 1,6 m, plus si c'est la seule entrée, avec talus de terre au-dessus de la descente). Praticable par les monstres. | `entrances/galerie_paroi.tres` | ✅ en jeu |
+| `puits_echelle` | 🆕 Puits à échelle | Puits carré de 1,7 m depuis un bout de galerie jusqu'au terrain (orifice net, margelle de terre de 0,3 m), échelle de bois contre la paroi : avancer monte, reculer descend, sortie poussée en haut. Pas de passage pour les monstres. | `entrances/puits_echelle.tres` | ✅ en jeu |
+
+Salles (archétypes, au moins une par réseau en plus des fronts de taille) :
+
+| `id` | Nom affiché | Effet concret | Fichier source | Statut |
+|---|---|---|---|---|
+| `chambre` | Chambre d'extraction | 2x2 à 3x3 cases, voûte à 3,6 m, piliers de roche laissés entre les cases, 1 à 3 sorties ; wagonnet 25 %, caisses 15 % par case. | `rooms/chambre.tres` | ✅ en jeu |
+| `depot` | Ancien dépôt | 1x2 à 2x2 cases, 2,9 m, boisé, 0 ou 1 autre sortie ; caisses 85 %, wagonnet 20 % par case. | `rooms/depot.tres` | ✅ en jeu |
+| `effondree` | Salle effondrée | 2x2 à 2x3 cases, voûte haute (3,9 m) et très irrégulière, tas d'éboulis au sol (jusqu'à 0,9 m), 1 ou 2 sorties. | `rooms/effondree.tres` | ✅ en jeu |
+| `front` | Front de taille | Bout de galerie élargi en salle d'une case (2,7 m), petits éboulis ; caisses 35 %, wagonnet 30 %. | `rooms/front.tres` | ✅ en jeu |
+
+Éclairage allumable (registre `MineLightRegistry`, `procgen/underground/lights/`, réglages
+`mine_light_tuning.tres`) : dans certaines zones (salle 60 %, croisement 25 %, galerie 12 %,
+cul-de-sac 20 % ; au moins une salle par réseau), un circuit de luminaires éteints, parfois câblé
+sur 1 ou 2 zones voisines, et sa commande près du passage par où l'on arrive. E sur la commande :
+allume ou éteint tout le circuit (synchronisé en ligne). Comportements tirés parmi ceux des maisons
+(démarrage lent, scintillement, bourdonnement, ampoule qui claque…, jamais « mort »).
+
+| `id` | Nom affiché | Effet concret | Fichier source | Statut |
+|---|---|---|---|---|
+| `mine_caged_lamp` | Lampe grillagée | Pendue à la voûte (fil rallongé sous une voûte haute, bas à 2,6 m), 1 à 3 par salle (chambre, dépôt, front) ou croisement ; 7,5 m de portée. | `lights/fixtures/mine_caged_lamp.tres` | ✅ en jeu |
+| `mine_industrial_lamp` | Suspension industrielle | Grande suspension des salles hautes (chambre, effondrée), 1 ou 2 ; 8 m. | `lights/fixtures/mine_industrial_lamp.tres` | ✅ en jeu |
+| `mine_bare_bulb` | Ampoule de chantier | Ampoule en cage sur un fil, partout sauf tranchées et escaliers, 1 ou 2 par zone ; 6 m. | `lights/fixtures/mine_bare_bulb.tres` | ✅ en jeu |
+| `mine_bulb_string` | Guirlande d'ampoules | Câble tendu sous la voûte d'une galerie (≥ 2 cases), ampoules tous les 2,4 m, une source sur deux, sans ombre ; 4,5 m. | `lights/fixtures/mine_bulb_string.tres` | ✅ en jeu |
+| `mine_wall_lantern` | Lanterne de paroi | Lanterne pendue à un crochet planté dans la paroi, lumière orangée ; 5 m. | `lights/fixtures/mine_wall_lantern.tres` | ✅ en jeu |
+| `lever_box` | Boîtier à levier | « Abaisser le levier » / « Relever le levier » : boîtier de fonte sur planche, contre la paroi. | `lights/switches/lever_box.tres` | ✅ en jeu |
+| `knife_switch` | Sectionneur à couteau | « Fermer le sectionneur » / « Ouvrir le sectionneur » : couteaux de laiton sur plaque, contre la paroi. | `lights/switches/knife_switch.tres` | ✅ en jeu |
+| `generator` | Groupe électrogène | « Démarrer / Couper le groupe électrogène » : au sol dans une salle (obstacle), ronronne, lumière qui monte lentement. | `lights/switches/generator.tres` | ✅ en jeu |
+
+Ambiance (registres `UndergroundDecorTypes` et `UndergroundSoundTypes`, `procgen/underground/ambience/`) :
+décor narratif d'une mine abandonnée, sans collision (sauf le wagonnet), posé au sol contre les
+parois ou sur les parois, jamais sur un chemin de marche ; plus riche dans les salles et culs-de-sac.
+Sous terre, brume couleur poussière (plus de bleu), fond des galeries avalé par le noir, poussière
+en suspension visible dans le faisceau ; poches de poussière (salle effondrée, front, culs-de-sac).
+
+| `id` | Nom affiché | Effet concret | Fichier source | Statut |
+|---|---|---|---|---|
+| `outils_abandonnes` | Outils lâchés | Masse, pelle, pied-de-biche, hachette, marteau, chignole, scie couchés au sol (chambre, front, culs-de-sac). Décor. | `ambience/underground_decor_types.gd` | ✅ en jeu |
+| `outils_appuyes` | Outils appuyés | Pelle, balai, échelle appuyés contre la paroi (front, dépôt). Décor. | `ambience/underground_decor_types.gd` | ✅ en jeu |
+| `lampes_tombees` | Lampes tombées | Lanternes et lampe à huile couchées, éteintes (surtout salle effondrée, culs-de-sac). Décor. | `ambience/underground_decor_types.gd` | ✅ en jeu |
+| `lampe_posee` | Lampe posée | Lanterne éteinte debout au sol (dépôt, croisements). Décor. | `ambience/underground_decor_types.gd` | ✅ en jeu |
+| `reste_equipe` | Restes d'une équipe | Bidons rouillés, burette, bouteilles, tabourets. Décor. | `ambience/underground_decor_types.gd` | ✅ en jeu |
+| `masque_a_gaz` | Masque à gaz | Vieux masque à gaz au sol (salle effondrée, culs-de-sac). Décor. | `ambience/underground_decor_types.gd` | ✅ en jeu |
+| `stock_depot` | Stock du dépôt | Tonneau, étagères métalliques, table, cartons, tapette à souris (dépôt). Décor. | `ambience/underground_decor_types.gd` | ✅ en jeu |
+| `wagonnet_renverse` | Wagonnet renversé | Wagonnet du kit couché sur le flanc contre une paroi (salle effondrée 55 %), obstacle hors chemin. | `ambience/underground_decor_types.gd` | ✅ en jeu |
+| `decompte_craie` | Décompte à la craie | Bâtons de décompte à la craie sur la paroi. Décor. | `ambience/underground_decor_types.gd` | ✅ en jeu |
+| `croix_danger` | Croix de danger | Croix ou cercle barré à la craie (salle effondrée 80 %). Décor. | `ambience/underground_decor_types.gd` | ✅ en jeu |
+| `fleche_sortie` | Flèche vers la sortie | Flèche à la craie qui pointe vers la zone voisine la plus proche d'une sortie (entrée ou escalier de cave). Décor. | `ambience/underground_decor_types.gd` | ✅ en jeu |
+| `griffures` | Griffures | Quatre sillons sombres dans la paroi, bas (culs-de-sac, front). Décor. | `ambience/underground_decor_types.gd` | ✅ en jeu |
+| `suie_de_lampe` | Suie de lampe | Trace de suie haute sur la paroi (dépôt, chambre). Décor. | `ambience/underground_decor_types.gd` | ✅ en jeu |
+| `coulures` | Coulures | Coulures et moisissure sur la paroi (`assets/decals/`). Décor. | `ambience/underground_decor_types.gd` | ✅ en jeu |
+| `flaque` | Flaque | Flaque luisante au sol, une goutte tombe de la voûte au-dessus. Décor. | `ambience/underground_decor_types.gd` | ✅ en jeu |
+| `toiles` | Toiles d'araignée | Toiles tendues dans l'angle paroi-voûte, surtout dans les culs-de-sac. Décor. | `ambience/underground_decor_types.gd` | ✅ en jeu |
+
+Sons d'ambiance (spatialisés, seulement quand la caméra est sous terre ; synthétisés par
+`UndergroundSoundSynth` faute d'enregistrements, sauf vent, pas de bois et de pierre réutilisés) :
+
+| `id` | Nom affiché | Effet concret | Fichier source | Statut |
+|---|---|---|---|---|
+| `goutte` | Goutte | Goutte d'eau toutes les 2 à 7 s, au-dessus des flaques et dans certaines zones. | `ambience/underground_sound_types.gd` | ✅ en jeu |
+| `craquement_bois` | Craquement de bois | Boisage qui craque (dépôt, galeries, croisements), toutes les 14 à 40 s. | `ambience/underground_sound_types.gd` | ✅ en jeu |
+| `grondement` | Grondement | Grondement sourd de la terre (salle effondrée, front), toutes les 35 à 110 s, porte à 45 m. | `ambience/underground_sound_types.gd` | ✅ en jeu |
+| `cailloux` | Chute de cailloux | Cailloux qui roulent depuis une paroi (salle effondrée, front). | `ambience/underground_sound_types.gd` | ✅ en jeu |
+| `vent_galerie` | Vent dans la galerie | Vent étouffé en boucle près des entrées et à certains croisements. | `ambience/underground_sound_types.gd` | ✅ en jeu |
+| `plainte_bois` | Plainte du boisage | Long gémissement grave du bois, rare. | `ambience/underground_sound_types.gd` | ✅ en jeu |
+| `coups_lointains` | Coups lointains | Inexpliqué : trois coups sourds dans une paroi, loin (≥ 12 m), un bruit rare toutes les 70 à 200 s pour tout le souterrain. | `ambience/underground_sound_types.gd` | ✅ en jeu |
+| `souffle` | Souffle | Inexpliqué : respiration au fond d'un cul-de-sac, loin. | `ambience/underground_sound_types.gd` | ✅ en jeu |
+| `trainee` | Traînée | Inexpliqué : quelque chose qu'on traîne sur le sol, loin. | `ambience/underground_sound_types.gd` | ✅ en jeu |

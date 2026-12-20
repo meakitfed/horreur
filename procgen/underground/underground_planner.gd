@@ -9,25 +9,22 @@ extends RefCounted
 ## Cases réservées devant la trappe de la première cave (l'escalier y passera) : la croissance
 ## part juste après.
 const ANCHOR_RESERVE := 3
+## Trappes essayées par maison pour caler un réseau.
+const ANCHOR_TRIES := 4
 ## Essais de point de départ d'une mine isolée.
 const WILD_TRIES := 12
 
 var ctx: GenContext
 var tuning: UndergroundTuning
 var networks: Array[UndergroundNetwork] = []
-var corridor_ceiling: float = 2.0
-var max_ceiling: float = 2.8
+var corridor_ceiling: float = 2.3
 var _taken: Array[Vector2] = []
 
 
 func _init(p_ctx: GenContext, p_tuning: UndergroundTuning) -> void:
 	ctx = p_ctx
 	tuning = p_tuning
-	max_ceiling = 0.0
-	for m: UndergroundModule in UndergroundModules.LIST:
-		if m.shape == UndergroundModule.Shape.CORRIDOR:
-			corridor_ceiling = m.ceiling
-		max_ceiling = maxf(max_ceiling, m.ceiling)
+	corridor_ceiling = UndergroundModules.by_id(&"couloir").ceiling
 
 
 func plan() -> Array[UndergroundNetwork]:
@@ -47,6 +44,7 @@ func _new_net(rng: RandomNumberGenerator) -> UndergroundNetwork:
 	n.cell = tuning.cell
 	n.step = tuning.level_step
 	n.id = networks.size()
+	n.noise_seed = rng.randi()
 	return n
 
 
@@ -60,38 +58,12 @@ func _settlement_network(st: Settlement, rng: RandomNumberGenerator) -> void:
 	var lots: Array[Lot] = st.lots.duplicate()
 	_shuffle(lots, rng)
 	for lot: Lot in lots:
-		var n: UndergroundNetwork = _new_net(rng)
-		n.yaw = lot.yaw
-		n.origin = lot.center
-		var layout: UndergroundLayout = _layout(n, rng)
-		var links := UndergroundLinks.new(layout, corridor_ceiling)
 		var plan: HousePlan = UndergroundLinks.plan_for(lot, ctx)
-		var fits: Array[UndergroundLinks.Fit] = links.fits(lot, plan, rng, true)
-		if fits.is_empty():
-			continue
-		var f: UndergroundLinks.Fit = fits[0]
-		# Repère calé sur le haut de l'escalier : il tombe au centre de la case (0, 0).
-		var top: Vector2 = Vector2(f.a0, f.across) if f.side % 2 == 0 else Vector2(f.across, f.a0)
-		n.origin = n.to_world(top)
-		f = links.fit_room(lot, plan, f.room, f.side, false)
-		if f == null:
-			continue
-		var dir: Vector2i = UndergroundNetwork.DIRS[f.side]
-		var allowed: Dictionary[Vector2i, bool] = {}
-		for k: int in ANCHOR_RESERVE:
-			allowed[dir * k] = true
-		layout.reserved = allowed.duplicate()
-		var target: int = rng.randi_range(tuning.cells_range.x, tuning.cells_range.y)
-		if layout.grow(dir * ANCHOR_RESERVE, f.side, target) < tuning.cells_range.x / 2:
-			continue
-		layout.reserved.clear()
-		layout.fix_height(max_ceiling)
-		# Pas d'escalier possible (autre lot sur le chemin, trop profond...) : maison suivante.
-		if links.realize(f, allowed) == null:
-			continue
-		_link_others(n, layout, links, st, lot, rng)
-		_finish(n, layout, rng)
-		return
+		# Plusieurs trappes possibles : la première dont le réseau pousse assez et dont
+		# l'escalier se réalise.
+		for k: int in ANCHOR_TRIES:
+			if _anchor_network(st, lot, plan, k, rng):
+				return
 	# Aucune cave ne peut caler le réseau : mine sous l'établissement, tournée comme ses maisons
 	# (les caves alignées peuvent encore s'y relier).
 	if not st.lots.is_empty():
@@ -101,9 +73,44 @@ func _settlement_network(st: Settlement, rng: RandomNumberGenerator) -> void:
 		var layout2: UndergroundLayout = _layout(n2, rng)
 		var target2: int = rng.randi_range(tuning.cells_range.x, tuning.cells_range.y)
 		if layout2.grow(Vector2i.ZERO, rng.randi_range(0, 3), target2) >= tuning.cells_range.x / 2:
-			layout2.fix_height(max_ceiling)
+			layout2.fix_height()
 			_link_others(n2, layout2, UndergroundLinks.new(layout2, corridor_ceiling), st, null, rng)
 			_finish(n2, layout2, rng)
+
+
+## Réseau calé sur la k-ième trappe possible de la maison du lot. Vrai si gardé.
+func _anchor_network(st: Settlement, lot: Lot, plan: HousePlan, k: int, rng: RandomNumberGenerator) -> bool:
+	var n: UndergroundNetwork = _new_net(rng)
+	n.yaw = lot.yaw
+	n.origin = lot.center
+	var layout: UndergroundLayout = _layout(n, rng)
+	var links := UndergroundLinks.new(layout, corridor_ceiling)
+	var fits: Array[UndergroundLinks.Fit] = links.fits(lot, plan, rng, true)
+	if fits.size() <= k:
+		return false
+	var f: UndergroundLinks.Fit = fits[k]
+	# Repère calé sur le haut de l'escalier : il tombe au centre de la case (0, 0).
+	var top: Vector2 = Vector2(f.a0, f.across) if f.side % 2 == 0 else Vector2(f.across, f.a0)
+	n.origin = n.to_world(top)
+	f = links.fit_room(lot, plan, f.room, f.side, false)
+	if f == null:
+		return false
+	var dir: Vector2i = UndergroundNetwork.DIRS[f.side]
+	var allowed: Dictionary[Vector2i, bool] = {}
+	for i: int in ANCHOR_RESERVE:
+		allowed[dir * i] = true
+	layout.reserved = allowed.duplicate()
+	var target: int = rng.randi_range(tuning.cells_range.x, tuning.cells_range.y)
+	if layout.grow(dir * ANCHOR_RESERVE, f.side, target) < tuning.cells_range.x / 2:
+		return false
+	layout.reserved.clear()
+	layout.fix_height()
+	# Pas d'escalier possible (autre lot sur le chemin, trop profond...) : essai suivant.
+	if links.realize(f, allowed) == null:
+		return false
+	_link_others(n, layout, links, st, lot, rng)
+	_finish(n, layout, rng)
+	return true
 
 
 ## Autres caves de l'établissement, alignées sur le réseau, reliées avec cellar_link_chance.
@@ -129,7 +136,7 @@ func _wild_network(rng: RandomNumberGenerator) -> void:
 		var target: int = rng.randi_range(tuning.cells_range.x, tuning.cells_range.y)
 		if layout.grow(Vector2i.ZERO, rng.randi_range(0, 3), target) < tuning.cells_range.x / 2:
 			continue
-		layout.fix_height(max_ceiling)
+		layout.fix_height()
 		if _finish(n, layout, rng):
 			return
 

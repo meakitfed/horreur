@@ -24,10 +24,19 @@ paths:
 ## Ordre
 heightmap -> biomes -> settlements (lots + aplanissement) -> roads (tracé + creusement) -> underground
 (mines : trappes dans `ctx.mine_hatches`, tranchées dans `ctx.ground_holes`, îlots ; `docs/monde/SOUTERRAINS.md`) -> houses
-(perrons aplanis, sous-sols dans `ctx.ground_holes`, îlots dans `ctx.nav_islands`) -> terrain (maillage,
+(perrons aplanis, sous-sols dans `ctx.ground_holes`, îlots dans `ctx.nav_islands`, accès aux caves dans `ctx.cellars`) -> terrain (maillage,
 splat, collision percés : relief définitif) -> vegetation -> navigation (tuiles autour des routes et
 établissements, cuit `ctx.nav_geometry` ; chaque maison = îlot relié par des liens) -> spawn -> monster.
 Une étape qui modifie la hauteur passe avant `terrain`.
+
+## Zones souterraines (`ctx.underground_zones`)
+Rempli par `underground` (`procgen/underground/underground_zones.gd`), lu par l'éclairage et
+l'ambiance. `UndergroundZone` : `id`, `network`, `kind` (`&"room"`, `&"gallery"`, `&"junction"`,
+`&"dead_end"`, `&"entrance"`, `&"stair"`), `room_type` (id d'archétype ou `&""`), `cells`
+(cases du réseau), `bounds` (AABB monde), `center`, `floor_points`, `ceiling_points`,
+`wall_points` + `wall_normals` (monde, normales vers l'air), `height` (sol-voûte), `neighbors`
+(ids des zones voisines). Chaque case maillée appartient à une seule zone. Une tranchée n'a pas
+de voûte (`ceiling_points` = niveau du terrain).
 
 ## Végétation
 Une espèce = une ligne de `VegetationSpecies.TABLE` (densité par biome, bosquets, lisière, collision).

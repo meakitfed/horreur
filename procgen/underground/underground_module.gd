@@ -19,13 +19,15 @@ enum Shape { CORRIDOR, ROOM, SLOPE, TRENCH, STAIR }
 @export var any_openings: bool = false
 ## Poids entre modules qui conviennent à la même case.
 @export var weight: float = 1.0
-## Demi-largeur intérieure (m) et hauteur du plafond (m) : collisions.
-@export var half_width: float = 1.12
-@export var ceiling: float = 2.0
+## Profil par défaut (m) des cases posées hors croissance (passages vers les caves, descentes
+## d'entrée) et porte de l'escalier des caves ; les galeries tirent le leur par rang
+## (UndergroundLayout.PROFILES), les salles celui de leur archétype.
+@export var half_width: float = 1.25
+@export var ceiling: float = 2.3
 ## Rails au sol (couloirs droits) et chance d'un wagonnet posé dessus.
 @export var rails: bool = false
 @export_range(0.0, 1.0) var cart_chance: float = 0.0
-## Chance de caisses contre un mur (salles, culs-de-sac).
+## Chance de caisses contre un mur (culs-de-sac ; salles : celle de l'archétype).
 @export_range(0.0, 1.0) var crate_chance: float = 0.0
 ## Scène d'habillage complète (facultative, repère : centre de la case au sol, ouvertures de
 ## référence). Chaîne et non ressource : le module reste valide sans l'asset.

@@ -28,6 +28,14 @@ func run(_tree: SceneTree) -> void:
 		_expect(survie, CATALOGUE, "critère d'abri", c.id)
 	for mod: UndergroundModule in UndergroundModules.LIST:
 		_expect(survie, CATALOGUE, "module souterrain", mod.id)
+	for rt: UndergroundRoomType in UndergroundRoomTypes.LIST:
+		_expect(survie, CATALOGUE, "salle souterraine", rt.id)
+	for et: UndergroundEntranceType in UndergroundEntranceTypes.LIST:
+		_expect(survie, CATALOGUE, "entrée souterraine", et.id)
+	for dt: UndergroundDecorType in UndergroundDecorTypes.list():
+		_expect(survie, CATALOGUE, "décor souterrain", dt.id)
+	for st: UndergroundSoundType in UndergroundSoundTypes.list():
+		_expect(survie, CATALOGUE, "son souterrain", st.id)
 	for ev: DirectorEvent in SurvivalRegistry.EVENTS:
 		_expect(monstres, CATALOGUE_MONSTRES, "événement", ev.id)
 	for m: MonsterDef in MonsterRegistry.DEFS:

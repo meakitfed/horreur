@@ -4,6 +4,8 @@ extends Node
 ## brouillard éclairé du monde n'y entrent pas, seule la lampe compte) et masquage des réseaux
 ## quand la caméra est dehors, loin de leurs entrées et des trappes (le terrain ne fait pas
 ## occultation : sans cela, les galeries proches seraient dessinées sous le sol).
+## Le plan d'eau est masqué dans les galeries (paramètre global underground_inside) et, vu de
+## dehors, au-dessus des souterrains (masque underground_water_mask : bouches, puits).
 ## Ordre : process_priority après la météo et DayLight, qui réécrivent l'environnement à chaque
 ## image ; les valeurs d'origine sont reprises dès qu'un autre système les a changées.
 
@@ -21,6 +23,9 @@ const CHECK_EVERY := 0.2
 const PRIORITY := 120
 
 var networks: Array[UndergroundNetwork] = []
+## Masque du plan d'eau au-dessus des souterrains (UndergroundWaterMask) et côté de la carte.
+var water_mask: Texture2D
+var map_size: float = 0.0
 var roots: Array[Node3D] = []
 ## Environnement piloté (tests) ; sinon celui de la caméra.
 var environment: Environment
@@ -35,6 +40,19 @@ var _wrote: Dictionary[StringName, Variant] = {}
 func _init() -> void:
 	name = "UndergroundRuntime"
 	process_priority = PRIORITY
+
+
+func _enter_tree() -> void:
+	if water_mask != null:
+		RenderingServer.global_shader_parameter_set(&"underground_water_mask", water_mask)
+		RenderingServer.global_shader_parameter_set(&"underground_mask_size", map_size)
+
+
+func _exit_tree() -> void:
+	if _inside:
+		RenderingServer.global_shader_parameter_set(&"underground_inside", 0.0)
+	if water_mask != null:
+		RenderingServer.global_shader_parameter_set(&"underground_mask_size", 0.0)
 
 
 func _process(dt: float) -> void:
@@ -60,13 +78,17 @@ func is_inside(p: Vector3) -> bool:
 		if c == null or c.role == UndergroundNetwork.Role.TRENCH:
 			continue
 		var y0: float = n.level_y(c.level) - INSIDE_MARGIN
-		if p.y > y0 and p.y < n.level_y(c.level) + c.rise + UndergroundShapes.ENV_H:
+		if p.y > y0 and p.y < n.level_y(c.level) + c.rise + maxf(UndergroundShapes.ENV_H, c.ceil + 1.6):
 			return true
 	return false
 
 
 func _update(p: Vector3) -> void:
+	var was: bool = _inside
 	_inside = is_inside(p)
+	if _inside != was:
+		# Le plan d'eau du monde (env/water.gdshader) passe sous terre : masqué dans les galeries.
+		RenderingServer.global_shader_parameter_set(&"underground_inside", 1.0 if _inside else 0.0)
 	for k: int in networks.size():
 		if k >= roots.size() or not is_instance_valid(roots[k]):
 			continue

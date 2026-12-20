@@ -29,14 +29,26 @@ class Cell:
 	var rise_dir: int = -1
 	## Montée de la pente sur la case (m) : un pas de niveau, ou moins pour la dernière tranchée.
 	var rise: float = 0.0
-	## Salle (case large et plus haute).
+	## Salle : la case appartient à la salle n° room_id (UndergroundNetwork.rooms).
 	var room: bool = false
+	var room_id: int = -1
+	## Rang de la galerie (0 = galerie principale, large ; 2 = galerie secondaire, étroite).
+	var rank: int = 2
+	## Profil nominal de la galerie (m) : demi-largeur libre, hauteur sous plafond au milieu,
+	## retombée de la voûte sur les côtés. Le bruit des parois ne fait qu'agrandir ce profil.
+	var hw: float = 1.25
+	var ceil: float = 2.3
+	var arch: float = 0.25
+	## Boisage (cadres de bois) sur cette case.
+	var timbered: bool = false
 	## Id du module retenu (UndergroundModules), renseigné après la croissance.
 	var module: StringName = &""
 	## Quart de tour appliqué au module (0..3) pour faire coïncider ses ouvertures.
 	var turn: int = 0
-	## Tranchée : hauteur maximale du terrain sur la case (haut des murs).
+	## Tranchée, puits : hauteur maximale du terrain sur la case + margelle (haut des murs).
 	var ground_top: float = 0.0
+	## Puits d'entrée au centre de la case : demi-côté (m), 0 si aucun.
+	var shaft: float = 0.0
 	## Sol de la case en y monde au centre (calculé avec y_ref).
 	var floor_y: float = 0.0
 
@@ -54,9 +66,13 @@ class Cell:
 ## Entrée en surface : case de tranchée dont un côté donne sur le terrain.
 class Entrance:
 	var cell := Vector2i.ZERO
-	## Côté (0..3) qui débouche dehors.
+	## Côté (0..3) qui débouche dehors (-1 : puits, débouche vers le haut).
 	var side: int = 0
-	## Point dans la tranchée et point sur le terrain devant (monde).
+	## Archétype (UndergroundEntranceTypes) et genre (UndergroundEntranceType.Kind : 0 galerie en
+	## paroi, 1 puits à échelle).
+	var type: StringName = &""
+	var kind: int = 0
+	## Point dans la tranchée (ou au pied du puits) et point sur le terrain devant (monde).
 	var inside := Vector3.ZERO
 	var outside := Vector3.ZERO
 
@@ -86,7 +102,32 @@ class Link:
 	var y_foot: float = 0.0
 
 
+## Salle : bloc de cases d'un archétype (UndergroundRoomTypes), même niveau, sol plat.
+class Room:
+	var id: int = 0
+	var type: StringName = &""
+	var cells: Array[Vector2i] = []
+	## Rectangle de cases (bornes incluses).
+	var lo := Vector2i.ZERO
+	var hi := Vector2i.ZERO
+	var level: int = 0
+	## Piliers de roche laissés (repère du réseau, x z) et rayon.
+	var pillars: PackedVector2Array = PackedVector2Array()
+	var pillar_r: float = 1.0
+	## Tas d'éboulis au sol : (x, z, hauteur), rayon commun heap_r.
+	var heaps: PackedVector3Array = PackedVector3Array()
+	var heap_r: float = 2.4
+
+	## Rectangle intérieur (repère du réseau) avant le retrait des parois.
+	func rect(cell_size: float) -> Rect2:
+		var a := Vector2(lo) * cell_size - Vector2.ONE * cell_size * 0.5
+		var b := Vector2(hi) * cell_size + Vector2.ONE * cell_size * 0.5
+		return Rect2(a, b - a)
+
+
 var id: int = 0
+## Graine du bruit des parois (tirée par le planificateur).
+var noise_seed: int = 0
 var origin := Vector2.ZERO
 var yaw: float = 0.0
 var cell: float = 6.0
@@ -96,6 +137,7 @@ var step: float = 1.5
 var cells: Dictionary[Vector2i, Cell] = {}
 var entrances: Array[Entrance] = []
 var links: Array[Link] = []
+var rooms: Array[Room] = []
 
 
 func has(at: Vector2i) -> bool:
@@ -169,8 +211,11 @@ func signature() -> String:
 	var parts: PackedStringArray = ["%d|%.3f,%.3f|%.4f|%.3f" % [id, origin.x, origin.y, yaw, y_ref]]
 	for k: Vector2i in keys:
 		var c: Cell = cells[k]
-		parts.append("%d,%d:%d:%d:%d:%d:%s" % [k.x, k.y, c.mask, c.role, c.level, c.rise_dir, c.module])
+		parts.append("%d,%d:%d:%d:%d:%d:%s:%d:%.2f:%.2f" % [k.x, k.y, c.mask, c.role, c.level, c.rise_dir, c.module, c.room_id, c.hw, c.ceil])
+	for r: Room in rooms:
+		parts.append("R%d:%s:%d" % [r.id, r.type, r.cells.size()])
 	for l: Link in links:
 		parts.append("L%d" % l.house_seed)
-	parts.append("E%d" % entrances.size())
+	for e: Entrance in entrances:
+		parts.append("E%d,%d:%d:%s" % [e.cell.x, e.cell.y, e.side, e.type])
 	return ";".join(parts)

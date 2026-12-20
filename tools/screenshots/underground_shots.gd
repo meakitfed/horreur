@@ -76,10 +76,31 @@ func _run() -> void:
 		var target := Vector3(look.x, c.floor_y + EYE, look.y)
 		await _shot("galerie_%s_lampe" % c.module, eye, target, true)
 		await _shot("galerie_%s_noir" % c.module, eye, target, false)
+	# Une salle de chaque archétype (tous réseaux) : vue depuis un coin vers le centre.
+	var types: Dictionary[StringName, bool] = {}
+	for net: UndergroundNetwork in ctx.underground:
+		for r: UndergroundNetwork.Room in net.rooms:
+			if types.has(r.type):
+				continue
+			types[r.type] = true
+			# Depuis une entrée de la salle (bord ouvert vers une galerie), vers son centre.
+			var rect: Rect2 = r.rect(net.cell)
+			var entry: Vector2 = net.cell_center(r.cells[0])
+			for at: Vector2i in r.cells:
+				for s: int in 4:
+					var nb: UndergroundNetwork.Cell = net.get_cell(at + UndergroundNetwork.DIRS[s])
+					if net.get_cell(at).mask & (1 << s) and nb != null and nb.room_id != r.id:
+						entry = net.cell_center(at) + Vector2(UndergroundNetwork.DIRS[s]) * (net.cell * 0.5 - 0.3)
+			var a: Vector2 = net.to_world(entry)
+			var b: Vector2 = net.to_world(rect.get_center())
+			var y: float = net.level_y(r.level)
+			await _shot("salle_%s_lampe" % r.type, Vector3(a.x, y + EYE, a.y), Vector3(b.x, y + 1.2, b.y), true)
 	for l: UndergroundNetwork.Link in n.links:
 		var eye2: Vector3 = l.basement + (l.basement - l.top).normalized() * 1.2 + Vector3.UP * EYE
 		await _shot("cave_trappe_%d" % l.house_seed, eye2, l.bottom, true)
 		break
+	await _entrance_shots(ctx)
+	await _lit_shots(world, ctx)
 	print("planches écrites dans %s" % _dir)
 	quit(0)
 
@@ -92,3 +113,54 @@ func _shot(name: String, eye: Vector3, target: Vector3, lamp: bool) -> void:
 		await process_frame
 	var img: Image = root.get_viewport().get_texture().get_image()
 	img.save_png(_dir.path_join(name + ".png"))
+
+
+## Une entrée de chaque genre (tous réseaux) : galerie en paroi vue du parvis et de dedans vers
+## la sortie ; puits vu du bord (en plongée) et du pied (vers le haut, avec l'échelle).
+func _entrance_shots(ctx: GenContext) -> void:
+	var done: Dictionary[int, bool] = {}
+	for n: UndergroundNetwork in ctx.underground:
+		for e: UndergroundNetwork.Entrance in n.entrances:
+			if done.has(e.kind):
+				continue
+			done[e.kind] = true
+			var center: Vector2 = n.to_world(n.cell_center(e.cell))
+			var y0: float = e.inside.y
+			if e.kind == UndergroundEntranceType.Kind.SHAFT:
+				var away: Vector3 = (e.outside - Vector3(center.x, e.outside.y, center.y)).normalized()
+				var rim := Vector3(center.x, e.outside.y, center.y) + away * 3.5 + Vector3.UP * EYE
+				await _shot("puits_dehors", rim, Vector3(center.x, y0, center.y), true)
+				await _shot("puits_loin", rim + away * 6.0 + Vector3.UP * 1.0, Vector3(center.x, e.outside.y, center.y), false)
+				var foot := Vector3(center.x, y0 + EYE, center.y) - away * 0.5
+				await _shot("puits_pied", foot, Vector3(center.x, y0 + 8.0, center.y) + away * 0.6, true)
+			else:
+				var out_dir: Vector3 = (e.outside - e.inside).normalized()
+				out_dir.y = 0.0
+				out_dir = out_dir.normalized()
+				var front: Vector3 = e.outside + out_dir * 7.0 + Vector3.UP * EYE
+				await _shot("paroi_dehors", front, e.inside + Vector3.UP * 1.2, false)
+				await _shot("paroi_dehors_lampe", front, e.inside + Vector3.UP * 1.2, true)
+				var inner: Vector3 = e.inside - out_dir * 7.0 + Vector3.UP * EYE
+				await _shot("paroi_dedans", inner, e.outside + out_dir * 5.0 + Vector3.UP * 1.0, true)
+
+
+## Une salle éclairée (premier circuit d'éclairage), éteinte puis allumée.
+func _lit_shots(world: Node3D, ctx: GenContext) -> void:
+	var rt: MineLightsRuntime = world.find_child("MineLights", true, false) as MineLightsRuntime
+	if rt == null or rt.circuits.is_empty():
+		return
+	var c: MineCircuit = rt.circuits[0]
+	for cc: MineCircuit in rt.circuits:
+		if cc.fixtures.size() > c.fixtures.size():
+			c = cc
+	var f: MineCircuit.Fixture = c.fixtures[0]
+	var z: UndergroundZone = ctx.underground_zones[f.zone]
+	var target: Vector3 = f.lights[0] if not f.lights.is_empty() else f.xf.origin
+	var eye: Vector3 = z.floor_points[0] + Vector3.UP * EYE
+	if eye.distance_to(target) < 2.0 and z.floor_points.size() > 1:
+		eye = z.floor_points[z.floor_points.size() - 1] + Vector3.UP * EYE
+	await _shot("eclairage_eteint", eye, target, true)
+	rt.net_set_circuit(c.id, true)
+	for _i: int in 240:
+		await process_frame
+	await _shot("eclairage_allume", eye, target, false)

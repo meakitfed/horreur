@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="MineLightFixture" format=3]
+
+[ext_resource type="Script" path="res://procgen/underground/lights/mine_light_fixture.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"mine_bulb_string"
+weight = 2.0
+mount = 1
+kind = &"bulb"
+model = "proc:bulb"
+zone_kinds = PackedStringArray("gallery", "dead_end", "room")
+room_types = PackedStringArray("depot", "front")
+min_cells = 2
+drop = Vector2(0.15, 0.25)
+spacing = 2.4
+max_per_zone = 1
+lights_every = 2
+energy = 1.0
+light_range = 4.5
+shadow_priority = 0.0

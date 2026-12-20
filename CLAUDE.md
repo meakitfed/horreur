@@ -6,7 +6,7 @@ Démo d'horreur à la 1re personne, de nuit, glaciale, en coop Steam (4 joueurs)
 ## Carte
 `core/` harnais de génération · `procgen/<concept>/` une étape par concept (`house/` : maisons) ·
 `monsters/` (`_base/` générique, `<nom>/`) · `net/` multijoueur · `weather/` · `player/` · `menu/` ·
-`main.tscn` scène de partie (G : nouvelle graine) · `intro/van/` camionnette d'attente du début de partie
+`main.tscn` scène de partie (G : nouvelle graine ; F6, debug : téléporte de cave en cave, `debug/`) · `intro/van/` camionnette d'attente du début de partie
 (message radio facultatif : `assets/audio/radio/mission.ogg`) · `interaction/` · `survival/` boucle de survie (ajouter objet, aliment, maladie, arme, événement… :
 `survival/AJOUTER.md`) · `audio/` · `env/` · `assets/` (CC0, sources dans `assets/CREDITS.md`) · `tests/` · `tools/`.
 Le détail d'un domaine est dans `.claude/rules/<domaine>.md`, chargé quand on touche ses fichiers.
@@ -15,6 +15,10 @@ Le détail d'un domaine est dans `.claude/rules/<domaine>.md`, chargé quand on 
 - GDScript typé strict (`untyped_declaration` = erreur). Commentaires et textes en français.
 - Déterminisme absolu (le monde n'est jamais envoyé sur le réseau) : aléatoire seulement via
   `ctx.rng("<clé>")` / `ctx.seed_for(...)`, jamais `randi()`/`randf()` globaux ni l'heure.
+- Monde solo réutilisé d'un lancement à l'autre (debug) : `WorldCache` garde la graine avec une empreinte
+  auto de `core/` + `procgen/` (toute modif y régénère le monde). Génération changée ailleurs (assets,
+  monstres…) : incrémenter `WorldCache.GEN_VERSION`. À la main : supprimer
+  `%APPDATA%\Godot\app_userdata\Horreur\world_cache.cfg`.
 - Surfaces des pas : meta `surface` (`mud`, `wood`, `stone`) ou méthode `surface_at(point)`.
 
 ## Organisation

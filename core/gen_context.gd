@@ -22,8 +22,22 @@ var roads := RoadNetwork.new()
 ## Réseaux souterrains (mines) : rempli par underground, lu par houses (trappes), terrain (via
 ## ground_holes) et navigation (via nav_islands).
 var underground: Array[UndergroundNetwork] = []
+## Zones des souterrains (salles, tronçons, croisements, entrées, escaliers) avec points d'ancrage
+## au sol, au plafond et aux parois : rempli par underground, lu par l'éclairage et l'ambiance.
+var underground_zones: Array[UndergroundZone] = []
+## Racine de chaque réseau (même ordre que underground), où l'ambiance pose son décor (masquée
+## avec le réseau) : rempli par underground, lu par underground_ambience.
+var underground_roots: Array[Node3D] = []
+## Paysage sonore du souterrain (null dans l'éditeur) : créé par underground, nourri par
+## underground_ambience.
+var underground_soundscape: UndergroundSoundscape
+## Emplacements pris par les luminaires et commandes des mines (x, y, z monde, rayon) : rempli
+## par underground_lights, évité par le décor de underground_ambience.
+var underground_reserved: Array[Vector4] = []
 ## Trappe de cave vers la mine par graine de maison : rempli par underground, lu par houses.
 var mine_hatches: Dictionary[int, MineHatch] = {}
+## Accès aux caves (sous-sols) des maisons : rempli par houses, lu par le debug (CellarTour).
+var cellars: Array[CellarSpot] = []
 ## Rempli par spawn : position et orientation du joueur.
 var spawn := Transform3D.IDENTITY
 ## Trous du sol (emprises des sous-sols) : rempli par houses, découpé par terrain

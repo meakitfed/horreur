@@ -14,6 +14,7 @@ extends Node3D
 ## Monstres procéduraux : PMSpawner (« ProcMonsters ») en fait apparaître pendant la partie, à
 ## partir de la sortie de la camionnette (décision de l'hôte, construits chez chacun).
 ## Survie : SurvivalGame (« Survival », survival/) ; état envoyé à chaque monde prêt.
+## Solo (debug) : graine réutilisée au lancement suivant (WorldCache) ; F6 : visite des caves (CellarTour).
 
 const PLAYER_SCENE: PackedScene = preload("res://player/player.tscn")
 const PAUSE_SCENE: PackedScene = preload("res://menu/pause_menu.tscn")
@@ -82,6 +83,12 @@ func _ready() -> void:
 	add_child(_survival)
 	_board_van()
 	add_child(PAUSE_SCENE.instantiate())
+	if OS.is_debug_build():
+		var tour := CellarTour.new()
+		tour.name = &"CellarTour"
+		tour.source = func() -> Array:
+			return [] if _world.busy or _van != null else [_world.ctx, local_player]
+		add_child(tour)
 	_talk_label.visible = false
 
 	if _is_online():
@@ -115,6 +122,11 @@ func _unhandled_input(event: InputEvent) -> void:
 
 func _is_online() -> bool:
 	return _net != null and bool(_net.call(&"is_online"))
+
+
+## Partie solo lancée depuis le menu (ni scène lancée seule, ni réseau).
+func _is_solo_session() -> bool:
+	return _net != null and bool(_net.get(&"in_game")) and not _is_online()
 
 
 func _spawn_player(id: int) -> void:
@@ -202,6 +214,8 @@ func _generate_local(new_seed: int) -> void:
 		await get_tree().process_frame
 	_pm_spawner.clear()
 	await _world.generate(new_seed)
+	if _is_solo_session():
+		WorldCache.remember(new_seed)  # Réutilisé au prochain lancement solo (debug).
 	_pm_spawner.bind_world(_world.ctx)
 	# player_caught : on garde le comportement par défaut du module (vue rendue au joueur).
 	for monster: Monster in _world.ctx.monsters:

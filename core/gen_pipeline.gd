@@ -9,6 +9,10 @@ const STEPS: Array[Script] = [
 	preload("res://procgen/roads/road_step.gd"),
 	# Souterrains avant les maisons (trappes des caves) et le terrain (trous des tranchées).
 	preload("res://procgen/underground/underground_step.gd"),
+	# Éclairage allumable des mines (lit ctx.underground_zones).
+	preload("res://procgen/underground/lights/mine_lights_step.gd"),
+	# Ambiance des mines (décor, sons) : après l'éclairage, dont elle évite les emplacements.
+	preload("res://procgen/underground/ambience/underground_ambience_step.gd"),
 	# Maisons avant le terrain : leurs sous-sols percent le sol (ctx.ground_holes).
 	preload("res://procgen/house/house_step.gd"),
 	preload("res://procgen/terrain/terrain_step.gd"),

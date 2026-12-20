@@ -20,7 +20,27 @@ void vertex() {
 	world_pos = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
 }
 
+// 1 quand la caméra locale est dans une galerie (UndergroundRuntime) : le plan d'eau, qui
+// couvre toute la carte, traverserait les galeries creusées sous le niveau de l'eau.
+global uniform float underground_inside;
+// Masque des souterrains (UndergroundWaterMask) : noir là où des galeries passent sous un terrain
+// plus haut que l'eau ; vue par une bouche ou un puits, l'eau y traverserait les galeries.
+// underground_mask_size = côté de la carte (0 : pas de masque).
+global uniform sampler2D underground_water_mask;
+global uniform float underground_mask_size;
+
 void fragment() {
+	if (underground_inside > 0.5) {
+		discard;
+	}
+	if (underground_mask_size > 0.0) {
+		ivec2 ts = textureSize(underground_water_mask, 0);
+		vec2 uv = world_pos.xz / underground_mask_size + 0.5;
+		ivec2 px = clamp(ivec2(uv * vec2(ts)), ivec2(0), ts - ivec2(1));
+		if (texelFetch(underground_water_mask, px, 0).r < 0.5) {
+			discard;
+		}
+	}
 	vec2 uv = world_pos.xz * normal_scale;
 	vec3 n1 = texture(normal_a, uv + TIME * drift_a).rgb;
 	vec3 n2 = texture(normal_b, uv * 1.7 + TIME * drift_b).rgb;

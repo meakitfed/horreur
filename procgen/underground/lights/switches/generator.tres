@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="MineLightSwitch" format=3]
+
+[ext_resource type="Script" path="res://procgen/underground/lights/mine_light_switch.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"generator"
+weight = 0.8
+mount = 1
+model = &"generator"
+zone_kinds = PackedStringArray("room")
+prompt_on = "Démarrer le groupe électrogène"
+prompt_off = "Couper le groupe électrogène"
+click_sound = &"click_rotary"
+behaviour = &"slow_start"
+hum = 0.9
+hum_pitch = 0.45
+size = Vector3(1.0, 0.78, 0.6)
+center = Vector3(0, 0.39, 0)
+solid = true

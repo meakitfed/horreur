@@ -9,6 +9,8 @@ const WOOD_DARK := Color(0.19, 0.13, 0.08)
 const ROCK := Color(0.16, 0.15, 0.14)
 const GROUND := Color(0.11, 0.10, 0.09)
 const IRON := Color(0.22, 0.17, 0.13)
+const EARTH_SHADER: Shader = preload("res://procgen/underground/mine_earth.gdshader")
+const PLANKS := "res://env/materials/planks_dark.tres"
 ## Échelle des UV triplanaires (répétitions par mètre).
 const UV_SCALE := 0.35
 
@@ -59,6 +61,40 @@ static func ground_from(kit: UndergroundKit) -> Material:
 	m.uv1_world_triplanar = true
 	m.uv1_scale = Vector3.ONE * UV_SCALE
 	_mats[&"kit_ground"] = m
+	return m
+
+
+## Terre des galeries (mine_earth.gdshader), texturée par le sol du kit s'il est importé.
+static func earth(kit: UndergroundKit) -> Material:
+	var src: Material = kit.ground() if kit != null else null
+	var key: StringName = &"earth_kit" if src is BaseMaterial3D else &"earth"
+	if _mats.has(key):
+		return _mats[key]
+	var m := ShaderMaterial.new()
+	m.shader = EARTH_SHADER
+	if src is BaseMaterial3D:
+		var b: BaseMaterial3D = src as BaseMaterial3D
+		m.set_shader_parameter(&"has_tex", b.albedo_texture != null)
+		m.set_shader_parameter(&"albedo_tex", b.albedo_texture)
+		m.set_shader_parameter(&"normal_tex", b.normal_texture)
+		if src is ORMMaterial3D:
+			m.set_shader_parameter(&"orm_tex", (src as ORMMaterial3D).orm_texture)
+	_mats[key] = m
+	return m
+
+
+## Planches du cuvelage (escaliers des caves, cadres de portail), en triplanaire.
+static func planks() -> Material:
+	if _mats.has(&"planks"):
+		return _mats[&"planks"]
+	var m: Material = material(&"wood")
+	if ResourceLoader.exists(PLANKS):
+		var src: BaseMaterial3D = (load(PLANKS) as BaseMaterial3D).duplicate() as BaseMaterial3D
+		src.uv1_triplanar = true
+		src.uv1_world_triplanar = true
+		src.uv1_scale = Vector3.ONE * 0.6
+		m = src
+	_mats[&"planks"] = m
 	return m
 
 

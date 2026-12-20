@@ -20,6 +20,15 @@ var reserved: Dictionary[Vector2i, bool] = {}
 var taken: Array[Vector2] = []
 ## Hauteur du terrain au départ (borne du relief).
 var h_start: float = 0.0
+## Case de départ (jamais retirée : l'escalier de la première cave y aboutit).
+var _start := Vector2i.ZERO
+
+## Profils par rang : demi-largeur min / max, plafond min / max, voûte, chance de boisage.
+const PROFILES: Array[Array] = [
+	[1.55, 1.85, 2.75, 3.05, 0.35, 0.12],
+	[1.35, 1.5, 2.45, 2.65, 0.3, 0.2],
+	[1.25, 1.32, 2.3, 2.4, 0.25, 0.3],
+]
 
 
 func _init(p_net: UndergroundNetwork, p_tuning: UndergroundTuning, p_ctx: GenContext, p_rng: RandomNumberGenerator) -> void:
@@ -30,16 +39,22 @@ func _init(p_net: UndergroundNetwork, p_tuning: UndergroundTuning, p_ctx: GenCon
 
 
 ## Fait pousser target cases depuis start, premier couloir vers first_side. Renvoie le nombre posé.
+## Chaque bout ouvert porte un rang (0 = galerie principale, large) : un embranchement est d'un
+## rang plus étroit. Des salles (archétypes UndergroundRoomTypes) sont posées de temps en temps.
 func grow(start: Vector2i, first_side: int, target: int) -> int:
 	h_start = ground_min(start)
 	if not usable(start):
 		return 0
-	net.add(start)
+	_start = start
+	profile(net.add(start), 0)
+	var placer := UndergroundRoomPlacer.new(self)
 	var ends: Array[Vector2i] = [Vector2i(start.x, start.y)]
 	var sides: Array[int] = [first_side]
+	var ranks: Array[int] = [0]
 	if rng.randf() < 0.5:
 		ends.append(start)
 		sides.append((first_side + 2) % 4)
+		ranks.append(0)
 	var guard: int = target * 12
 	while net.cells.size() < target and not ends.is_empty() and guard > 0:
 		guard -= 1
@@ -47,27 +62,70 @@ func grow(start: Vector2i, first_side: int, target: int) -> int:
 		var k: int = ends.size() - 1 if rng.randf() < 0.7 else rng.randi_range(0, ends.size() - 1)
 		var a: Vector2i = ends[k]
 		var side: int = sides[k]
+		var rank: int = ranks[k]
 		ends.remove_at(k)
 		sides.remove_at(k)
+		ranks.remove_at(k)
 		var b: Vector2i = a + UndergroundNetwork.DIRS[side]
 		if net.has(b) or not usable(b):
 			continue
 		var from: UndergroundNetwork.Cell = net.get_cell(a)
 		var lv: int = side_level(from, side)
+		if not from.room and not from.is_slope() and net.cells.size() > 3 and rng.randf() < tuning.room_chance:
+			var exits: Array[Vector4i] = []
+			if placer.stamp(b, side, lv, rank, exits):
+				net.connect_cells(a, side)
+				for e: Vector4i in exits:
+					ends.append(Vector2i(e.x, e.y))
+					sides.append(e.z)
+					ranks.append(e.w)
+				continue
 		var c: UndergroundNetwork.Cell = net.add(b)
 		c.level = lv
+		profile(c, rank)
 		var straight_ok: bool = from.open_count() <= 1 or from.mask & (1 << ((side + 2) % 4)) != 0
 		if straight_ok and not from.room and rng.randf() < tuning.slope_chance:
 			_make_slope(c, side, lv)
-		elif rng.randf() < tuning.room_chance:
-			c.room = true
 		net.connect_cells(a, side)
-		for s: int in _next_sides(c, side):
+		for s: Vector2i in _next_sides(c, side, rank):
 			ends.append(b)
-			sides.append(s)
+			sides.append(s.x)
+			ranks.append(s.y)
 	_flatten_dead_slopes()
+	_prune_stubs()
+	placer.ensure_room()
+	placer.dead_end_rooms(_start)
 	_add_loops()
 	return net.cells.size()
+
+
+## Profil d'une galerie de rang rank (largeur, hauteur, voûte, boisage), un peu varié par case.
+func profile(c: UndergroundNetwork.Cell, rank: int) -> void:
+	var r: int = clampi(rank, 0, PROFILES.size() - 1)
+	var p: Array = PROFILES[r]
+	c.rank = r
+	c.hw = rng.randf_range(float(p[0]), float(p[1]))
+	c.ceil = rng.randf_range(float(p[2]), float(p[3]))
+	c.arch = float(p[4])
+	c.timbered = rng.randf() < float(p[5])
+
+
+## Bouts de galerie d'une seule case piqués sur un croisement : retirés (rien ne justifie
+## une niche de 6 m). Les longs culs-de-sac restent (et peuvent devenir des fronts de taille).
+func _prune_stubs() -> void:
+	for at: Vector2i in sorted_keys(net):
+		var c: UndergroundNetwork.Cell = net.get_cell(at)
+		if at == _start or c.room or c.is_slope() or c.open_count() != 1:
+			continue
+		var side: int = 0
+		for s: int in 4:
+			if c.mask & (1 << s):
+				side = s
+		var nb: UndergroundNetwork.Cell = net.get_cell(at + UndergroundNetwork.DIRS[side])
+		if nb == null or nb.room or nb.open_count() < 3:
+			continue
+		nb.mask &= ~(1 << ((side + 2) % 4))
+		net.cells.erase(at)
 
 
 ## Une pente en bout de galerie (croissance arrêtée juste après) redevient une case plate.
@@ -103,18 +161,19 @@ func _make_slope(c: UndergroundNetwork.Cell, side: int, lv: int) -> void:
 	c.rise = tuning.level_step
 
 
-func _next_sides(c: UndergroundNetwork.Cell, came: int) -> Array[int]:
+## Côtés suivants (x) et leur rang (y) : tout droit ou tourner, parfois un embranchement plus étroit.
+func _next_sides(c: UndergroundNetwork.Cell, came: int, rank: int) -> Array[Vector2i]:
 	if c.is_slope():
-		return [came]
-	var out: Array[int] = []
+		return [Vector2i(came, rank)]
+	var out: Array[Vector2i] = []
 	if rng.randf() < tuning.straight_chance:
-		out.append(came)
+		out.append(Vector2i(came, rank))
 	else:
-		out.append((came + (1 if rng.randf() < 0.5 else 3)) % 4)
+		out.append(Vector2i((came + (1 if rng.randf() < 0.5 else 3)) % 4, rank))
 	if rng.randf() < tuning.branch_chance:
 		var s: int = (came + (1 if rng.randf() < 0.5 else 3)) % 4
-		if not out.has(s):
-			out.append(s)
+		if s != out[0].x:
+			out.append(Vector2i(s, mini(rank + 1, PROFILES.size() - 1)))
 	return out
 
 
@@ -181,12 +240,13 @@ func under_lot(at: Vector2i, margin: float = 0.0) -> bool:
 	return false
 
 
-## Niveau 0 : le plus haut possible avec cover de terre sur chaque plafond de galerie.
-func fix_height(ceiling: float) -> void:
+## Niveau 0 : le plus haut possible avec cover de terre sur chaque plafond de galerie (plafond
+## de la case, plus haut dans les salles ; le relief des voûtes reste sous CEIL_T).
+func fix_height() -> void:
 	var y: float = INF
 	for at: Vector2i in net.cells:
 		var c: UndergroundNetwork.Cell = net.get_cell(at)
-		var top: float = ground_min(at) - tuning.cover - ceiling - CEIL_T
+		var top: float = ground_min(at) - tuning.cover - c.ceil - CEIL_T
 		if under_lot(at):
 			top -= tuning.basement_allowance
 		var above: float = c.level * tuning.level_step + (c.rise if c.is_slope() else 0.0)
