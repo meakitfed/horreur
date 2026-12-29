@@ -122,6 +122,9 @@ extends Resource
 @export var director_budget_max: float = 12.0
 ## Journal de débogage du directeur (print court à chaque événement).
 @export var director_log: bool = false
+## Monstres procéduraux en partie : apparitions ambiantes ET événements qui en font apparaître.
+## Coupés pour l'instant : seul le Grand Maigre rôde.
+@export var proc_monsters_enabled: bool = false
 ## Apparitions ambiantes de monstres procéduraux (PMSpawner, piloté par le directeur) : intervalle
 ## au jour 1 (s), multiplié par ce facteur chaque jour, plancher ; aussi le jour (soleil levé) ?
 @export var ambient_spawn_seconds: float = 30.0

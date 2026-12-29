@@ -60,3 +60,8 @@ func weight_for(ctx: DirectorContext, who: Node3D) -> float:
 func run(ctx: DirectorContext, who: Node3D) -> void:
 	for a: EventAction in actions:
 		a.run(ctx, who)
+
+
+## Vrai si une action fait apparaître des monstres procéduraux (événement écarté s'ils sont coupés).
+func needs_proc_monsters() -> bool:
+	return actions.any(func(a: EventAction) -> bool: return a.needs_proc_monsters())
