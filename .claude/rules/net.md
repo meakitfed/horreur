@@ -22,7 +22,7 @@ Coop P2P Steam (App ID de test 480, `NetConfig`), 4 joueurs max, vocal de proxim
   le corps (`player/character/PlayerAvatar`) suit son état d'animation (`_rpc_state`, dernier argument)
   et ses gestes (`_rpc_gesture`), jamais d'os sur le réseau. Regard : `docs/personnages/REGARD.md`.
 - Voix : `VoiceCapture` (micro ouvert ou V) -> `Net.send_voice` -> `VoicePlayback` (bus `Voice`).
-- Voix -> texte (`net/voice/text/`, option + F8) : `VoiceCapture.captured` -> `SpeechEngine` (moteur_voix.exe, Parakeet
+- Voix -> texte (`net/voice/text/`, option + touche Y) : `VoiceCapture.captured` -> `SpeechEngine` (moteur_voix.exe, Parakeet
   v3 local) -> `VoiceTextOverlay.phrase_said`. Moteur : `tools/voix/moteur/compiler.ps1` (-> `build/voix`, à lancer une
   fois pour l'éditeur ; la CI le joint au zip). Modèle : `SpeechModel`, téléchargé dans `user://voix`.
 - Règle : un état visible par tous est soit déterministe (graine), soit envoyé par l'hôte.

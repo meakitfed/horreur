@@ -46,7 +46,7 @@ func _refresh() -> void:
 	elif _model.error != "":
 		_status.text = _model.error + ". Désactive puis réactive pour réessayer."
 	elif installed:
-		_status.text = "Transcrit ta voix sur ton PC, rien n'est envoyé en ligne. F8 en jeu."
+		_status.text = "Transcrit ta voix sur ton PC, rien n'est envoyé en ligne. Touche Y en jeu."
 	elif Settings.voice_text:
 		_status.text = "Modèle absent : désactive puis réactive pour le télécharger (640 Mo)."
 	else:

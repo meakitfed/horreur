@@ -1,13 +1,13 @@
 class_name VoiceTextOverlay
 extends CanvasLayer
 ## Affiche en direct ce que dit le joueur local (SpeechEngine) quand l'option « Voix vers texte » est
-## active (Settings.voice_text) ; F8 la bascule. En solo, ouvre aussi le micro (VoiceCapture sans envoi).
+## active (Settings.voice_text) ; Y la bascule (pas F8 : l'éditeur Godot arrête le jeu avec). En solo, ouvre aussi le micro (VoiceCapture sans envoi).
 ## Pour réagir à ce qui est dit : se brancher sur le signal phrase_said.
 
 ## Phrase terminée du joueur local.
 signal phrase_said(text: String)
 
-const KEY := KEY_F8
+const KEY := KEY_Y
 ## Phrases terminées gardées à l'écran.
 const HISTORY: int = 3
 
@@ -33,7 +33,7 @@ func _ready() -> void:
 
 
 func _process(_delta: float) -> void:
-	# Option changée (menu ou F8), ou modèle qui vient de finir de se télécharger.
+	# Option changée (menu ou Y), ou modèle qui vient de finir de se télécharger.
 	if Settings.voice_text != _open:
 		if Settings.voice_text:
 			open()
