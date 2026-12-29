@@ -15,6 +15,8 @@ func _ready() -> void:
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	Settings.ensure_loaded()
 	AssetPrewarm.start()
+	if SpeechEngine.available() and DisplayServer.get_name() != "headless":
+		VoiceText.shared(get_tree())  # Moteur chargé dès le menu.
 	MenuStyle.background(self)
 	_net = get_node_or_null(^"/root/Net")
 	var version := MenuStyle.label("v" + NetConfig.version(), MenuStyle.DIM, 13)

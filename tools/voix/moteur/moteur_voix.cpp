@@ -2,14 +2,19 @@
 // Aucun port réseau : tout passe par l'entrée et la sortie standard ; il s'arrête quand le jeu les ferme.
 //   moteur_voix.exe <dossier du modèle> <nombre de fils>
 // Entrée : octet type, longueur uint32 petit-boutiste, données.
-//   'A' : PCM 16 bits mono 16 kHz de la phrase en cours ; 'E' : fin de la phrase.
+//   'A' : PCM 16 bits mono 16 kHz, en continu ; 'E' : fin de la phrase (plus de son).
+// Le moteur découpe lui-même le son en phrases, aux pauses : une phrase reste courte, donc rapide à
+// retranscrire, même si le micro reste ouvert avec du bruit de fond.
 // Sortie, une ligne UTF-8 par message, champs séparés par des tabulations :
 //   PRET | ERREUR <message> | P <phrase> <ms> <texte provisoire> | F <phrase> <ms> <texte définitif>
+#define NOMINMAX
 #include <windows.h>
 #include <fcntl.h>
 #include <io.h>
 
+#include <algorithm>
 #include <chrono>
+#include <cmath>
 #include <condition_variable>
 #include <cstdint>
 #include <cstdio>
@@ -28,8 +33,24 @@ constexpr int kRate = 16000;
 constexpr size_t kStep = kRate * 3 / 10;     // Son nouveau entre deux textes provisoires (0,3 s).
 constexpr uint32_t kMaxPacket = 4u << 20;
 
+// Découpe en phrases, par tranches de 20 ms.
+constexpr size_t kFrame = kRate / 50;
+constexpr size_t kPreroll = 15;       // Son gardé avant le premier mot (0,3 s).
+constexpr size_t kMinVoiced = 4;      // Moins de voix que ça : un bruit bref, pas une phrase.
+constexpr size_t kPauseEnd = 30;      // Silence qui termine une phrase (0,6 s).
+constexpr size_t kLong = 300;         // Au-delà de 6 s, une courte pause (0,16 s) suffit.
+constexpr size_t kPauseLong = 8;
+constexpr size_t kMaxFrames = 500;    // 10 s : on coupe au moment le plus calme des 2 dernières secondes.
+constexpr size_t kCutWindow = 100;
+constexpr float kMinLevel = 0.003f;   // Sous ce niveau, c'est toujours du silence.
+constexpr float kOverNoise = 2.5f;    // La voix dépasse le bruit de fond d'au moins ce facteur.
+
 struct Phrase {
   std::vector<float> samples;
+  std::vector<float> levels;  // Niveau de chaque tranche complète.
+  size_t voiced = 0;          // Tranches avec de la voix.
+  size_t quiet = 0;           // Tranches calmes depuis la dernière voix.
+  size_t spoken = 0;          // Fin de la dernière voix, en échantillons (0 : personne n'a parlé).
   bool done = false;
 };
 
@@ -41,7 +62,59 @@ void Say(const std::string &line) {
   if (std::fputs((line + "\n").c_str(), stdout) < 0 || std::fflush(stdout) != 0) std::_Exit(0);
 }
 
+float g_noise = 0.01f;  // Bruit de fond estimé : descend vite, remonte lentement.
+
+void Finish(Phrase &p) {
+  p.done = true;
+  g_phrases.emplace_back();
+}
+
+// Range une tranche de 20 ms dans la phrase en cours et la termine s'il y a une pause.
+void AddFrame(const float *frame) {
+  float sum = 0.0f;
+  for (size_t i = 0; i < kFrame; ++i) sum += frame[i] * frame[i];
+  const float level = std::sqrt(sum / kFrame);
+  const bool voice = level > std::max(kMinLevel, g_noise * kOverNoise);
+  g_noise = level < g_noise ? g_noise * 0.8f + level * 0.2f : std::min(g_noise * 1.004f + 1e-7f, level);
+
+  Phrase &p = g_phrases.back();
+  p.samples.insert(p.samples.end(), frame, frame + kFrame);
+  p.levels.push_back(level);
+  if (voice) {
+    ++p.voiced;
+    p.quiet = 0;
+    if (p.voiced >= kMinVoiced) p.spoken = p.samples.size();
+  } else {
+    ++p.quiet;
+  }
+  if (p.spoken == 0) {
+    // Personne ne parle : on ne garde que le début possible d'un mot.
+    if (p.quiet >= kPreroll) p.voiced = 0;
+    if (p.voiced == 0 && p.levels.size() > kPreroll) {
+      const size_t extra = p.levels.size() - kPreroll;
+      p.levels.erase(p.levels.begin(), p.levels.begin() + extra);
+      p.samples.erase(p.samples.begin(), p.samples.begin() + extra * kFrame);
+    }
+    return;
+  }
+  if (p.quiet >= kPauseEnd || (p.levels.size() >= kLong && p.quiet >= kPauseLong)) {
+    Finish(p);
+  } else if (p.levels.size() >= kMaxFrames) {
+    const auto from = p.levels.end() - kCutWindow;
+    const size_t cut = std::min_element(from, p.levels.end()) - p.levels.begin();
+    Phrase rest;
+    rest.samples.assign(p.samples.begin() + cut * kFrame, p.samples.end());
+    rest.levels.assign(p.levels.begin() + cut, p.levels.end());
+    rest.voiced = rest.levels.size();
+    rest.spoken = rest.samples.size();
+    p.samples.resize(cut * kFrame);
+    p.done = true;
+    g_phrases.push_back(std::move(rest));  // p n'est plus valide après.
+  }
+}
+
 void ReadInput() {
+  std::vector<float> pending;  // Son reçu, pas encore une tranche entière.
   std::vector<int16_t> pcm;
   unsigned char head[5];
   while (std::fread(head, 1, 5, stdin) == 5) {
@@ -50,12 +123,18 @@ void ReadInput() {
     pcm.resize((size + 1) / 2);
     if (size > 0 && std::fread(pcm.data(), 1, size, stdin) != size) break;
     std::lock_guard<std::mutex> lock(g_mutex);
-    Phrase &p = g_phrases.back();
     if (head[0] == 'A') {
-      for (size_t i = 0; i < size / 2; ++i) p.samples.push_back(pcm[i] / 32768.0f);
-    } else if (head[0] == 'E' && !p.samples.empty()) {
-      p.done = true;
-      g_phrases.emplace_back();
+      for (size_t i = 0; i < size / 2; ++i) pending.push_back(pcm[i] / 32768.0f);
+      size_t used = 0;
+      for (; used + kFrame <= pending.size(); used += kFrame) AddFrame(pending.data() + used);
+      pending.erase(pending.begin(), pending.begin() + used);
+    } else if (head[0] == 'E') {
+      pending.clear();
+      if (g_phrases.back().spoken > 0) {
+        Finish(g_phrases.back());
+      } else {
+        g_phrases.back() = Phrase();
+      }
     }
     g_cond.notify_one();
   }
@@ -126,18 +205,20 @@ int wmain(int argc, wchar_t **argv) {
   size_t seen = 0;
   for (int number = 0;;) {
     std::vector<float> samples;
+    size_t spoken;
     bool done;
     {
       std::unique_lock<std::mutex> lock(g_mutex);
-      g_cond.wait(lock, [&] { return g_phrases.front().done || g_phrases.front().samples.size() >= seen + kStep; });
+      g_cond.wait(lock, [&] { return g_phrases.front().done || g_phrases.front().spoken >= seen + kStep; });
       samples = g_phrases.front().samples;
+      spoken = g_phrases.front().spoken;
       done = g_phrases.front().done;
     }
     auto start = std::chrono::steady_clock::now();
     std::string text = Transcribe(rec, samples);
     auto ms = std::chrono::duration_cast<std::chrono::milliseconds>(std::chrono::steady_clock::now() - start).count();
     Say(std::string(done ? "F" : "P") + "\t" + std::to_string(number) + "\t" + std::to_string(ms) + "\t" + text);
-    seen = samples.size();
+    seen = spoken;
     if (done) {
       std::lock_guard<std::mutex> lock(g_mutex);
       g_phrases.pop_front();

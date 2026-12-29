@@ -1,8 +1,10 @@
 class_name VoiceTextOption
 extends VBoxContainer
-## Option « Voix vers texte » : active la transcription et télécharge son modèle la première fois.
+## Options « Voix vers texte » : active l'écoute permanente (télécharge son modèle la première fois) et
+## montre ou cache le texte reconnu.
 
 var _toggle: CheckButton
+var _shown: CheckButton
 var _status: Label
 var _model: SpeechModel
 
@@ -14,6 +16,13 @@ func _ready() -> void:
 	_toggle.button_pressed = Settings.voice_text
 	_toggle.toggled.connect(_on_toggled)
 	add_child(_toggle)
+	_shown = CheckButton.new()
+	_shown.text = "Afficher ce que je dis"
+	_shown.button_pressed = Settings.voice_text_shown
+	_shown.toggled.connect(func(on: bool) -> void:
+		Settings.voice_text_shown = on
+		Settings.save_settings())
+	add_child(_shown)
 	_status = MenuStyle.label("", MenuStyle.DIM, 14)
 	add_child(_status)
 	_model.changed.connect(_refresh)
@@ -37,6 +46,7 @@ func _on_toggled(on: bool) -> void:
 
 func _refresh() -> void:
 	var installed: bool = SpeechModel.installed()
+	_shown.disabled = not Settings.voice_text
 	_status.add_theme_color_override(&"font_color", MenuStyle.ERROR if _model.error != "" else MenuStyle.DIM)
 	if not SpeechEngine.available():
 		_toggle.disabled = true
@@ -46,7 +56,7 @@ func _refresh() -> void:
 	elif _model.error != "":
 		_status.text = _model.error + ". Désactive puis réactive pour réessayer."
 	elif installed:
-		_status.text = "Transcrit ta voix sur ton PC, rien n'est envoyé en ligne. Touche Y en jeu."
+		_status.text = "Écoute en permanence pendant la partie, même en push-to-talk. Le texte reste sur ton PC."
 	elif Settings.voice_text:
 		_status.text = "Modèle absent : désactive puis réactive pour le télécharger (640 Mo)."
 	else:

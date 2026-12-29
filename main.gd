@@ -15,7 +15,7 @@ extends Node3D
 ## partir de la sortie de la camionnette (décision de l'hôte, construits chez chacun).
 ## Survie : SurvivalGame (« Survival », survival/) ; état envoyé à chaque monde prêt.
 ## Solo (debug) : graine réutilisée au lancement suivant (WorldCache) ; F6 : visite des caves (CellarTour).
-## Option « Voix vers texte » (Y) : VoiceTextOverlay transcrit le joueur local (net/voice/text/).
+## Option « Voix vers texte » : écoute permanente du joueur local (net/voice/text/).
 
 const PLAYER_SCENE: PackedScene = preload("res://player/player.tscn")
 const PAUSE_SCENE: PackedScene = preload("res://menu/pause_menu.tscn")

@@ -1,28 +1,22 @@
 class_name VoiceTextOverlay
 extends CanvasLayer
-## Affiche en direct ce que dit le joueur local (SpeechEngine) quand l'option « Voix vers texte » est
-## active (Settings.voice_text) ; Y la bascule (pas F8 : l'éditeur Godot arrête le jeu avec). En solo, ouvre aussi le micro (VoiceCapture sans envoi).
-## Pour réagir à ce qui est dit : se brancher sur le signal phrase_said.
+## En partie : branche le micro sur l'écoute permanente (VoiceText) et affiche ce que dit le joueur local
+## si l'option « Afficher ce que je dis » est active (Settings.voice_text_shown). En solo, ouvre aussi le
+## micro (VoiceCapture sans envoi).
 
-## Phrase terminée du joueur local.
-signal phrase_said(text: String)
-
-const KEY := KEY_Y
-## Phrases terminées gardées à l'écran.
+## Phrases terminées gardées à l'écran, effacées après ce silence (ms).
 const HISTORY: int = 3
+const CLEAR_MS: int = 8000
 
 ## Micro déjà ouvert par la partie en ligne (null en solo).
 var capture: VoiceCapture
-var engine: SpeechEngine
 
-var _own_capture: VoiceCapture
-var _open: bool = false
-## Option active, mais modèle pas encore téléchargé.
-var _waiting_model: bool = false
+var _voice: VoiceText
 var _panel: PanelContainer
 var _title: Label
 var _text: Label
 var _done := PackedStringArray()
+var _last_ms: int = 0
 
 
 func _ready() -> void:
@@ -30,93 +24,36 @@ func _ready() -> void:
 	_build()
 	_panel.visible = false
 	Settings.ensure_loaded()
+	_voice = VoiceText.shared(get_tree())
+	_voice.text_received.connect(_on_text)
+	if capture == null:
+		capture = VoiceCapture.new()
+		add_child(capture)
+		capture.only_when_listening = true
+	capture.captured.connect(_voice.push)
 
 
 func _process(_delta: float) -> void:
-	# Option changée (menu ou Y), ou modèle qui vient de finir de se télécharger.
-	if Settings.voice_text != _open:
-		if Settings.voice_text:
-			open()
-		else:
-			close()
-	elif _open and engine == null and _waiting_model and SpeechModel.installed():
-		_start_engine()
-
-
-func _unhandled_input(event: InputEvent) -> void:
-	var key := event as InputEventKey
-	if key != null and key.pressed and not key.echo and key.physical_keycode == KEY:
-		Settings.voice_text = not Settings.voice_text
-		Settings.save_settings()
-		get_viewport().set_input_as_handled()
-
-
-func open() -> void:
-	_open = true
-	_panel.visible = true
-	_done.clear()
-	_text.text = ""
-	_start_engine()
-
-
-func close() -> void:
-	_open = false
-	_waiting_model = false
-	_panel.visible = false
-	_stop_engine()
-
-
-func _start_engine() -> void:
-	_waiting_model = not SpeechModel.installed()
-	if _waiting_model:
-		_title.text = "Voix vers texte · modèle à télécharger dans les options"
+	capture.listening = Settings.voice_text
+	_panel.visible = Settings.voice_text and Settings.voice_text_shown
+	if not _panel.visible:
 		return
-	_title.text = "Voix vers texte · chargement…"
-	engine = SpeechEngine.new()
-	engine.ready_to_listen.connect(func() -> void: _title.text = "Voix vers texte · prêt")
-	engine.text_received.connect(_on_text)
-	engine.failed.connect(_on_failed)
-	add_child(engine)
-	var error: String = engine.start()
-	if error != "":
-		_on_failed(error)
-		return
-	var source: VoiceCapture = capture
-	if source == null:
-		_own_capture = VoiceCapture.new()
-		add_child(_own_capture)
-		source = _own_capture
-		if not source.ready_to_record():
-			_on_failed("Steam non connecté : pas de micro")
-			return
-	source.captured.connect(engine.push_compressed)
+	_title.text = "Voix vers texte · " + (_voice.state if capture.ready_to_record() else "Steam non connecté : pas de micro")
+	if _text.text != "" and Time.get_ticks_msec() - _last_ms > CLEAR_MS:
+		_done.clear()
+		_text.text = ""
 
 
-func _stop_engine() -> void:
-	if engine != null:
-		engine.queue_free()
-		engine = null
-	if _own_capture != null:
-		_own_capture.queue_free()
-		_own_capture = null
-
-
-func _on_failed(message: String) -> void:
-	_title.text = "Voix vers texte · " + message
-	_stop_engine()
-
-
-func _on_text(_phrase: int, text: String, final: bool, ms: int) -> void:
-	_title.text = "Voix vers texte · %d ms" % ms
+func _on_text(_phrase: int, text: String, final: bool, _ms: int) -> void:
+	_last_ms = Time.get_ticks_msec()
 	var lines: PackedStringArray = _done.duplicate()
 	if text != "":
-		lines.append(text if final else "› " + text)
+		lines.append(text)
 		if final:
 			if lines.size() > HISTORY:
 				lines.remove_at(0)
 			_done = lines
-			phrase_said.emit(text)
-	_text.text = "\n".join(lines)
+	_text.text = " ".join(lines)
 
 
 func _build() -> void:

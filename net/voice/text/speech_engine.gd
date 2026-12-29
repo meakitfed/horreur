@@ -12,9 +12,9 @@ signal failed(message: String)
 
 const RATE: int = 16000
 const DECODE_BUFFER: int = 65536
-## Silence qui termine une phrase (ms), et durée maximale d'une phrase (s).
+## Steam n'envoie plus rien depuis ce temps (ms) : phrase terminée. Les pauses dans le son, elles, sont
+## trouvées par le moteur.
 const SILENCE_MS: int = 700
-const MAX_PHRASE: float = 20.0
 const EXE: String = "moteur_voix.exe"
 
 var is_ready: bool = false
@@ -42,7 +42,7 @@ func start(model_dir: String = SpeechModel.DIR) -> String:
 		return "Moteur de reconnaissance absent"
 	if not SpeechModel.installed(model_dir):
 		return "Modèle non téléchargé (voir les options)"
-	var threads: int = clampi(OS.get_processor_count() / 4, 1, 4)
+	var threads: int = clampi(OS.get_processor_count() / 4, 1, 2)
 	var r: Dictionary = OS.execute_with_pipe(exe_path(), [ProjectSettings.globalize_path(model_dir), str(threads)], false)
 	if r.is_empty():
 		return "Le moteur de reconnaissance n'a pas démarré"
@@ -92,8 +92,6 @@ func push_pcm16(pcm: PackedByteArray) -> void:
 	_send(0x41, pcm)
 	_phrase_bytes += pcm.size()
 	_last_ms = Time.get_ticks_msec()
-	if _phrase_bytes >= int(MAX_PHRASE * RATE * 2.0):
-		end_phrase()
 
 
 func end_phrase() -> void:

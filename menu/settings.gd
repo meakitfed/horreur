@@ -12,6 +12,8 @@ static var master_db: float = 0.0
 static var voice_db: float = 0.0
 ## Voix vers texte (net/voice/text).
 static var voice_text: bool = false
+## Affiche à l'écran ce qui est reconnu.
+static var voice_text_shown: bool = false
 static var _loaded: bool = false
 
 
@@ -25,6 +27,7 @@ static func load_settings(path: String = PATH) -> void:
 	master_db = float(cfg.get_value("audio", "general_db", 0.0))
 	voice_db = float(cfg.get_value("voix", "volume_db", 0.0))
 	voice_text = bool(cfg.get_value("voix", "texte", false))
+	voice_text_shown = bool(cfg.get_value("voix", "texte_affiche", false))
 	apply()
 
 
@@ -33,6 +36,7 @@ static func save_settings(path: String = PATH) -> void:
 	cfg.set_value("voix", "mode_micro", int(mic_mode))
 	cfg.set_value("voix", "volume_db", voice_db)
 	cfg.set_value("voix", "texte", voice_text)
+	cfg.set_value("voix", "texte_affiche", voice_text_shown)
 	cfg.set_value("audio", "general_db", master_db)
 	cfg.save(path)
 	apply()
