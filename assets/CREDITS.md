@@ -1,7 +1,7 @@
 # Crédits des assets
 
-Tous les assets tiers sont sous licence **CC0** : domaine public, aucune attribution requise, sauf ceux de la
-section « Fab (Megascans) » en fin de fichier.
+Tous les assets tiers sont sous licence **CC0** : domaine public, aucune attribution requise, sauf ceux des
+sections « Chien (CC-BY) » et « Fab (Megascans) » en fin de fichier.
 
 | Asset | Source |
 |---|---|
@@ -21,6 +21,18 @@ section « Fab (Megascans) » en fin de fichier.
 | Animations `assets/characters/source/ual_standard.glb` (reciblées dans `assets/characters/anims/` par `tools/bake_character_anims.gd`) | « Universal Animation Library » (version gratuite Standard) de [Quaternius](https://quaternius.com/packs/universalanimationlibrary.html) (CC0) |
 
 Monstres (`monsters/`) : aucun asset tiers, tout est généré (CC0). Détails dans `monsters/grand_maigre/CREDITS.md`.
+
+## Chien (CC-BY)
+
+Attribution **obligatoire** (à garder dans les crédits du jeu).
+
+| Asset | Auteur et source | Licence | Modifications |
+|---|---|---|---|
+| Berger allemand `companions/dog/model/dog.glb` | « [Dog rigged](https://sketchfab.com/3d-models/c421cc55801544d1b40d30478fb9d88f) » de Nyilonelycompany (Sketchfab, copie Objaverse) | [CC-BY 4.0](https://creativecommons.org/licenses/by/4.0/) | maillage allégé, squelette réduit, toutes les animations créées pour le jeu (`tools/chien/`) |
+| Halètement `companions/dog/sounds/pant_*.ogg` | « [Dog running](https://opengameart.org/content/dog-running-0) » de congusbongus (OpenGameArt) | [CC-BY 3.0](https://creativecommons.org/licenses/by/3.0/) | rééchantillonnés, normalisés |
+| Aboiements et cri `bark_*`, `yelp_1` | [dog-barking-mono](https://opengameart.org/content/dog-barking-mono), haeldb (OpenGameArt) | CC0 (au choix) | découpés, `yelp_1` accéléré |
+| Grognements `growl_*`, `snarl_1` | [dog-snarl-grunt-grumble](https://opengameart.org/content/dog-snarl-grunt-grumble), [dog-grunt](https://opengameart.org/content/dog-grunt) (OpenGameArt) | CC0 | ralentis |
+| Gémissements et hurlement `whine_*`, `howl_1` | [dog-sounds](https://opengameart.org/content/dog-sounds) (OpenGameArt) | CC0 | `howl_1` ralenti |
 
 ## Fab (Megascans)
 
