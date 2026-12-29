@@ -76,7 +76,7 @@ func _show_home() -> void:
 	var join := MenuStyle.button("Rejoindre un ami", _show_join)
 	join.disabled = not steam_ok
 	box.add_child(join)
-	box.add_child(MenuStyle.button("Jouer seul", func() -> void: _net.call(&"start_solo", WorldCache.solo_seed(randi() % 1000000))))
+	box.add_child(MenuStyle.button("Jouer seul", func() -> void: _net.call(&"start_solo", WorldCache.solo_seed(WorldLibrary.pick()))))
 	var who: String = CharacterRoster.get_def(CharacterChoice.mine)["name"]
 	box.add_child(MenuStyle.button("Personnage : %s" % who, _show_character))
 	if bool(_net.get(&"dev_enet")):

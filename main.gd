@@ -123,7 +123,7 @@ func _exit_tree() -> void:
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed(&"regenerate_world") and not event.is_echo() and not _world.busy and _van == null and multiplayer.is_server():
-		_regenerate(randi() % 1000000)
+		_regenerate(WorldLibrary.pick())
 
 
 func _is_online() -> bool:

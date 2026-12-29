@@ -192,16 +192,17 @@ func _stair_anchors(z: UndergroundZone) -> void:
 
 ## Premier point de la surface depuis p (dans l'air) dans la direction d (repère du réseau).
 func _march(p: Vector3, d: Vector3) -> Vector3:
+	var at: Callable = field.along(p, d)
 	var t: float = 0.0
 	var prev: float = 0.0
 	while t < MARCH_MAX:
 		var next: float = t + MARCH_STEP
-		if field.value(p + d * next) >= 0.0:
+		if float(at.call(next)) >= 0.0:
 			var a: float = prev
 			var b: float = next
 			for _i: int in REFINE:
 				var m: float = (a + b) * 0.5
-				if field.value(p + d * m) >= 0.0:
+				if float(at.call(m)) >= 0.0:
 					b = m
 				else:
 					a = m

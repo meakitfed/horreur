@@ -24,13 +24,16 @@ const STEPS: Array[Script] = [
 
 
 ## Génère le monde de graine world_seed sous root. Si tree est donné, la génération
-## rend la main entre les étapes (et aux checkpoints des étapes).
-static func run(world_seed: int, root: Node3D, tree: SceneTree = null) -> GenContext:
+## rend la main entre les étapes (et aux checkpoints des étapes). memo : calculs déjà faits, ou à noter.
+## last_step : s'arrêter après cette étape (vide : toutes).
+static func run(world_seed: int, root: Node3D, tree: SceneTree = null, memo: WorldMemo = null, last_step: String = "") -> GenContext:
 	# Ressources lancées depuis le menu (ou ici, en parallèle, si la partie démarre sans lui).
 	AssetPrewarm.start()
 	AssetPrewarm.collect()
 	var ctx := GenContext.new(world_seed)
 	ctx.tree = tree
+	if memo != null:
+		ctx.memo = memo
 	for script: Script in STEPS:
 		var step: GenStep = script.new()
 		var out := Node3D.new()
@@ -40,5 +43,8 @@ static func run(world_seed: int, root: Node3D, tree: SceneTree = null) -> GenCon
 		await step.run(ctx, out)
 		ctx.timings[step.id()] = (Time.get_ticks_usec() - t0) / 1000.0
 		await ctx.checkpoint()
+		if step.id() == last_step:
+			break
+	ctx.memo = WorldMemo.new()  # Données relues : plus utiles, mémoire rendue.
 	ctx.finished = true
 	return ctx

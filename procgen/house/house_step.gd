@@ -29,6 +29,7 @@ func run(ctx: GenContext, out: Node3D) -> void:
 		house.position = Vector3(lot.center.x, lot.height, lot.center.y)
 		house.rotation.y = lot.yaw
 		house.build_on_ready = false
+		house.memo = ctx.memo
 		house.mine_hatch = ctx.mine_hatches.get(lot.house_seed) as MineHatch
 		streamer.add_house(house)
 		out.add_child(house)

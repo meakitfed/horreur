@@ -61,6 +61,8 @@ var timings: Dictionary = {}
 ## Vrai quand toutes les étapes ont tourné (renseigné par le pipeline) : ce qui se streame en
 ## jeu (collisions de la végétation) attend la fin de la génération.
 var finished: bool = false
+## Calculs lourds déjà faits (mondes livrés, WorldLibrary) ou à noter (tools/mondes) ; vide sinon.
+var memo := WorldMemo.new()
 ## Arbre de scène pour étaler la génération sur plusieurs images (null = d'une traite).
 var tree: SceneTree
 var _slice_start: int = 0

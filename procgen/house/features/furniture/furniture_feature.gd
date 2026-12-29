@@ -37,6 +37,9 @@ func furnishing() -> bool:
 
 
 func plan(ctx: HouseContext) -> void:
+	var notes := HousePlanMemo.new(ctx, id())
+	if notes.restore():
+		return
 	var rng: RandomNumberGenerator = ctx.rng("furniture/plan")
 	for fp: FloorPlan in ctx.plan.levels:
 		for room: HousePlan.Room in fp.rooms:
@@ -49,6 +52,7 @@ func plan(ctx: HouseContext) -> void:
 			for rule: FurnitureRule in arch.furniture:
 				_apply(ctx, rule, area, rng, fp, room, arch, null)
 			await ctx.step()
+	notes.save()
 
 
 ## Aire de placement d'une pièce : intérieur entre les faces des murs, ouvertures, dégagement

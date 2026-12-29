@@ -36,6 +36,12 @@ func plan(ctx: HouseContext) -> void:
 	var circuits: Variant = ctx.data(&"lighting/circuits")
 	if circuits is Array:
 		LightingPlanner.resolve_lamps(ctx, circuits as Array[LightCircuit])
+	var notes := HousePlanMemo.new(ctx, id())
+	var dp := DecorPlan.new()
+	if notes.restore(dp):
+		ctx.publish(PLAN_KEY, dp)
+		await _warm(ctx, dp)
+		return
 	# Meubles porteurs (leur dessus réel est mesuré, DecorSupport) : chargés sur des threads.
 	var owners: PackedStringArray = []
 	var models: Array[StringName] = []
@@ -47,7 +53,6 @@ func plan(ctx: HouseContext) -> void:
 			models.append(s.owner)
 	await _load_threaded(ctx, owners)
 	await DecorSupport.prepare(ctx, models)
-	var dp := DecorPlan.new()
 	var srng: RandomNumberGenerator = ctx.rng("decor/story")
 	var counts: Dictionary = {}
 	for fp: FloorPlan in ctx.plan.levels:
@@ -66,6 +71,7 @@ func plan(ctx: HouseContext) -> void:
 				if job.decor != null or layer.always():
 					layer.plan_room(job)
 			await ctx.step()
+	notes.save(dp)
 	ctx.publish(PLAN_KEY, dp)
 	await _warm(ctx, dp)
 
@@ -74,6 +80,8 @@ func plan(ctx: HouseContext) -> void:
 ## chargement du détail à l'approche du joueur ne fait plus que créer des nœuds. Les images et
 ## les scènes du catalogue sont chargées sur des threads de travail, sans bloquer l'image.
 static func _warm(ctx: HouseContext, dp: DecorPlan) -> void:
+	if ctx.memo.recording:
+		return  # tools/mondes : seules les données comptent, pas les modèles à dessiner.
 	if not DecorTextures.prepared() and not ctx.is_async():
 		DecorTextures.prepare()
 	elif not DecorTextures.prepared():

@@ -14,6 +14,9 @@ var house_seed: int = 0
 var max_basement_depth: float = INF
 ## Aménagement intérieur demandé (sinon les features furnishing() sont sautées).
 var furnish: bool = true
+## Plans déjà calculés (ou à noter) et préfixe de leurs clés, propre à la maison.
+var memo := WorldMemo.new()
+var memo_prefix: String = ""
 ## Trappe vers la mine (feature mine_hatch), null si la cave n'est pas reliée.
 var mine_hatch: MineHatch
 

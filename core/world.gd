@@ -16,6 +16,6 @@ func generate(world_seed: int) -> void:
 	for child: Node in get_children():
 		remove_child(child)
 		child.queue_free()
-	ctx = await GenPipeline.run(world_seed, self, get_tree())
+	ctx = await GenPipeline.run(world_seed, self, get_tree(), WorldLibrary.open(world_seed))
 	busy = false
 	generated.emit(ctx)

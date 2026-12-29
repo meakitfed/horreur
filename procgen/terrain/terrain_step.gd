@@ -27,7 +27,12 @@ func id() -> String:
 
 func run(ctx: GenContext, out: Node3D) -> void:
 	var road_res: int = int(round(ctx.map_size / ROAD_CELL)) + 1
-	var road_img: PackedByteArray = _road_splat(ctx, road_res)
+	var road_img: PackedByteArray
+	if ctx.memo.has("terrain/routes"):
+		road_img = ctx.memo.fetch("terrain/routes")
+	else:
+		road_img = _road_splat(ctx, road_res)
+		ctx.memo.put("terrain/routes", road_img)
 	var mat := ShaderMaterial.new()
 	mat.shader = SHADER
 	mat.set_shader_parameter(&"splat_biome", ImageTexture.create_from_image(_biome_splat(ctx)))
@@ -207,6 +212,16 @@ func _build_body(ctx: GenContext, out: Node3D, road_img: PackedByteArray, road_r
 	body.set_meta(&"surface", &"mud")
 	_build_collision(ctx, body)
 	# Surface = type de la route qui couvre le plus le texel (s'il est couvert à plus de 50 %).
+	body.surface_grid = _surface_grid(ctx, road_img, road_res)
+	body.surface_res = road_res
+	body.surface_cell = ROAD_CELL
+	body.surface_origin = ctx.height.origin
+	out.add_child(body)
+
+
+func _surface_grid(ctx: GenContext, road_img: PackedByteArray, road_res: int) -> PackedByteArray:
+	if ctx.memo.has("terrain/surfaces"):
+		return ctx.memo.fetch("terrain/surfaces")
 	var grid := PackedByteArray()
 	grid.resize(road_res * road_res)
 	for k: int in road_res * road_res:
@@ -215,11 +230,8 @@ func _build_body(ctx: GenContext, out: Node3D, road_img: PackedByteArray, road_r
 			if road_img[k * 4 + c] > best:
 				best = road_img[k * 4 + c]
 				grid[k] = c + 1
-	body.surface_grid = grid
-	body.surface_res = road_res
-	body.surface_cell = ROAD_CELL
-	body.surface_origin = ctx.height.origin
-	out.add_child(body)
+	ctx.memo.put("terrain/surfaces", grid)
+	return grid
 
 
 ## Collision : une forme de hauteur par chunk (CHUNK + 1 échantillons de côté, bords partagés) ;

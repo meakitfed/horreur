@@ -19,6 +19,8 @@ Le détail d'un domaine est dans `.claude/rules/<domaine>.md`, chargé quand on 
   auto de `core/` + `procgen/` (toute modif y régénère le monde). Génération changée ailleurs (assets,
   monstres…) : incrémenter `WorldCache.GEN_VERSION`. À la main : supprimer
   `%APPDATA%\Godot\app_userdata\Horreur\world_cache.cfg`.
+- 50 mondes livrés, précalculés au build (`core/worlds/`, `tools/mondes/calculer.gd`, refaits seulement si la
+  génération change) : détail dans `.claude/rules/procgen.md`.
 - Surfaces des pas : meta `surface` (`mud`, `wood`, `stone`) ou méthode `surface_at(point)`.
 
 ## Organisation

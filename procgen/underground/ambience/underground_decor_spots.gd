@@ -139,19 +139,20 @@ func near_taken(p: Vector3, r: float) -> bool:
 ## Premier point de la surface depuis p (dans l'air) dans la direction d ; INF en y si rien.
 ## Lancer de sphère sur le champ (distance signée, prudence SAFETY), puis dichotomie.
 func march(p: Vector3, d: Vector3, reach: float = REACH) -> Vector3:
-	var v: float = field.value(p)
+	var at: Callable = field.along(p, d)
+	var v: float = at.call(0.0)
 	if v >= 0.0:
 		return Vector3(INF, INF, INF)
 	var t: float = 0.0
 	while t < reach:
 		var next: float = minf(t + maxf(-v * SAFETY, STEP_MIN), reach)
-		var nv: float = field.value(p + d * next)
+		var nv: float = at.call(next)
 		if nv >= 0.0:
 			var a: float = t
 			var b: float = next
 			for _i: int in REFINE:
 				var m: float = (a + b) * 0.5
-				if field.value(p + d * m) >= 0.0:
+				if float(at.call(m)) >= 0.0:
 					b = m
 				else:
 					a = m
@@ -165,6 +166,11 @@ func march(p: Vector3, d: Vector3, reach: float = REACH) -> Vector3:
 
 static func hit(p: Vector3) -> bool:
 	return is_finite(p.x)
+
+
+## Valeur du champ de terre en p (< 0 : dans l'air).
+func value(p: Vector3) -> float:
+	return field.value(p)
 
 
 ## Normale de la terre en p (vers l'air).

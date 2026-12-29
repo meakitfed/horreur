@@ -41,7 +41,7 @@ func place_zone(z: UndergroundZone, rng: RandomNumberGenerator) -> void:
 
 ## Émetteur de l'archétype t en p (repère du réseau).
 func add(t: UndergroundSoundType, p: Vector3, zone_id: int) -> void:
-	if spots.field.value(p) >= 0.0:
+	if spots.value(p) >= 0.0:
 		return
 	var player: AudioStreamPlayer3D = UndergroundSoundscape.make_player(t)
 	player.position = p

@@ -32,6 +32,8 @@ var real: bool = false
 ## Relief du terrain (ctx.height) : les murs des tranchées et des puits s'arrêtent à terrain +
 ## trench_curb (null : à ground_top, plat).
 var terrain: MapGrid
+## Surfaces de terre déjà calculées (ou à noter).
+var memo := WorldMemo.new()
 
 
 func _init(p_net: UndergroundNetwork, p_tuning: UndergroundTuning, p_kit: UndergroundKit) -> void:
@@ -56,8 +58,14 @@ func build(parent: Node3D) -> Node3D:
 		if not chunks.has(key):
 			chunks[key] = []
 		(chunks[key] as Array).append(at)
+	var mesher := UndergroundChunkSurfaces.new()
+	mesher.net = net
+	mesher.memo = memo
+	mesher.y_range = y_range
+	mesher.clip = _clip_height if terrain != null else Callable()
+	var surfaces: Dictionary[Vector2i, UndergroundSurface] = mesher.build(chunks)
 	for key: Vector2i in chunks:
-		_chunk(root, key, chunks[key])
+		_chunk(root, key, chunks[key], surfaces[key])
 	for l: UndergroundNetwork.Link in net.links:
 		_stair(root, l)
 	for at: Vector2i in UndergroundLayout.sorted_keys(net):
@@ -68,7 +76,7 @@ func build(parent: Node3D) -> Node3D:
 	return root
 
 
-func _chunk(root: Node3D, key: Vector2i, cells: Array) -> void:
+func _chunk(root: Node3D, key: Vector2i, cells: Array, surf: UndergroundSurface) -> void:
 	var node := Node3D.new()
 	node.name = "Chunk_%d_%d" % [key.x, key.y]
 	root.add_child(node)
@@ -76,18 +84,12 @@ func _chunk(root: Node3D, key: Vector2i, cells: Array) -> void:
 	body.name = "Body"
 	body.set_meta(&"surface", &"stone")
 	node.add_child(body)
-	var surf := UndergroundSurface.new(field)
-	if terrain != null:
-		surf.clip = _clip_height
 	var dresser := UndergroundDresser.new(net, kit, field)
 	var portals: Array[UndergroundShapes.Solid] = []
 	for at: Vector2i in cells:
 		var c: UndergroundNetwork.Cell = net.get_cell(at)
 		if not UndergroundField.meshed(c):
 			continue
-		var yr: Vector2 = y_range(c)
-		surf.clipped = c.role == UndergroundNetwork.Role.TRENCH or c.shaft > 0.0
-		surf.add_cell(c, yr.x, yr.y)
 		dresser.dress(c)
 		_portals(c, portals)
 	var mesh: ArrayMesh = surf.mesh(UndergroundPlaceholders.earth(kit))

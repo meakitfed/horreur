@@ -1,6 +1,7 @@
 ﻿# Publie une version jouable sur GitHub Releases.
 #   powershell -ExecutionPolicy Bypass -File tools/release.ps1 0.1.1
 # Étapes : version dans project.godot -> commit + tag vX.Y.Z -> export Windows (headless)
+# -> mondes précalculés (refaits seulement si core/ ou procgen/ a changé)
 # -> zip (Horreur.exe, Horreur.pck, DLL Steam) -> push + gh release create.
 # Prérequis : godot dans le PATH (ou $env:GODOT), gh connecté, arbre git propre.
 param(
@@ -41,6 +42,10 @@ if (-not (Test-Path (Join-Path $out "steam_api64.dll"))) {
     Copy-Item "addons/godotsteam/win64/steam_api64.dll" $out
 }
 & (Join-Path $PSScriptRoot "voix/moteur/compiler.ps1") -Dest (Join-Path $out "voix")
+$mondes = Start-Process -FilePath $godot -ArgumentList "--headless", "--path", ".", "--fixed-fps", "1000", "-s", "res://tools/mondes/calculer.gd" -Wait -NoNewWindow -PassThru
+if ($mondes.ExitCode -ne 0) { throw "Calcul des mondes raté (code $($mondes.ExitCode))." }
+New-Item -ItemType Directory -Force (Join-Path $out "mondes") | Out-Null
+Copy-Item (Join-Path $build "mondes/*") (Join-Path $out "mondes") -Include "*.monde", "version.txt"
 @"
 Horreur $tag
 1. Lance Steam et connecte-toi.

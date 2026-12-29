@@ -38,6 +38,8 @@ const BUILD_BUDGET_MS := 6.0
 
 ## Trappe vers la mine dans le sol de la cave (null : aucune), posée par l'étape underground.
 var mine_hatch: MineHatch
+## Calculs déjà faits du monde (étape houses).
+var memo := WorldMemo.new()
 var detail_mode: Detail = Detail.ALWAYS
 ## Faux : _ready ne construit pas, l'appelant lance rebuild_async (génération étalée).
 var build_on_ready: bool = true
@@ -92,6 +94,8 @@ func _run(checkpoint: Callable, budget_ms: float = BUILD_BUDGET_MS) -> void:
 	ctx.max_basement_depth = max_basement_depth
 	ctx.furnish = furnish
 	ctx.mine_hatch = mine_hatch
+	ctx.memo = memo
+	ctx.memo_prefix = "maison/%d/" % house_seed
 	ctx.set_budget(checkpoint, budget_ms)
 	_features.clear()
 	for f: HouseFeature in HouseFeatures.create():
