@@ -6,6 +6,8 @@ extends Node
 
 ## Émis quand l'état « je parle » change (indicateur du HUD).
 signal speaking_changed(speaking: bool)
+## Paquet compressé capté (transcription : debug/voice_text).
+signal captured(data: PackedByteArray)
 
 var speaking: bool = false
 ## Fonction d'envoi (data: PackedByteArray) ; par défaut Net.send_voice.
@@ -35,6 +37,7 @@ func _process(_delta: float) -> void:
 		var data: PackedByteArray = r.get("buffer", PackedByteArray())
 		if sender.is_valid():
 			sender.call(data)
+		captured.emit(data)
 		_last_data_ms = Time.get_ticks_msec()
 	var now_speaking: bool = Time.get_ticks_msec() - _last_data_ms < 300
 	if now_speaking != speaking:
@@ -46,6 +49,11 @@ func _exit_tree() -> void:
 	if _recording and ClassDB.class_exists(&"Steam") and _steam_ready():
 		Steam.stopVoiceRecording()
 	_recording = false
+
+
+## Steam est connecté : le micro peut être capté.
+func ready_to_record() -> bool:
+	return ClassDB.class_exists(&"Steam") and _steam_ready()
 
 
 func _steam_ready() -> bool:

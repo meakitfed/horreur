@@ -22,6 +22,8 @@ Coop P2P Steam (App ID de test 480, `NetConfig`), 4 joueurs max, vocal de proxim
   le corps (`player/character/PlayerAvatar`) suit son état d'animation (`_rpc_state`, dernier argument)
   et ses gestes (`_rpc_gesture`), jamais d'os sur le réseau. Regard : `docs/personnages/REGARD.md`.
 - Voix : `VoiceCapture` (micro ouvert ou V) -> `Net.send_voice` -> `VoicePlayback` (bus `Voice`).
+  Essai voix -> texte (F8, éditeur) : `debug/voice_text/` + `tools/voix/serveur_voix.py` ; Python et
+  modèles hors dépôt, dans `Documents/Godot/voix-bench`.
 - Règle : un état visible par tous est soit déterministe (graine), soit envoyé par l'hôte.
 
 Interaction : un `Interactable` (`prompt`, signal `interacted(by)`) enfant d'un `CollisionObject3D`
