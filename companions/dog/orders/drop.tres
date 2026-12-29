@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="OrderDef" format=3]
+
+[ext_resource type="Script" path="res://npc/orders/order_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"drop"
+name = "Lâche"
+patterns = PackedStringArray("l[ae]che[srz]?(?: moi)?(?: (?:ca|la balle|la|le baton|le|ta balle|ton baton))?", "(?:donne|rend|rends|file|passe)[srz]?(?: moi)? (?:ca|la (?:balle|baballe)|ta balle|le (?:baton|ballon|jouet)|ton (?:baton|jouet)|l os)", "donne[srz]?(?: moi)?(?: @+)?$", "(?:re)?crache[srz]?(?: (?:ca|le|la))?", "pose[srz]? (?:ca|la balle|le baton)(?: la| ici| par terre)?", "ouvre la (?:gueule|bouche)", "drop(?: it)?", "give(?: it)?(?: to me)?", "let go")
+excludes = PackedStringArray("lache[srz]? (?:l affaire|rien)")
+priority = 3
+examples = PackedStringArray("lâche", "Lâche ça !", "Rex lâche", "lâche la balle", "donne", "Donne-moi ça", "Rex donne la balle", "rends la balle", "crache", "pose ça là", "drop it", "tu lâches ça tout de suite", "laches", "ouvre la gueule")
+counter_examples = PackedStringArray("lâche l'affaire", "lâche rien", "lâche pas", "donne la patte", "donne-moi la lampe", "j'ai lâché ma lampe", "il lâche jamais", "donne moi la clé je vais ouvrir")

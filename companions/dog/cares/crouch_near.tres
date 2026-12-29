@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="CareEvent" format=3]
+
+[ext_resource type="Script" path="res://companions/_base/data/care_event.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"crouch_near"
+name = "Accroupi près de lui"
+affection = 1.0
+trust = 2.5
+familiarity = 0.4
+care = 2.0
+fatigue = 0.2
+recovery = 40.0
+needs = Dictionary[StringName, float]({&"fear": -0.08})
+message = ""

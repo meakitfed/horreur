@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="OrderDef" format=3]
+
+[ext_resource type="Script" path="res://npc/orders/order_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"naming"
+name = "Nommer"
+kind = 4
+target = 4
+patterns = PackedStringArray("(?:tu t |t |on t |je t |je vais t |on va t |te )(?:appel|apel)(?:le|les|er|lera|leras|lerai|lerons)(?: (?:desormais|maintenant|donc|plutot))? (?<mot>[a-z0-9]{2,16})", "(?:je|on) (?:te|vais te|va te) (?:nomme|nommer|baptise|baptiser)(?: donc)? (?<mot>[a-z0-9]{2,16})", "ton (?:nouveau )?(?:nom|prenom) (?:c est|est|sera|ce sera|ca sera)(?: donc)? (?<mot>[a-z0-9]{2,16})", "(?:your name is|i ll call you) (?<mot>[a-z0-9]{2,16})")
+excludes = PackedStringArray("appell?e[srz]? (?:comment|quand|pour|apres|plus|des|si|depuis|quoi|sur|avec|pas|deja|a|en|le|la)")
+priority = 5
+tone = 0.2
+examples = PackedStringArray("tu t'appelles Rex", "Tu t'appelles Zoé.", "je t'appelle Max", "on va t'appeler Rocky", "ton nom c'est Loup", "ton nom est Fenrir", "tu t'appelleras Brume", "je te baptise Orage", "je vais t'appeler Biscuit", "tu t'appelle Rex", "your name is Rex", "Rex, tu t'appelles maintenant Paco")
+counter_examples = PackedStringArray("tu t'appelles comment", "comment tu t'appelles", "je m'appelle Paul", "je t'appelle quand j'ai fini", "il s'appelle Rex", "je t'appelle si je trouve", "j'appelle à l'aide")

@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="OrderDef" format=3]
+
+[ext_resource type="Script" path="res://npc/orders/order_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"guard"
+name = "Garde"
+target = 1
+patterns = PackedStringArray("(?:monte[srz]? la|en|fais la|prends la) garde", "garde[srz]?(?: (?:la|l|le|les|nous|moi|ici))?(?: (?:porte|entree|maison|escalier|endroit|coin|cave|camionnette|chambre|salon|fenetre))?", "(?:surveille|protege|defend|defends|garde)[srz]?(?: (?:la|l|le|les|nous|moi|ici|ca))?(?: (?:porte|entree|maison|escalier|endroit|coin|cave|camionnette|chambre|salon|fenetre))?", "fais le guet", "veille(?: sur (?:moi|nous|lui|elle))", "(?:guard|watch|protect)(?: me| us| the door| it)?")
+excludes = PackedStringArray("garde[srz]? (?:ca|tes|ton|ta|mes|mon|ma|un|une|des|en|du)")
+priority = 3
+examples = PackedStringArray("garde", "monte la garde", "Rex garde la porte", "garde l'entrée", "surveille", "surveille la porte mon chien", "protège-moi", "protège nous Rex", "défends-moi", "fais le guet", "guard", "en garde", "veille sur elle")
+counter_examples = PackedStringArray("garde la lampe sur toi", "je garde les conserves", "garde ça pour toi", "garde tes piles", "la garde est finie", "je surveille la porte", "garde ton calme", "on garde le bandage pour après", "garde pas ça")

@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="OrderDef" format=3]
+
+[ext_resource type="Script" path="res://npc/orders/order_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"follow"
+name = "Suis-moi"
+target = 2
+patterns = PackedStringArray("sui[st]? (?:moi|nous)", "suivez? (?:moi|nous)", "me sui[st]?", "me suivre", "(?:re)?vien[st]? avec (?:moi|nous)", "avec moi", "reste[srz]? (?:avec|pres de|a cote de|derriere|contre) (?:moi|nous)", "reste[srz]? au pied", "marche[srz]? (?:au pied|avec (?:moi|nous)|a cote|derriere moi)", "@+ (?:allez )?on y va", "on y va (?:@+|mon (?:chien|grand|beau))", "@+ (?:allez )?on (?:rentre|avance|bouge)", "follow(?: me)?", "heel", "colle moi")
+excludes = PackedStringArray("me suis (?:fait|perdu|trompe|pris|cogne|blesse|dit)")
+priority = 3
+examples = PackedStringArray("suis-moi", "Suis moi Rex", "suit moi", "Suis-nous", "viens avec moi", "allez viens avec nous mon chien", "tu me suis", "reste avec moi", "reste près de moi Rex", "marche au pied", "Rex on y va", "follow me", "Rex, reste derrière moi", "suivez-moi")
+counter_examples = PackedStringArray("je suis moi aussi fatigué", "je me suis perdu", "je me suis fait mal", "suis-moi pas", "on y va", "on y va les gars ?", "me suis fait mordre", "je te suis", "il me suit")

@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="OrderDef" format=3]
+
+[ext_resource type="Script" path="res://npc/orders/order_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"bark"
+name = "Aboie"
+patterns = PackedStringArray("(?:aboi(?:e|es|s|t)?|aboy(?:e|er|ez))(?: (?:plus )?fort)?", "donne (?:de )?la voix", "(?:@+ )(?:parle|chante|crie|gueule)", "(?:parle|chante|crie) @+", "hurle(?: a la (?:lune|mort))", "fais (?:du )?bruit", "speak", "bark")
+excludes = PackedStringArray("(?:entends?|entendu) (?:aboyer|hurler)")
+priority = 2
+examples = PackedStringArray("aboie", "Rex aboie", "aboyer", "Aboies !", "donne de la voix", "Rex parle", "aboie mon chien", "fais du bruit", "speak", "bark", "abois", "aboie fort")
+counter_examples = PackedStringArray("aboie pas", "arrête d'aboyer", "il aboie tout le temps", "parle plus fort", "pourquoi il aboie", "Rex n'aboie pas", "parle moins fort", "t'entends aboyer dehors")

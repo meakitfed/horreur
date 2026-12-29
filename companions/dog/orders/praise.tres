@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="OrderDef" format=3]
+
+[ext_resource type="Script" path="res://npc/orders/order_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"praise"
+name = "Félicitations"
+kind = 1
+patterns = PackedStringArray("(?:c est |t es |tu es |qui |quel |oh |mon |le |la |un |une )*(?:(?:tres|super|vraiment) )?(?:bons?|bonne|brave|beau|belle|super|sacre) (?:petite? )?(?:@+|chiens?|chienne|toutou|garcon|fille|bete|boy)", "bien (?:joue|fait|vu)", "(?:c est |t es |tu es )?(?:(?:tres|super|vraiment) )?bien(?: (?:@+|ca))", "(?:@+ )(?:c est )?(?:(?:tres|super) )?bien", "c est (?:(?:tres|super|vraiment) )?bien(?: ca)?", "^(?:(?:tres|super) )bien", "bravo", "felicitations", "(?:je suis )?fier de toi", "(?:t es|tu es|c est) (?:le meilleur|la meilleure|un champion|un heros|un amour|genial|trop fort|le plus (?:beau|fort|gentil))", "merci (?:@+|mon (?:@+|chien|grand|beau|gros|toutou))", "pas mal @+", "(?:@+ )(?:parfait|genial|excellent|nickel)", "(?:parfait|genial|excellent|nickel) @+", "good (?:boy|girl|dog|job|@+)", "well done")
+excludes = PackedStringArray("bien (?:que|sur|la|ce|le|les|lui|beau|joli|plus|aussi)", "c est bien (?:toi|ici|une?|pour)")
+priority = 2
+precision = 0.95
+tone = 0.7
+examples = PackedStringArray("bon chien", "Bon chien !", "c'est bien mon grand", "C'est bien Rex", "bravo", "Bravo mon chien", "bien joué Rex", "oh le bon chien", "très bien", "t'es un bon chien", "bons chiens", "good boy", "brave bête", "t'es le meilleur mon Rex", "merci mon chien", "je suis fier de toi", "c'est qui le bon chien ?", "super Rex", "brave Rex", "tu es un amour")
+counter_examples = PackedStringArray("c'est pas bien", "pas bien Rex", "c'est bien ce que je pensais", "je crois bien que c'est la cave", "c'est pas un bon chien", "bon on y va", "t'es bien sûr de toi", "bien sûr", "la bonne clé est dans la cuisine", "ça marche bien")

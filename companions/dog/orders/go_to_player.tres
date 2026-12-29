@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="OrderDef" format=3]
+
+[ext_resource type="Script" path="res://npc/orders/order_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"go_to_player"
+name = "Va voir quelqu'un"
+target = 3
+patterns = PackedStringArray("(?:va|vas)(?: (?:voir|vers|avec|rejoindre|retrouver|chez|aider|trouver|sur|proteger|suivre))+ (?<mot>[a-z0-9]{2,})", "(?:rejoins?|retrouve|suis) (?<mot>(?!moi|nous|la|les?|un|une)[a-z0-9]{3,})", "go (?:to|see|with) (?<mot>[a-z0-9]{3,})")
+excludes = PackedStringArray("(?:va|vas) (?:voir|vers|avec|sur|chez|aider|trouver|suivre) (?:la|le|les|l|ce|si|dans|dehors|dedans|derriere|devant|en|au|a|ta|ton|tes|un|une|des|de|du|qui|quoi|ou|moi|nous|papa|maman|sous|sur|notre|cette|cet|ca|pour)", "suis (?:sur|dans|pas|la|le|mort|perdu|bien|tout|trop|en|fatigue|blesse|desole|coince|content|avec|chez|derriere)")
+priority = 3
+examples = PackedStringArray("va voir Paul", "Rex va voir Marie", "va avec Tom", "Rex, va rejoindre Léa", "va vers Paul", "rejoins Marie", "go see Tom", "allez va voir Hugo mon chien", "va aider Paul", "vas voir Lucas")
+counter_examples = PackedStringArray("va voir là-bas", "je vais voir Paul", "on va voir Marie", "va voir dehors", "va voir si la porte est fermée", "va voir ce qu'il y a", "rejoins-moi", "va voir dans la cuisine", "va voir ta mère")

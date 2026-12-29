@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="OrderDef" format=3]
+
+[ext_resource type="Script" path="res://npc/orders/order_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"go_there"
+name = "Va là-bas"
+target = 1
+patterns = PackedStringArray("(?:va|vas) (?:la bas|par la|par la bas|la dessus|la dedans|la|devant|dedans|tout droit|en face)", "(?:va|vas) voir (?:la bas|la dedans|dedans|dehors|derriere|devant|ce qu il y a|ce que c est|en haut|en bas|la haut)(?: la bas| dedans| dehors)?", "@+ (?:vas y|devant)$", "(?:vas y|devant) (?:@+|mon (?:chien|grand|beau|@+))$", "vas y la bas", "(?:^|@+ )la bas(?: @+)?$", "avance[srz]?(?: la bas)?", "passe[srz]? devant", "(?:rentre|entre)[srz]? (?:la )?dedans", "monte[srz]?(?: la)?", "descend[srz]?(?: la)?", "saute[srz]?(?: la dessus)?", "go(?: there| ahead)?")
+excludes = PackedStringArray("(?:est|es|etait|etais|sont|sommes|etre|etaient) la bas")
+priority = 2
+examples = PackedStringArray("va là-bas", "Va là bas Rex", "vas là-bas", "Rex va là", "Rex vas-y", "va par là", "passe devant", "avance mon chien", "va voir là-bas", "va voir ce qu'il y a", "va voir dehors", "Rex, là-bas !", "saute", "go there", "monte là", "Rex rentre là-dedans")
+counter_examples = PackedStringArray("on va là-bas", "je vais là-bas", "ça va là ?", "Rex est là-bas", "c'est là-bas que je l'ai vu", "il y a une maison là-bas", "qui va là", "vas-y", "vas-y ouvre la porte", "on descend à la cave", "monte le son de la radio", "avance un peu que je passe la porte")

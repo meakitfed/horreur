@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="OrderDef" format=3]
+
+[ext_resource type="Script" path="res://npc/orders/order_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"stay"
+name = "Reste"
+patterns = PackedStringArray("reste[srz]?(?: (?:la|ici|sur place|en place|tranquille|dehors|immobile))?", "boug(?:e|es|er|ez|é)? (?:pas|plus)(?: de la| d ici| un poil)?", "pas boug(?:e|er|es|ez)", "atten[dst]*(?: (?:moi|nous))?(?: (?:la|ici))?", "attendez(?: (?:moi|nous))?", "stay(?: here| there)?", "wait", "pas un pas(?: de plus)?", "(?:re)?vien[st]? pas", "sui[st]? (?:moi|nous) pas", "me sui[st]? pas", "tu restes? (?:la|ici)")
+excludes = PackedStringArray("reste[nt]* (?:plus|du|de la|des|encore|que|qu|un|une|deux|trois|quatre|combien|a (?:faire|voir|manger))", "atten[dst]* (?:que|de|qu)", "reste[srz]? pas")
+priority = 2
+examples = PackedStringArray("reste", "Reste là !", "reste ici mon chien", "tu bouges pas", "Ne bouge pas.", "bouge pas", "bouge plus", "Rex, bouge pas de là", "Rex pas bouger", "PAS BOUGER", "attends", "Attends-moi ici", "tu ne bouges plus", "stay", "reste tranquille", "viens pas", "restez là", "Restes là", "Rex attend")
+counter_examples = PackedStringArray("il reste deux conserves", "le reste est à la cave", "attends je cherche mes affaires", "Attends, je cherche mes affaires", "reste plus rien à manger", "on reste ici cette nuit", "je reste là", "il nous reste combien de temps", "reste pas là", "je ne bouge pas", "attends que je finisse", "reste avec moi", "j'attends", "je t'attends ici")

@@ -1,0 +1,80 @@
+[gd_resource type="Resource" script_class="CompanionDef" format=3]
+
+[ext_resource type="Script" path="res://companions/_base/data/companion_def.gd" id="1"]
+[ext_resource type="Resource" path="res://companions/dog/bond/bond.tres" id="2"]
+[ext_resource type="Resource" path="res://companions/dog/bond/obedience.tres" id="3"]
+[ext_resource type="Script" path="res://companions/_base/data/bond_level.gd" id="4"]
+[ext_resource type="Resource" path="res://companions/dog/levels/hostile.tres" id="5"]
+[ext_resource type="Resource" path="res://companions/dog/levels/inconnu.tres" id="6"]
+[ext_resource type="Resource" path="res://companions/dog/levels/connu.tres" id="7"]
+[ext_resource type="Resource" path="res://companions/dog/levels/ami.tres" id="8"]
+[ext_resource type="Resource" path="res://companions/dog/levels/intime.tres" id="9"]
+[ext_resource type="Script" path="res://companions/_base/data/care_event.gd" id="10"]
+[ext_resource type="Resource" path="res://companions/dog/cares/pet.tres" id="11"]
+[ext_resource type="Resource" path="res://companions/dog/cares/belly_rub.tres" id="12"]
+[ext_resource type="Resource" path="res://companions/dog/cares/feed.tres" id="13"]
+[ext_resource type="Resource" path="res://companions/dog/cares/feed_ground.tres" id="14"]
+[ext_resource type="Resource" path="res://companions/dog/cares/treat.tres" id="15"]
+[ext_resource type="Resource" path="res://companions/dog/cares/heal.tres" id="16"]
+[ext_resource type="Resource" path="res://companions/dog/cares/play.tres" id="17"]
+[ext_resource type="Resource" path="res://companions/dog/cares/praise.tres" id="18"]
+[ext_resource type="Resource" path="res://companions/dog/cares/scold.tres" id="19"]
+[ext_resource type="Resource" path="res://companions/dog/cares/sweet.tres" id="20"]
+[ext_resource type="Resource" path="res://companions/dog/cares/calm.tres" id="21"]
+[ext_resource type="Resource" path="res://companions/dog/cares/presence.tres" id="22"]
+[ext_resource type="Resource" path="res://companions/dog/cares/crouch_near.tres" id="23"]
+[ext_resource type="Resource" path="res://companions/dog/cares/order_done.tres" id="24"]
+[ext_resource type="Resource" path="res://companions/dog/cares/protected.tres" id="25"]
+[ext_resource type="Resource" path="res://companions/dog/cares/hit.tres" id="26"]
+[ext_resource type="Resource" path="res://companions/dog/cares/chased.tres" id="27"]
+[ext_resource type="Resource" path="res://companions/dog/cares/food_stolen.tres" id="28"]
+[ext_resource type="Resource" path="res://companions/dog/cares/abandoned.tres" id="29"]
+[ext_resource type="Resource" path="res://companions/dog/cares/forced_pet.tres" id="30"]
+[ext_resource type="Script" path="res://companions/_base/data/need_def.gd" id="31"]
+[ext_resource type="Resource" path="res://companions/dog/needs/hunger.tres" id="32"]
+[ext_resource type="Resource" path="res://companions/dog/needs/energy.tres" id="33"]
+[ext_resource type="Resource" path="res://companions/dog/needs/attention.tres" id="34"]
+[ext_resource type="Resource" path="res://companions/dog/needs/fear.tres" id="35"]
+[ext_resource type="Script" path="res://companions/_base/data/trait_def.gd" id="36"]
+[ext_resource type="Resource" path="res://companions/dog/traits/courage.tres" id="37"]
+[ext_resource type="Resource" path="res://companions/dog/traits/obedience.tres" id="38"]
+[ext_resource type="Resource" path="res://companions/dog/traits/playful.tres" id="39"]
+[ext_resource type="Resource" path="res://companions/dog/traits/greedy.tres" id="40"]
+[ext_resource type="Resource" path="res://companions/dog/traits/vocal.tres" id="41"]
+[ext_resource type="Script" path="res://companions/_base/data/order_rule.gd" id="42"]
+[ext_resource type="Resource" path="res://companions/dog/order_rules/come.tres" id="43"]
+[ext_resource type="Resource" path="res://companions/dog/order_rules/follow.tres" id="44"]
+[ext_resource type="Resource" path="res://companions/dog/order_rules/stay.tres" id="45"]
+[ext_resource type="Resource" path="res://companions/dog/order_rules/sit.tres" id="46"]
+[ext_resource type="Resource" path="res://companions/dog/order_rules/down.tres" id="47"]
+[ext_resource type="Resource" path="res://companions/dog/order_rules/stand.tres" id="48"]
+[ext_resource type="Resource" path="res://companions/dog/order_rules/paw.tres" id="49"]
+[ext_resource type="Resource" path="res://companions/dog/order_rules/play_dead.tres" id="50"]
+[ext_resource type="Resource" path="res://companions/dog/order_rules/bark.tres" id="51"]
+[ext_resource type="Resource" path="res://companions/dog/order_rules/go_there.tres" id="52"]
+[ext_resource type="Resource" path="res://companions/dog/order_rules/search.tres" id="53"]
+[ext_resource type="Resource" path="res://companions/dog/order_rules/fetch.tres" id="54"]
+[ext_resource type="Resource" path="res://companions/dog/order_rules/drop.tres" id="55"]
+[ext_resource type="Resource" path="res://companions/dog/order_rules/guard.tres" id="56"]
+[ext_resource type="Resource" path="res://companions/dog/order_rules/attack.tres" id="57"]
+[ext_resource type="Resource" path="res://companions/dog/order_rules/quiet.tres" id="58"]
+[ext_resource type="Resource" path="res://companions/dog/order_rules/sneak.tres" id="59"]
+[ext_resource type="Resource" path="res://companions/dog/order_rules/go_to_player.tres" id="60"]
+[ext_resource type="Resource" path="res://companions/dog/order_rules/go_away.tres" id="61"]
+[ext_resource type="Resource" path="res://companions/dog/order_rules/stop.tres" id="62"]
+[ext_resource type="Resource" path="res://companions/dog/dog_tuning.tres" id="tuning"]
+
+[resource]
+script = ExtResource("1")
+id = &"dog"
+name = "Chien"
+names = PackedStringArray("Rex", "Max", "Rocky", "Tango", "Loup", "Oslo", "Falco", "Nero", "Brume", "Givre")
+call_words = PackedStringArray("le chien", "chien", "le toutou", "toutou")
+bond = ExtResource("2")
+obedience = ExtResource("3")
+levels = Array[ExtResource("4")]([ExtResource("5"), ExtResource("6"), ExtResource("7"), ExtResource("8"), ExtResource("9")])
+cares = Array[ExtResource("10")]([ExtResource("11"), ExtResource("12"), ExtResource("13"), ExtResource("14"), ExtResource("15"), ExtResource("16"), ExtResource("17"), ExtResource("18"), ExtResource("19"), ExtResource("20"), ExtResource("21"), ExtResource("22"), ExtResource("23"), ExtResource("24"), ExtResource("25"), ExtResource("26"), ExtResource("27"), ExtResource("28"), ExtResource("29"), ExtResource("30")])
+needs = Array[ExtResource("31")]([ExtResource("32"), ExtResource("33"), ExtResource("34"), ExtResource("35")])
+traits = Array[ExtResource("36")]([ExtResource("37"), ExtResource("38"), ExtResource("39"), ExtResource("40"), ExtResource("41")])
+order_rules = Array[ExtResource("42")]([ExtResource("43"), ExtResource("44"), ExtResource("45"), ExtResource("46"), ExtResource("47"), ExtResource("48"), ExtResource("49"), ExtResource("50"), ExtResource("51"), ExtResource("52"), ExtResource("53"), ExtResource("54"), ExtResource("55"), ExtResource("56"), ExtResource("57"), ExtResource("58"), ExtResource("59"), ExtResource("60"), ExtResource("61"), ExtResource("62")])
+tuning = ExtResource("tuning")

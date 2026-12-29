@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="BondLevel" format=3]
+
+[ext_resource type="Script" path="res://companions/_base/data/bond_level.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"inconnu"
+name = "Inconnu"
+min_affection = -15.0
+min_trust = 0.0
+min_familiarity = 0.0
+bark_chance = 0.85
+growl_chance = 0.35
+personal_space = 5.0
+allows_petting = false
+obedience = 0.1
+protects = false
+greeting = &"greet_wary"

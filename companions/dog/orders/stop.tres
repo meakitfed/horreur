@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="OrderDef" format=3]
+
+[ext_resource type="Script" path="res://npc/orders/order_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"stop"
+name = "Stop"
+patterns = PackedStringArray("stop(?: it)?", "arrete[srz]?(?: toi)?(?: (?:ca|tout|maintenant))?", "arrete[srz]? (?:de |d |tes )(?:mordre|sauter|creuser|courir|bouger|jouer|gratter|tirer|lecher|conneries|betises|faire (?:ca|le con|chier))", "(?:ca )?suffit", "ca va suffire", "(?:attaqu(?:e|es|er|ez)|mord[sr]?e?|touche[srz]?|saute[srz]?|chasse[srz]?|bouffe[srz]?)(?: (?:le|la|les|ca))? (?:pas|plus)(?: a (?:ca|rien))?", "(?:l |le |la |les )?(?:attaque|mords|touche) pas", "pas (?:touche[srz]?|attaquer|mordre|sauter|toucher)", "laisse[srz]?(?: (?:le|la|les|ca|tomber|lui))", "^(?:@+ )?laisse(?: @+)?$", "laisse @+", "@+ laisse", "halte", "(?:@+ )(?:non|no)", "(?:non|no) @+", "(?:leave (?:it|him)|enough|don t)")
+excludes = PackedStringArray("stop(?:e|ez)", "suffit (?:de|que|pas)")
+priority = 3
+tone = -0.2
+examples = PackedStringArray("stop", "Stop !", "arrête", "Arrête ça Rex", "ça suffit", "n'attaque pas", "attaque pas", "mords pas", "Rex non !", "NON REX", "touche pas à ça", "pas touche", "laisse", "laisse ça", "arrêtes", "arrête de creuser", "stop it", "Rex laisse", "ne l'attaque pas", "halte")
+counter_examples = PackedStringArray("non", "non je crois pas", "arrête de dire n'importe quoi", "la voiture s'est arrêtée", "ça s'arrête jamais", "je m'arrête deux secondes", "laisse la lampe allumée", "on s'arrête là", "arrête d'aboyer", "laisse-moi tranquille", "bon ça suffit pas comme bois pour la nuit")

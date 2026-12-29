@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="OrderDef" format=3]
+
+[ext_resource type="Script" path="res://npc/orders/order_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"call"
+name = "Appel"
+kind = 3
+patterns = PackedStringArray("^(?:(?:he|eh|oh|ohe|hep|ho|mon|mais|alors|allez|coucou|salut|bonjour|bonsoir|hello|hey|le|petit) )*@+(?: (?:mon (?:chien|grand|beau)|@+|t es la|tu es la|he|ho|oh|coucou|(?:mais )?(?:t es|tu es|es tu|t) (?:passe )?ou|regarde(?: moi)?|ecoute(?: moi)?))*$", "(?:ou|mais ou) (?:es|est|e) (?:tu|passe|t|donc)? ?@+", "(?:ou|mais ou) (?:t es|tu es) @+", "(?:ohe|coucou|psst|pst|kss) (?:@+|toutou|(?:le|mon) chien)", "(?:kss|psst|pst|tss)", "(?:mon chien|toutou)")
+priority = 1
+precision = 0.95
+tone = 0.1
+examples = PackedStringArray("Rex", "Rex !", "Hé Rex", "Rex ? Rex ?", "oh Rex", "où es-tu Rex", "Rex t'es où", "mon Rex", "psst", "REX", "Rexe", "coucou Rex", "Rex regarde-moi")
+counter_examples = PackedStringArray("Rex assis", "où est la clé", "où t'es Paul", "Paul", "hé Paul", "regarde Rex il a trouvé un truc", "j'ai vu Rex dans la cave")

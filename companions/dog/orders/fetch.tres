@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="OrderDef" format=3]
+
+[ext_resource type="Script" path="res://npc/orders/order_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"fetch"
+name = "Rapporte"
+target = 4
+patterns = PackedStringArray("(?:rapporte|apporte|raporte|ramene|amene)[srz]?(?: (?:moi|nous))?(?: (?:(?:a|de l|de la|du|des|de|d|la|le|les|l|un|une|ta|ton|tes|mon|ma|mes|quelque chose a|nous) ){0,2}(?<mot>[a-z0-9]{3,}))?(?: ici)?", "(?:rapporte|apporte|ramene|amene)[srz]?(?: moi)? (?:ca|la|le)", "(?:va |vas )?cherche[srz]? (?:la|ta|le|ton) (?<mot>balle|baballe|ballon|baton)", "(?:va )?la chercher", "fetch(?: it)?", "bring(?: it)?(?: back| here)?")
+excludes = PackedStringArray("(?:r?amene|radine)[srz]? toi")
+priority = 4
+word_groups = Dictionary[StringName, PackedStringArray]({
+&"food": PackedStringArray("manger", "bouffer", "bouffe", "nourriture", "croquette", "croquettes", "viande", "conserve", "conserves", "boite", "boites", "repas", "food"),
+&"ball": PackedStringArray("balle", "baballe", "ballon", "ball"),
+&"stick": PackedStringArray("baton", "bout", "branche", "stick"),
+&"item": PackedStringArray("objet", "objets", "truc", "trucs", "chose", "quelque", "ca"),
+&"key": PackedStringArray("cle", "cles", "clef", "clefs", "key"),
+&"light": PackedStringArray("lampe", "torche", "pile", "piles", "lumiere"),
+&"medicine": PackedStringArray("bandage", "bandages", "pansement", "pansements", "medicament", "medicaments", "soin", "soins"),
+&"weapon": PackedStringArray("arme", "armes", "couteau", "hache", "batte", "marteau"),
+&"monster": PackedStringArray("monstre", "monstres", "bete", "creature", "ennemi"),
+&"exit": PackedStringArray("sortie", "porte", "escalier")
+})
+examples = PackedStringArray("rapporte", "Rapporte !", "rapporte la balle", "Rex ramène la balle", "apporte", "ramène-moi ça", "va chercher la balle", "Rex va chercher la baballe", "rapporte-moi le bâton", "fetch", "bring it back", "raporte", "amène la balle ici")
+counter_examples = PackedStringArray("ramène-toi", "amène toi ici", "je ramène du bois", "il a rapporté une clé", "je rapporte les conserves", "on ramène tout à la camionnette", "va chercher à manger")

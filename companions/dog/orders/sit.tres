@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="OrderDef" format=3]
+
+[ext_resource type="Script" path="res://npc/orders/order_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"sit"
+name = "Assis"
+patterns = PackedStringArray("assi(?:s|t|e|se|ed|eds|er|ez)?(?: toi)?(?: la| ici| par terre)?", "(?:va (?:t |te |vous ))?ass(?:ied|ieds|oir|eoir|oit|ois|eyez|eois)(?: (?:toi|vous))?(?: la| ici| par terre)?", "(?:acis|assy)", "@+ (?:a )?(?:six|6)", "pose (?:toi|ton cul|tes fesses)(?: la| ici| par terre)?", "sur (?:ton (?:cul|derriere)|tes fesses)", "sit(?: down)?")
+excludes = PackedStringArray("(?:est|es|etait|etais|sont|sommes|etre|etaient) (?:deja |bien |encore )?assise?", "assise? (?:dans|sur|devant|derriere|a|au|sous|pres|contre)")
+priority = 3
+examples = PackedStringArray("Assis !", "assis", "Assit.", "assied toi", "assieds-toi", "Rex assis", "assis mon chien", "allez assis", "tu t'assois", "assis-toi là", "Assise", "pose tes fesses", "sit", "Rex, à six !", "va t'asseoir", "ASSIS REX", "j'ai dit assis", "Rex, tu t'assieds maintenant", "reste assis")
+counter_examples = PackedStringArray("on est assis dans le salon", "je me suis assis", "il est assis", "Rex est assis dans le salon", "t'es assis où", "assis pas là", "on s'est assis deux minutes", "il était assis sur la chaise", "je vais m'asseoir", "y a un type assis dans le noir")

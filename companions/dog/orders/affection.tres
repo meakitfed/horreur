@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="OrderDef" format=3]
+
+[ext_resource type="Script" path="res://npc/orders/order_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"affection"
+name = "Douceur"
+kind = 5
+patterns = PackedStringArray("(?:tout |du )?(?:doux|calme)(?: toi| @+)?", "calme[srz]? toi", "je t aime(?: (?:fort|bien))?", "(?:oh |le |un |c est )*(?:gentil|gentille|adorable|mignon|mignonne)(?: (?:@+|chien|toutou|garcon|fille))", "(?:t es|tu es|il est|qu il est|qu est ce que t es) (?:trop |si |tres |tout )?(?:mignon|beau|gentil|doux|chou)", "(?:ai|aie|aies|ait|as|es|est)? ?pas peur", "(?:t |te )?inquiete[sz]?(?: toi)? pas", "(?:tout |ca )va (?:bien|aller)(?: (?:se passer|mon @+|@+))", "tout va bien", "je suis la(?: (?:@+|mon (?:chien|grand|beau)))", "(?:un |viens faire un )?(?:calin|bisou|papouilles?|caresses?)", "mon (?:bebe|amour|coeur|pepere|loulou|doudou|tresor|gentil @+)", "(?:easy|good) boy it s ok", "it s ok(?:ay)?(?: (?:boy|@+))?", "(?:i )?love you", "la la")
+excludes = PackedStringArray("calme (?:ce|cette|le|la|ici)", "as pas peur (?:du|de)")
+priority = 2
+precision = 0.95
+tone = 0.8
+examples = PackedStringArray("tout doux", "calme-toi", "du calme Rex", "je t'aime mon chien", "gentil chien", "Gentil Rex", "aie pas peur", "n'aie pas peur mon grand", "t'inquiète pas", "ça va aller Rex", "tout va bien mon chien", "un câlin", "oh qu'il est beau", "t'es trop mignon", "mon bébé", "it's ok boy", "je suis là mon grand", "pas peur Rex")
+counter_examples = PackedStringArray("j'ai peur", "t'as pas peur du noir toi ?", "il est calme ce coin de forêt", "j'aime pas cette maison", "c'est pas gentil", "le lac est beau")

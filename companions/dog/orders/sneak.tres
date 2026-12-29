@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="OrderDef" format=3]
+
+[ext_resource type="Script" path="res://npc/orders/order_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"sneak"
+name = "Doucement"
+patterns = PackedStringArray("(?:tout )?doucement(?: (?:la|avec))?", "(?:a plat |plat )ventre(?: a terre)?", "ventre a terre", "rampe[srz]?(?: par terre)?", "(?:sois |reste )?discret", "discretement", "(?:avance |marche |viens )?(?:en silence|sans (?:faire (?:de |un )?)?bruit)", "(?:baisse|planque|cache|fais)[srz]? toi(?: tout petit)?", "pas si vite", "moins vite", "(?:crawl|slowly|slow|easy)")
+priority = 3
+examples = PackedStringArray("doucement", "Doucement Rex", "tout doucement mon chien", "rampe", "ventre à terre", "à plat ventre", "sois discret", "en silence", "baisse-toi", "planque-toi Rex", "slowly", "sans faire de bruit", "cache-toi")
+counter_examples = PackedStringArray("ouvre doucement la porte de la cave", "il marche doucement vers nous dans le noir", "je me cache", "il rampe sur le toit", "on y va doucement les gars d'accord", "la rampe de l'escalier")

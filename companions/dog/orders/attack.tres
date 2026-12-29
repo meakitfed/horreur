@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="OrderDef" format=3]
+
+[ext_resource type="Script" path="res://npc/orders/order_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"attack"
+name = "Attaque"
+target = 1
+patterns = PackedStringArray("attaque[srz]?(?: (?:le|la|les|ca|ce|cette|ces)(?: (?:monstres?|bete|creature|truc|grand maigre|maigre|saloperie|salete))?)?", "(?:va |vas )?mor(?:d|ds|dre|dez|ts)(?: (?:le|la|les|ca))?", "(?:chope|choppe|attrape|bute|tue|defonce|croque|bouffe)[srz]?(?: moi)? (?:le|la|les|ca)", "(?:saute|jette toi)[srz]? (?:lui )?dessus", "(?:va y )?chasse[srz]? (?:le|la|les)", "(?:attack|bite|kill)(?: (?:him|it|them))?", "(?:sic|get)(?: (?:him|it|them|em))")
+excludes = PackedStringArray("attaques? (?:de|du|des|la nuit)")
+priority = 3
+precision = 0.95
+tone = -0.1
+examples = PackedStringArray("attaque", "Attaque !", "Rex attaque", "attaque-le", "mords-le", "Rex mord", "chope le", "saute-lui dessus", "attaquez", "Rex, bute-le !", "Rex, attaque ce monstre !", "Vas-y Rex, attaque !", "attack", "get him", "va mordre", "ATTAQUE LE REX")
+counter_examples = PackedStringArray("n'attaque pas", "attaque pas", "le monstre attaque", "il nous attaque", "une attaque de monstre", "on se fait attaquer", "il est mort", "attrape la lampe qui est sur la table", "ne mords pas", "il m'a mordu", "ils attaquent la nuit", "mords pas")

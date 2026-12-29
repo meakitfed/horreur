@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="OrderDef" format=3]
+
+[ext_resource type="Script" path="res://npc/orders/order_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"stand"
+name = "Debout"
+patterns = PackedStringArray("debout", "(?:re)?l[ae]ve[srz]?(?: toi)?", "stand(?: up)?", "get up", "redresse[srz]?(?: toi)?", "(?:sur|mets toi sur) tes pattes", "mets? toi debout")
+excludes = PackedStringArray("(?:est|es|etait|etais|sont|sommes|etre|etaient) (?:deja |encore )?debout", "debout (?:depuis|devant|dans|sur)", "dor[ts] debout", "leve[srz]? (?:la|ta) pat")
+priority = 3
+examples = PackedStringArray("debout", "Debout !", "lève-toi", "Rex lève toi", "relève-toi mon grand", "allez debout mon chien", "tu te lèves", "leve toi maintenant", "stand up", "redresse-toi", "Debouuut")
+counter_examples = PackedStringArray("il est debout", "je suis debout depuis hier", "lève la patte", "le soleil se lève", "on est debout", "le jour se lève bientôt", "je dors debout")

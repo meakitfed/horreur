@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="OrderDef" format=3]
+
+[ext_resource type="Script" path="res://npc/orders/order_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"go_away"
+name = "Va-t'en"
+patterns = PackedStringArray("(?:va|vas) ?t ?(?:en|an|on)(?: de la)?", "(?:vaten|vatan|va ten)", "(?:casse|barre|tire|pousse|eloigne|decale|sauve) toi(?: de la)?", "degage[srz]?(?: (?:de la|d ici|toi))?", "(?:fous|fou|fiche)[srz]? (?:moi )?le camp", "laisse[srz]? (?:moi|nous)(?: tranquilles?)?", "ouste", "(?:^|@+ )(?:allez )?dehors(?: @+)?$", "recule[srz]?(?: toi)?", "va (?:plus loin|jouer(?: ailleurs| plus loin)?|dehors)", "sor[st]?(?: (?:de la|d ici|dehors))", "(?:@+ )sors", "sors @+", "file(?: de la| d ici)?", "(?:fuis|fuyez|pars|partez)(?: de la| d ici)?", "reste[srz]? pas (?:la|ici|dans mes pattes)", "(?:cours|sauve) (?:@+|vite)", "(?:go away|get (?:out|lost)|back off|shoo)")
+excludes = PackedStringArray("file[srz]? (?:moi|nous|la|le|les|une?)", "laisse[srz]? (?:moi|nous) (?:passer|voir|faire|finir|essayer|regarder|parler|entrer|la|le|les|une?|deux|te|t)", "pars (?:du|de la porte)")
+priority = 3
+tone = -0.3
+examples = PackedStringArray("va-t'en", "Va t'en !", "vas t'en Rex", "dégage", "Rex casse-toi", "barre toi", "fous le camp", "laisse-moi tranquille", "ouste", "dehors", "recule", "pousse-toi", "sors de là", "reste pas là", "go away", "Rex, dehors !", "file", "tire toi de là mon chien", "va jouer ailleurs")
+counter_examples = PackedStringArray("il fait froid dehors", "Rex est dehors", "file-moi la lampe", "laisse-moi passer", "laisse moi voir ça", "je me casse d'ici", "dégage la table devant la porte", "on s'en va", "je recule la camionnette", "il est parti dehors", "sors la lampe de ton sac")

@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="OrderDef" format=3]
+
+[ext_resource type="Script" path="res://npc/orders/order_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"down"
+name = "Couché"
+patterns = PackedStringArray("(?:va )?(?:te |t )?(?:re)?couche[srz]?(?: (?:toi|vous))?(?: (?:la|ici|par terre))?", "(?:a|par) terre", "allonge[srz]?(?: toi)?(?: la| par terre)?", "(?:au|va au) (?:lit|panier|dodo)", "(?:fais |va faire )?dodo", "(?:va )?dor(?:s|t|mir)", "(?:lie |lay )?down")
+excludes = PackedStringArray("(?:est|es|etait|etais|sont|sommes|etre|etaient) (?:deja |encore )?couche[srz]?", "couche[srz]? (?:de|dans|sur|devant)", "tombe[srz]? (?:a|par) terre")
+priority = 3
+examples = PackedStringArray("Couché !", "couche-toi", "coucher", "Rex couché", "couchez", "va te coucher", "allez couché mon chien", "tu te couches", "allonge toi", "à terre", "au panier", "Rex, va dormir", "lie down", "couche toi là", "reste couché", "Couche toi Rex, s'il te plaît")
+counter_examples = PackedStringArray("je vais me coucher", "on va se coucher", "faut se coucher tôt", "il est couché", "une couche de neige", "Rex est couché devant la porte", "j'ai trouvé une couche", "je dors debout", "on dort où", "c'est tombé par terre dans la cuisine", "couche pas là")
