@@ -10,13 +10,13 @@ name = "S'écarter"
 logic = ExtResource("2")
 tier = 2
 weight = 2.2
-cooldown = 1.0
+cooldown = 5.0
 min_time = 1.0
-max_time = 8.0
+max_time = 3.0
 params = {
 &"from": &"crowd",
-&"distance": 7.0,
-&"pace": &"trot",
+&"distance": 3.5,
+&"pace": &"walk",
 &"tail": &"low",
 &"ears": -0.5,
 &"tension": 0.35

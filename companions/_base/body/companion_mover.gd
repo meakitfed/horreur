@@ -14,6 +14,11 @@ const DOOR_CHECK := 0.1
 const DOOR_EYE := 0.45
 ## Sans progrès depuis ce temps (s), il longe l'obstacle au pas, corps de travers s'il le faut.
 const SNAG_TIME := 0.5
+## Longueur (m) du museau et de la croupe devant et derrière son centre ; relevé des murs (s) et rappel (1/s).
+const NOSE := 0.62
+const RUMP := 0.5
+const WALL_CHECK := 0.05
+const WALL_FORCE := 6.0
 
 var root: CharacterBody3D
 var nav: NavigationAgent3D
@@ -45,6 +50,8 @@ var _others_in: float = 0.0
 var _door_in: float = 0.0
 var _players: Array[Node3D] = []
 var _open_doors: Array[PhysicsBody3D] = []
+var _wall_push := Vector3.ZERO
+var _wall_in: float = 0.0
 
 
 func _init(p_root: CharacterBody3D, p_nav: NavigationAgent3D, p_tuning: CompanionTuning) -> void:
@@ -130,7 +137,8 @@ func step(delta: float, rooted: bool, seated: bool) -> void:
 	if heading != Vector3.ZERO and not held:
 		wanted = _wanted_speed(absf(angle))
 	_drive = move_toward(_drive, wanted, (tuning.acceleration if wanted > _drive else tuning.braking) * delta)
-	var push: Vector3 = Vector3.ZERO if held else _push(heading)
+	_feel_walls(delta)
+	var push: Vector3 = Vector3.ZERO if held else _push(heading) + _wall_push
 	_slide(angle, push, delta)
 	_track_stuck(delta, held)
 
@@ -236,6 +244,29 @@ func _push(heading: Vector3) -> Vector3:
 				dir = side if dir.dot(side) >= 0.0 else -side
 			out += dir * tuning.push_speed * smoothstep(1.0, 0.6, d / tuning.push_radius)
 	return out if out.length() > 0.05 else Vector3.ZERO
+
+
+## Sa capsule est ronde, lui est long : un mur contre le museau ou la croupe le repousse.
+func _feel_walls(delta: float) -> void:
+	_wall_in -= delta
+	if _wall_in > 0.0:
+		return
+	_wall_in = WALL_CHECK
+	_wall_push = Vector3.ZERO
+	var space: PhysicsDirectSpaceState3D = root.get_world_3d().direct_space_state
+	var skip: Array[RID] = ignored.duplicate()
+	for d: PhysicsBody3D in _open_doors:
+		if is_instance_valid(d):
+			skip.append(d.get_rid())
+	var from: Vector3 = root.global_position + Vector3.UP * DOOR_EYE
+	for reach: float in [-NOSE, RUMP] as Array[float]:
+		var q := PhysicsRayQueryParameters3D.create(from, from + root.global_basis.z * reach, root.collision_mask, skip)
+		var hit: Dictionary = space.intersect_ray(q)
+		if hit.is_empty() or absf((hit.normal as Vector3).y) > 0.6:
+			continue
+		var out: Vector3 = hit.normal
+		out.y = 0.0
+		_wall_push += out.normalized() * (absf(reach) - from.distance_to(hit.position as Vector3)) * WALL_FORCE
 
 
 func _track_stuck(delta: float, held: bool) -> void:

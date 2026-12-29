@@ -6,10 +6,10 @@
 script = ExtResource("1")
 id = &"chased"
 name = "Poursuivi"
-affection = -3.0
-trust = -6.0
+affection = -1.0
+trust = -1.5
 familiarity = 0.0
-care = -3.0
+care = -1.0
 fatigue = 0.0
 recovery = 60.0
 needs = Dictionary[StringName, float]({&"fear": 0.25})

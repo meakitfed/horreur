@@ -13,7 +13,7 @@ weight = 1.4
 cooldown = 3.0
 max_time = 25.0
 params = {
-&"ring": Vector2(2.5, 6.0),
+&"ring": Vector2(2.0, 4.5),
 &"curious_range": 28.0,
 &"home_radius": 10.0,
 &"needs": {&"energy": 0.8}
