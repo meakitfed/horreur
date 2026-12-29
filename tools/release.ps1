@@ -40,6 +40,7 @@ if (-not (Test-Path (Join-Path $out "Horreur.exe"))) { throw "Export raté : Hor
 if (-not (Test-Path (Join-Path $out "steam_api64.dll"))) {
     Copy-Item "addons/godotsteam/win64/steam_api64.dll" $out
 }
+& (Join-Path $PSScriptRoot "voix/moteur/compiler.ps1") -Dest (Join-Path $out "voix")
 @"
 Horreur $tag
 1. Lance Steam et connecte-toi.

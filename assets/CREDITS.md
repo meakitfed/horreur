@@ -36,3 +36,8 @@ sources interdite. Importés par `tools/assets/import_fab.gd` (skill `/import-as
 | Mine Cart `mine_cart` | `assets/library/models/mine/mine_cart` | [Fab](https://www.fab.com/listings/dc4dc139-f3a3-4375-875f-d1831506953e) | Fab Standard License (Megascans) |
 | Mine Crates `mine_crates` | `assets/library/models/mine/mine_crates` | [Fab](https://www.fab.com/listings/dc4dc139-f3a3-4375-875f-d1831506953e) | Fab Standard License (Megascans) |
 | Mine Ground `mine_ground` | `assets/library/textures/mine/mine_ground` | [Fab](https://www.fab.com/listings/dc4dc139-f3a3-4375-875f-d1831506953e) | Fab Standard License (Megascans) |
+
+## Reconnaissance vocale
+
+Modèle Parakeet TDT 0.6B v3 (NVIDIA, CC BY 4.0, converti en ONNX int8), sherpa-onnx (Apache 2.0), ONNX Runtime (MIT) :
+liens et détails dans `tools/voix/moteur/LICENCES.txt`, joint au jeu.

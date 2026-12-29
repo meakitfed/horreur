@@ -1,42 +1,76 @@
 extends TestCase
-## Voix -> texte (debug/voice_text) : une phrase de synthèse envoyée au rythme de la parole donne un texte
-## provisoire puis définitif avec les deux moteurs. Ignoré si les moteurs ne sont pas installés.
+## Voix -> texte (net/voice/text) : réglage enregistré ; phrase de synthèse (voix française de Windows) envoyée
+## au rythme de la parole -> texte provisoire puis définitif, modèle dans un dossier accentué, arrêt du moteur.
+## La partie moteur est ignorée s'il n'est pas compilé, ou sans modèle ni voix française.
 
-const TIMEOUT: float = 90.0
+const PHRASE: String = "Il y a quelque chose derrière la porte de la cave."
 
 
 func run(tree: SceneTree) -> void:
-	var path: String = VoiceTextService.home().path_join("synthese/01_normal.wav")
-	if not VoiceTextService.available() or not FileAccess.file_exists(path):
-		print("moteurs absents : test ignoré")
+	_test_setting()
+	if not SpeechEngine.available() or not SpeechModel.installed():
+		print("moteur ou modèle absent : transcription non testée")
 		return
-	var overlay := VoiceTextOverlay.new()
-	tree.root.add_child(overlay)
-	overlay.open()
-	var ready: Dictionary[StringName, bool] = {}
-	var partial: Dictionary[StringName, bool] = {}
-	var final_text: Dictionary[StringName, String] = {}
-	overlay.service.engine_state.connect(func(id: StringName, state: String, info: String) -> void:
-		print("%s : %s (%s)" % [id, state, info])
-		ready[id] = state == "prêt")
-	overlay.service.text_received.connect(func(id: StringName, _n: int, text: String, final: bool, ms: int) -> void:
-		print("%s %s %d ms : %s" % [id, "final" if final else "provisoire", ms, text])
-		if final:
-			final_text[id] = text
-		else:
-			partial[id] = true)
-	await wait_real(tree, func() -> bool: return ready.size() == 2, TIMEOUT)
-	check(ready.size() == 2 and not ready.values().has(false), "moteurs non prêts : %s" % ready)
-	var pcm: PackedByteArray = AudioStreamWAV.load_from_file(path).data
-	var step: int = VoiceTextService.RATE / 10 * 2  # 0,1 s.
+	var pcm: PackedByteArray = _speak()
+	if pcm.is_empty():
+		print("pas de voix française Windows : transcription non testée")
+		return
+	await _test_engine(tree, pcm)
+
+
+func _test_setting() -> void:
+	var path: String = "user://test_voice_text.cfg"
+	var before: bool = Settings.voice_text
+	Settings.voice_text = true
+	Settings.save_settings(path)
+	Settings.voice_text = false
+	Settings.load_settings(path)
+	check(Settings.voice_text, "option voix vers texte mal relue")
+	DirAccess.remove_absolute(path)
+	Settings.voice_text = before
+
+
+func _speak() -> PackedByteArray:
+	var wav: String = ProjectSettings.globalize_path("user://test_voice_text.wav")
+	var script: String = ("Add-Type -AssemblyName System.Speech; $s=New-Object System.Speech.Synthesis.SpeechSynthesizer;"
+			+ "$s.SelectVoiceByHints('NotSet','NotSet',0,[Globalization.CultureInfo]'fr-FR'); if($s.Voice.Culture.Name -ne 'fr-FR'){exit 1};"
+			+ "$f=New-Object System.Speech.AudioFormat.SpeechAudioFormatInfo(16000,'Sixteen','Mono');"
+			+ "$s.SetOutputToWaveFile('%s',$f); $s.Speak('%s'); $s.Dispose()") % [wav, PHRASE]
+	if OS.execute("powershell", ["-NoProfile", "-Command", script]) != 0:
+		return PackedByteArray()
+	var pcm: PackedByteArray = AudioStreamWAV.load_from_file(wav).data
+	DirAccess.remove_absolute(wav)
+	return pcm
+
+
+func _test_engine(tree: SceneTree, pcm: PackedByteArray) -> void:
+	# Lien vers le modèle, sous un nom accentué (dossiers utilisateur français).
+	var dir: String = "user://voix/essai_é"
+	var link: String = ProjectSettings.globalize_path(dir)
+	OS.execute("cmd", ["/c", "mklink", "/J", link.replace("/", "\\"), ProjectSettings.globalize_path(SpeechModel.DIR).replace("/", "\\")])
+	check(SpeechModel.installed(dir), "modèle non vu par le dossier accentué")
+	var engine := SpeechEngine.new()
+	tree.root.add_child(engine)
+	var texts: Array[String] = []
+	var finals: Array[String] = []
+	engine.text_received.connect(func(_n: int, text: String, final: bool, ms: int) -> void:
+		print("%s %d ms : %s" % ["final" if final else "provisoire", ms, text])
+		(finals if final else texts).append(text))
+	engine.failed.connect(func(message: String) -> void: check(false, message))
+	check(engine.start(dir) == "", "moteur non démarré")
+	await wait_real(tree, func() -> bool: return engine.is_ready, 30.0)
+	check(engine.is_ready, "moteur jamais prêt")
+	var step: int = SpeechEngine.RATE / 10 * 2  # 0,1 s.
 	for i: int in range(0, pcm.size(), step):
-		overlay.service.push_pcm16(pcm.slice(i, i + step))
+		engine.push_pcm16(pcm.slice(i, i + step))
 		var next: int = Time.get_ticks_msec() + 100
 		await wait_real(tree, func() -> bool: return Time.get_ticks_msec() >= next, 1.0)
-	await wait_real(tree, func() -> bool: return final_text.size() == 2, 30.0)
-	for id: StringName in VoiceTextOverlay.ENGINES:
-		check(partial.has(id), "%s : aucun texte provisoire" % id)
-		check(str(final_text.get(id, "")).to_lower().contains("porte de la cave"), "%s : texte inattendu « %s »" % [id, final_text.get(id, "")])
-	overlay.close()
-	overlay.queue_free()
-	await tree.process_frame
+	await wait_real(tree, func() -> bool: return not finals.is_empty(), 10.0)
+	check(texts.size() >= 3, "texte provisoire absent ou trop rare (%d)" % texts.size())
+	check(finals.size() == 1 and finals[0].to_lower().contains("porte de la cave"), "texte inattendu : %s" % [finals])
+	var pid: int = int(engine.get(&"_pid"))
+	engine.queue_free()
+	await wait_real(tree, func() -> bool: return not OS.is_process_running(pid), 5.0)
+	check(not OS.is_process_running(pid), "le moteur survit au jeu")
+	DirAccess.remove_absolute(dir)  # Retire le lien, pas le modèle.
+	check(SpeechModel.installed(), "le modèle a disparu avec le lien")

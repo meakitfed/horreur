@@ -6,7 +6,7 @@ extends Node
 
 ## Émis quand l'état « je parle » change (indicateur du HUD).
 signal speaking_changed(speaking: bool)
-## Paquet compressé capté (transcription : debug/voice_text).
+## Paquet compressé capté (transcription : net/voice/text).
 signal captured(data: PackedByteArray)
 
 var speaking: bool = false

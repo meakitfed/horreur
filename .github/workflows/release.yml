@@ -97,6 +97,8 @@ jobs:
           "$GODOT" --headless --path . --export-release "Windows Desktop" "$out/Horreur.exe"
           test -f "$out/Horreur.exe"
           test -f "$out/steam_api64.dll" || cp addons/godotsteam/win64/steam_api64.dll "$out/"
+          powershell -NoProfile -ExecutionPolicy Bypass -File tools/voix/moteur/compiler.ps1 -Dest "$out/voix"
+          test -f "$out/voix/moteur_voix.exe"
           cat > "$out/LISEZMOI.txt" <<EOF
           Horreur v$VERSION
           1. Lance Steam et connecte-toi.

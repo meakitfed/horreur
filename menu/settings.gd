@@ -10,6 +10,8 @@ static var mic_mode: MicMode = MicMode.OPEN
 ## Volumes en dB.
 static var master_db: float = 0.0
 static var voice_db: float = 0.0
+## Voix vers texte (net/voice/text).
+static var voice_text: bool = false
 static var _loaded: bool = false
 
 
@@ -22,6 +24,7 @@ static func load_settings(path: String = PATH) -> void:
 	mic_mode = int(cfg.get_value("voix", "mode_micro", MicMode.OPEN)) as MicMode
 	master_db = float(cfg.get_value("audio", "general_db", 0.0))
 	voice_db = float(cfg.get_value("voix", "volume_db", 0.0))
+	voice_text = bool(cfg.get_value("voix", "texte", false))
 	apply()
 
 
@@ -29,6 +32,7 @@ static func save_settings(path: String = PATH) -> void:
 	var cfg := ConfigFile.new()
 	cfg.set_value("voix", "mode_micro", int(mic_mode))
 	cfg.set_value("voix", "volume_db", voice_db)
+	cfg.set_value("voix", "texte", voice_text)
 	cfg.set_value("audio", "general_db", master_db)
 	cfg.save(path)
 	apply()

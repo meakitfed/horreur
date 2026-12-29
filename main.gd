@@ -15,7 +15,7 @@ extends Node3D
 ## partir de la sortie de la camionnette (décision de l'hôte, construits chez chacun).
 ## Survie : SurvivalGame (« Survival », survival/) ; état envoyé à chaque monde prêt.
 ## Solo (debug) : graine réutilisée au lancement suivant (WorldCache) ; F6 : visite des caves (CellarTour).
-## Éditeur : F8 transcrit la voix du joueur en direct (VoiceTextOverlay, debug/voice_text/).
+## Option « Voix vers texte » (F8) : VoiceTextOverlay transcrit le joueur local (net/voice/text/).
 
 const PLAYER_SCENE: PackedScene = preload("res://player/player.tscn")
 const PAUSE_SCENE: PackedScene = preload("res://menu/pause_menu.tscn")
@@ -103,7 +103,7 @@ func _ready() -> void:
 		add_child(_voice)
 		if WeatherController.active != null and multiplayer.is_server():
 			WeatherController.active.preset_changed.connect(_on_weather_changed)
-	if VoiceTextService.available():
+	if SpeechEngine.available() and DisplayServer.get_name() != "headless":
 		var voice_text := VoiceTextOverlay.new()
 		voice_text.name = &"VoiceText"
 		voice_text.capture = _voice
