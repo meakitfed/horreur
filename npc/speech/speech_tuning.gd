@@ -34,3 +34,9 @@ extends Resource
 ## Durée d'affichage de ce que le joueur vient de taper.
 @export var echo_seconds: float = 2.5
 @export var echo_fade_seconds: float = 0.6
+
+@export_group("Journal")
+## Note sur cette machine seulement les phrases dites à un PNJ et incomprises (MisheardLog) ; jamais envoyé.
+@export var log_misheard: bool = true
+@export var misheard_path: String = "user://phrases_incomprises.txt"
+@export var misheard_max_lines: int = 300

@@ -21,3 +21,6 @@ whistle_volume_db = 4.0
 whistle_unit_size = 14.0
 echo_seconds = 2.5
 echo_fade_seconds = 0.6
+log_misheard = true
+misheard_path = "user://phrases_incomprises.txt"
+misheard_max_lines = 300

@@ -6,8 +6,10 @@
 script = ExtResource("1")
 id = &"stand"
 name = "Debout"
-patterns = PackedStringArray("debout", "(?:re)?l[ae]ve[srz]?(?: toi)?", "stand(?: up)?", "get up", "redresse[srz]?(?: toi)?", "(?:sur|mets toi sur) tes pattes", "mets? toi debout")
-excludes = PackedStringArray("(?:est|es|etait|etais|sont|sommes|etre|etaient) (?:deja |encore )?debout", "debout (?:depuis|devant|dans|sur)", "dor[ts] debout", "leve[srz]? (?:la|ta) pat")
+patterns = PackedStringArray("on se reveille", "(?:bouge|leve|remue) (?:ton|tes) (?:\\w+ )?(?:truffe|carcasse|poils|museau|cul|derriere|popotin|arriere train|fesses|gros cul) debout", "(?:mets? toi |leve toi )?debout", "(?:re)?l[ae]ve[srz]?(?: toi)", "(?:re)?leve[srz]?(?=(?: (?:@+|m(?:on|a) \\w+|maintenant|vite|tout de suite|la|oui))*$)", "(?:te |t )(?:re)?leve[srz]?", "(?:re)?leve[srz]? (?:ton|tes) (?:gros |grosses )?(?:truffe|carcasse|poils|museau|cul|derriere|popotin|arriere train|fesses|gros cul)", "stand(?: up)?", "get up", "wake up", "redresse[srz]?(?: toi)?", "(?:mets? toi |remets? toi |allez )?sur tes (?:quatre )?pattes", "(?:reveille|secoue|remue|bouge)[srz]?(?: toi)", "reveille[srz]?(?=(?: (?:@+|m(?:on|a) \\w+|maintenant|vite|tout de suite|la|oui))*$)")
+named_patterns = PackedStringArray("on se leve", "deux bouts?", "remets? toi")
+excludes = PackedStringArray("(?:est|es|etait|etais|sont|sommes|etre|etaient|tient|tiens) (?:deja |encore )?debout", "debout (?:depuis|devant|dans|sur|jusqu)", "dor[ts] debout", "leve[srz]? (?:la|ta) pat")
+any_object = true
 priority = 3
-examples = PackedStringArray("debout", "Debout !", "lève-toi", "Rex lève toi", "relève-toi mon grand", "allez debout mon chien", "tu te lèves", "leve toi maintenant", "stand up", "redresse-toi", "Debouuut")
-counter_examples = PackedStringArray("il est debout", "je suis debout depuis hier", "lève la patte", "le soleil se lève", "on est debout", "le jour se lève bientôt", "je dors debout")
+examples = PackedStringArray("debout", "Debout !", "lève-toi", "Rex lève toi", "relève-toi mon grand", "allez debout mon chien", "tu te lèves", "leve toi maintenant", "stand up", "redresse-toi", "Debouuut", "réveille-toi", "allez, sur tes pattes", "lève ton cul Rex", "Rex, mets-toi debout", "remets-toi debout")
+counter_examples = PackedStringArray("il est debout", "je suis debout depuis hier", "lève la patte", "le soleil se lève", "on est debout", "le jour se lève bientôt", "je dors debout", "lève-toi Paul")

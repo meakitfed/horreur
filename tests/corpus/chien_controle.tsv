@@ -1,0 +1,382 @@
+lot	attendu	phrase	note
+controle	come	viens là, viens là, viens là	repete
+controle	come	au pied !	propre
+controle	come	reviens, Rex, reviens	repete
+controle	come	viens voir papa	enfantin
+controle	come	Wrecks, viens par ici.	nom+ponct
+controle	come	envoye Rex, viens-t'en	quebec
+controle	come	viensici le chien	colle
+controle	come	hé le chien, par ici !	propre
+controle	come	rejoins-moi près de la camionnette, Rex	propre
+controle	come	viens, assis	double
+controle	come	pss pss Rex viens là, sans bruit	chuchote
+controle	follow	suivez-moi... enfin suis-moi, Rex	autocor
+controle	follow	Rex, essuie moi	homophone
+controle	follow	Suis-moi, Rexe, on rentre à la maison.	nom+ponct
+controle	follow	tu restes derrière moi et tu me suis, compris ?	long
+controle	follow	accompagne-moi jusqu'à la camionnette s'il te plaît	propre
+controle	follow	Rex suis	fin
+controle	follow	suis-moi pis traîne pas	quebec
+controle	follow	euh suis... suis-moi, ouais, voilà	hesit
+controle	follow|sneak	Wrecks suis moi doucement on passe par derrière	nom+long
+controle	follow|stay	reste près de moi	propre
+controle	follow	Rex derrière moi	propre
+controle	stay	bouge pas Rex, bouge pas	repete
+controle	stay	Rex attend	homophone
+controle	stay	reste. Reste. Reste.	repete+ponct
+controle	stay	ne bouge surtout pas Rex il est juste à côté	negation+chuchote
+controle	stay	attends attends attends	repete+panique
+controle	stay	este ici le chien	debut
+controle	stay	Rex, tu restes dans la camionnette	propre
+controle	sit|stay	assis et tu bouges plus	double
+controle	stay	bouche pas Rex	homophone
+controle	stay	Rex attends avant de rentrer là-dedans	propre
+controle	stay	demeure là mon chien	quebec
+controle	sit	assieds-toi Rex	propre
+controle	sit	Rex à 6.	chiffre+homophone+ponct
+controle	sit	Rex tu peux t'asseoir s'il te plaît ?	question
+controle	sit	Rexe, assis.	nom
+controle	sit	allez fais assis pour me faire plaisir	propre
+controle	sit	couché, non, assis	autocor
+controle	sit	assis toi donc là mon pitou	quebec
+controle	sit	tu t'assois et tu m'écoutes	propre
+controle	sit	est-ce que tu sais faire assis ?	question
+controle	sit	hop hop hop, assis	propre
+controle	sit	asseyez-vous Rex... pfff assis quoi	hesit
+controle	down	couche-toi Rex	propre
+controle	down	Rex coucou ché	homophone
+controle	down	Rex allongé	propre
+controle	down	assis, non couché	autocor
+controle	down|sneak	à plat ventre le chien	propre
+controle	down	Reks, couché !	nom
+controle	down	rexcouché	colle+nom
+controle	down	allez dodo Rex	enfantin
+controle	down	Rex, au sol	propre
+controle	down	il fait nuit, on dort ici, allez couche-toi Rex	long
+controle	down	tu te couches et tu attends	double
+controle	stand	lève-toi Rex	propre
+controle	stand	Rex de bout	homophone
+controle	stand	levez-toi Rex	homophone
+controle	stand	debout là-dedans !	propre
+controle	stand	assis, euh non, debout	autocor
+controle	stand	Rexdebout	colle+nom
+controle	stand	debout debout debout, il est dans la maison	repete+panique
+controle	stand	Wrecks lève toi	nom
+controle	stand	reste pas couché Rex, lève-toi	negation
+controle	stand	Règle debout.	nom+ponct
+controle	paw	donne la pâte Rex	homophone
+controle	paw	Rex la papatte	enfantin
+controle	paw	tu me donnes la patte ?	question
+controle	paw	donne la patte, donne la patte allez	repete
+controle	paw	donne la pat	fin
+controle	paw	donne papatte	propre
+controle	paw	tope là Rex	propre
+controle	paw	assis... non, la patte, donne la patte	autocor
+controle	paw	euh Rex donne... donne la... la patte	hesit
+controle	paw	Donne la patte, Alex.	nom+ponct
+controle	paw	fais voir ta patte Rex	propre
+controle	play_dead	fait le mort Rex	homophone
+controle	play_dead	roule Rex	propre
+controle	play_dead	mets-toi sur le dos	propre
+controle	play_dead	bang bang, fais le mort	anglais+enfantin
+controle	play_dead	Wrecks, fais le mort !	nom
+controle	play_dead	fais le mort fais le mort, il arrive	repete+panique
+controle	play_dead	couché, non, fais le mort	autocor
+controle	play_dead|affection	tourne-toi sur le dos que je te gratte le ventre	propre
+controle	play_dead	allez Rex fais semblant d'être mort	propre
+controle	play_dead	Alex, roule.	nom
+controle	play_dead	dos Rex, dos	repete
+controle	go_there	passe devant	propre
+controle	go_there	vas-y Rex, vas-y	repete
+controle	go_there	Rexe avance.	nom
+controle	go_there	Rex passe de vent	homophone
+controle	go_there	descends à la cave le chien	propre
+controle	go_there	Rex, va te mettre près de la camionnette	propre
+controle	go_there	go Rex, go go go	anglais+repete
+controle	go_there	recule... non avance, avance Rex	autocor
+controle	go_there	allez avance donc, niaise pas	quebec
+controle	go_there	Règle, passe devant !	nom
+controle	go_there	éclaire... enfin non, passe devant nous Rex, tu vois mieux que nous dans le noir	long+hesit
+controle	search	cherche à manger mon chien	propre
+controle	search	cherche des conserves, elles doivent être dans la cuisine	long
+controle	search	Rexe cherche.	nom
+controle	search	Rex tu peux trouver une lampe ?	question
+controle	search	flaire la piste mon grand	propre
+controle	search	cherche Rex cherche, y'a sûrement un bandage quelque part	repete
+controle	search	search Rex, cherche	anglais
+controle	search|fetch	cherche et rapporte	double
+controle	search|fetch	va chercher de la nourriture	propre
+controle	search	on a plus rien à bouffer, Rex, t'as du flair toi, trouve un truc	long+argot
+controle	search	Rex cherche moi ça, là, dans le placard	propre
+controle	fetch	rapporte la balle mon chien	propre
+controle	fetch	ramène la balle Rex	propre
+controle	fetch	Rex rapporte la bal	homophone
+controle	fetch	apporte Rex apporte	repete
+controle	fetch	tu peux me rapporter le bandage Rex ?	question
+controle	fetch	a chercher la balle Rex	debut
+controle	fetch	va chercher la baballe	enfantin
+controle	fetch	ramène-moi la balle pis fais ça vite	quebec
+controle	fetch	euh va... va chercher, va chercher la... le bâton	hesit
+controle	fetch	rends-moi la balle, ramène	propre
+controle	fetch|drop	rapporte au lieu de mâchouiller	propre
+controle	drop	lâche ça tout de suite	propre
+controle	drop	Rex lâches	homophone
+controle	drop	Reks lâche ça	nom
+controle	drop	lâche lâche lâche	repete
+controle	drop	crache ça c'est dégueulasse	vulgaire
+controle	drop	dépose la balle ici mon chien	propre
+controle	drop	drop Rex, lâche	anglais
+controle	drop	lâche ça pis vite	quebec
+controle	drop	lâche cette boîte de conserve, c'est la dernière qu'on a	long
+controle	drop	Lâche, La balle.	ponct
+controle	drop	lâche prise, mon gros	propre
+controle	guard	surveille la porte Rex	propre
+controle	guard	protège Camille !	propre
+controle	guard	Rex car de la porte	homophone
+controle	guard	arde la porte Rex	debut
+controle	guard	guard Rex, garde	anglais
+controle	guard	tu nous protèges hein Rex ?	question
+controle	guard	surveille les conserves, Victor va tout bouffer	argot
+controle	guard	fais le guet	propre
+controle	guard	sois vigilant mon grand	propre
+controle	guard	ne laisse entrer personne Rex	negation
+controle	guard|bark	préviens-nous si tu entends quelque chose	propre
+controle	attack	mords-le	propre
+controle	attack	Rex a taque	homophone
+controle	attack	Rexe attaque.	nom
+controle	attack	bouffe-le	argot
+controle	attack	taque Rex taque	debut
+controle	attack	attack Rex, attack	anglais
+controle	attack	recule, non attaque, attaque Rex	autocor
+controle	attack	kss kss Rex, vas-y mords	propre
+controle	attack	Rex, tue !	propre
+controle	attack	sus au monstre Rex	propre
+controle	attack	Mords, Rex.	ponct
+controle	bark	aboie Rex aboie	repete
+controle	bark	Rex a boit	homophone
+controle	bark	Rex tu peux aboyer ?	question
+controle	bark	fais wouf wouf Rex	enfantin
+controle	bark	speak Rex, parle	anglais
+controle	bark	gueule un coup Rex	vulgaire
+controle	bark	jappe Rex	quebec
+controle	bark	Reks à bois.	nom+homophone+ponct
+controle	bark	hurle comme un loup	propre
+controle	bark	chante Rex	propre
+controle	bark	Règle, aboie.	nom
+controle	quiet	chuuut	chuchote
+controle	quiet	Rex tes toits	homophone
+controle	quiet	Chutes.	homophone+ponct
+controle	quiet	la ferme Rex	vulgaire
+controle	quiet|stop	arrête d'aboyer	propre
+controle	quiet	tu peux te taire deux secondes ?	question
+controle	quiet|stop	arrête de japper	quebec
+controle	quiet	pas de bruit mon grand, il est juste au-dessus	chuchote
+controle	quiet	quiet Rex, chut	anglais
+controle	quiet	mon chien si tu continues à gueuler le monstre va nous trouver alors tu te tais	long
+controle	quiet|affection	calme-toi et tais-toi	propre
+controle	sneak	rampe !	propre
+controle	sneak|-	Rex lampe	homophone
+controle	sneak	Wrecks rampe	nom
+controle	sneak	Rex, discrètement	propre
+controle	sneak	Rex rem	fin
+controle	sneak	Rexdoucement	colle+nom
+controle	sneak	rampe et suis-moi	double
+controle	sneak	euh... dou... doucement là, tout doux	hesit
+controle	sneak	on va passer juste derrière lui alors tu marches sur la pointe des pattes	long
+controle	sneak	glisse-toi sous la clôture	propre
+controle	sneak|down|stay	reste bas Rex	propre
+controle	go_to_player	va voir Camille mon chien	propre
+controle	go_to_player	Rex, va vers Camille	propre
+controle	go_to_player	Rex va voir les eaux	homophone
+controle	go_to_player	Reks, va avec Léo	nom
+controle	go_to_player	Rex va voir Cam	fin
+controle	go_to_player	va voir Léo va voir Léo vite	repete+panique
+controle	go_to_player	va voir Victor et reste avec lui	double
+controle	go_to_player	suis Camille	propre
+controle	go_to_player	Camille est coincée dans la cave, Rex, va la voir vite	long+panique
+controle	go_to_player	va embêter Léo un peu	propre
+controle	go_to_player	occupe-toi de Victor il a peur du noir	propre
+controle	go_away	dégage de là	propre
+controle	go_away	Rex va tant	homophone
+controle	go_away	Reks dégage	nom
+controle	go_away	pousse-toi Rex	propre
+controle	go_away	allez ouste sale cabot	propre
+controle	go_away	laisse-moi tranquille Rex	propre
+controle	go_away	vaten Rex	colle
+controle	go_away	viens, non, va-t'en, va-t'en vite	autocor
+controle	go_away	tasse-toi Rex	quebec
+controle	go_away	fuis Rex fuis !	repete+panique
+controle	go_away	Wrecks sors d'ici	nom
+controle	stop	Rex non !	propre
+controle	stop	Rex stop stop	repete
+controle	stop	Rex arrêt	homophone
+controle	stop	n'attaque pas	negation
+controle	stop	le mords pas !	negation
+controle	stop	Rex arr	fin
+controle	stop	attaque ! non non arrête c'est Léo	autocor+panique
+controle	stop	euh non... Rex non, non pas ça	hesit
+controle	stop	Rex ça suffit	propre
+controle	stop	touche pas à ça Rex	negation
+controle	stop|drop	mange pas ça	negation
+controle	stop	halte Rex	propre
+controle	praise	bravo Rex !	propre
+controle	praise	oh oui c'est un bon chien ça	enfantin
+controle	praise	bon siens Rex	homophone
+controle	praise	Wrecks bon chien	nom
+controle	praise	t'es trop fort Rex	propre
+controle	praise	parfait Rex	propre
+controle	praise	bon chi	fin
+controle	praise	t'es un champion	propre
+controle	praise	bravo mon chien, t'es ben fin	quebec
+controle	praise	putain Rex t'es un génie	vulgaire
+controle	praise	c'est ça ! oui ! comme ça Rex	propre
+controle	praise	tu as bien travaillé Rex	propre
+controle	scold	Rex c'est pas bien	negation
+controle	scold	méchant chien	propre
+controle	scold	mauve et chien	homophone
+controle	scold	auvais chien	debut
+controle	scold	bad dog Rex	anglais
+controle	scold	sale chien	propre
+controle	scold	qu'est-ce que t'as fait encore Rex ?	question
+controle	scold	à cause de toi le monstre nous a entendus, t'es vraiment nul Rex	long
+controle	scold	maudit chien pas fin	quebec
+controle	scold	gros vilain toutou	enfantin
+controle	scold	quel chien stupide	propre
+controle	affection	Rex t'es trop mignon	propre
+controle	affection	ça va aller Rex	propre
+controle	affection	aie pas peur, je suis là	negation
+controle	affection	je t'M Rex	homophone
+controle	affection	Rexe je t'aime.	nom
+controle	affection	t'aime Rex	debut
+controle	affection	tu m'as manqué Rex	propre
+controle	affection	t'es beau mon pitou d'amour	quebec
+controle	affection	c'est fini, il est parti le méchant monstre, t'es en sécurité maintenant	long
+controle	affection	mon amour de chien	propre
+controle	affection|stay	je vais te soigner, bouge pas	propre
+controle	call	Rex ?	question
+controle	call	hé Rex	propre
+controle	call	mon chien ?	propre
+controle	call	Alex.	nom+ponct
+controle	call	Rex t'es où ?	question
+controle	call	hey Rex	anglais
+controle	call	Rex regarde	propre
+controle	call	allô Rex	quebec
+controle	call	Rexrex	colle+nom
+controle	call	Rex, ici Victor	propre
+controle	call	Hé, Le chien.	ponct
+controle	naming	je vais t'appeler Médor	propre
+controle	naming	ton nom c'est Rocky	propre
+controle	naming	tu tapes Max	homophone
+controle	naming	t'appelles Max	debut
+controle	naming	je te baptise Croquette	propre
+controle	naming	ton petit nom ça sera Noisette	enfantin
+controle	naming	toi je t'appelle Poutine	quebec
+controle	naming	et si on t'appelait Pépito ?	question
+controle	naming	tu t'appelles Rex, tu t'appelles Rex, compris ?	repete+question
+controle	naming	tu t'appelles Max, allez viens Max	double
+controle	-	j'attends	propre
+controle	-	Victor, viens voir ce que j'ai trouvé	propre
+controle	-	les gars attendez	propre
+controle	-	je cherche la clé de la cave	propre
+controle	-	on a trouvé trois conserves et un bandage	propre
+controle	-	Victor lâche l'affaire	propre
+controle	-	le monstre attaque Inès	propre
+controle	-	il va nous attaquer c'est sûr	propre
+controle	-	tape-le Victor tape-le !	repete+panique
+controle	-	Victor est mort	propre
+controle	-	Inès lève-toi on bouge	propre
+controle	-	on s'assoit deux minutes ?	question
+controle	-	je reste dans la maison	propre
+controle	-	Léo reste là, je vais voir	propre
+controle	-	on bouge ?	question
+controle	-	suis-moi Léo	propre
+controle	-	je vous suis	propre
+controle	-	je suis derrière toi	propre
+controle	-	tu me suis Camille ?	question
+controle	-	moi je passe pas devant	propre
+controle	-	je vais là-bas	propre
+controle	-	Inès va chercher la hache dans le van	propre
+controle	-	rapporte-moi un bandage, Camille	propre
+controle	-	je garde la lampe pour l'instant	propre
+controle	-	protège-moi Victor	propre
+controle	-	Inès tais-toi il est là	chuchote
+controle	-	Camille chut	propre
+controle	-	arrêtez de courir	propre
+controle	-	ça s'arrête quand la neige ?	question
+controle	-	Victor doucement avec la porte	propre
+controle	-	Inès casse-toi de là vite	propre
+controle	-	il se casse, il se casse !	repete
+controle	-	merci Victor	propre
+controle	-	gg tout le monde	anglais
+controle	-	Léo t'es nul	propre
+controle	-	c'est de ta faute Inès	propre
+controle	-	ça va aller Inès, on y est presque	propre
+controle	-	quelqu'un a vu Rex ?	question
+controle	-	Rex il est trop mignon	propre
+controle	-	il aboie tout le temps ce chien	propre
+controle	-	Rex est assis à côté de toi	propre
+controle	-	faut donner à manger au chien	propre
+controle	-	Camille dis au chien de rester là	propre
+controle	-	il comprend quand on lui dit couché ?	question
+controle	-	il sait faire le mort	propre
+controle	-	on l'appelle Max ?	question
+controle	-	mon chien à moi il s'appelle Rocky	propre
+controle	-	ma mère m'appelle, je reviens	propre
+controle	-	t'as fini tes devoirs ?	question
+controle	-	je bosse demain matin	propre
+controle	-	mon micro marche ?	question
+controle	-	j'ai trente images par seconde	propre
+controle	-	il fait un froid de canard	propre
+controle	-	allume ta lampe Camille	propre
+controle	-	il me reste une pile	propre
+controle	-	soigne-moi vite Inès	panique
+controle	-	cours Victor cours !	repete+panique
+controle	-	je me cache dans le placard	propre
+controle	-	le monstre cherche dans la maison	propre
+controle	-	c'était quoi ce bruit ?	question
+controle	-	non, c'est mort	propre
+controle	-	oui voilà	propre
+controle	-	ok ça marche	propre
+controle	-	ah	hesit
+controle	-	Merci d'avoir regardé cette vidéo.	ponct
+controle	-	ouvre-moi la porte !	panique
+controle	-	donne-moi une pile Léo	propre
+controle	-	pose la conserve sur la table Inès	propre
+controle	-	on fouille la maison de gauche d'abord	propre
+controle	-	la maison là-bas a l'air vide	propre
+controle	-	on monte à l'étage ?	question
+controle	-	on part sans Léo ?	question
+controle	-	venez voir j'ai trouvé une trappe	propre
+controle	-	rejoins-nous Camille on est à la grange	propre
+controle	-	je peux pas venir, il est devant la porte	negation
+controle	-	ça sent mauvais ici	propre
+controle	-	c'est pas bien malin de se séparer	negation
+controle	-	j'ai mangé des pâtes à midi	propre
+controle	-	ne te couche pas trop tard Léo	negation
+controle	-	la barricade tient encore debout	propre
+controle	-	la balle est passée à côté	propre
+controle	-	la règle c'est de rester ensemble	propre
+controle	-	mon cousin Max il a peur du noir	propre
+controle	-	à six heures le soleil se lève	propre
+controle	-	passe la hache	propre
+controle	-	tu bois pas ton eau ?	question+negation
+controle	-	j'ai fait une chute de trois mètres	propre
+controle	-	je l'ai mordu... enfin il m'a mordu	hesit
+controle	-	Camille tu saignes, assieds-toi et bouge pas, je cherche un bandage	long
+controle	-	si le chien aboie ça veut dire que le monstre arrive, donc restez discrets	long
+controle	-	allez voir dans la grange	propre
+controle	-	on va voir Léo	propre
+controle	-	faut pas faire de bruit	negation
+controle	-	ne bougez plus	negation
+controle	-	calme-toi Inès, respire	propre
+controle	-	wesh t'es passé où frère	argot+question
+controle	-	non peut-être, tu rigoles une fois	belge
+controle	-	Victoire attend moi	homophone
+controle	-	Inès, tu gardes.	ponct
+controle	-	onatrouvé la cave	colle
+controle	-	game over	anglais
+controle	-	Léo fais le mort, il s'en va	propre
+controle	-	rampe Camille, passe dessous	propre
+controle	-	tu crois qu'il attaque le monstre si on lui demande ?	question
+controle	-	Victor tu fais peur au chien	propre
+controle	-	Rex est mort... on a perdu Rex	propre

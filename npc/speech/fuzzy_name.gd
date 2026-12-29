@@ -32,7 +32,8 @@ static var _sounds: Dictionary[String, String] = {}
 
 
 ## Début et fin (exclue) du nom dans la phrase normalisée ; (-1, -1) s'il n'y est pas.
-static func find(clean: String, names: PackedStringArray) -> Vector2i:
+## `ordinary` : autres mots courants, qui ne sont pas un nom mal transcrit (« toutes » n'est pas « toutou »).
+static func find(clean: String, names: PackedStringArray, ordinary: Dictionary[String, bool] = {}) -> Vector2i:
 	var words: PackedStringArray = clean.split(" ", false)
 	var starts := PackedInt32Array()
 	var at: int = 0
@@ -53,7 +54,7 @@ static func find(clean: String, names: PackedStringArray) -> Vector2i:
 				if i + n > words.size():
 					continue
 				var heard: String = " ".join(words.slice(i, i + n))
-				var q: int = _quality(heard, name, n != size)
+				var q: int = 0 if heard != name and ordinary.has(heard) else _quality(heard, name, n != size)
 				var score: int = q * 1000 + heard.length()
 				if q > 0 and score > best_score:
 					best_score = score
@@ -73,6 +74,11 @@ static func best(word: String, names: PackedStringArray) -> int:
 	return found
 
 
+## Le mot entendu vaut-il ce nom, exact ou mal transcrit ?
+static func is_like(word: String, name: String) -> bool:
+	return _quality(word, TextNormalizer.fold(name), false) > 0
+
+
 ## Son approché d'un mot (français simplifié, fin muette ôtée).
 static func phonetic(word: String) -> String:
 	if not _sounds.has(word):
@@ -84,7 +90,7 @@ static func phonetic(word: String) -> String:
 
 static func _sound_of(word: String) -> String:
 	var s: String = word.replace(" ", "").replace("ph", "f").replace("sch", "ch").replace("ch", "%")
-	for pair: Array in [["qu", "k"], ["gue", "ge"], ["gui", "gi"], ["eau", "o"], ["au", "o"], ["ai", "e"], ["ei", "e"],
+	for pair: Array in [["wr", "r"], ["qu", "k"], ["gue", "ge"], ["gui", "gi"], ["eau", "o"], ["au", "o"], ["ai", "e"], ["ei", "e"],
 			["ey", "i"], ["ce", "se"], ["ci", "si"], ["cy", "si"], ["ck", "k"], ["c", "k"], ["q", "k"], ["x", "ks"],
 			["y", "i"], ["ie", "i"], ["w", "v"], ["z", "s"], ["h", ""], ["ou", "u"], ["oo", "u"]]:
 		s = s.replace(pair[0], pair[1])
@@ -110,7 +116,7 @@ static func _quality(heard: String, name: String, joined: bool) -> int:
 		return SOUND
 	if joined or a.is_empty() or b.is_empty() or a[0] != b[0]:
 		return 0
-	var allowed: int = 0 if name.length() <= 3 else (1 if name.length() <= 5 else 2)
+	var allowed: int = 0 if name.length() <= 3 or name.contains(" ") else (1 if name.length() <= 5 else 2)
 	return NEAR if allowed > 0 and (_distance(heard, name) <= allowed or _distance(a, b) < allowed) else 0
 
 

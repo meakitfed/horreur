@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="OrderTuning" format=3]
+
+[ext_resource type="Script" path="res://npc/orders/order_tuning.gd" id="1"]
+[ext_resource type="Resource" path="res://npc/orders/french_lexicon.tres" id="2"]
+
+[resource]
+script = ExtResource("1")
+lexicon = ExtResource("2")
+head_floor = 0.8
+object_factor = 0.4
+buried_factor = 0.6
+request_factor = 0.8
+later_factor = 0.82
+weak_name_gap = 0.4
+cut_cost = 0.3
+sound_min = 0.69
+sound_min_unnamed = 0.88
+sound_min_plain = 0.97
+sound_length_unnamed = 5
+words_min = 0.6
+margin = 0.04
+confidence = 0.75

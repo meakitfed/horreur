@@ -3,6 +3,10 @@ extends Resource
 ## Tout ce que comprend une espèce de PNJ, et les réglages de confiance communs.
 
 @export var orders: Array[OrderDef] = []
+## Compréhension : lexique, seuils de ressemblance (commun à tous les PNJ).
+@export var tuning: OrderTuning
+## Nom du PNJ employé dans les exemples.
+@export var example_name: String = "Rex"
 
 @export_group("Confiance")
 ## En dessous, l'intention n'est pas rendue.

@@ -1,35 +1,24 @@
 class_name OrderParser
 extends RefCounted
-## Phrase -> intentions. Déterministe et sans état : tout vient de l'OrderSet.
-## 1. La phrase est coupée aux ponctuations fortes ; chaque morceau est normalisé et le nom du PNJ masqué
-##    par des « @ » de même longueur.
-## 2. Tous les motifs sont cherchés ; excludes et OrderGrammar écartent les faux amis ; les plus longs
-##    gagnent là où ils se recouvrent. « Rex assis bon chien » garde donc deux intentions.
-## 3. Confiance = fiabilité du motif × place des mots reconnus dans la phrase (hors mots sans poids),
-##    réduite si le PNJ n'est pas nommé. Un ordre noyé dans une conversation passe sous le seuil.
-
-const WORD_GROUP := "mot"
-
-
-## Un morceau de phrase.
-class Clause:
-	var plain: String
-	var masked: String
-	var question: bool
+## Phrase -> intentions. Déterministe : tout vient de l'OrderSet et de son OrderTuning.
+## 1. SpeechClauses coupe la phrase en propositions, corrige les mots mal entendus (WordRepair), masque le nom
+##    du PNJ par des « @ » et repère à qui l'on parle.
+## 2. OrderHits cherche les motifs dans chaque proposition. Confiance = fiabilité du motif × place dans la
+##    proposition (entière en tête : « reste là, je reviens »), réduite si le PNJ n'est pas nommé.
+## 3. Rien de dit à un joueur ne compte ; après « non, pardon », le dernier ordre remplace les précédents ; sinon
+##    le premier passe devant.
+## 4. Sans aucun motif : OrderSimilarity cherche l'exemple le plus proche.
 
 
-## Un motif trouvé.
-class Hit:
-	var def: OrderDef
-	var start: int
-	var end: int
-	var word: String
-
-
-## Intentions de la parole, la plus sûre d'abord ; vide si rien n'est compris.
-static func parse(u: Utterance, set: OrderSet, names: PackedStringArray) -> Array[Order]:
+## Intentions de la parole, la plus sûre d'abord ; vide si rien n'est compris. Note dans `u.addressed` si la
+## phrase lui était adressée. `players` (facultatif) : noms des joueurs présents, pour savoir quand on leur
+## parle ; sans eux, les prénoms répandus et les mots inconnus à majuscule sont repérés.
+static func parse(u: Utterance, set: OrderSet, names: PackedStringArray, players: PackedStringArray = PackedStringArray()) -> Array[Order]:
 	var out: Array[Order] = []
+	u.addressed = false
+	u.with_player = false
 	if u.kind == Utterance.WHISTLE:
+		u.addressed = true
 		for def: OrderDef in set.orders:
 			if def.on_whistle:
 				var o: Order = Order.create(def, u)
@@ -37,117 +26,125 @@ static func parse(u: Utterance, set: OrderSet, names: PackedStringArray) -> Arra
 				o.named = true
 				out.append(o)
 		return out
-	var clauses: Array[Clause] = _clauses(u.text, names)
-	var named: bool = false
-	for c: Clause in clauses:
-		named = named or c.masked.contains("@")
-	for c: Clause in clauses:
-		for o: Order in _parse_clause(c, u, set, named):
-			_keep_best(out, o)
+	var index: OrderIndex = OrderIndex.of(set)
+	var clauses: Array[SpeechClauses.Clause] = SpeechClauses.build(u.text, names, players, index, set.tuning)
+	var called: bool = false
+	for c: SpeechClauses.Clause in clauses:
+		called = called or c.called
+	var person: bool = _spread_people(clauses, called)
+	if not called and not person:
+		called = _accept_weak(clauses, set, u.loud)
+		person = not called and clauses.any(func(c: SpeechClauses.Clause) -> bool: return c.weak.x >= 0 and c.weak.y - c.weak.x > 2)
+	u.addressed = called
+	u.with_player = person
+	_naming(u, set, names, called, out)
+	if person and not called:
+		return out
+	_understand(clauses, u, set, called, out)
+	if out.is_empty() and clauses.size() > 1:
+		# Ponctuation mal placée (« Fais, le mort. ») : la phrase d'un seul tenant.
+		var whole: Array[SpeechClauses.Clause] = SpeechClauses.build(OrderGrammar.regex("[.!?…,;:\\n]+").sub(u.text, " ", true), names, players, index, set.tuning)
+		if not _spread_people(whole, called) or called:
+			if u.text.contains("?"):
+				for c: SpeechClauses.Clause in whole:
+					c.question = true
+			_understand(whole, u, set, called, out)
+	if out.is_empty():
+		_nearest(clauses, u, set, called, out)
 	out.sort_custom(func(a: Order, b: Order) -> bool:
 		return a.confidence > b.confidence if not is_equal_approx(a.confidence, b.confidence) else a.def.priority > b.def.priority)
 	return out
 
 
-static func _clauses(text: String, names: PackedStringArray) -> Array[Clause]:
-	var out: Array[Clause] = []
-	for m: RegExMatch in OrderGrammar.regex("[^.!?…;\\n]+[.!?…;\\n]*").search_all(text):
-		var raw: String = m.get_string()
-		var c := Clause.new()
-		c.plain = TextNormalizer.clean(raw)
-		c.question = raw.contains("?")
-		c.masked = c.plain
-		var at: Vector2i = FuzzyName.find(c.masked, names)
-		while at.x >= 0:
-			c.masked = c.masked.left(at.x) + "@".repeat(at.y - at.x) + c.masked.substr(at.y)
-			at = FuzzyName.find(c.masked, names)
-		if not c.plain.is_empty():
-			out.append(c)
-	return out
-
-
-static func _parse_clause(c: Clause, u: Utterance, set: OrderSet, named: bool) -> Array[Order]:
-	var fillers: Array[Vector2i] = _spans(c.masked, set.fillers)
-	var hits: Array[Hit] = _select(_find_hits(c, set, named, fillers))
-	var covered: int = 0
-	var total: int = 0
-	for m: RegExMatch in OrderGrammar.regex("\\w+").search_all(c.masked):
-		if _inside(m.get_start(), fillers):
+## Un prénom seul entre virgules vaut pour la proposition d'à côté. Rend vrai si un joueur est interpellé.
+static func _spread_people(clauses: Array[SpeechClauses.Clause], called: bool) -> bool:
+	var any: bool = false
+	for i: int in clauses.size():
+		if not clauses[i].person:
 			continue
-		total += 1
-		for h: Hit in hits:
-			if m.get_start() >= h.start and m.get_start() < h.end:
-				covered += 1
-				break
-	var place: float = float(maxi(covered, 1)) / float(maxi(covered, 1) + total - covered)
-	var tone: float = _tone_of_words(c.masked, set)
-	var out: Array[Order] = []
-	for h: Hit in hits:
-		var o: Order = Order.create(h.def, u)
-		o.named = named
-		var heard: int = OrderGrammar.regex("\\w+").search_all(c.masked.substr(h.start, h.end - h.start)).size()
-		var sure: float = h.def.precision * set.word_count_precision[clampi(heard, 1, set.word_count_precision.size()) - 1]
-		if named:
-			o.confidence = sure * lerpf(set.named_floor, 1.0, place)
+		any = true
+		if called and clauses.size() > 1 and not clauses[i].plain.contains(" "):
+			clauses[i - 1 if i > 0 else 1].person = true
+	return any
+
+
+## « Alex, attaque ! » : un mot qui ressemble au nom ne compte que si le reste est exactement un ordre.
+static func _accept_weak(clauses: Array[SpeechClauses.Clause], set: OrderSet, loud: bool) -> bool:
+	for i: int in clauses.size():
+		var c: SpeechClauses.Clause = clauses[i]
+		if c.weak.x < 0:
+			continue
+		var before: String = c.masked
+		var was_bare: bool = c.bare
+		c.masked = before.left(c.weak.x) + "@".repeat(c.weak.y - c.weak.x) + before.substr(c.weak.y)
+		c.bare = OrderIndex.of(set).is_bare(c.masked)
+		var accepted: bool = false
+		if not c.only_name():
+			accepted = OrderHits.is_net(c, set)
+		elif clauses.size() == 1:
+			accepted = loud and c.weak.y <= 2
 		else:
-			o.confidence = sure * place * set.unnamed_factor
-			if c.question and h.def.is_order():
-				o.confidence *= set.question_factor
-		if o.confidence < set.min_confidence:
+			accepted = (i > 0 and OrderHits.is_net(clauses[i - 1], set)) or (i + 1 < clauses.size() and OrderHits.is_net(clauses[i + 1], set))
+		if accepted:
+			c.called = true
+			return true
+		c.masked = before
+		c.bare = was_bare
+	return false
+
+
+static func _understand(clauses: Array[SpeechClauses.Clause], u: Utterance, set: OrderSet, called: bool, out: Array[Order]) -> void:
+	var rank: int = 0
+	var corrects: bool = false
+	# « Rex, viens » : le nom seul n'est un appel que si rien d'autre n'est dit.
+	var only_names: bool = clauses.all(func(c: SpeechClauses.Clause) -> bool: return c.bare)
+	for c: SpeechClauses.Clause in clauses:
+		corrects = corrects or c.corrects
+		if c.person or c.story or (c.bare and not only_names):
 			continue
-		o.tone = clampf((h.def.tone + tone) * (set.loud_tone if u.loud else 1.0), -1.0, 1.0)
-		o.target_word = _original(u.text, h.word) if h.def.kind == OrderDef.Kind.NAMING else h.def.canonical(h.word)
-		out.append(o)
-	return out
+		var found: Array[Order] = OrderHits.orders_of(c, u, set, called)
+		if found.is_empty():
+			continue
+		if corrects:
+			corrects = false
+			out.assign(out.filter(func(o: Order) -> bool: return o.kind == OrderDef.Kind.NAMING))
+			rank = 0
+		for o: Order in found:
+			o.confidence *= pow(set.tuning.later_factor, rank)
+			if o.confidence >= set.min_confidence:
+				_keep_best(out, o)
+		rank += 1
 
 
-static func _find_hits(c: Clause, set: OrderSet, named: bool, fillers: Array[Vector2i]) -> Array[Hit]:
-	var out: Array[Hit] = []
+## Le nom à donner peut être loin derrière une pause (« tu t'appelles… euh… Caramel ») : phrase entière.
+static func _naming(u: Utterance, set: OrderSet, names: PackedStringArray, called: bool, out: Array[Order]) -> void:
+	var text: String = ""
 	for def: OrderDef in set.orders:
-		if def.needs_name and not named:
+		if def.kind != OrderDef.Kind.NAMING:
 			continue
-		var takes_word: bool = def.target == OrderDef.Target.WORD or def.target == OrderDef.Target.PLAYER
-		var text: String = c.plain if takes_word else c.masked
-		var excluded: Array[Vector2i] = []
-		var excluded_ready: bool = false
-		for m: RegExMatch in OrderGrammar.find_all(text, def.patterns):
-			var h := Hit.new()
-			h.def = def
-			h.start = m.get_start()
-			h.end = m.get_end()
-			if h.end <= h.start or OrderGrammar.rejects(text, h.start, h.end, def.is_order()):
-				continue
-			if not excluded_ready:
-				excluded = _spans(text, def.excludes)
-				excluded_ready = true
-			if _overlaps(h.start, h.end, excluded):
-				continue
-			if takes_word and m.names.has(WORD_GROUP) and m.get_start(WORD_GROUP) >= 0:
-				var at: int = m.get_start(WORD_GROUP)
-				# « cherche Rex », « cherche mon grand » : le nom du PNJ et les mots sans poids ne sont pas une cible.
-				if def.kind == OrderDef.Kind.NAMING or not (c.masked[at] == "@" or _inside(at, fillers)):
-					h.word = m.get_string(WORD_GROUP)
-			out.append(h)
-	return out
+		if text.is_empty():
+			text = TextNormalizer.clean(u.text)
+		var o: Order = OrderHits.naming_of(def, text, u, set)
+		if o != null:
+			o.named = called or FuzzyName.find(text, names).x >= 0
+			_keep_best(out, o)
 
 
-## Les plus longs d'abord, puis par priorité ; jamais deux sur les mêmes mots.
-static func _select(hits: Array[Hit]) -> Array[Hit]:
-	hits.sort_custom(func(a: Hit, b: Hit) -> bool:
-		var la: int = a.end - a.start
-		var lb: int = b.end - b.start
-		if la != lb:
-			return la > lb
-		if a.def.priority != b.def.priority:
-			return a.def.priority > b.def.priority
-		return a.start < b.start)
-	var out: Array[Hit] = []
-	var taken: Array[Vector2i] = []
-	for h: Hit in hits:
-		if not _overlaps(h.start, h.end, taken):
-			taken.append(Vector2i(h.start, h.end))
-			out.append(h)
-	return out
+static func _nearest(clauses: Array[SpeechClauses.Clause], u: Utterance, set: OrderSet, called: bool, out: Array[Order]) -> void:
+	var index: OrderIndex = OrderIndex.of(set)
+	var best: OrderSimilarity.Match = null
+	for c: SpeechClauses.Clause in clauses:
+		if c.person or c.story or c.only_name() or (c.question and not called):
+			continue
+		var m: OrderSimilarity.Match = OrderSimilarity.find(c, called, index, set.tuning)
+		if m != null and (best == null or m.score > best.score):
+			best = m
+	if best == null:
+		return
+	var o: Order = Order.create(best.def, u)
+	o.named = called
+	o.confidence = maxf(best.score * set.tuning.confidence * (1.0 if called else set.unnamed_factor), set.min_confidence)
+	out.append(o)
 
 
 static func _keep_best(orders: Array[Order], o: Order) -> void:
@@ -157,38 +154,3 @@ static func _keep_best(orders: Array[Order], o: Order) -> void:
 				orders[i] = o
 			return
 	orders.append(o)
-
-
-static func _tone_of_words(text: String, set: OrderSet) -> float:
-	var tone: float = 0.0
-	if not _spans(text, set.soft_words).is_empty():
-		tone += set.soft_tone
-	if not _spans(text, set.harsh_words).is_empty():
-		tone += set.harsh_tone
-	return tone
-
-
-## Le mot capturé tel qu'il a été dit, avec ses accents et une majuscule (« zoe » -> « Zoé »).
-static func _original(text: String, word: String) -> String:
-	for m: RegExMatch in OrderGrammar.regex("(*UCP)\\w+").search_all(text):
-		if TextNormalizer.fold(m.get_string()) == word:
-			return m.get_string().left(1).to_upper() + m.get_string().substr(1).to_lower()
-	return word.left(1).to_upper() + word.substr(1)
-
-
-static func _spans(text: String, patterns: PackedStringArray) -> Array[Vector2i]:
-	var out: Array[Vector2i] = []
-	for m: RegExMatch in OrderGrammar.find_all(text, patterns):
-		out.append(Vector2i(m.get_start(), m.get_end()))
-	return out
-
-
-static func _inside(at: int, spans: Array[Vector2i]) -> bool:
-	return _overlaps(at, at + 1, spans)
-
-
-static func _overlaps(start: int, end: int, spans: Array[Vector2i]) -> bool:
-	for s: Vector2i in spans:
-		if start < s.y and end > s.x:
-			return true
-	return false

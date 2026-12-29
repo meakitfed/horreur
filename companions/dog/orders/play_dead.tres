@@ -6,8 +6,10 @@
 script = ExtResource("1")
 id = &"play_dead"
 name = "Fais le mort"
-patterns = PackedStringArray("(?:fais|fait|faire|joue)[srz]?(?: moi)? (?:le |la )(?:mort|morte|maure|more|mors)", "roule[srz]?(?: toi)?(?: (?:boule|par terre|sur toi meme|sur le dos))?", "(?:fais (?:une |la )?)?(?:roulade|galipette)", "(?:mets? toi )?sur le dos", "(?:montre|fais voir) ton (?:ventre|bidou)", "(?:pan )?(?:tu |t )es mort", "play dead", "roll(?: over)?", "bang")
-excludes = PackedStringArray("ca roule")
+patterns = PackedStringArray("tourne[srz]? sur toi(?: meme)?", "roule boule", "(?:fais|fait|faire|joue|fee|fe)[srz]?(?: (?:moi|nous|voir))? (?:le |la |un )?(?:mort|morte|maure|more|mors|cadavre|tonneau|macchabee)", "roule[srz]?(?: toi)?(?: (?:boule|par terre|sur toi meme|sur le dos|sur le cote|en boule|icitte|la))?", "te rouler(?: par terre)?", "(?:fais (?:moi |nous )?(?:une |la |des )?)?(?:roulades?|galipettes?)", "(?:mets? toi |tourne toi |couche toi )?sur le dos", "(?:montre|fais voir)(?: moi| nous)? ton (?:ventre|bidou|bide)", "(?:pan |bang )?(?:tu |t )es mort", "fai[st] (?:semblant d etre |comme si t etais )(?:mort|morte)", "play dead", "roll(?: over)?", "bang")
+excludes = PackedStringArray("ca roule", "roule[srz]? (?:un peu|doucement|vite|depuis)")
+any_object = true
+exclusive = true
 priority = 4
-examples = PackedStringArray("fais le mort", "Fait le mort !", "fais la morte", "Rex roule", "roule toi par terre", "roulade", "sur le dos mon chien", "fais une roulade", "play dead", "roll over", "pan t'es mort", "montre ton ventre")
+examples = PackedStringArray("fais le mort", "Fait le mort !", "fais la morte", "Rex roule", "roule toi par terre", "roulade", "sur le dos mon chien", "fais une roulade", "play dead", "roll over", "pan t'es mort", "montre ton ventre", "fais le cadavre", "fais une galipette", "roule-toi en boule", "mets-toi sur le dos")
 counter_examples = PackedStringArray("il est mort", "Paul est mort", "ça roule", "on roule depuis une heure", "il fait le malin", "le mort est dans la cave", "la camionnette roule plus")

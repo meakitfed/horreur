@@ -1,0 +1,895 @@
+lot	attendu	phrase	note
+dev	come	Rex, viens ici !	propre
+dev	come	allez viens mon grand	propre
+dev	come	Rexe vient ici	nom+homophone
+dev	come	ramène-toi Rex, vite	propre
+dev	come	Rex au pied tout de suite	propre
+dev	come	Opié Rex	homophone
+dev	come	mais reviens ici sale bête	vulgaire
+dev	come	tu peux venir s'il te plaît Rex ?	question
+dev	come	Rex, est-ce que tu veux bien venir me voir ?	question
+dev	come	viens voir maman mon petit chien	enfantin
+dev	come	Reks viens	nom
+dev	come	putain Rex viens là il arrive	panique+vulgaire
+dev	come	viens-t'en icitte mon chien	quebec
+dev	come	approche, approche doucement, j'vais pas te manger	propre
+dev	come	approche-toi un peu Rex	propre
+dev	come	Rex vienici	colle
+dev	come	iens Rex iens	debut
+dev	come	Rex, rapplique	propre
+dev	come	euh Rex... viens... viens là, voilà	hesit
+dev	come	bon je suis dans la cave et j'ai plus de lampe alors Rex tu viens me rejoindre maintenant	long
+dev	come	on s'en va d'ici, Rex reviens vers moi dépêche-toi	long
+dev	come	Rex, come here, viens	anglais
+dev	come	Viens ici Alex.	nom+ponct
+dev	come	reste... non viens, viens avec moi ici	autocor
+dev	come|follow	à côté de moi Rex	propre
+dev	come	retourne vers moi le chien	propre
+dev	come	allez ici, ici, ici !	repete
+dev	follow	suis-moi Rex	propre
+dev	follow	Rex tu me suis ?	question
+dev	follow	allez on y va Rex	propre
+dev	follow|stay	reste avec moi Rex, on bouge	propre
+dev	follow	Rex suit moi	homophone
+dev	follow	Rex je suis moi	homophone
+dev	follow|come	viens avec moi on va à la cave	propre
+dev	follow	colle-moi au train le chien	propre
+dev	follow|stay	reste collé à moi mon grand	propre
+dev	follow	marche à côté de moi	propre
+dev	follow	Rex, on décolle, tu m'accompagnes	propre
+dev	follow	suimoi Rex	colle
+dev	follow	uis-moi le chien	debut
+dev	follow	follow me Rex, suis-moi	anglais
+dev	follow	suis-moi suis-moi suis-moi vite vite	repete+panique
+dev	follow|come	cours avec moi Rex il est derrière !	panique
+dev	follow|come	Rex tu viens avec nous ?	question
+dev	follow	non mais ne pars pas, suis-moi Rex	negation
+dev	follow	me lâche pas d'une semelle Rex	negation
+dev	follow	allez en route mon chien	propre
+dev	follow	continue de me suivre Rex	propre
+dev	follow	bon Rex, y fait noir comme dans un four, alors tu me suis et tu fais pas l'andouille	long
+dev	follow	Rex suis-moi et après couché	double
+dev	follow	Règle, suis-moi.	nom+ponct
+dev	follow	suis le chef Rex, le chef c'est moi	enfantin
+dev	stay	Rex reste ici	propre
+dev	stay	pas bouger !	propre
+dev	stay	reste là, je reviens tout de suite	propre
+dev	stay	attends-moi là mon chien	propre
+dev	stay	Rex, à temps !	homophone
+dev	stay	tu bouges pas d'ici, d'accord ?	question
+dev	stay	Rest Rex, rest.	anglais+homophone
+dev	stay	Rexe reste là.	nom
+dev	stay	Alex, bouge pas !	nom
+dev	stay	stay Rex, reste	anglais
+dev	stay	reste tranquille deux minutes	propre
+dev	stay	Rex pabouger	colle
+dev	stay	restela Rex	colle
+dev	stay	bouge pu Rex	quebec
+dev	stay	Rex tu m'attends devant la porte pendant que je fouille la maison, ok ?	long+question
+dev	stay	on ne bouge plus !	propre
+dev	stay	ne me suis pas Rex, reste	negation
+dev	stay	viens... non, reste, reste là-bas	autocor
+dev	stay|guard	reste là et surveille	double
+dev	stay	euh attends Rex, attends une seconde	hesit
+dev	stay	bouge pas d'un poil	propre
+dev	stay	stp Rex tu restes sage ici	propre
+dev	stay	patiente un peu mon grand	propre
+dev	stay	ne viens pas Rex, reste où tu es	negation
+dev	stay	Bouge pas, Bouge pas, y a le monstre dehors.	ponct+panique
+dev	stay	Rex rest	fin
+dev	sit	Rex assis	propre
+dev	sit	assis !	propre
+dev	sit	à six Rex	homophone+chiffre
+dev	sit	Rex 6	homophone+chiffre
+dev	sit	Rex assit toi	homophone
+dev	sit	assis-toi mon chien	propre
+dev	sit	assis j'ai dit !	propre
+dev	sit	assis, assis, assis... ass... assis !	repete+hesit
+dev	sit	Acis Rex.	homophone+ponct
+dev	sit	Wrecks à ces	nom+homophone
+dev	sit	sit Rex, sit !	anglais
+dev	sit	pose tes fesses Rex	propre
+dev	sit	pose ton cul le chien	vulgaire
+dev	sit	debout euh non assis Rex	autocor
+dev	sit	assis, donne la patte	double
+dev	sit	Rexassis	colle
+dev	sit	sis Rex	debut
+dev	sit	Rex ass	fin
+dev	sit	les gars regardez, Rex, assis !	long
+dev	sit	t'es fatigué hein, bon ben assis-toi un peu Rex	long
+dev	sit	assisse Rex	homophone
+dev	sit	veux-tu bien t'asseoir, Rex	propre
+dev	sit	Assis.	ponct
+dev	sit	Règle assis	nom
+dev	sit	Rex, assis-toi sur le tapis près du poêle	propre
+dev	down	Rex couché	propre
+dev	down	couché !	propre
+dev	down	couche et Rex	homophone
+dev	down	Rex coucher	homophone
+dev	down	Couchez Rex.	homophone+ponct
+dev	down	allonge-toi mon chien	propre
+dev	down	couché couché couché il va nous voir	repete+panique
+dev	down	va te coucher Rex	propre
+dev	down|go_away|go_there	va dans ton panier Rex	propre
+dev	down	Rex debout, pardon, couché	autocor
+dev	down	par terre Rex	propre
+dev	down	tu peux te coucher maintenant	question
+dev	down	Rexe couche toi là	nom
+dev	down	couche-toi pis dors	quebec
+dev	down	ouché Rex	debut
+dev	down	Rex couch	fin
+dev	down	lie down Rex, couché	anglais
+dev	down	couché, pas bouger	double
+dev	down	fais dodo mon petit loulou	enfantin
+dev	down	allonge-toi près du feu, t'es gelé	propre
+dev	down	euh... co... couché	hesit
+dev	down	couché bordel !	vulgaire
+dev	down	Rex je voudrais que tu te couches derrière la barricade et que tu te taises	long+double
+dev	down	Alex couché.	nom
+dev	down	tapis Rex, couché	propre
+dev	down	Couché, Bon chien.	ponct+double
+dev	stand	Rex debout	propre
+dev	stand	debout !	propre
+dev	stand	allez lève-toi mon gros on repart	propre
+dev	stand	relève-toi, relève-toi !	repete+panique
+dev	stand	Rex deux bouts	homophone
+dev	stand	Debout, Rexe.	nom+ponct
+dev	stand	Rex lève	fin
+dev	stand	ève-toi Rex	debut
+dev	stand	debou le chien	fin
+dev	stand	réveille-toi Rex, faut qu'on parte	propre
+dev	stand	Rex tu peux te lever ?	question
+dev	stand	couché... nan debout Rex debout	autocor+repete
+dev	stand	stand up Rex, debout	anglais
+dev	stand	lève ton gros derrière Rex	vulgaire
+dev	stand	lève-toi pis grouille	quebec
+dev	stand	redresse-toi mon chien	propre
+dev	stand	allez hop, sur tes pattes	propre
+dev	stand	fini la sieste, debout Rex	propre
+dev	stand	Rex euh... lève-toi, voilà	hesit
+dev	stand	debout et suis-moi	double
+dev	stand	ne reste pas assis comme ça, debout	negation
+dev	stand	bon Rex, on a trouvé les conserves, le jour va pas se lever tout seul alors tu te mets debout	long
+dev	stand	mets-toi debout	propre
+dev	stand	Rex remets-toi sur tes pattes	propre
+dev	paw	donne la patte	propre
+dev	paw	Rex, donne la patte !	propre
+dev	paw	donne-moi la patte mon chien	propre
+dev	paw	la patte Rex	propre
+dev	paw	donne la papatte à tonton	enfantin
+dev	paw	patte !	propre
+dev	paw	tu sais donner la patte Rex ?	question
+dev	paw	Rexe donne la patte.	nom
+dev	paw	Reks, donne la pâte.	nom+homophone+ponct
+dev	paw	donnelapatte Rex	colle
+dev	paw	onne la patte	debut
+dev	paw	Rex donne la pape	homophone
+dev	paw	d'one la patte Rex	homophone
+dev	paw	l'autre patte maintenant	propre
+dev	paw	donne ta patte	propre
+dev	paw	Rex serre-moi la patte	propre
+dev	paw	high five Rex	anglais
+dev	paw	give paw Rex, donne la patte	anglais
+dev	paw	donne la patte et après couché	double
+dev	paw	donne la patte mon beau, montre à Camille comme t'es fort	long
+dev	paw	baille-moi la patte, mon toutou	regional
+dev	paw	donne-moi ta papatte mon ti-loup	quebec
+dev	paw	allez check Rex, la patte	argot
+dev	paw	s'il te plaît donne-moi la patte Rex, juste une fois	propre
+dev	paw	Rex donne la batte	homophone
+dev	play_dead	Rex fais le mort	propre
+dev	play_dead	fais le mort !	propre
+dev	play_dead	Rex fée le mort	homophone
+dev	play_dead	fais le more Rex	homophone
+dev	play_dead	roule-toi par terre mon chien	propre
+dev	play_dead	sur le dos Rex	propre
+dev	play_dead	Rex, fais une roulade	propre
+dev	play_dead	fais la roulade	propre
+dev	play_dead	pan ! t'es mort Rex	enfantin
+dev	play_dead	play dead Rex	anglais
+dev	play_dead	Rexe fais le mort.	nom
+dev	play_dead	Rex tu peux faire le mort ?	question
+dev	play_dead	tu sais faire le mort toi ?	question
+dev	play_dead	failemort Rex	colle
+dev	play_dead	ais le mort Rex	debut
+dev	play_dead	Rex fais le m	fin
+dev	play_dead	fais le mort et bouge plus	double
+dev	play_dead	roule roule roule	repete
+dev	play_dead	montre ton ventre Rex	propre
+dev	play_dead	Fais, le mort.	ponct
+dev	play_dead	fais le mort comme je t'ai appris l'autre jour devant la cheminée	long
+dev	play_dead	Rex euh... fais... fais le mort	hesit
+dev	play_dead	fais le cadavre le chien	argot
+dev	play_dead	roule-toi icitte	quebec
+dev	play_dead	fais le tonneau Rex	propre
+dev	go_there	va là-bas Rex	propre
+dev	go_there	Rex avance	propre
+dev	go_there	Rex va voir là-bas	propre
+dev	go_there	va par là	propre
+dev	go_there	Rex vas la bas	homophone
+dev	go_there	Rex va l'abbé	homophone
+dev	go_there	Rex avant ce	homophone
+dev	go_there	avance un peu mon grand	propre
+dev	go_there	passe devant toi, t'as pas peur du noir	long
+dev	go_there	Rex, tu peux aller voir dans la cave ?	question
+dev	go_there	entre dans la maison Rex	propre
+dev	go_there	monte l'escalier Rex	propre
+dev	go_there	va jusqu'à la porte	propre
+dev	go_there	vala Rex	colle
+dev	go_there	asse devant	debut
+dev	go_there	Rex av	fin
+dev	go_there	va là où je pointe	propre
+dev	go_there	va là-bas, à droite de l'arbre	propre
+dev	go_there	avance et cherche	double
+dev	go_there	va là-bas puis tu m'attends	double
+dev	go_there	avance putain avance	panique+vulgaire+repete
+dev	go_there	euh Rex va... va là, voilà, là	hesit
+dev	go_there	reste pas derrière, passe devant Rex	negation
+dev	go_there	Reks va dans la grange	nom
+dev	go_there	Rex, tu ouvres la marche	propre
+dev	go_there	va vers la lumière là-bas mon chien	propre
+dev	search	cherche Rex	propre
+dev	search	Rex cherche !	propre
+dev	search	trouve-nous de la bouffe Rex	argot
+dev	search	Rex trouve des piles	propre
+dev	search	chèrche chair che Rex	homophone
+dev	search	Cher Rex, cherche.	homophone+ponct
+dev	search	Rex cher	fin
+dev	search	erche Rex erche	debut
+dev	search	cherche cherche cherche	repete
+dev	search|-	tu sens quelque chose Rex ?	question
+dev	search	renifle un peu par là	propre
+dev	search	fouille la maison Rex	propre
+dev	search	Rex cherche les médicaments vite Léo est blessé	panique+long
+dev	search	piste Rex, piste !	propre
+dev	search	Wrecks trouve à manger	nom
+dev	search	Alex, cherche.	nom
+dev	search	cherchemanger Rex	colle
+dev	search	arrête... non, continue, cherche	autocor
+dev	search	cherche-moi de quoi manger pis de quoi boire	quebec
+dev	search	euh cherche... cherche les, les clés Rex	hesit
+dev	search|go_to_player	essaie de trouver Camille, Rex	propre
+dev	search	où elle est la clé Rex, trouve-la !	question
+dev	search	Rex, déniche-moi une hache	propre
+dev	search	trouve l'eau Rex	propre
+dev	search	trou veux Rex	homophone
+dev	search	aide-nous à chercher Rex	propre
+dev	fetch	va chercher la balle	propre
+dev	fetch	Rex rapporte	propre
+dev	fetch	va chercher !	propre
+dev	fetch	Rex va chercher le bâton	propre
+dev	fetch	ramène-moi ça	propre
+dev	fetch	Rex rat porte	homophone
+dev	fetch	va chez René la balle	homophone
+dev	fetch	Rapportes, Rexe.	nom+homophone+ponct
+dev	fetch	apporte-moi la conserve	propre
+dev	fetch	Rex apporte moi la lampe qui est tombée là-bas	long
+dev	fetch	tu vas me chercher la balle ?	question
+dev	fetch	fetch Rex, va chercher	anglais
+dev	fetch	vachercher la balle	colle
+dev	fetch	va chercher la ba	fin
+dev	fetch	Reks, ramène !	nom
+dev	fetch	Wrecks va chercher la baballe	nom+enfantin
+dev	fetch	où est la balle ? va chercher !	question
+dev	fetch	va qu'ri la balle	quebec+regional
+dev	fetch	lâche, non, rapporte-la	autocor
+dev	fetch	rapporte la balle et assis	double
+dev	fetch	hop elle est partie, va la chercher Rex !	propre
+dev	fetch	j'ai fait tomber mon couteau dehors, Rex, va me le chercher s'il te plaît	long
+dev	fetch|attack	Rex attrape la balle	propre
+dev	fetch	Alex rapporte la balle.	nom
+dev	fetch	va récupérer le bâton mon grand	propre
+dev	drop	Rex lâche	propre
+dev	drop	lâche ça !	propre
+dev	drop	l'âche Rex	homophone
+dev	drop|-	la hache Rex	homophone
+dev	drop	Rex là, ch	fin
+dev	drop	Rexe, lâche.	nom
+dev	drop|-	Rex donne	propre
+dev	drop	donne-moi ça Rex	propre
+dev	drop	donne la balle	propre
+dev	drop	âche Rex	debut
+dev	drop	lâchesa Rex	colle
+dev	drop	Rex recrache	propre
+dev	drop	pose ça par terre	propre
+dev	drop	tu peux lâcher la balle ?	question
+dev	drop	tu veux bien me rendre ma chaussure ?	question
+dev	drop	rends-moi ça voleur	propre
+dev	drop	cherche, non, lâche, lâche ça	autocor
+dev	drop	lâche et viens	double
+dev	drop	euh... lâche... lâche le bâton Rex	hesit
+dev	drop|stop	ne mange pas ça Rex, lâche	negation
+dev	drop	lâche le morceau putain	vulgaire
+dev	drop	Rex tu gardes pas ça, tu lâches	negation
+dev	drop	Wrecks lâche.	nom
+dev	drop	ouvre la gueule Rex, donne	propre
+dev	drop	laisse tomber la balle Rex	propre
+dev	drop	Alex, l'âche.	nom+homophone
+dev	guard	Rex garde	propre
+dev	guard	monte la garde	propre
+dev	guard	Rex tu surveilles pendant qu'on dort	propre
+dev	guard	protège-moi	propre
+dev	guard	garde la maison mon chien	propre
+dev	guard	Rex, gare de	homophone
+dev	guard	Rex sur veille	homophone
+dev	guard	Rexe, surveille.	nom
+dev	guard	Reks garde la camionnette	nom
+dev	guard	surveil Rex	fin
+dev	guard	montelagarde	colle
+dev	guard	surveille surveille, y'a quelque chose dehors	repete+panique
+dev	guard	Rex tu peux garder l'entrée ?	question
+dev	guard	défends-nous Rex	propre
+dev	guard	couché, non, garde la porte	autocor
+dev	guard	garde la porte et bouge pas	double
+dev	guard	watche la porte mon chien	quebec
+dev	guard	euh Rex... surveille... surveille derrière nous	hesit
+dev	guard	veille sur Inès pendant que je vais chercher des planches	long
+dev	guard	personne passe cette barricade, Rex, tu gardes, compris ?	long
+dev	guard	ouvre l'œil Rex	propre
+dev	guard	Wrecks protège Léo	nom
+dev	guard	Surveille, La fenêtre.	ponct
+dev	guard	garde bien la cave	propre
+dev	guard	Rex tu fais la sentinelle cette nuit	propre
+dev	attack	Rex attaque !	propre
+dev	attack	attaque !	propre
+dev	attack	mords-le Rex, mords-le !	repete+panique
+dev	attack	Rex à ta que	homophone
+dev	attack	Rex mort le	homophone
+dev	attack	Rex mors	homophone
+dev	attack	Wrecks attaque !	nom
+dev	attack	Rex saute-lui dessus	propre
+dev	attack	chope-le Rex	argot
+dev	attack	Rex bute-le ce monstre de merde	vulgaire
+dev	attack	défonce-le Rex	vulgaire
+dev	attack	attak Rex	fin
+dev	attack	Rexattaque	colle+nom
+dev	attack	Rex tu peux attaquer le monstre ?	question
+dev	attack	attaque attaque attaque attaque	repete+panique
+dev	attack	au secours Rex attaque-le il me tient	panique
+dev	attack	attaque et reviens	double
+dev	attack	pogne-le mon chien, pogne-le	quebec+repete
+dev	attack	va le mordre	propre
+dev	attack	attrape-le Rex il s'enfuit	propre
+dev	attack	euh Rex a... attaque !	hesit
+dev	attack	il est derrière la barricade, il essaie d'entrer, Rex, attaque-le !	long+panique
+dev	attack	Alex, attaque !	nom
+dev	attack	aide-moi Rex mords-le à la jambe	propre
+dev	attack	saute dessus mon grand, le laisse pas partir	negation
+dev	attack	fais-lui la peau Rex	argot
+dev	bark	Rex aboie	propre
+dev	bark	aboie !	propre
+dev	bark	Rex à bois	homophone
+dev	bark	Rex abois	homophone
+dev	bark	Rexe, aboie.	nom
+dev	bark	Rex parle	propre
+dev	bark	donne de la voix mon chien	propre
+dev	bark	donne de la voie Rex	homophone
+dev	bark	fais ouaf	enfantin
+dev	bark	boie Rex	debut
+dev	bark	aboi	fin+homophone
+dev	bark	aboie fort pour que Léo nous entende	long
+dev	bark	Rex, grogne	propre
+dev	bark	appelle les autres Rex, aboie	propre
+dev	bark	tais-toi... non aboie, aboie	autocor
+dev	bark	aboie et reste là	double
+dev	bark	jappe mon chien, jappe	quebec+repete
+dev	bark	euh... aboie, Rex, allez... aboie	hesit
+dev	bark	Wrecks aboie !	nom
+dev	bark	dis bonjour Rex	propre
+dev	bark	fais du bruit pour attirer le monstre Rex	long
+dev	bark|guard	aboie si tu le vois	propre
+dev	bark	Rexaboie	colle+nom
+dev	bark	allez parle, dis quelque chose	propre
+dev	bark	aboie contre la porte	propre
+dev	quiet	Rex chut	propre
+dev	quiet	chut !	propre
+dev	quiet	tais-toi Rex	propre
+dev	quiet	Rex tais toi il va nous entendre	panique
+dev	quiet	Rex t'es toi	homophone
+dev	quiet	Rex chute	homophone
+dev	quiet	silence Rex	propre
+dev	quiet	Rexe, tais-toi.	nom
+dev	quiet	Reks chut chut chut	nom+repete
+dev	quiet	ferme ta gueule le chien	vulgaire
+dev	quiet	ta gueule Rex putain il est là	vulgaire+panique
+dev	quiet	aboie pas Rex	negation
+dev	quiet	n'aboie pas, n'aboie surtout pas	negation+repete
+dev	quiet	aboie, euh non, chut	autocor
+dev	quiet	chut et couché	double
+dev	quiet	ferme-la donc mon chien	quebec
+dev	quiet	moins fort Rex	propre
+dev	quiet	pas un bruit	propre
+dev	quiet	taitoi Rex	colle
+dev	quiet	ais-toi Rex	debut
+dev	quiet	euh... chut, chut, tais... tais-toi	hesit
+dev	quiet	Wrecks silence	nom
+dev	quiet	fais pas de bruit	negation
+dev	quiet|stop	arrête de grogner	propre
+dev	quiet|affection	arrête de pleurer Rex, c'est fini	propre
+dev	quiet	Chut Alex.	nom+ponct
+dev	sneak	doucement Rex	propre
+dev	sneak|quiet	Rex doucement, sans bruit	propre
+dev	sneak	Rex rampe	propre
+dev	sneak	Rex, rends peu	homophone
+dev	sneak	Rex douce ment	homophone
+dev	sneak	Rexe, doucement.	nom
+dev	sneak|go_there	avance doucement Rex, il dort	propre
+dev	sneak	sois discret mon chien	propre
+dev	sneak	on fait discret Rex	propre
+dev	sneak	à pas de loup Rex	propre
+dev	sneak	marche doucement	propre
+dev	sneak	oucement Rex, oucement	debut+repete
+dev	sneak	doucement doucement doucement	repete+chuchote
+dev	sneak	slow Rex, doucement	anglais
+dev	sneak	Rex tu peux ramper sous la barricade ?	question
+dev	sneak	cours, non, doucement, doucement	autocor
+dev	sneak	vas-y mollo Rex	argot
+dev	sneak	va doucement pis fais pas de bruit	quebec
+dev	sneak	baisse-toi Rex, il regarde par ici	propre
+dev	sneak	fais-toi tout petit	propre
+dev	sneak	furtif, Rex	propre
+dev	sneak	ne cours pas Rex, doucement	negation
+dev	sneak	mode furtif Rex	argot
+dev	sneak	Doucement, Mon chien.	ponct
+dev	sneak	Reks discret.	nom
+dev	sneak	cache-toi Rex	propre
+dev	go_to_player	va voir Victor	propre
+dev	go_to_player	Rex va voir Léo	propre
+dev	go_to_player	va avec Inès	propre
+dev	go_to_player	Rex va rejoindre Victor	propre
+dev	go_to_player	va vouarre Léo	homophone
+dev	go_to_player	Rex va voir l'EHO	homophone
+dev	go_to_player	Rex va voir Agnès	homophone
+dev	go_to_player	va voir victoire	homophone
+dev	go_to_player	Rexe va voir Camille.	nom
+dev	go_to_player	Wrecks va voir Inès	nom
+dev	go_to_player	a voir Victor Rex	debut
+dev	go_to_player	vavoir Léo	colle
+dev	go_to_player	go see Victor Rex	anglais
+dev	go_to_player	tu vas voir Camille ?	question
+dev	go_to_player	tu peux aller aider Victor, Rex ?	question
+dev	go_to_player	va voir Léo, non, va voir Camille	autocor
+dev	go_to_player	va-t'en voir Inès mon chien	quebec
+dev	go_to_player	euh Rex va... va voir... Léo	hesit
+dev	go_to_player	suis Victor, pas moi	negation
+dev	go_to_player|search	retrouve Inès dans la maison	propre
+dev	go_to_player	il est où Léo ? va voir Léo	question
+dev	go_to_player	va dire bonjour à Inès	propre
+dev	go_to_player|stay|guard	Rex reste avec Victor	propre
+dev	go_to_player	va faire un câlin à Camille	propre
+dev	go_to_player	retourne avec Inès Rex	propre
+dev	go_to_player	Va voir. Victor.	ponct
+dev	go_away	va-t'en Rex	propre
+dev	go_away	Rex dégage !	propre
+dev	go_away	Rex va t'en	homophone
+dev	go_away	Rex vatan	homophone
+dev	go_away	Rex des gages	homophone
+dev	go_away	Rexe, va-t'en.	nom
+dev	go_away	casse-toi Rex	vulgaire
+dev	go_away	barre-toi le chien	argot
+dev	go_away	fous le camp !	vulgaire
+dev	go_away	pousse toi de la porte je peux pas passer	propre
+dev	go_away	ouste !	propre
+dev	go_away	décampe	propre
+dev	go_away	va jouer ailleurs	propre
+dev	go_away	dégage dégage dégage il va t'attraper	repete+panique
+dev	go_away	égage Rex	debut
+dev	go_away	Rex déga	fin
+dev	go_away	go away Rex, va-t'en	anglais
+dev	go_away	tu peux te pousser ?	question
+dev	go_away	va-t'en et reviens pas	double+negation
+dev	go_away	décrisse mon chien	quebec+vulgaire
+dev	go_away	euh Rex... va-t'en... sauve-toi	hesit
+dev	go_away	sauve-toi Rex, cours !	propre
+dev	go_away	écarte-toi du feu	propre
+dev	go_away	recule Rex	propre
+dev	go_away	reste pas là mon chien, dégage de l'entrée	negation+long
+dev	go_away	sors de la camionnette Rex y'a pas la place	long
+dev	go_away	va te faire voir Rex	vulgaire
+dev	stop	Rex arrête	propre
+dev	stop	arrête ça !	propre
+dev	stop	non non non non	repete
+dev	stop	stop Rex	propre
+dev	stop	Rex à raide	homophone
+dev	stop	Rex arrêtes	homophone
+dev	stop	Rexe, non.	nom
+dev	stop	Reks arrête ça tout de suite	nom
+dev	stop	Wrecks stop	nom
+dev	stop	attaque pas Rex, c'est Victor !	negation+panique
+dev	stop	Rex ne mords pas Camille	negation
+dev	stop	arrête d'attaquer	propre
+dev	stop	rrête Rex	debut
+dev	stop	arrêteça Rex	colle
+dev	stop	stop it Rex	anglais
+dev	stop	tu peux arrêter un peu ?	question
+dev	stop	arrête et viens ici	double
+dev	stop	arrête donc de niaiser	quebec
+dev	stop	ne saute pas sur Inès	negation
+dev	stop	arrête de courir partout	propre
+dev	stop	ça suffit maintenant	propre
+dev	stop	Rex laisse	propre
+dev	stop	laisse-le tranquille Rex	propre
+dev	stop	pas touche !	propre
+dev	stop	arrête de lécher ma lampe s'il te plaît, j'y vois plus rien	long
+dev	stop	Non, Rex. Non.	ponct
+dev	stop	non !	propre
+dev	stop	ne creuse pas là, y'a un piège	negation
+dev	stop	nom Rex nom	homophone+repete
+dev	praise	bon chien	propre
+dev	praise	c'est bien Rex	propre
+dev	praise	bien joué mon grand	propre
+dev	praise	gentil chien	propre
+dev	praise	qui c'est le bon chien ? c'est toi !	question+enfantin
+dev	praise	bon chiens Rex	homophone
+dev	praise	Rex c'est bien c'est bien	repete
+dev	praise	Rexe, bravo.	nom
+dev	praise	Reks t'es le meilleur	nom
+dev	praise	good boy Rex	anglais
+dev	praise	bien Rex, très bien	propre
+dev	praise	trop bien Rex, t'as trouvé des conserves	long
+dev	praise	excellent mon chien	propre
+dev	praise	merci Rex	propre
+dev	praise	merci mon grand, tu m'as sauvé la vie	long
+dev	praise	ravo Rex	debut
+dev	praise	bonchien	colle
+dev	praise	super Rex	propre
+dev	praise	quel bon toutou	enfantin
+dev	praise	bon chien, allez viens	double
+dev	praise	t'es un bon pitou ça	quebec
+dev	praise	euh ouais... bon chien, c'est... c'est bien	hesit
+dev	praise	pas mal du tout Rex	negation
+dev	praise	félicitations Rex	propre
+dev	praise	la vache Rex tu l'as fait fuir tout seul, bravo	long
+dev	praise	Bon chien. Bon chien.	repete+ponct
+dev	praise	brave bête	propre
+dev	praise	je suis fier de toi mon chien	propre
+dev	praise	mauvais... non, bon chien, pardon	autocor
+dev	scold	mauvais chien !	propre
+dev	scold	vilain chien	propre
+dev	scold	c'est pas bien ça, pas bien du tout	negation+repete
+dev	scold	méchant Rex	propre
+dev	scold	Rex méchants	homophone
+dev	scold	mauvais chiens Rex	homophone
+dev	scold	Rexe, vilain.	nom
+dev	scold	Reks c'est mal ce que t'as fait	nom
+dev	scold	Wrecks mauvais chien	nom
+dev	scold	mauvais ch	fin
+dev	scold	mauvaischien	colle
+dev	scold	t'es con ou quoi Rex	vulgaire
+dev	scold	putain mais Rex t'es chiant	vulgaire
+dev	scold	espèce d'idiot de chien	propre
+dev	scold	abruti de clébard	argot
+dev	scold	t'as pas honte Rex ?	question+negation
+dev	scold	tu te fous de moi Rex ?	question+vulgaire
+dev	scold	Rex t'as bouffé toutes les croquettes, vilain !	long
+dev	scold	bon chien... non, mauvais chien, t'as volé	autocor
+dev	scold	vilain chien, va-t'en	double
+dev	scold	euh Rex, c'est... c'est vraiment pas bien	hesit+negation
+dev	scold	je suis pas content du tout Rex	negation
+dev	scold	tu m'as déçu Rex	propre
+dev	scold	Rex tu fais n'importe quoi	propre
+dev	scold	Vilain, Rex.	ponct
+dev	affection	je t'aime Rex	propre
+dev	affection	je t'aime mon chien	propre
+dev	affection	mon petit cœur	enfantin
+dev	affection|come	oh mon bébé viens là que je te fasse un câlin	enfantin
+dev	affection	tout va bien mon grand	propre
+dev	affection	n'aie pas peur Rex	negation
+dev	affection|sneak	là, là, tout doux	propre
+dev	affection|quiet	calme Rex, calme	repete
+dev	affection|quiet	calme-toi mon chien	propre
+dev	affection	jet aime Rex	homophone
+dev	affection	Rex thé trop mignon	homophone
+dev	affection	Reks t'es mon meilleur ami	nom
+dev	affection	Wrecks mon doudou	nom+enfantin
+dev	affection	ça va all Rex	fin
+dev	affection	jetaime mon chien	colle
+dev	affection	I love you Rex	anglais
+dev	affection	tu as mal mon pauvre Rex ?	question
+dev	affection	t'as froid mon loulou ?	question+enfantin
+dev	affection	euh... ça... ça va aller, t'inquiète pas	hesit+negation
+dev	affection	qu'est-ce que je ferais sans toi mon chien	question
+dev	affection	on va s'en sortir tous les deux, mon Rex, je te le promets	long
+dev	affection	gros câlin Rex	propre
+dev	affection	oh la la qu'il est doux ce chien	propre
+dev	affection	rassure-toi Rex	propre
+dev	affection	mon beau Rex	propre
+dev	affection	T'inquiète, Rex.	ponct
+dev	affection	je suis avec toi mon toutou	propre
+dev	call	Rex	propre
+dev	call	Rex !	propre
+dev	call	Reeeex	propre
+dev	call	Rex Rex Rex	repete
+dev	call	hé le chien	propre
+dev	call	le chien !	propre
+dev	call	Rexe.	nom+ponct
+dev	call	Reks !	nom
+dev	call	Wrecks	nom
+dev	call	ohé Rex	propre
+dev	call	eh oh le chien	propre
+dev	call	Rex où es-tu ?	question
+dev	call|-	il est où mon chien ?	question
+dev	call	hello Rex	anglais
+dev	call	psst Rex	chuchote
+dev	call	Rex, écoute-moi	propre
+dev	call	euh... Rex ?	hesit
+dev	call	Rex, oh, Rex, tu m'entends ?	question+repete
+dev	call	ex !	debut
+dev	call	R... Rex	hesit
+dev	call	salut Rex	propre
+dev	call	salut le chien	propre
+dev	call	hep toi le chien	propre
+dev	call	coucou Rex	enfantin
+dev	call	Rex Rex REEEX putain !	repete+panique+vulgaire
+dev	call	ouh ouh mon chien	propre
+dev	naming	tu t'appelles Rex	propre
+dev	naming	tu t'appelles Max	propre
+dev	naming	on va t'appeler Loulou	propre
+dev	naming	tu t'appelleras Filou	propre
+dev	naming	à partir de maintenant tu t'appelles Brutus	propre
+dev	naming	désormais ton nom sera Athos	propre
+dev	naming	tu ta pelle Max	homophone
+dev	naming	tu t'appelles Rexe.	nom
+dev	naming	tu t'appelle Wrecks.	nom+homophone
+dev	naming	tu t'appelles... euh... Caramel	hesit
+dev	naming	tu t'appelles Max, non, Oscar	autocor
+dev	naming	je t'appelle Biscuit	propre
+dev	naming	toi c'est Pirate	propre
+dev	naming	ton nom est Zeus	propre
+dev	naming	tutapelles Tommy	colle
+dev	naming	your name is Max	anglais
+dev	naming	m'as t'appeler Ti-Loup	quebec
+dev	naming	bon les gars on vote, moi je dis, tu t'appelles Gaston le chien	long
+dev	naming	ça te dit de t'appeler Nouga ?	question
+dev	naming	dorénavant tu réponds au nom de Simba	propre
+dev	naming	j'ai décidé, tu t'appelles Fantôme	propre
+dev	naming	tu ne t'appelles plus Rex, tu t'appelles Loki	negation
+dev	naming	Tu t'appelles. Max.	ponct
+dev	-	viens Léo	propre
+dev	-	Camille arrête	propre
+dev	-	on cherche des piles	propre
+dev	-	Léo tu viens ou quoi ?	question
+dev	-	Inès attends-moi !	propre
+dev	-	attends Victor, j'ai plus de batterie	propre
+dev	-	on attend qui là ?	question
+dev	-	j'arrive j'arrive	repete
+dev	-	je viens de trouver une hache	propre
+dev	-	quelqu'un a trouvé de la bouffe ?	argot+question
+dev	-	t'as trouvé quoi toi ?	question
+dev	-	Camille, lâche cette porte	propre
+dev	-	lâche-moi Léo	argot
+dev	-	j'ai lâché ma lampe	propre
+dev	-	j'ai fait tomber la pile	propre
+dev	-	il m'attaque ! il m'attaque !	repete+panique
+dev	-	on se fait attaquer	propre
+dev	-	il a attaqué la barricade	propre
+dev	-	faut pas l'attaquer, on n'a pas d'armes	negation
+dev	-	Léo attaque-le avec la hache !	propre
+dev	-	il est mort ?	question
+dev	-	je suis mort	propre
+dev	-	je suis morte les gars, désolée	propre
+dev	-	ranime-moi s'il te plaît Camille	propre
+dev	-	relève-moi Léo, vite	panique
+dev	-	je me lève	propre
+dev	-	je suis assis dans la camionnette	propre
+dev	-	assieds-toi Victor, faut que je te soigne	propre
+dev	-	Camille assis-toi dans le van	propre
+dev	-	moi je reste ici	propre
+dev	-	restez ensemble	propre
+dev	-	reste avec moi Camille	propre
+dev	-	Victor bouge pas je te soigne	propre
+dev	-	bougez pas, j'entends un truc	propre
+dev	-	bon on bouge	propre
+dev	-	je bouge plus j'ai trop peur	propre
+dev	-	suivez-moi	propre
+dev	-	Inès suis-moi, je connais le chemin	propre
+dev	-	je te suis	propre
+dev	-	je suis perdu	propre
+dev	-	je suis dans la cave	propre
+dev	-	il me suit !	panique
+dev	-	le monstre nous suit depuis la grange	propre
+dev	-	qui me suit ?	question
+dev	-	avance Léo, tu bloques le passage	propre
+dev	-	Victor passe devant, t'as la lampe	propre
+dev	-	on avance tout doucement	propre
+dev	-	allez là-bas, moi je prends la gauche	propre
+dev	-	va voir dans la cuisine, Camille	propre
+dev	-	va chercher des planches Victor	propre
+dev	-	je vais chercher la clé	propre
+dev	-	tu peux me rapporter une pile Léo ?	question
+dev	-	ramenez les conserves à la camionnette	propre
+dev	-	qui garde la porte ?	question
+dev	-	Léo garde l'entrée	propre
+dev	-	garde tes piles, on en aura besoin Victor	propre
+dev	-	je surveille la fenêtre	propre
+dev	-	Camille surveille derrière	propre
+dev	-	on se protège avec les planches	propre
+dev	-	parle moins fort Léo	propre
+dev	-	taisez-vous	propre
+dev	-	chut les gars	chuchote
+dev	-	je parle pas trop fort là ?	question
+dev	-	on t'entend pas Victor, parle plus fort	propre
+dev	-	arrête de crier Léo	propre
+dev	-	Victor arrête tes conneries	vulgaire
+dev	-	arrête ton char Inès	propre
+dev	-	la camionnette s'est arrêtée	propre
+dev	-	doucement Camille, tu fais du bruit	propre
+dev	-	marchez doucement	propre
+dev	-	dégage Léo tu me bloques	propre
+dev	-	pousse-toi Victor	propre
+dev	-	le monstre s'est barré	argot
+dev	-	il est parti	propre
+dev	-	bravo Léo	propre
+dev	-	bien joué Camille	propre
+dev	-	merci Inès t'es la meilleure	propre
+dev	-	c'est bien joué ça les gars	propre
+dev	-	bon travail l'équipe	propre
+dev	-	nice Léo, nice	anglais
+dev	-	let's go les gars	anglais
+dev	-	Victor t'es vraiment con	vulgaire
+dev	-	mais t'es sérieux Camille ?	question
+dev	-	je t'aime Camille	propre
+dev	-	Léo mon amour ouvre-moi la porte	propre
+dev	-	ça va Victor ?	question
+dev	-	le chien est où ?	question
+dev	-	il est passé où le chien ?	question
+dev	-	Rex est dans la maison	propre
+dev	-	Rex a trouvé une conserve	propre
+dev	-	Rex a mordu le monstre, t'as vu ça ?	question
+dev	-	le chien aboie, y'a quelque chose dehors	propre
+dev	-	pourquoi il aboie ?	question
+dev	-	le chien a peur	propre
+dev	-	le chien est couché devant la porte	propre
+dev	-	le chien me suit partout	propre
+dev	-	Rex me suit	propre
+dev	-	qui a les croquettes ?	question
+dev	-	donne-lui des croquettes Léo	propre
+dev	-	t'as caressé le chien ?	question
+dev	-	demande à Rex de chercher Léo	propre
+dev	-	faut dire assis pour qu'il s'assoie	propre
+dev	-	le chien m'écoute jamais	propre
+dev	-	t'as vu il donne la patte	propre
+dev	-	il s'appelle comment le chien ?	question
+dev	-	il s'appelle Rex	propre
+dev	-	comment on l'appelle ?	question
+dev	-	moi je m'appelle Victor	propre
+dev	-	je t'appelle demain	propre
+dev	-	mon chien dans la vraie vie il dort sur mon lit	propre
+dev	-	chez moi j'ai un berger allemand	propre
+dev	-	attendez deux secondes on sonne à la porte	propre
+dev	-	je vais manger, je reviens dans dix minutes	propre
+dev	-	j'ai un truc à finir pour demain	propre
+dev	-	je dois aller chercher ma sœur à la gare	propre
+dev	-	faut que j'aille au lit j'ai cours à huit heures	propre
+dev	-	on commande une pizza ?	question
+dev	-	j'ai la dalle	argot
+dev	-	vous m'entendez ?	question
+dev	-	je t'entends mal Léo, ça coupe	propre
+dev	-	ça lag chez moi	anglais
+dev	-	baisse le son de ta musique Victor	propre
+dev	-	attends je change de casque	propre
+dev	-	j'ai froid	propre
+dev	-	il fait trop noir ici	propre
+dev	-	éteins ta lampe, éteins !	repete+panique
+dev	-	ma lampe marche plus	propre
+dev	-	t'as des piles ?	question
+dev	-	j'ai besoin d'un bandage	propre
+dev	-	je saigne	propre
+dev	-	il est où le monstre ?	question
+dev	-	il est derrière toi Léo	panique
+dev	-	courez !	panique
+dev	-	fuyez fuyez	repete+panique
+dev	-	cache-toi Camille	propre
+dev	-	on se cache où ?	question
+dev	-	il nous cherche	propre
+dev	-	il m'a trouvé	panique
+dev	-	j'entends des pas à l'étage	propre
+dev	-	c'est quoi ce truc putain	vulgaire+question
+dev	-	oh merde	vulgaire
+dev	-	non mais j'y crois pas	negation
+dev	-	non Léo pas par là	negation
+dev	-	non je crois pas	negation
+dev	-	ouais ouais ouais	repete
+dev	-	d'accord	propre
+dev	-	ben je sais pas moi	hesit+negation
+dev	-	euh	hesit
+dev	-	hum	hesit
+dev	-	merci.	ponct
+dev	-	Sous-titrage Société Radio-Canada	ponct
+dev	-	ferme la porte	propre
+dev	-	fermez la porte vite il arrive	panique
+dev	-	la porte est fermée à clé	propre
+dev	-	on barricade les fenêtres	propre
+dev	-	passe-moi une planche Victor	propre
+dev	-	donne ta hache Camille	propre
+dev	-	tu me donnes un bandage ?	question
+dev	-	prends la hache	propre
+dev	-	prends les conserves dans le placard, moi je fouille en haut	propre
+dev	-	fouille le frigo Léo	propre
+dev	-	faut chercher la cave	propre
+dev	-	la cave est par là-bas	propre
+dev	-	descends à la cave avec Inès, Victor, je monte la garde ici	long
+dev	-	monte dans le van Camille	propre
+dev	-	on rentre à la camionnette	propre
+dev	-	démarre démarre démarre	repete+panique
+dev	-	allez on se dépêche les gars	propre
+dev	-	on y va ou pas ?	question
+dev	-	venez par ici	propre
+dev	-	Victor reviens !	propre
+dev	-	Inès ramène-toi	argot
+dev	-	rejoignez-moi en haut	propre
+dev	-	tu peux venir m'aider Léo ?	question
+dev	-	il vient vers nous	propre
+dev	-	il revient il revient !	repete+panique
+dev	-	ça vient d'où ?	question
+dev	-	mauvais plan ça	propre
+dev	-	c'est mauvais signe ce brouillard	propre
+dev	-	la patte du monstre est énorme	propre
+dev	-	regarde ses pattes, on dirait une araignée	propre
+dev	-	j'ai couché avec mon casque sur la tête hier	argot
+dev	-	je vais me coucher les gars, bonne nuit	propre
+dev	-	il est couché le monstre ?	question
+dev	-	le soleil se lève dans combien de temps ?	question
+dev	-	on tient debout jusqu'à l'aube	propre
+dev	-	je roule un peu et je me gare	propre
+dev	-	qui conduit la camionnette ?	question
+dev	-	il me reste deux balles dans le fusil	propre
+dev	-	tire Victor tire	repete+panique
+dev	-	j'ai plus de balles	propre
+dev	-	Alex vient jouer ce soir ?	question
+dev	-	Alex il est connecté ?	question
+dev	-	il est six heures	propre
+dev	-	j'en ai six	propre
+dev	-	on est assis sur une mine d'or avec ce stuff	anglais
+dev	-	j'ai trouvé la hache	propre
+dev	-	où est la hache ?	question
+dev	-	le bois est mouillé, ça brûle pas	negation
+dev	-	il est dans les bois	propre
+dev	-	bois un coup Léo	propre
+dev	-	la chute m'a fait mal	propre
+dev	-	le toit s'est effondré	propre
+dev	-	t'es toi aussi dans la cave ?	question
+dev	-	c'est l'arrêt de bus	propre
+dev	-	il mord ce truc	propre
+dev	-	il t'a mordu ?	question
+dev	-	bon alors on fait comme ça, Victor garde la porte, Inès cherche des piles et moi j'attends ici	long
+dev	-	franchement ce jeu fait trop peur, je sursaute à chaque fois que ça bouge dehors	long
+dev	-	la dernière fois Léo a dit reste là et il s'est fait bouffer	long
+dev	-	quand je dis cours tu cours, ok Camille ?	long+question
+dev	-	moi à ta place j'irais voir dans la grange	propre
+dev	-	je vais voir	propre
+dev	-	je vais voir Victor	propre
+dev	-	va voir si la porte est fermée, Inès	propre
+dev	-	Léo va voir Camille elle est blessée	propre
+dev	-	fais pas de bruit Victor	negation
+dev	-	Camille n'y va pas !	negation
+dev	-	n'attaque pas Léo, il va te tuer	negation
+dev	-	ne me laissez pas tout seul	negation+panique
+dev	-	t'inquiète Léo je gère	argot
+dev	-	calmez-vous	propre
+dev	-	j'ai trop le seum	argot
+dev	-	osti qu'y fait frette	quebec
+dev	-	tabarnak y'est juste là	quebec+panique+vulgaire
+dev	-	septante-six pour cent de batterie	belge
+dev	-	la drache qu'on s'est prise	belge
+dev	-	vient Léo	homophone
+dev	-	les eaux arrêtent	homophone
+dev	-	camion nette par là	homophone
+dev	-	Attends, Camille.	ponct
+dev	-	aut qu'on y aille	debut
+dev	-	les gars j'ai trouvé une co	fin
+dev	-	je je je crois qu'il est là	repete+hesit
+dev	-	you are dead	anglais
+dev	-	c'est qui qui a laissé la porte ouverte ?	question
+dev	-	qui a fait le mort ? c'est toi Léo ?	question
+dev	-	ça roule	propre
+dev	-	bon bah c'est la mort assurée	propre
+dev	-	Victor donne ta main	propre
+dev	-	on rampe sous la clôture	propre
+dev	-	on dit quoi au chien pour qu'il cherche ?	question
+dev	-	faut le laisser dormir le chien	propre
+dev	-	laisse le chien tranquille Léo	propre
+dev	-	j'adore ce chien	propre
+dev	-	c'est un bon chien Rex, hein Camille ?	question
+dev	-	il est gentil le chien	propre
+dev	-	Rex s'est barré quand le monstre est arrivé	argot
