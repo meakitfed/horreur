@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="BehaviourDef" format=3]
+
+[ext_resource type="Script" path="res://companions/_base/data/behaviour_def.gd" id="1"]
+[ext_resource type="Script" path="res://companions/_base/behaviours/fetch.gd" id="2"]
+
+[resource]
+script = ExtResource("1")
+id = &"play_fetch"
+name = "Rapporter la balle"
+logic = ExtResource("2")
+tier = 2
+weight = 1.8
+cooldown = 3.0
+max_time = 40.0
+params = {
+&"range": 30.0,
+&"moving": 1.5,
+&"energy_min": 0.15,
+&"base": 1.0,
+&"traits": {&"playful": 1.2},
+&"tail": &"high"
+}

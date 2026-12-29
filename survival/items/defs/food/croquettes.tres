@@ -1,0 +1,29 @@
+[gd_resource type="Resource" script_class="ItemDef" format=3]
+
+[ext_resource type="Script" path="res://survival/items/item_def.gd" id="1_def"]
+[ext_resource type="Script" path="res://survival/items/item_component.gd" id="2_comp"]
+[ext_resource type="Script" path="res://survival/items/components/food.gd" id="3_food"]
+[ext_resource type="Script" path="res://survival/items/components/companion_food.gd" id="4_chien"]
+
+[sub_resource type="Resource" id="food"]
+script = ExtResource("3_food")
+nutrition = 8.0
+raw = false
+
+[sub_resource type="Resource" id="chien"]
+script = ExtResource("4_chien")
+nutrition = 30.0
+
+[sub_resource type="BoxMesh" id="mesh"]
+size = Vector3(0.11, 0.17, 0.05)
+
+[resource]
+script = ExtResource("1_def")
+id = &"croquettes"
+name = "Croquettes"
+description = "Un sachet de croquettes pour chien. Posées au sol, elles rassurent une bête méfiante. Mangeables, à la rigueur."
+mesh = SubResource("mesh")
+color = Color(0.5, 0.3, 0.14, 1)
+max_stack = 6
+tags = Array[StringName]([&"food"])
+components = Array[ExtResource("2_comp")]([SubResource("food"), SubResource("chien")])

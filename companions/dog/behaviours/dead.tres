@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="BehaviourDef" format=3]
+
+[ext_resource type="Script" path="res://companions/_base/data/behaviour_def.gd" id="1"]
+[ext_resource type="Script" path="res://companions/_base/behaviours/dead.gd" id="2"]
+
+[resource]
+script = ExtResource("1")
+id = &"dead"
+name = "Mort"
+logic = ExtResource("2")
+tier = 5
+weight = 50.0

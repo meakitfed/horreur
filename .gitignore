@@ -9,3 +9,5 @@ build/
 # Steam (généré par le jeu / le script de release)
 steam_appid.txt
 __pycache__/
+# Copie temporaire que Godot pose à côté de la DLL ouverte
+addons/**/~*.dll

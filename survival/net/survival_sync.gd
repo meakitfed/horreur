@@ -94,7 +94,8 @@ func send_all_to(peer: int) -> void:
 	if stats != null:
 		_send_profile(stats, peer)
 	for sender: Callable in _late_join:
-		sender.call(peer)
+		if sender.is_valid():  # Un compagnon retiré avec son monde n'a plus rien à dire.
+			sender.call(peer)
 
 
 # --------------------------------------------------------------------------- profil -> propriétaire

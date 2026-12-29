@@ -34,15 +34,18 @@ Fichiers sous `survival/items/defs/`. Registre : `ITEMS` de `survival/survival_r
 |---|---|---|---|---|
 | `conserve` | Conserve | Nourriture : +25 satiété (sur 100), prise 1,5 s. Pile de 5. | `food/conserve.tres` | ✅ en jeu |
 | `viande_crue` | Viande crue | Nourriture : +35 satiété. Crue : 50 % de risque `salmonelle`, 30 % de risque `vers` (sauf si cuite). Une fois cuite (« Cuire » au réchaud) : « Viande cuite », maladies retirées. Pile de 3. | `food/viande_crue.tres` | ✅ en jeu |
+| `croquettes` | Croquettes | Nourriture pour chien : vaut 30 pour lui (repas) ; +8 satiété pour un joueur. Pile de 6. | `food/croquettes.tres` | ✅ en jeu |
 | `rechaud` | Réchaud | Outil, source de chaleur : permet « Cuire » quand il est posé au sol. Vitesse ×1, carburant illimité. Pile de 1. | `tools/rechaud.tres` | ✅ en jeu |
 | `planches` | Planches et clous | Barricade : pose sur la porte d'entrée (5 s, réglage par défaut), 1 planche consommée, rendue si on retire la barricade. Solidité 100 (non utilisée pour l'instant). Pile de 3. | `barricade/planches.tres` | ✅ en jeu |
 | `vaccin_digestif` | Vaccin digestif | Immunité 1200 s (20 min) contre les maladies au tag `vaccin_digestif` (`salmonelle`, `vers`). Ne guérit pas une maladie en cours. Pile de 3. | `meds/vaccin_digestif.tres` | ✅ en jeu |
+| `bandage` | Bandage | Soigne un chien à terre ou blessé (E sur lui, consommé). Sans effet sur un joueur. Pile de 2. | `meds/bandage.tres` | ✅ en jeu |
 | `pilule_rouge` | Pilule rouge | +60 satiété. Effet « Rouge » 150 s (cumulable ×2, montée 8 s, descente 20 s) : endurance max ×1,6, récupération d'endurance ×1,8 ; vision dédoublée +0,55, vue qui ondule +0,2. Pile de 6. | `pills/pilule_rouge.tres` | ✅ en jeu |
 | `pilule_bleue` | Pilule bleue | +60 satiété. Effet « Bleue » 150 s (×2, 8 s / 20 s) : supprime l'étouffement et le sifflement d'oreille (×0) ; teinte bleue +0,45, vue qui ondule +0,45. Pile de 6. | `pills/pilule_bleue.tres` | ✅ en jeu |
 | `pilule_jaune` | Pilule jaune | +60 satiété. Effet « Jaune » 150 s (×2, 8 s / 20 s) : vitesse ×1,2, sprint ×1,15 ; vision tunnel +0,5, flou +0,35. Pile de 6. | `pills/pilule_jaune.tres` | ✅ en jeu |
 | `barre_de_fer` | Barre de fer | Arme de corps à corps (voir section 4). | `weapons/barre_de_fer.tres` | ✅ en jeu |
 | `couteau` | Couteau | Arme de corps à corps (voir section 4). | `weapons/couteau.tres` | ✅ en jeu |
 | `bouteille` | Bouteille vide | Arme de lancer (voir section 4). | `weapons/bouteille.tres` | ✅ en jeu |
+| `balle` | Balle | Jouet : clic gauche la lance (11 m/s, élévation 2,5), elle rebondit et roule, sans dégâts ni bruit ; se ramasse (E) au sol ou dans la gueule du chien. Pile de 1. | `toys/balle.tres` | ✅ en jeu |
 
 Recette entre objets (registre `RECIPES`) :
 
@@ -102,6 +105,18 @@ Touche E = interagir (invite affichée au centre de l'écran quand on vise).
 | `utiliser` | (aucune invite) | Clic gauche | Objet consommable en main (nourriture, pilule, vaccin). | Prise en 1,5 s, interrompue si on change d'objet en main. | `survival/food/survival_food.gd` | ✅ en jeu |
 | `attaquer` | (aucune invite) | Clic gauche | Arme en main. | Geste tout de suite, coup ou lancer (section 4) au contact de la main (`HandAction.contact`). | `survival/weapons/weapon_controller.gd` | ✅ en jeu |
 | `lacher` | — | X | Objet en main (ou case choisie dans l'inventaire). | L'objet est posé à 0,7 m devant soi. | `survival/items/survival_items.gd` | ✅ en jeu |
+| `chien_caresser` | « Caresser Rex · calme » | E (maintenir : continue) | Chien visé, à 3,5 m au plus. | Il l'accepte dès le palier `connu` (soin `pet`). Sinon il grogne, puis claque des dents si on insiste dans les 25 s : −6 PV (jamais sous 5 PV), la relation recule. | `companions/_base/care/companion_care.gd` | ✅ en jeu |
+| `chien_ventre` | « Gratter le ventre de Rex » | E (maintenir) | Chien sur le dos, palier `connu`. | Soin `belly_rub`. | `companions/_base/care/companion_care.gd` | ✅ en jeu |
+| `chien_nourrir` | « Donner Conserve à Rex » | E | Aliment en main (cru ou cuit), palier `connu`, pas repu. | 1 exemplaire consommé ; soin `feed`, ou `treat` pour une petite bouchée. | `companions/_base/care/companion_care.gd` | ✅ en jeu |
+| `chien_poser` | « Poser Conserve devant Rex » | E | Aliment en main, chien encore méfiant. | 1 exemplaire posé au sol devant soi ; il vient le manger seul. | `companions/_base/care/companion_care.gd` | ✅ en jeu |
+| `chien_nourrir_sol` | — | X | Aliment lâché à portée de son odorat (14 m). | Il vient le manger s'il l'ose ; le bénéfice va à celui qui l'a lâché. | `companions/_base/care/care_watch.gd` | ✅ en jeu |
+| `chien_soigner` | « Soigner Rex » | E | Bandage en main ; chien à terre, ou blessé et palier `connu`. | 1 bandage consommé. À terre : il se relève et boite ; blessé : +45 santé, ne boite plus. Soin `heal`. | `companions/_base/care/companion_care.gd` | ✅ en jeu |
+| `chien_balle` | « Prendre la balle » | E | Balle dans sa gueule, palier `connu`, place libre. | La balle revient dans l'inventaire ; soin `play`. | `companions/_base/care/companion_care.gd` | ✅ en jeu |
+| `chien_calmer` | « Calmer Rex » | E (maintenir) | Chien apeuré (peur > 0,6) et palier `connu`, ou à terre sans bandage en main. | Soin `calm`. | `companions/_base/care/companion_care.gd` | ✅ en jeu |
+| `chien_adieu` | « Dire adieu à Rex » | E | Chien mort. | Message d'adieu. | `companions/_base/care/companion_care.gd` | ✅ en jeu |
+| `chien_accroupi` | — | Ctrl | Accroupi et immobile à moins de 4,5 m de lui. | Toutes les 6 s : soin `crouch_near`. | `companions/_base/care/care_watch.gd` | ✅ en jeu |
+| `chien_frapper` | — | Clic gauche | Arme de mêlée ou objet lancé qui le touche (un monstre à portée est touché d'abord). | Dégâts de l'arme, soin `hit` : il fuit, la relation s'effondre. | `companions/_base/care/care_touch.gd` | ✅ en jeu |
+| `lancer_balle` | (aucune invite) | Clic gauche | Balle en main. | Voir l'objet `balle`. | `companions/_base/care/toy_box.gd` | ✅ en jeu |
 | `inventaire` | « Entrée : … · C : combiner / ranger · X : lâcher · Tab : fermer » | Tab | — | Ouvre l'inventaire : utiliser, combiner ou ranger (C), lâcher (X). | `survival/ui/inventory_screen.gd` | ✅ en jeu |
 | `main` | — | 1 à 8, molette | — | Change l'objet en main (barre rapide). | `survival/ui/hotbar.gd` | ✅ en jeu |
 | `lampe` | — | F | — | Allume ou éteint la lampe torche (attire la vue du Grand Maigre : 32 m au lieu de 20). | `player/player.gd` | ✅ en jeu |
@@ -145,8 +160,9 @@ pas de réapparition.
 
 | `id` | Nom affiché | Effet concret | Fichier source | Statut |
 |---|---|---|---|---|
-| `cuisine` | Cuisine | Cuisines seulement ; 70 % des emplacements remplis. `conserve` poids 3 (≈43 %, 1–3) · `viande_crue` 2 (≈29 %, 1–2) · `rechaud` 0,6 (≈9 %, 1) · `bouteille` 0,6 (≈9 %, 1–2) · `couteau` 0,4 (≈6 %, 1) · `pilule_rouge` 0,3 (≈4 %, 1–2). | `cuisine.tres` | ✅ en jeu |
-| `autre` | Autres pièces | Toutes les pièces sans table propre ; 35 % des emplacements remplis. `planches` poids 2 (≈31 %, 1–2) · `conserve` 1 (≈15 %, 1) · `bouteille` 0,6 (≈9 %, 1–2) · `vaccin_digestif` 0,5 (≈8 %, 1) · `pilule_rouge` 0,5 (≈8 %, 1–3) · `pilule_bleue` 0,5 (≈8 %, 1–3) · `pilule_jaune` 0,5 (≈8 %, 1–3) · `rechaud` 0,3 (≈5 %, 1) · `barre_de_fer` 0,3 (≈5 %, 1) · `couteau` 0,3 (≈5 %, 1). | `autre.tres` | ✅ en jeu |
+| `cuisine` | Cuisine | Cuisines seulement ; 70 % des emplacements remplis. Poids : `conserve` 3 (≈34 %, 1–3) · `viande_crue` 2 (≈23 %, 1–2) · `croquettes` 1,8 (≈21 %, 1–3) · `rechaud` 0,6 (≈7 %, 1) · `bouteille` 0,6 (≈7 %, 1–2) · `couteau` 0,4 (≈5 %, 1) · `pilule_rouge` 0,3 (≈3 %, 1–2). | `cuisine.tres` | ✅ en jeu |
+| `sejour` | Séjour | Salons et chambres ; 35 % des emplacements remplis. Poids : `planches` 2 (≈25 %, 1–2) · `conserve` 1 (≈13 %, 1) · `bouteille` 0,6 (≈8 %, 1–2) · `balle` 0,7 (≈9 %, 1) · `vaccin_digestif` 0,5 (≈6 %, 1) · `pilule_rouge` 0,5 (≈6 %, 1–3) · `pilule_bleue` 0,5 (≈6 %, 1–3) · `pilule_jaune` 0,5 (≈6 %, 1–3) · `croquettes` 0,4 (≈5 %, 1–2) · `bandage` 0,35 (≈4 %, 1) · `rechaud` 0,3 (≈4 %, 1) · `barre_de_fer` 0,3 (≈4 %, 1) · `couteau` 0,3 (≈4 %, 1). | `sejour.tres` | ✅ en jeu |
+| `autre` | Autres pièces | Toutes les pièces sans table propre ; 35 % des emplacements remplis. Poids : `planches` 2 (≈28 %, 1–2) · `conserve` 1 (≈14 %, 1) · `bouteille` 0,6 (≈8 %, 1–2) · `vaccin_digestif` 0,5 (≈7 %, 1) · `pilule_rouge` 0,5 (≈7 %, 1–3) · `pilule_bleue` 0,5 (≈7 %, 1–3) · `pilule_jaune` 0,5 (≈7 %, 1–3) · `croquettes` 0,4 (≈6 %, 1–2) · `bandage` 0,35 (≈5 %, 1) · `rechaud` 0,3 (≈4 %, 1) · `barre_de_fer` 0,3 (≈4 %, 1) · `couteau` 0,3 (≈4 %, 1). | `autre.tres` | ✅ en jeu |
 
 ---
 

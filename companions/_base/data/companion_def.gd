@@ -12,7 +12,7 @@ extends Resource
 ## Mots qui le désignent, quel que soit son nom (« le chien »).
 @export var call_words: PackedStringArray = []
 ## Ordres compris (OrderSet).
-@export var order_set: Resource
+@export var order_set: OrderSet
 @export var bond: BondTuning
 @export var obedience: ObedienceTuning
 ## Paliers, du plus hostile au plus proche.
@@ -24,6 +24,8 @@ extends Resource
 @export var order_rules: Array[OrderRule] = []
 ## Réglages du corps.
 @export var tuning: CompanionTuning
+## Réglages des interactions (caresser, nourrir, soigner…).
+@export var interactions: CompanionCareTuning
 
 
 func care(care_id: StringName) -> CareEvent:

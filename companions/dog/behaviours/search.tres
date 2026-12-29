@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="BehaviourDef" format=3]
+
+[ext_resource type="Script" path="res://companions/_base/data/behaviour_def.gd" id="1"]
+[ext_resource type="Script" path="res://companions/_base/behaviours/search.gd" id="2"]
+
+[resource]
+script = ExtResource("1")
+id = &"search"
+name = "Chercher"
+logic = ExtResource("2")
+tier = 3
+weight = 1.0
+max_time = 60.0
+params = {
+&"range": 35.0,
+&"wait": 8.0,
+&"noise": 7.0,
+&"ears": 0.6,
+&"words": {
+&"food": [&"food"],
+&"ball": [&"toy"],
+&"medicine": [&"meds", &"pilule"],
+&"weapon": [&"weapon"],
+&"light": [&"tool"]
+}
+}

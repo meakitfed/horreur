@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="BehaviourDef" format=3]
+
+[ext_resource type="Script" path="res://companions/_base/data/behaviour_def.gd" id="1"]
+[ext_resource type="Script" path="res://companions/_base/behaviours/retreat.gd" id="2"]
+
+[resource]
+script = ExtResource("1")
+id = &"go_away"
+name = "S'en aller"
+logic = ExtResource("2")
+tier = 3
+weight = 1.0
+params = {
+&"from": &"speaker",
+&"distance": 14.0,
+&"pace": &"trot",
+&"tail": &"low",
+&"ears": -0.6
+}

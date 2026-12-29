@@ -11,6 +11,8 @@ extends Node
 signal gestured(id: StringName)
 ## Un son demandé par speak() part ; noise : rayon (m) entendu par les monstres.
 signal spoke(sound: StringName, noise: float)
+## On vient de le faire taire (hush).
+signal hushed
 
 const SLOPE_CHECK := 0.05
 const LOD_CHECK := 0.25
@@ -165,6 +167,7 @@ func set_mood(tail: StringName, ears: float, tension: float) -> void:
 ## Fait taire la voix (« chut »).
 func hush() -> void:
 	voice.hush()
+	hushed.emit()
 
 
 ## Bloqué depuis un moment alors qu'il essaie d'avancer (décor, porte fermée).

@@ -1,0 +1,29 @@
+[gd_resource type="Resource" script_class="BehaviourDef" format=3]
+
+[ext_resource type="Script" path="res://companions/_base/data/behaviour_def.gd" id="1"]
+[ext_resource type="Script" path="res://companions/_base/behaviours/gesture.gd" id="2"]
+
+[resource]
+script = ExtResource("1")
+id = &"invite"
+name = "Inviter au jeu"
+logic = ExtResource("2")
+tier = 2
+weight = 0.7
+cooldown = 100.0
+max_time = 12.0
+params = {
+&"near_player": 8.0,
+&"near_leader": 10.0,
+&"to_player": 1.8,
+&"clips": [&"play_bow", &"play_bow"],
+&"sound": &"bark",
+&"sound_chance": 0.3,
+&"noise": 8.0,
+&"calm": 4.0,
+&"energy_min": 0.4,
+&"base": 0.7,
+&"traits": {&"playful": 1.6},
+&"needs": {&"attention": 1.2, &"fear": -1.5},
+&"tail": &"wag_fast"
+}

@@ -1,0 +1,33 @@
+[gd_resource type="Resource" script_class="ItemDef" format=3]
+
+[ext_resource type="Script" path="res://survival/items/item_def.gd" id="1_def"]
+[ext_resource type="Script" path="res://survival/items/item_component.gd" id="2_comp"]
+[ext_resource type="Script" path="res://survival/items/components/toy.gd" id="3_toy"]
+
+[sub_resource type="Resource" id="toy"]
+script = ExtResource("3_toy")
+throw_speed = 11.0
+throw_lift = 2.5
+radius = 0.034
+mass = 0.06
+bounce = 0.6
+friction = 0.7
+linear_damp = 0.25
+angular_damp = 2.5
+
+[sub_resource type="SphereMesh" id="mesh"]
+radius = 0.034
+height = 0.068
+radial_segments = 20
+rings = 10
+
+[resource]
+script = ExtResource("1_def")
+id = &"balle"
+name = "Balle"
+description = "Une vieille balle de tennis, mâchonnée. Clic gauche : la lancer. Un chien joueur la rapporte."
+mesh = SubResource("mesh")
+color = Color(0.62, 0.68, 0.2, 1)
+max_stack = 1
+tags = Array[StringName]([&"toy"])
+components = Array[ExtResource("2_comp")]([SubResource("toy")])

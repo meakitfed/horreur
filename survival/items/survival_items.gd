@@ -31,6 +31,8 @@ var inventories: Dictionary[int, Inventory] = {}
 var held: Dictionary[int, StringName] = {}
 ## Objets lâchés au sol : clé -> [pile (Array), position globale], chez tous.
 var dropped: Dictionary[String, Array] = {}
+## Hôte : qui a lâché chaque objet au sol (clé -> pair).
+var dropped_by: Dictionary[String, int] = {}
 
 ## Verbes proposés sur un objet posé selon l'objet en main : func(posé: ItemStack, en_main: ItemStack,
 ## emplacement: int) -> [invite, demande, args] ou [] ; la demande part avec [clé] + args.
@@ -193,16 +195,30 @@ func _on_pickup(peer: int, args: Array) -> void:
 
 
 func _on_drop(peer: int, args: Array) -> void:
-	if args.is_empty() or not game.tuning.drop_enabled:
-		return
+	if not args.is_empty() and game.tuning.drop_enabled:
+		drop(peer, int(args[0]))
+
+
+## Hôte : le joueur pose count exemplaires de l'emplacement devant lui (< 0 : toute la pile). Rend la
+## clé de l'objet posé ("" : rien).
+func drop(peer: int, slot: int, count: int = -1) -> String:
 	var player: Node3D = _player(peer)
-	var stack: ItemStack = inventory_of(peer).remove(int(args[0])) if player != null else null
+	var stack: ItemStack = inventory_of(peer).remove(slot, count) if player != null else null
 	if stack == null:
-		return
-	_drop_seq += 1
-	game.sync.broadcast(&"dropped", ["d:%d" % _drop_seq, stack.to_array(), _drop_point(player)])
+		return ""
+	var key: String = _place(stack, _drop_point(player), peer)
 	_send_inv(peer)
 	_update_held(peer)
+	return key
+
+
+## Hôte : pose une pile au sol ; by : pair qui l'a lâchée (0 : inconnu).
+func _place(stack: ItemStack, at: Vector3, by: int) -> String:
+	_drop_seq += 1
+	var key: String = "d:%d" % _drop_seq
+	dropped_by[key] = by
+	game.sync.broadcast(&"dropped", [key, stack.to_array(), at])
+	return key
 
 
 func _on_select(peer: int, args: Array) -> void:
@@ -255,11 +271,10 @@ func consume_ground(key: String, n: int) -> void:
 	if found.is_empty() or n <= 0:
 		return
 	var stack: ItemStack = found[0]
+	var by: int = dropped_by.get(key, 0)
 	game.sync.broadcast(&"taken", [key])
 	if stack.count > n:
-		_drop_seq += 1
-		var rest := ItemStack.new(stack.id, stack.count - n, stack.state.duplicate(true))
-		game.sync.broadcast(&"dropped", ["d:%d" % _drop_seq, rest.to_array(), found[1]])
+		_place(ItemStack.new(stack.id, stack.count - n, stack.state.duplicate(true)), found[1] as Vector3, by)
 
 
 ## Hôte : message court au joueur d'un pair.
@@ -369,6 +384,7 @@ func _apply_state(args: Array) -> void:
 
 func _remove_dropped(key: String) -> void:
 	dropped.erase(key)
+	dropped_by.erase(key)
 	var n: Node = _dropped_root.get_node_or_null(NodePath("Pickup_" + key.replace(":", "_")))
 	if n != null:
 		_dropped_root.remove_child(n)

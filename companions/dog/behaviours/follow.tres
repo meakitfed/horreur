@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="BehaviourDef" format=3]
+
+[ext_resource type="Script" path="res://companions/_base/data/behaviour_def.gd" id="1"]
+[ext_resource type="Script" path="res://companions/_base/behaviours/follow.gd" id="2"]
+
+[resource]
+script = ExtResource("1")
+id = &"follow"
+name = "Suivre son maître"
+logic = ExtResource("2")
+tier = 1
+weight = 2.0
+min_time = 1.0
+params = {
+&"leash": Vector2(3.5, 8.0),
+&"ring": Vector2(1.6, 5.5),
+&"style": Vector2(4, 10),
+&"sniff": Vector2(8, 25)
+}

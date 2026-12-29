@@ -17,15 +17,18 @@ const EFFECTS: Array[StatusEffect] = [
 const ITEMS: Array[ItemDef] = [
 	preload("res://survival/items/defs/food/conserve.tres"),
 	preload("res://survival/items/defs/food/viande_crue.tres"),
+	preload("res://survival/items/defs/food/croquettes.tres"),
 	preload("res://survival/items/defs/barricade/planches.tres"),
 	preload("res://survival/items/defs/tools/rechaud.tres"),
 	preload("res://survival/items/defs/meds/vaccin_digestif.tres"),
+	preload("res://survival/items/defs/meds/bandage.tres"),
 	preload("res://survival/items/defs/pills/pilule_rouge.tres"),
 	preload("res://survival/items/defs/pills/pilule_bleue.tres"),
 	preload("res://survival/items/defs/pills/pilule_jaune.tres"),
 	preload("res://survival/items/defs/weapons/barre_de_fer.tres"),
 	preload("res://survival/items/defs/weapons/couteau.tres"),
 	preload("res://survival/items/defs/weapons/bouteille.tres"),
+	preload("res://survival/items/defs/toys/balle.tres"),
 ]
 
 ## Maladies (diseases/defs/<id>.tres) : stades, cuisson, vaccin.
@@ -42,6 +45,7 @@ const RECIPES: Array[ItemRecipe] = [
 ## Tables de butin (loot/defs/<id>.tres) ; une table sans room_types sert les autres pièces.
 const LOOT: Array[LootTable] = [
 	preload("res://survival/loot/defs/cuisine.tres"),
+	preload("res://survival/loot/defs/sejour.tres"),
 	preload("res://survival/loot/defs/autre.tres"),
 ]
 

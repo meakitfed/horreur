@@ -31,7 +31,8 @@ func _check_defs() -> void:
 		for e: LootEntry in table.entries:
 			check(e.item != null and SurvivalRegistry.item(e.item.id) == e.item, "%s : objet non enregistré" % table.id)
 	check(SurvivalRegistry.loot_table_for(HousePlan.RoomType.KITCHEN, LootSpot.FLOOR).id == &"cuisine", "table de la cuisine")
-	check(SurvivalRegistry.loot_table_for(HousePlan.RoomType.BEDROOM, LootSpot.FURNITURE).id == &"autre", "table par défaut")
+	check(SurvivalRegistry.loot_table_for(HousePlan.RoomType.BEDROOM, LootSpot.FURNITURE).id == &"sejour", "table des chambres et salons")
+	check(SurvivalRegistry.loot_table_for(HousePlan.RoomType.STORAGE, LootSpot.FURNITURE).id == &"autre", "table par défaut")
 
 
 func _check_inventory() -> void:

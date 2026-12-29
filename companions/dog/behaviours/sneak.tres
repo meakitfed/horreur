@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="BehaviourDef" format=3]
+
+[ext_resource type="Script" path="res://companions/_base/data/behaviour_def.gd" id="1"]
+[ext_resource type="Script" path="res://companions/_base/behaviours/follow.gd" id="2"]
+
+[resource]
+script = ExtResource("1")
+id = &"sneak"
+name = "Ventre à terre"
+logic = ExtResource("2")
+tier = 3
+weight = 1.0
+params = {
+&"leash": Vector2(2, 3),
+&"ring": Vector2(1.0, 2.0),
+&"style": Vector2(8, 14),
+&"pace": &"crawl",
+&"tail": &"low",
+&"ears": -0.2
+}

@@ -1,6 +1,6 @@
 extends SceneTree
 ## Client lancé par test_net_e2e.gd (second processus) : rejoint l'hôte ENet local, attend la partie,
-## vérifie ce qu'il reçoit (dont le personnage de l'hôte), choisit le personnage 2, puis ouvre la
+## vérifie ce qu'il reçoit (dont le personnage de l'hôte et le chien), choisit le personnage 2, puis ouvre la
 ## porte fermée choisie par l'hôte (NetTestUtil.DOOR_FILE ; l'hôte vérifie qu'elle s'ouvre chez lui).
 ## Code de sortie : 0 si tout va bien, 1 si une vérification échoue, 2 si un délai est dépassé.
 
@@ -91,6 +91,7 @@ func _run() -> void:
 		_check(m.is_puppet(), "le monstre n'est pas une marionnette chez le client")
 		var synced: bool = await NetTestUtil.wait_until(self, func() -> bool: return bool(m.net_sync.get(&"_has_state")), 20.0)
 		_check(synced, "état du monstre jamais reçu")
+	await _check_dog(main, local)
 	# Interaction : le client ouvre la porte choisie par l'hôte (état voulu « ouverte » envoyé).
 	var door_path: String = FileAccess.get_file_as_string(NetTestUtil.DOOR_FILE)
 	var door: HouseDoor = main.get_node_or_null(door_path) as HouseDoor if not door_path.is_empty() else null
@@ -105,6 +106,33 @@ func _run() -> void:
 	_say("fin (%d échec(s), pire image %d ms)" % [_failures.size(), _worst_frame_ms])
 	await _shutdown()
 	quit(1 if not _failures.is_empty() else 0)
+
+
+## Le chien de l'hôte : marionnette qui reçoit ses états ; le client, tout près, le caresse par l'interaction du
+## jeu (NetInteract). Il est inconnu : l'hôte répond par un grognement et un message.
+func _check_dog(main: Node, local: Node3D) -> void:
+	var dogs: CompanionGame = main.get_node("Companions")
+	var come: bool = await NetTestUtil.wait_until(self, func() -> bool: return dogs.first() != null, 20.0)
+	_check(come, "chien jamais reçu")
+	if not come or local == null:
+		return
+	var dog: Companion = dogs.first()
+	var sync: CompanionSync = dog.get_node("Sync")
+	_check(await NetTestUtil.wait_until(self, func() -> bool: return bool(sync.get(&"_has_state")), 10.0), "état du chien jamais reçu")
+	_check(dog.brain == null and dog.body.remote, "le chien du client a un cerveau")
+	var said: Array[String] = []
+	(main.get_node("Survival") as SurvivalGame).items.message.connect(func(t: String) -> void: said.append(t))
+	var care: CompanionCare = dog.get_node("Care")
+	var answered: Callable = func() -> bool: return said.any(func(t: String) -> bool: return t.contains(dog.dog_name))
+	var t0: int = Time.get_ticks_msec()
+	while not answered.call() and Time.get_ticks_msec() - t0 < 15000:
+		local.global_position = dog.global_position + Vector3(0.9, 0.2, 0.0)
+		await NetTestUtil.wait_until(self, func() -> bool: return false, 0.3)
+		care.touch.refresh()
+		Interactable.request(care.touch.interactable, local)
+		await NetTestUtil.wait_until(self, answered, 0.7)
+	_check(bool(answered.call()), "caresse sans réponse de l'hôte (%s)" % [said])
+	_say("chien %s : %s" % [dog.dog_name, said])
 
 
 ## Survie : le client se place sur un butin au sol et le ramasse (demande à l'hôte, qui vérifie la

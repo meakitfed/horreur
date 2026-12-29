@@ -9,8 +9,8 @@ Trois workflows, l'un après l'autre. Fichiers disjoints entre agents d'un même
 
 ## W2 — Vie (2 agents, puis 1)
 - [x] **T4 Cerveau et comportements** (`companions/_base/brain/`, `behaviours/`, `companions/dog/behaviours/`) : § 4, CMP, ORD-7, DAN. `tests/test_companion_brain.gd`, `tests/test_companion_obey.gd`, `tests/test_companion_danger.gd`.
-- [ ] **T5 Interactions et objets** (`companions/_base/care/`, objets, butin, recopies dans le catalogue) : INT. `tests/test_companion_care.gd`.
-- [ ] **T6 Assemblage et réseau** (`companion_game.gd`, `companion_sync.gd`, `main.gd`) : § 6 et 7. `tests/test_companion_game.gd`.
+- [x] **T5 Interactions et objets** (`companions/_base/care/`, objets, butin, recopies dans le catalogue) : INT. `tests/test_companion_care.gd`.
+- [x] **T6 Assemblage et réseau** (`companion_game.gd`, `companion_sync.gd`, `main.gd`) : § 6 et 7. `tests/test_companion_game.gd`, `tests/test_companion_net.gd`.
 
 ## W3 — Relecture
 - [ ] **T7** Relecture contradictoire (spec, réseau, robustesse), corrections, `docs/CATALOGUE.md`, `.claude/rules/companions.md`, `CLAUDE.md`.

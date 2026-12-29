@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="BehaviourDef" format=3]
+
+[ext_resource type="Script" path="res://companions/_base/data/behaviour_def.gd" id="1"]
+[ext_resource type="Script" path="res://companions/_base/behaviours/gesture.gd" id="2"]
+
+[resource]
+script = ExtResource("1")
+id = &"dig"
+name = "Creuser"
+logic = ExtResource("2")
+tier = 0
+weight = 0.5
+cooldown = 70.0
+max_time = 20.0
+params = {
+&"clips": [&"sniff", &"dig", &"dig", &"sniff"],
+&"step": 2.0,
+&"traits": {&"playful": 1.0},
+&"needs": {&"energy": 0.6}
+}

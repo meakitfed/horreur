@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="BehaviourDef" format=3]
+
+[ext_resource type="Script" path="res://companions/_base/data/behaviour_def.gd" id="1"]
+[ext_resource type="Script" path="res://companions/_base/behaviours/gesture.gd" id="2"]
+
+[resource]
+script = ExtResource("1")
+id = &"shake"
+name = "S'ébrouer"
+logic = ExtResource("2")
+tier = 0
+weight = 0.6
+cooldown = 50.0
+max_time = 8.0
+params = {
+&"clips": [&"shake"]
+}

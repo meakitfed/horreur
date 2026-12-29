@@ -30,6 +30,7 @@ class Npc extends Node3D:
 
 func run(tree: SceneTree) -> void:
 	_test_limiter()
+	_test_loud()
 	check(WhistleSound.stream().data.size() > 10000 and WhistleSound.stream().get_length() < 1.5, "sifflet : son vide ou trop long")
 	check(_key(&"speak", KEY_ENTER) and _key(&"whistle", KEY_B), "touches Entrée ou B non déclarées")
 	await _test_solo(tree)
@@ -47,6 +48,12 @@ func _key(action: StringName, key: Key) -> bool:
 		if other != action and not String(other).begins_with("ui_") and InputMap.event_is_action(e, other):
 			return false
 	return true
+
+
+## Le « ! » d'une phrase dictée vient de la reconnaissance vocale : seul le texte tapé peut être fort.
+func _test_loud() -> void:
+	check(Utterance.create("Rex, viens !", Utterance.TEXT).loud and Utterance.create("REX VIENS", Utterance.TEXT).loud, "texte crié : pas fort")
+	check(not Utterance.create("Rex, viens !", Utterance.VOICE).loud, "voix : « ! » pris pour un cri")
 
 
 func _test_limiter() -> void:

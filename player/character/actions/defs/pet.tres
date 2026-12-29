@@ -1,0 +1,63 @@
+[gd_resource type="Resource" script_class="HandAction" load_steps=8 format=3]
+
+[ext_resource type="Script" path="res://player/character/actions/hand_action.gd" id="1"]
+[ext_resource type="Script" path="res://player/character/actions/action_key.gd" id="2"]
+
+[sub_resource type="Resource" id="k0"]
+script = ExtResource("2")
+time = 0.25
+anchor = 1
+part = 0
+style = 3
+offset = Vector3(0, 0.09, 0.06)
+rotation_degrees = Vector3(0, 0, 0)
+fingers = 2
+
+[sub_resource type="Resource" id="k1"]
+script = ExtResource("2")
+time = 0.4
+anchor = 1
+part = 0
+style = 3
+offset = Vector3(0, 0.03, -0.04)
+rotation_degrees = Vector3(0, 0, 0)
+fingers = 2
+
+[sub_resource type="Resource" id="k2"]
+script = ExtResource("2")
+time = 0.7
+anchor = 1
+part = 0
+style = 3
+offset = Vector3(0, 0.025, 0.1)
+rotation_degrees = Vector3(0, 0, 0)
+fingers = 2
+
+[sub_resource type="Resource" id="k3"]
+script = ExtResource("2")
+time = 0.9
+anchor = 1
+part = 0
+style = 3
+offset = Vector3(0, 0.06, -0.03)
+rotation_degrees = Vector3(0, 0, 0)
+fingers = 2
+
+[sub_resource type="Resource" id="k4"]
+script = ExtResource("2")
+time = 1.2
+anchor = 1
+part = 0
+style = 3
+offset = Vector3(0, 0.025, 0.1)
+rotation_degrees = Vector3(0, 0, 0)
+fingers = 2
+
+[resource]
+script = ExtResource("1")
+id = &"pet"
+max_lean = 65.0
+max_drop = 0.5
+duration = 1.5
+contact = 0.4
+keys = Array[ExtResource("2")]([SubResource("k0"), SubResource("k1"), SubResource("k2"), SubResource("k3"), SubResource("k4")])

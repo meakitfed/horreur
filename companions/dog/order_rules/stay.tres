@@ -9,4 +9,4 @@ behaviour = &"hold_pose"
 min_level = &"connu"
 difficulty = 0.35
 hold = 120.0
-params = {&"pose": &"idle"}
+params = {&"keep": true, &"pose": &"idle"}

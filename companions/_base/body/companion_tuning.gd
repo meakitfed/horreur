@@ -118,8 +118,73 @@ extends Resource
 @export var growl_range: float = 20.0
 @export var danger_range: float = 9.0
 
+@export_group("Cerveau")
+## Décisions et sens par seconde.
+@export var think_rate: float = 5.0
+## Hasard ajouté aux scores (0..1), et avance qu'il faut pour remplacer le comportement en cours au même étage.
+@export_range(0.0, 1.0) var score_noise: float = 0.15
+@export var switch_margin: float = 0.25
+## Énergie perdue par seconde de galop ; contentement (s) après un soin.
+@export var run_fatigue: float = 0.006
+@export var pleased_time: float = 5.0
+
+@export_group("Joueurs (cerveau)")
+## Il aboie (ou accueille) à la vue d'un joueur : pas plus souvent que ça (s) par joueur ; absent depuis
+## sight_forget s, un ami est accueilli de nouveau.
+@export var sight_cooldown: float = 35.0
+@export var sight_forget: float = 12.0
+## Effet du trait `vocal` (0 puis 1) sur la chance d'aboyer.
+@export var vocal_bark := Vector2(0.85, 1.1)
+## Un joueur tout proche est senti même caché (m).
+@export var near_sense: float = 4.0
+## Joueur qui fonce sur lui : vitesse d'approche (m/s) et distance (m).
+@export var charge_speed: float = 3.0
+@export var charge_range: float = 4.5
+@export var chased_cooldown: float = 6.0
+## Un joueur immobile depuis ce temps (s) l'inquiète moins : distance de confort multipliée.
+@export var still_time: float = 4.0
+@export_range(0.0, 1.0) var still_comfort: float = 0.35
+@export var hurt_flee_time: float = 14.0
+
+@export_group("Ordres (cerveau)")
+## Temps de réaction (s).
+@export var order_delay: float = 0.4
+## Parole sans son nom : portée (m) où il se sent concerné, portée si le joueur le regarde, angle de ce regard
+## (degrés), et confiance exigée tout près puis à la limite de portée.
+@export var heed_range: float = 7.0
+@export var heed_look_range: float = 16.0
+@export var heed_look_angle: float = 14.0
+@export var heed_confidence := Vector2(0.4, 0.65)
+
+@export_group("Alerte (cerveau)")
+## Vitesse d'approche (m/s) qui rend une menace plus pressante.
+@export var threat_approach: float = 0.8
+## Danger immédiat qui dure : il refait face à la menace après ce temps (s).
+@export var alert_again: float = 5.0
+@export var bark_interval := Vector2(1.1, 2.6)
+@export var growl_interval := Vector2(1.2, 4.0)
+## Près de son maître, part des aboiements d'alerte gardés (le reste : grognements).
+@export_range(0.0, 1.0) var master_bark: float = 0.25
+## Peur gagnée par seconde sous une menace, et en se taisant (« chut »).
+@export var threat_fear: float = 0.08
+@export var hush_fear: float = 0.02
+@export var startle_fear: float = 0.25
+@export var thunder_range: float = 1500.0
+@export var protected_cooldown: float = 20.0
+
+@export_group("Nourriture (cerveau)")
+@export var meal_nutrition: float = 25.0
+@export var treat_nutrition: float = 10.0
+@export var raw_bonus: float = 1.1
+## Il sent un aliment au sol jusque-là (m).
+@export var food_range: float = 14.0
+
 @export_group("Santé (cerveau)")
 @export var health: float = 100.0
+## Santé rendue par un soin à terre ; santé sous laquelle il boite ; secondes de vie perdues par dégât à terre.
+@export var revive_health: float = 45.0
+@export var limp_health: float = 60.0
+@export var downed_hit_seconds: float = 1.5
 ## Temps (s) pour le soigner quand il gît, puis durée (s) où il boite.
 @export var downed_time: float = 180.0
 @export var limp_time: float = 120.0
@@ -129,10 +194,25 @@ extends Resource
 @export var sacrifice_range: float = 14.0
 @export var sacrifice_contact: float = 1.4
 @export var sacrifice_stun: float = 3.0
+## Puis le monstre fuit ce temps (s), repoussé à cette vitesse (m/s).
+@export var sacrifice_flee: float = 14.0
+@export var sacrifice_knockback: float = 3.5
+## Victime sur le point d'être saisie : monstre qui la chasse à moins de ça (m).
+@export var sacrifice_imminent: float = 6.0
+## Chance de se jeter, pour une affection au seuil du premier palier protecteur, puis de 100. Maître intime : certain.
+@export var sacrifice_chance := Vector2(0.45, 0.97)
 
 @export_group("Suivi et réseau")
+## Distance (m) des joueurs où il apparaît au début de la partie.
+@export var spawn_distance := Vector2(30.0, 55.0)
 ## Perdu : plus loin que ça (m) de son maître et hors de vue de tous, il le rejoint.
 @export var lost_distance: float = 45.0
+## Perdu ou coincé depuis ce temps (s), il réapparaît à cette distance (m) de lui, là où personne ne le voit.
+@export var lost_time: float = 6.0
+@export var stuck_rescue_time: float = 25.0
+@export var rejoin_distance := Vector2(12.0, 20.0)
+## Au-delà (m), un joueur ne le remarque pas.
+@export var witness_range: float = 40.0
 @export var snapshot_rate: float = 10.0
 
 

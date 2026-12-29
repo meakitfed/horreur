@@ -69,7 +69,8 @@ Ligne de registre :
 ```
 Composants disponibles (`survival/items/components/`, à combiner librement dans `components`) :
 `food.gd` (manger), `consume.gd` (effets à la prise), `vaccine.gd`, `cure.gd` (remède),
-`heat_source.gd` (réchaud), `barricade.gd`, `weapon.gd`. Nouveau composant : un script
+`heat_source.gd` (réchaud), `barricade.gd`, `weapon.gd`, `companion_food.gd` (valeur d'un aliment pour le
+chien, sinon `nutrition`), `toy.gd` (balle à lancer). Étiquette `bandage` : soigne le chien. Nouveau composant : un script
 `extends ItemComponent` (surcharger `consumable()`, `on_consume(ctx)` ou `use(items, peer, slot)`).
 
 ## 2. Aliment
