@@ -122,7 +122,7 @@ func _test_feed() -> void:
 ## Le temps passé ensemble est accéléré ; tout le reste passe par les vrais soins.
 func _test_master() -> void:
 	_put(_on_nav(_dog.global_position + Vector3(2.5, 0, 0)))
-	for i: int in 48:  # Douze minutes près de lui.
+	for i: int in 24:  # Six minutes près de lui.
 		_dog.mind.bonds.tick(15.0, {1: 2.5})
 	check(_dog.mind.bonds.level(1).protects, "REL-7 : l'habituation seule ne suffit pas à devenir ami")
 	for i: int in 3:

@@ -124,7 +124,7 @@ func _attentive() -> void:
 		return sim.attentive(A, 30.0 * MINUTE, {A: 2.5}, until))
 	_tame("sans nourriture", 2.5, 4.5, 3.5, 5.5, func(sim: Sim, until: Callable) -> float:
 		return sim.attentive(A, 30.0 * MINUTE, {A: 2.5}, until, false))
-	_tame("habituation", 5.0, 8.0, 6.0, 9.0, func(sim: Sim, until: Callable) -> float:
+	_tame("habituation", 4.5, 6.0, 5.0, 6.1, func(sim: Sim, until: Callable) -> float:
 		for i: int in roundi(30.0 * MINUTE / STEP):
 			sim.step({A: 5.0})
 			if until.call():

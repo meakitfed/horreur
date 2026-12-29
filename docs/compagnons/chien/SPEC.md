@@ -19,7 +19,7 @@ Exigences numérotées : chaque test cite la sienne.
   son ami en martelant une touche : **le temps passé près de lui compte toujours** (la familiarité plafonne l'affection utile).
 - **REL-7** Rien n'est obligatoire : ni nourriture ni caresse. Rythmes visés, vérifiés par simulation : bons gestes, il se détend en 1 min,
   ami vers 3 min, maître en 3 à 4 min ; sans nourriture, maître vers 4 à 5 min ; **simple habituation** (rester à portée de vue,
-  à 6 m ou moins), il se détend en 2 min, maître vers 7 min.
+  à 6 m ou moins), il se détend en 2 min, maître en 6 min au plus.
 - **REL-4** Paliers, en données : `hostile`, `inconnu`, `connu`, `ami`, `intime`. Ils règlent aboiement à la vue, distance de fuite,
   caresses acceptées, ordres écoutés, protection.
 - **REL-5** L'oubli est lent : sans contact, affection et confiance reviennent peu à peu vers un plancher gagné ; la familiarité baisse à peine.
