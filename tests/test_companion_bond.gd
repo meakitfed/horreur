@@ -39,12 +39,13 @@ class Sim extends RefCounted:
 		for i: int in roundi(seconds / STEP):
 			step(near)
 
-	## Joueur attentif : reste à côté, une caresse par minute, nourrit à la 1re et à la 5e minute.
-	func attentive(peer: int, seconds: float, near: Dictionary, until: Callable = Callable()) -> float:
+	## Joueur attentif : reste à côté, une caresse par minute, nourrit à la 1re et à la 5e minute
+	## (food faux : jamais).
+	func attentive(peer: int, seconds: float, near: Dictionary, until: Callable = Callable(), food: bool = true) -> float:
 		for i: int in roundi(seconds / STEP):
 			var t: float = i * STEP
 			if fmod(t, MINUTE) == 0.0:
-				book.apply(peer, &"feed" if t == MINUTE or t == 5.0 * MINUTE else &"pet")
+				book.apply(peer, &"feed" if food and (t == MINUTE or t == 5.0 * MINUTE) else &"pet")
 			step(near)
 			if until.is_valid() and until.call():
 				return t
@@ -117,33 +118,46 @@ func _repetition() -> void:
 	check(is_equal_approx(book.state(B).affection, 0.0), "REL-1 : relation propre à chaque joueur")
 
 
-## Ami en 6 à 10 minutes, maître peu après.
+## Trois façons de l'apprivoiser : bons gestes, caresses sans nourriture, simple habituation.
 func _attentive() -> void:
+	_tame("bons gestes", 2.0, 3.0, 3.0, 4.0, func(sim: Sim, until: Callable) -> float:
+		return sim.attentive(A, 30.0 * MINUTE, {A: 2.5}, until))
+	_tame("sans nourriture", 2.5, 4.5, 3.5, 5.5, func(sim: Sim, until: Callable) -> float:
+		return sim.attentive(A, 30.0 * MINUTE, {A: 2.5}, until, false))
+	_tame("habituation", 5.0, 8.0, 6.0, 9.0, func(sim: Sim, until: Callable) -> float:
+		for i: int in roundi(30.0 * MINUTE / STEP):
+			sim.step({A: 5.0})
+			if until.call():
+				return sim.time
+		return INF)
+
+
+## Durées attendues en minutes : ami entre friend_min et friend_max, maître entre master_min et master_max.
+func _tame(what: String, friend_min: float, friend_max: float, master_min: float, master_max: float, play: Callable) -> void:
 	var sim := Sim.new(_def)
-	var friend: float = sim.attentive(A, 30.0 * MINUTE, {A: 2.5},
-			func() -> bool: return sim.book.level(A).id == &"ami")
-	print("    ami à %.1f min, score %.0f, %s" % [friend / MINUTE, sim.book.score(A), sim.book.to_dict()[A]])
-	check(friend >= 6.0 * MINUTE and friend <= 10.0 * MINUTE, "ami en 6 à 10 min (%.1f)" % (friend / MINUTE))
-	check(sim.masters.master == 0, "MAI-1 : pas de maître avant le palier")
-	sim.attentive(A, 4.0 * MINUTE, {A: 2.5}, func() -> bool: return sim.masters.master == A)
-	print("    maître à %.1f min" % (sim.time / MINUTE))
-	check(sim.masters.master == A, "MAI-1 : maître peu après être ami")
-	var passive := Sim.new(_def)
-	passive.wait(30.0 * MINUTE, {A: 2.5})
-	check(passive.book.level_index(A) <= _def.level_index(&"connu"), "rester sans rien faire ne suffit pas")
+	var times: Dictionary[StringName, float] = {}
+	play.call(sim, func() -> bool:
+		if not times.has(sim.book.level(A).id):
+			times[sim.book.level(A).id] = sim.time / MINUTE
+		return sim.masters.master == A)
+	var known: float = times.get(&"connu", INF)
+	var friend: float = times.get(&"ami", INF)
+	var master: float = sim.time / MINUTE
+	print("    %s : connu %.1f min, ami %.1f, maître %.1f" % [what, known, friend, master])
+	check(known < friend * 0.5, "%s : il se détend vite (%.1f)" % [what, known])
+	check(friend >= friend_min and friend <= friend_max, "REL : %s, ami à %.1f min" % [what, friend])
+	check(sim.masters.master == A and master >= master_min and master <= master_max,
+			"MAI-1 : %s, maître à %.1f min" % [what, master])
 
 
-## REL-3 : des passages éclair à marteler les caresses.
+## REL-3 : marteler les caresses ne remplace pas le temps passé ensemble.
 func _hammering() -> void:
 	var sim := Sim.new(_def)
-	var best: int = 0
-	for visit: int in 15:
-		for i: int in 20:
-			sim.book.apply(A, &"pet")
-			sim.wait(1.0, {A: 1.0})
-		sim.wait(MINUTE)
-		best = maxi(best, sim.book.level_index(A))
-	check(best <= _def.level_index(&"connu"), "REL-3 : marteler ne dépasse pas « connu » (%s)" % _def.levels[best].id)
+	for i: int in 60:
+		sim.book.apply(A, &"pet")
+		sim.wait(1.0, {A: 1.0})
+	check(sim.book.level_index(A) <= _def.level_index(&"connu"),
+			"REL-3 : 60 caresses en une minute ne dépassent pas « connu » (%s)" % sim.book.level(A).id)
 
 
 ## REL-6.
@@ -152,7 +166,7 @@ func _violence() -> void:
 	var pet: CareEvent = _def.care(&"pet")
 	check(-hit.affection > 10.0 * pet.affection and -hit.trust > 10.0 * pet.trust, "REL-6 : un coup > dix caresses")
 	var sim := Sim.new(_def)
-	sim.attentive(A, 12.0 * MINUTE, {A: 2.5})
+	sim.attentive(A, 4.0 * MINUTE, {A: 2.5})
 	check(sim.book.level(A).id == &"ami", "REL-6 : ami avant le coup")
 	var before: float = sim.book.state(A).affection
 	sim.book.apply(A, &"hit")
@@ -161,7 +175,7 @@ func _violence() -> void:
 	var back: float = sim.attentive(A, 30.0 * MINUTE, {A: 2.5},
 			func() -> bool: return sim.book.state(A).affection >= before)
 	print("    coup rattrapé en %.1f min" % (back / MINUTE))
-	check(back >= 3.0 * MINUTE, "REL-6 : un coup annule plusieurs minutes (%.1f)" % (back / MINUTE))
+	check(back >= 2.0 * MINUTE, "REL-6 : un coup annule plusieurs minutes (%.1f)" % (back / MINUTE))
 	var stranger := BondBook.new(_def)
 	stranger.apply(A, &"hit")
 	check(stranger.level(A).id == &"hostile", "REL-4 : un inconnu qui frappe est hostile")
@@ -181,18 +195,18 @@ func _forgetting() -> void:
 	check(s.familiarity > familiarity * 0.55, "REL-5 : la familiarité baisse à peine")
 
 
-## MAI-3 : B prend la relève en 8 à 15 minutes, que A soit loin ou présent sans s'occuper du chien.
+## MAI-3 : B prend la relève en 4 à 15 minutes, que A soit loin ou présent sans s'occuper du chien.
 func _takeover(master_near: bool) -> void:
 	var sim := Sim.new(_def)
-	sim.attentive(A, 14.0 * MINUTE, {A: 2.5})
+	sim.attentive(A, 6.0 * MINUTE, {A: 2.5})
 	check(sim.masters.master == A, "MAI-3 : A est maître au départ")
 	var near: Dictionary = {B: 2.5}
 	if master_near:
-		near[A] = 6.0
+		near[A] = 10.0
 	var taken: float = sim.attentive(B, 40.0 * MINUTE, near, func() -> bool: return sim.masters.master == B)
 	print("    relève (ancien maître %s) en %.1f min" % ["près" if master_near else "loin", taken / MINUTE])
-	check(taken >= 8.0 * MINUTE and taken <= 15.0 * MINUTE,
-			"MAI-3 : relève en 8 à 15 min (%.1f, maître près : %s)" % [taken / MINUTE, master_near])
+	check(taken >= 4.0 * MINUTE and taken <= 15.0 * MINUTE,
+			"MAI-3 : relève en 4 à 15 min (%.1f, maître près : %s)" % [taken / MINUTE, master_near])
 	sim.attentive(B, 10.0 * MINUTE, near)
 	check(sim.changes[-1] == B and sim.changes.count(A) == 1, "MAI-3 : la relève tient")
 
@@ -239,7 +253,7 @@ func _mourning() -> void:
 	for i: int in 3:
 		sim.book.apply(B, &"pet")
 		sim.wait(MINUTE, {B: 2.5})
-	check(sim.book.level(B).id == &"connu" and sim.masters.master == B, "MAI-5 : il se rapproche du plus aimé")
+	check(sim.book.level_index(B) >= _def.level_index(&"connu") and sim.masters.master == B, "MAI-5 : il se rapproche du plus aimé")
 
 
 ## CMP-3, CMP-4.

@@ -6,8 +6,8 @@
 script = ExtResource("1")
 id = &"hit"
 name = "Frappé"
-affection = -35.0
-trust = -35.0
+affection = -45.0
+trust = -45.0
 familiarity = 0.0
 care = -40.0
 fatigue = 0.0

@@ -6,8 +6,8 @@
 script = ExtResource("1")
 id = &"feed_ground"
 name = "Nourriture posée au sol"
-affection = 8.0
-trust = 9.0
+affection = 12.0
+trust = 12.0
 familiarity = 2.0
 care = 14.0
 fatigue = 0.45

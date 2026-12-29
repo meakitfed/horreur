@@ -124,7 +124,7 @@ func _test_master() -> void:
 	_put(_on_nav(_dog.global_position + Vector3(2.5, 0, 0)))
 	for i: int in 48:  # Douze minutes près de lui.
 		_dog.mind.bonds.tick(15.0, {1: 2.5})
-	check(not _dog.mind.bonds.level(1).protects, "la présence seule suffit à devenir ami")
+	check(_dog.mind.bonds.level(1).protects, "REL-7 : l'habituation seule ne suffit pas à devenir ami")
 	for i: int in 3:
 		for care: StringName in [&"feed", &"pet", &"play", &"heal", &"praise"] as Array[StringName]:
 			_dog.apply_care(1, care)

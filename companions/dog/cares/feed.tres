@@ -6,8 +6,8 @@
 script = ExtResource("1")
 id = &"feed"
 name = "Nourrir à la main"
-affection = 10.0
-trust = 8.0
+affection = 14.0
+trust = 11.0
 familiarity = 2.0
 care = 20.0
 fatigue = 0.5

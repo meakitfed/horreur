@@ -6,8 +6,8 @@
 script = ExtResource("1")
 id = &"pet"
 name = "Caresse"
-affection = 3.0
-trust = 1.5
+affection = 4.0
+trust = 2.0
 familiarity = 0.0
 care = 5.0
 fatigue = 0.35

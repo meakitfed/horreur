@@ -6,9 +6,9 @@
 script = ExtResource("1")
 id = &"intime"
 name = "Intime"
-min_affection = 75.0
-min_trust = 65.0
-min_familiarity = 65.0
+min_affection = 80.0
+min_trust = 70.0
+min_familiarity = 80.0
 bark_chance = 0.0
 growl_chance = 0.0
 personal_space = 0.0

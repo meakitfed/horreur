@@ -16,7 +16,10 @@ Exigences numérotées : chaque test cite la sienne.
 - **REL-2** Tout ce qui la change est un **événement de soin** décrit en données : caresse, nourriture, soin, jeu, félicitations,
   présence calme, ordre réussi, protection ; coup, cri, abandon, vol de nourriture. Chacun a son effet sur les trois valeurs.
 - **REL-3** Répéter un même geste rapporte de moins en moins (rendement décroissant, récupère avec le temps). On ne devient pas
-  son ami en martelant une touche : **rester longtemps près de lui est nécessaire** (la familiarité plafonne l'affection utile).
+  son ami en martelant une touche : **le temps passé près de lui compte toujours** (la familiarité plafonne l'affection utile).
+- **REL-7** Rien n'est obligatoire : ni nourriture ni caresse. Rythmes visés, vérifiés par simulation : bons gestes, il se détend en 1 min,
+  ami vers 3 min, maître en 3 à 4 min ; sans nourriture, maître vers 4 à 5 min ; **simple habituation** (rester à portée de vue,
+  à 6 m ou moins), il se détend en 2 min, maître vers 7 min.
 - **REL-4** Paliers, en données : `hostile`, `inconnu`, `connu`, `ami`, `intime`. Ils règlent aboiement à la vue, distance de fuite,
   caresses acceptées, ordres écoutés, protection.
 - **REL-5** L'oubli est lent : sans contact, affection et confiance reviennent peu à peu vers un plancher gagné ; la familiarité baisse à peine.
