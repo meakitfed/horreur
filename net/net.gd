@@ -192,7 +192,7 @@ func start_solo(seed_value: int) -> void:
 func start_game() -> void:
 	if not is_host():
 		return
-	var seed_value: int = randi() % 1000000
+	var seed_value: int = WorldLibrary.pick()
 	if steam_ok and lobby_id != 0:
 		Steam.setLobbyJoinable(lobby_id, false)
 	_rpc_start.rpc(seed_value)

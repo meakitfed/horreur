@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="OrderDef" format=3]
+
+[ext_resource type="Script" path="res://npc/orders/order_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"drop"
+name = "Lâche"
+patterns = PackedStringArray("donne[srz]?(?: moi)? (?:ce que|tout)", "dans (?:la|ta) gueule", "(?:l ?ache|leche(?= ca| sa))[srz]?(?: (?:moi|nous))?(?: (?:ca|sa|(?:la|le|les|ta|ton|ce|cette|mon|ma|l) \\w+|la|le|les))?", "(?:donne|rend|rends|file|passe|filer|rendre|donner)[srz]?(?: (?:moi|nous))? (?:ca|la (?:balle|baballe)|ta balle|le (?:baton|ballon|jouet)|ton (?:baton|jouet)|l os|ce que tu as)", "donne[srz]?(?: moi)?(?=(?: (?:@+|m(?:on|a) \\w+|maintenant|vite|tout de suite|la|oui))*$)", "(?:re)?crache[srz]?(?: (?:ca|le|la))?", "(?:de)?pose[srz]? (?:ca|la balle|le baton|le|la)(?: (?:la|ici|par terre))?", "ouvre[srz]? la (?:gueule|bouche|machoire)", "desserre[srz]?(?: les (?:dents|crocs))?", "laisse[srz]? tomber(?: ca)?", "(?:rend|rends)(?: moi)? (?:ma|mon|mes|ca) \\w+", "^(?:(?:@+|allez|bon|oh|he|eh|et|mais|hop|alors|ok|la) )*pose(?=(?: (?:@+|m(?:on|a) \\w+|maintenant|vite|tout de suite|la|oui))*$)", "drop(?: it)?", "give(?: it)?(?: to me)?", "let go", "rends(?: moi)?(?=(?: (?:@+|m(?:on|a) \\w+|maintenant|vite|tout de suite|la|oui))*$)")
+named_patterns = PackedStringArray("donne[srz]?(?: moi)? (?:la|le|les|mon|ma|mes|cette|ce|ta|ton) \\w+", "donne a (?:papa|maman|moi|tonton)", "(?:rends|crache|pose|la hache)(?=(?: (?:@+|m(?:on|a) \\w+|maintenant|vite|tout de suite|la|oui))*$)")
+excludes = PackedStringArray("donne[srz]?(?: moi)? (?:la|ta|l autre) (?:battes?|pattes?|papattes?|pates?|main|voix)", "laisse tomber on", "l ?ache[srz]? (?:moi (?:la grappe|les baskets|la jambe)|l affaire|rien|moi les|un|une)")
+priority = 3
+examples = PackedStringArray("lâche", "Lâche ça !", "Rex lâche", "lâche la balle", "donne", "Donne-moi ça", "Rex donne la balle", "rends la balle", "crache", "pose ça là", "drop it", "tu lâches ça tout de suite", "laches", "ouvre la gueule", "lâche le bâton", "dépose ça ici", "laisse tomber ça", "desserre les dents", "rends-moi la balle")
+counter_examples = PackedStringArray("lâche l'affaire", "lâche rien", "lâche pas", "donne la patte", "donne-moi la lampe", "j'ai lâché ma lampe", "il lâche jamais", "donne moi la clé je vais ouvrir", "lâche-moi Paul")

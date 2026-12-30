@@ -1,0 +1,265 @@
+[gd_resource type="Resource" script_class="CompanionTuning" format=3]
+
+[ext_resource type="Script" path="res://companions/_base/body/companion_tuning.gd" id="tuning"]
+[ext_resource type="Script" path="res://companions/_base/body/companion_sound.gd" id="sound"]
+[ext_resource type="AudioStream" path="res://companions/dog/sounds/bark_1.ogg" id="bark_1"]
+[ext_resource type="AudioStream" path="res://companions/dog/sounds/bark_2.ogg" id="bark_2"]
+[ext_resource type="AudioStream" path="res://companions/dog/sounds/bark_3.ogg" id="bark_3"]
+[ext_resource type="AudioStream" path="res://companions/dog/sounds/bark_4.ogg" id="bark_4"]
+[ext_resource type="AudioStream" path="res://companions/dog/sounds/growl_1.ogg" id="growl_1"]
+[ext_resource type="AudioStream" path="res://companions/dog/sounds/growl_2.ogg" id="growl_2"]
+[ext_resource type="AudioStream" path="res://companions/dog/sounds/growl_3.ogg" id="growl_3"]
+[ext_resource type="AudioStream" path="res://companions/dog/sounds/snarl_1.ogg" id="snarl_1"]
+[ext_resource type="AudioStream" path="res://companions/dog/sounds/whine_1.ogg" id="whine_1"]
+[ext_resource type="AudioStream" path="res://companions/dog/sounds/whine_2.ogg" id="whine_2"]
+[ext_resource type="AudioStream" path="res://companions/dog/sounds/howl_1.ogg" id="howl_1"]
+[ext_resource type="AudioStream" path="res://companions/dog/sounds/yelp_1.ogg" id="yelp_1"]
+[ext_resource type="AudioStream" path="res://companions/dog/sounds/pant_1.ogg" id="pant_1"]
+[ext_resource type="AudioStream" path="res://companions/dog/sounds/pant_2.ogg" id="pant_2"]
+[ext_resource type="AudioStream" path="res://companions/dog/sounds/pant_3.ogg" id="pant_3"]
+[ext_resource type="AudioStream" path="res://companions/dog/sounds/pant_4.ogg" id="pant_4"]
+[ext_resource type="AudioStream" path="res://companions/dog/sounds/pant_5.ogg" id="pant_5"]
+[ext_resource type="AudioStream" path="res://companions/dog/sounds/pant_6.ogg" id="pant_6"]
+[ext_resource type="AudioStream" path="res://companions/dog/sounds/pant_7.ogg" id="pant_7"]
+[ext_resource type="AudioStream" path="res://companions/dog/sounds/pant_8.ogg" id="pant_8"]
+
+[sub_resource type="Resource" id="son_bark"]
+script = ExtResource("sound")
+streams = Array[AudioStream]([ExtResource("bark_1"), ExtResource("bark_2"), ExtResource("bark_3"), ExtResource("bark_4")])
+volume_db = 3.0
+pitch_min = 0.93
+pitch_max = 1.05
+unit_size = 11.0
+max_distance = 90.0
+noise = 26.0
+mouth = 1.0
+clip = &"bark"
+clip_times = PackedFloat32Array(0.06, 0.44)
+
+[sub_resource type="Resource" id="son_growl"]
+script = ExtResource("sound")
+streams = Array[AudioStream]([ExtResource("growl_1"), ExtResource("growl_2"), ExtResource("growl_3")])
+volume_db = -3.0
+pitch_min = 0.94
+pitch_max = 1.04
+unit_size = 5.0
+max_distance = 30.0
+noise = 5.0
+hold = 1.6
+overlap = 0.18
+mouth = 0.22
+
+[sub_resource type="Resource" id="son_snarl"]
+script = ExtResource("sound")
+streams = Array[AudioStream]([ExtResource("snarl_1")])
+volume_db = 0.0
+pitch_min = 0.92
+pitch_max = 1.05
+unit_size = 6.0
+max_distance = 40.0
+noise = 9.0
+mouth = 0.6
+
+[sub_resource type="Resource" id="son_whine"]
+script = ExtResource("sound")
+streams = Array[AudioStream]([ExtResource("whine_1"), ExtResource("whine_2")])
+volume_db = -5.0
+pitch_min = 0.97
+pitch_max = 1.06
+unit_size = 4.0
+max_distance = 28.0
+noise = 4.0
+mouth = 0.12
+
+[sub_resource type="Resource" id="son_howl"]
+script = ExtResource("sound")
+streams = Array[AudioStream]([ExtResource("howl_1")])
+volume_db = 3.0
+pitch_min = 0.95
+pitch_max = 1.03
+unit_size = 16.0
+max_distance = 160.0
+noise = 55.0
+mouth = 0.45
+clip = &"howl"
+clip_seated = &"howl_sit"
+clip_fits_sound = true
+
+[sub_resource type="Resource" id="son_yelp"]
+script = ExtResource("sound")
+streams = Array[AudioStream]([ExtResource("yelp_1")])
+volume_db = 0.0
+pitch_min = 0.95
+pitch_max = 1.1
+unit_size = 7.0
+max_distance = 50.0
+noise = 12.0
+mouth = 0.8
+
+[sub_resource type="Resource" id="son_pant"]
+script = ExtResource("sound")
+streams = Array[AudioStream]([ExtResource("pant_1"), ExtResource("pant_2"), ExtResource("pant_3"), ExtResource("pant_4"), ExtResource("pant_5"), ExtResource("pant_6"), ExtResource("pant_7"), ExtResource("pant_8")])
+volume_db = -12.0
+pitch_min = 0.95
+pitch_max = 1.06
+unit_size = 2.5
+max_distance = 14.0
+noise = 0.0
+hold = 2.0
+overlap = 0.03
+mouth = 0.45
+
+[resource]
+script = ExtResource("tuning")
+paces = Dictionary[StringName, float]({
+&"walk": 1.1,
+&"trot": 2.7,
+&"run": 6.2,
+&"crawl": 0.6
+})
+reference_speeds = Dictionary[StringName, float]({
+&"walk": 0.69,
+&"trot": 1.88,
+&"run": 5.0,
+&"crawl": 0.37,
+&"limp": 0.45
+})
+clips = Dictionary[StringName, StringName]({
+&"idle": &"debout",
+&"walk": &"marche",
+&"trot": &"trot",
+&"run": &"galop",
+&"crawl": &"rampe",
+&"limp": &"boite",
+&"look": &"regarde",
+&"alert": &"alerte",
+&"sniff": &"renifle",
+&"eat": &"mange",
+&"dig": &"creuse",
+&"bark": &"aboie",
+&"growl": &"grogne",
+&"whine": &"gemit",
+&"howl": &"hurle",
+&"howl_sit": &"hurle_assis",
+&"happy": &"content",
+&"play_bow": &"jeu",
+&"fear": &"peur",
+&"shake": &"ebroue",
+&"sit": &"assis",
+&"paw": &"donne_patte",
+&"scratch": &"gratte",
+&"lie": &"couche",
+&"rest": &"couche_tete",
+&"sleep": &"dort",
+&"belly": &"ventre",
+&"attack": &"attaque",
+&"hit": &"touche",
+&"die": &"meurt",
+&"dead": &"mort"
+})
+levels = Dictionary[StringName, int]({
+&"sit": 1,
+&"paw": 1,
+&"scratch": 1,
+&"howl_sit": 1,
+&"lie": 2,
+&"rest": 2,
+&"sleep": 3,
+&"belly": 3,
+&"die": 3,
+&"dead": 3
+})
+fades = Dictionary[StringName, float]({
+&"bark": 0.1,
+&"attack": 0.1,
+&"hit": 0.06,
+&"growl": 0.3,
+&"shake": 0.15,
+&"die": 0.12,
+&"fear": 0.18,
+&"alert": 0.15,
+&"run": 0.18
+})
+mobile_gestures = Array[StringName]([&"attack", &"hit"])
+micro_gestures = Dictionary[StringName, float]({
+&"yawn": 2.2,
+&"tilt_head": 1.7
+})
+no_look = Array[StringName]([&"eat", &"dig", &"shake", &"howl", &"howl_sit", &"attack", &"hit", &"scratch", &"die", &"dead", &"sleep", &"belly"])
+expressive = Array[StringName]([&"happy", &"play_bow", &"belly", &"fear", &"shake", &"attack", &"hit", &"howl", &"howl_sit", &"sleep", &"die", &"dead"])
+own_mouth = Array[StringName]([&"bark", &"howl", &"howl_sit", &"attack", &"eat"])
+look_bones = Array[StringName]([&"cou1", &"cou2", &"tete"])
+look_shares = PackedFloat32Array(0.28, 0.32, 0.4)
+tail_bones = Array[StringName]([&"queue1", &"queue2", &"queue3", &"queue4"])
+tail_shares = PackedFloat32Array(0.55, 0.2, 0.15, 0.1)
+tail_moods = Dictionary[StringName, Vector3]({
+&"wag": Vector3(14, 24, 1.8),
+&"wag_fast": Vector3(24, 36, 3.0),
+&"low": Vector3(-14, 2, 0.4),
+&"tucked": Vector3(-58, 0, 0),
+&"high": Vector3(42, 5, 1.2),
+&"still": Vector3(8, 0, 0)
+})
+ear_bones = Array[StringName]([&"oreille.L", &"oreille.R"])
+sounds = Dictionary[StringName, ExtResource("sound")]({
+&"bark": SubResource("son_bark"),
+&"growl": SubResource("son_growl"),
+&"snarl": SubResource("son_snarl"),
+&"whine": SubResource("son_whine"),
+&"howl": SubResource("son_howl"),
+&"yelp": SubResource("son_yelp"),
+&"pant": SubResource("son_pant")
+})
+scent_keep = 1.2
+think_rate = 5.0
+score_noise = 0.15
+switch_margin = 0.25
+run_fatigue = 0.006
+pleased_time = 5.0
+sight_cooldown = 35.0
+sight_forget = 12.0
+vocal_bark = Vector2(0.85, 1.1)
+near_sense = 4.0
+charge_speed = 3.0
+charge_range = 3.0
+chased_cooldown = 20.0
+still_time = 1.5
+still_comfort = 0.35
+hurt_flee_time = 14.0
+order_delay = 0.4
+heed_range = 7.0
+heed_look_range = 16.0
+heed_look_angle = 14.0
+heed_confidence = Vector2(0.4, 0.65)
+threat_approach = 0.8
+alert_again = 5.0
+bark_interval = Vector2(1.1, 2.6)
+growl_interval = Vector2(1.2, 4.0)
+master_bark = 0.25
+threat_fear = 0.08
+fear_ceiling = Vector2(1.15, 0.75)
+hush_ceiling = 0.15
+fear_relief = Vector2(0.4, 1.0)
+hush_fear = 0.02
+startle_fear = 0.25
+thunder_range = 1500.0
+blow_range = 7.0
+blow_cooldown = 6.0
+protected_cooldown = 20.0
+meal_nutrition = 25.0
+treat_nutrition = 10.0
+raw_bonus = 1.1
+food_range = 14.0
+revive_health = 45.0
+limp_health = 60.0
+downed_hit_seconds = 1.5
+sacrifice_flee = 14.0
+sacrifice_knockback = 3.5
+sacrifice_imminent = 6.0
+sacrifice_chance = Vector2(0.45, 0.97)
+lost_time = 6.0
+stuck_rescue_time = 25.0
+rescue_from = 5.0
+rejoin_distance = Vector2(12.0, 20.0)
+spawn_distance = Vector2(30, 55)
+witness_range = 40.0

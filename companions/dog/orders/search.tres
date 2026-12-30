@@ -1,0 +1,27 @@
+[gd_resource type="Resource" script_class="OrderDef" format=3]
+
+[ext_resource type="Script" path="res://npc/orders/order_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"search"
+name = "Cherche"
+target = 4
+patterns = PackedStringArray("aide[srz]? (?:moi|nous) a (?:chercher|trouver)(?: (?:(?:a|de l|de la|du|des|de|d|la|le|les|l|un|une|ta|ton|tes|mon|ma|mes|quelque chose a|nous|quoi) ){0,2}(?<mot>[a-z0-9]{3,}))?", "(?:mene|emmene|conduis|guide)[srz]? (?:moi|nous)(?: (?:a|au|vers|jusqu a) (?:la |le |l )?(?<mot>[a-z0-9]{3,}))?", "continue (?:de|a) (?:chercher|renifler|fouiller)", "retrouve[srz]? (?:la|sa|ses|les|leur|leurs) (?:trace|traces|piste|odeur)", "(?:va |vas )?(?:re)?(?:cherche|trouve|renifle|reniffle|flaire|piste|deniche|deterre|degote|repere|traque|debusque)[srz]?(?: (?:moi|nous))?(?: (?:(?:a|de l|de la|du|des|de|d|la|le|les|l|un|une|ta|ton|tes|mon|ma|mes|quelque chose a|nous|quoi) ){0,2}(?<mot>[a-z0-9]{3,}))?", "(?:va |vas )?(?:chercher|trouver)(?: (?:moi|nous))? (?:a|de|des|du|de la|d|quelque chose a|un|une) (?:l |la )?(?<mot>[a-z0-9]{3,})", "(?:tu peux |tu vas )(?:me |nous )?(?:chercher|trouver|renifler|flairer|fouiller)(?: (?:(?:a|de l|de la|du|des|de|d|la|le|les|l|un|une|ta|ton|tes|mon|ma|mes|quelque chose a|nous|quoi) ){0,2}(?<mot>[a-z0-9]{3,}))?", "(?:va |vas )?fouille[srz]?(?: (?:partout|bien|dedans|la|ici))?(?: (?:la|le|les|l|cette|ce) \\w+)?", "(?:cherche|trouve)[srz]? (?:ca|la|le|les)", "(?:sui[st]?|sens) (?:la piste|la trace|les traces|l odeur)", "sens (?:ca|la)", "(?:seek|search|find|go find)(?: it| the (?<mot>[a-z0-9]{3,}))?")
+named_patterns = PackedStringArray("creuse[srz]?(?: (?:ici|la|un trou))?", "(?:chercher|trouver|fouiller|renifler|flairer)(?: (?:(?:a|de l|de la|du|des|de|d|la|le|les|l|un|une|ta|ton|tes|mon|ma|mes|quelque chose a|nous|quoi) ){0,2}(?<mot>[a-z0-9]{3,}))?", "cherchez?", "tu sens (?:quelque chose|un truc)")
+excludes = PackedStringArray("(?:cherche|trouve)[srz]? (?:quoi|que|qui|pas|ou)")
+priority = 3
+word_groups = Dictionary[StringName, PackedStringArray]({
+&"food": PackedStringArray("manger", "bouffer", "bouffe", "nourriture", "croquette", "croquettes", "viande", "conserve", "conserves", "boite", "boites", "repas", "food"),
+&"ball": PackedStringArray("balle", "baballe", "ballon", "ball"),
+&"stick": PackedStringArray("baton", "bout", "branche", "stick"),
+&"item": PackedStringArray("objet", "objets", "truc", "trucs", "chose", "quelque", "ca"),
+&"key": PackedStringArray("cle", "cles", "clef", "clefs", "key"),
+&"light": PackedStringArray("lampe", "torche", "pile", "piles", "lumiere"),
+&"medicine": PackedStringArray("bandage", "bandages", "pansement", "pansements", "medicament", "medicaments", "soin", "soins"),
+&"weapon": PackedStringArray("arme", "armes", "couteau", "hache", "batte", "marteau"),
+&"monster": PackedStringArray("monstre", "monstres", "bete", "creature", "ennemi"),
+&"exit": PackedStringArray("sortie", "porte", "escalier")
+})
+examples = PackedStringArray("cherche", "Cherche Rex !", "va chercher à manger", "cherche à manger mon chien", "Rex cherche la clé", "trouve-moi une lampe", "cherche de la bouffe", "renifle", "cherche quelque chose à manger", "va chercher des croquettes", "suis la piste", "find it", "tu cherches de la nourriture Rex", "chercher", "Rex cherchez", "fouille la cuisine", "déniche-moi des piles", "flaire ça", "renifle partout Rex", "trouve de l'eau")
+counter_examples = PackedStringArray("attends je cherche mes affaires", "on cherche une clé", "je viens de trouver une clé", "j'ai trouvé une lampe", "tu cherches quoi", "t'as trouvé quelque chose ?", "faut chercher de l'essence", "cherche pas", "je vais chercher à manger", "il cherche la sortie", "on doit trouver la cave", "tu trouves pas ça bizarre", "on m'a trouvé", "va chercher la balle")

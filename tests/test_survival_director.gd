@@ -35,11 +35,28 @@ func run(tree: SceneTree) -> void:
 	_check_conditions()
 	_check_isolated_target()
 	_check_day_night()
+	_check_proc_disabled()
 	_check_escalation()
 	await _check_weather(tree)
 	await _check_def_monster(tree)
 	_root.queue_free()
 	await tree.process_frame
+
+
+func _check_proc_disabled() -> void:
+	var t: SurvivalTuning = SurvivalRegistry.tuning().duplicate()
+	t.proc_monsters_enabled = false
+	var d := Director.new(t)
+	var fake := FakeSpawner.new()
+	d.spawner = fake
+	var ctx: DirectorContext = _ctx(7, false)
+	d.step(ctx, 1.0)
+	check(not fake.auto_spawn, "apparitions ambiantes actives malgré le réglage")
+	for c: Array in d.candidates(ctx):
+		check(not (c[0] as DirectorEvent).needs_proc_monsters(), "événement à monstres procéduraux proposé")
+	check(d.spawn_proc(_a, 20.0) == -1 and fake.calls.is_empty(), "monstre procédural créé malgré le réglage")
+	fake.free()
+	d.free()
 
 
 func _node(n: String, pos: Vector3) -> Node3D:
@@ -65,6 +82,7 @@ func _ctx(day: int, sun_up: bool) -> DirectorContext:
 
 func _director(day_events: Array[DirectorEvent], s: int = 7) -> Director:
 	var t: SurvivalTuning = SurvivalRegistry.tuning().duplicate()
+	t.proc_monsters_enabled = true
 	t.director_grace_seconds = 0.0
 	var d := Director.new(t)
 	d.events = day_events

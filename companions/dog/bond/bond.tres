@@ -1,0 +1,36 @@
+[gd_resource type="Resource" script_class="BondTuning" format=3]
+
+[ext_resource type="Script" path="res://companions/_base/data/bond_tuning.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+start_affection = 0.0
+start_trust = 0.0
+familiarity_per_minute = 12.0
+near_distance = 9.0
+far_distance = 18.0
+presence_care = &"presence"
+presence_interval = 15.0
+affection_cap_base = 20.0
+affection_cap_per_familiarity = 1.0
+forget_delay = 60.0
+affection_half_life = 8.0
+trust_half_life = 10.0
+familiarity_half_life = 180.0
+grudge_half_life = 15.0
+care_half_life = 5.0
+floor_ratio = 0.25
+level_hysteresis = 4.0
+affection_weight = 0.4
+trust_weight = 0.2
+familiarity_weight = 0.1
+care_weight = 0.3
+master_level = &"ami"
+master_score = 40.0
+master_gain_time = 10.0
+master_lose_score = 25.0
+master_margin = 8.0
+master_switch_time = 75.0
+mourning_time = 90.0
+heir_level = &"connu"
+heir_score = 20.0

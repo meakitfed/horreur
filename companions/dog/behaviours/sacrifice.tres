@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="BehaviourDef" format=3]
+
+[ext_resource type="Script" path="res://companions/_base/data/behaviour_def.gd" id="1"]
+[ext_resource type="Script" path="res://companions/_base/behaviours/sacrifice.gd" id="2"]
+
+[resource]
+script = ExtResource("1")
+id = &"sacrifice"
+name = "Se sacrifier"
+logic = ExtResource("2")
+tier = 5
+weight = 1.0
+cooldown = 4.0
+max_time = 8.0
+params = {
+&"tail": &"high",
+&"ears": -1.0,
+&"tension": 1.0
+}

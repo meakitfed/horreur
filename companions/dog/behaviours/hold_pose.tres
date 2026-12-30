@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="BehaviourDef" format=3]
+
+[ext_resource type="Script" path="res://companions/_base/data/behaviour_def.gd" id="1"]
+[ext_resource type="Script" path="res://companions/_base/behaviours/hold_pose.gd" id="2"]
+
+[resource]
+script = ExtResource("1")
+id = &"hold_pose"
+name = "Tenir une attitude"
+logic = ExtResource("2")
+tier = 3
+weight = 1.0
+params = {
+&"ears": 0.5
+}

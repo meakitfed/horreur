@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="BehaviourDef" format=3]
+
+[ext_resource type="Script" path="res://companions/_base/data/behaviour_def.gd" id="1"]
+[ext_resource type="Script" path="res://companions/_base/behaviours/interpose.gd" id="2"]
+
+[resource]
+script = ExtResource("1")
+id = &"interpose"
+name = "S'interposer"
+logic = ExtResource("2")
+tier = 4
+weight = 1.0
+cooldown = 1.0
+min_time = 2.0
+max_time = 30.0
+params = {
+&"grit": 0.35,
+&"ahead": 1.8,
+&"range": 14.0,
+&"tail": &"high",
+&"ears": 0.2,
+&"tension": 0.9
+}

@@ -14,6 +14,17 @@ paths:
 - Aléatoire : `ctx.rng("<clé>")` / `ctx.seed_for("<clé>")` uniquement. Coordonnées 2D : `Vector2(x, z)`,
   carte centrée. Travail long : `await ctx.checkpoint()`.
 
+## Mondes livrés (`core/worlds/`, `tools/mondes/`)
+- Les parties tirent leur graine dans `WorldLibrary.SEEDS` (50, les mêmes pour tous). Au build, `tools/mondes/calculer.gd`
+  fait tourner le pipeline pour chacune (plusieurs processus) et note les calculs lourds (`ctx.memo`, `WorldMemo`)
+  dans `build/mondes/<graine>.monde` ; la release les met dans `mondes/` à côté de l'exe. En jeu, `World.generate`
+  les relit : les étapes ne font plus que poser la 3D (~5 s au lieu de ~20).
+- Dans l'éditeur, facultatif : `godot --headless --path . --fixed-fps 1000 -s res://tools/mondes/calculer.gd`. Un monde n'est
+  refait que si l'empreinte (`WorldCache.gen_hash` : `core/`, `procgen/`, `GEN_VERSION`) a changé ; périmé = calculé en jeu.
+- Calcul lourd dans une étape : `if ctx.memo.has(clé)` -> relire, sinon calculer puis `ctx.memo.put(clé, valeur)` (données
+  pures, fonction de la graine seulement). `test_world_memo` compare le monde relu au monde calculé, nœud par nœud.
+- GDScript ne gagne rien au-delà de 2 ou 3 threads (compteurs de références disputés) : paralléliser par processus.
+
 ## Ajouter un concept
 1. `procgen/<concept>/<concept>_step.gd` : `extends GenStep`, `id()` -> `"<concept>"`, `run(ctx, out)`.
 2. Résultat utile aux autres : champ typé dans `GenContext` (type dans `core/data/` s'il est nouveau),

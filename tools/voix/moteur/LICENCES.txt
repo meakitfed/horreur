@@ -1,0 +1,8 @@
+Reconnaissance vocale de Horreur
+
+- Modèle : Parakeet TDT 0.6B v3, NVIDIA, licence CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/)
+  https://huggingface.co/nvidia/parakeet-tdt-0.6b-v3
+  Version convertie en ONNX et quantifiée en int8 (modification) :
+  https://huggingface.co/csukuangfj/sherpa-onnx-nemo-parakeet-tdt-0.6b-v3-int8
+- sherpa-onnx (sherpa-onnx-c-api.dll), licence Apache 2.0 : https://github.com/k2-fsa/sherpa-onnx/blob/master/LICENSE
+- ONNX Runtime (onnxruntime.dll), Microsoft, licence MIT : https://github.com/microsoft/onnxruntime/blob/main/LICENSE

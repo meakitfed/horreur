@@ -78,6 +78,15 @@ func value(p: Vector3) -> float:
 	return at_y(col, p.x, p.y, p.z)
 
 
+## Valeurs du champ le long d'un rayon (p + d * t). Sur une verticale, la colonne est la même à
+## chaque pas : calculée une seule fois.
+func along(p: Vector3, d: Vector3) -> Callable:
+	if d.x != 0.0 or d.z != 0.0:
+		return func(t: float) -> float: return value(p + d * t)
+	var col: PackedFloat32Array = column(near(cell_of(Vector2(p.x, p.z))), p.x, p.z)
+	return func(t: float) -> float: return at_y(col, p.x, (p + d * t).y, p.z)
+
+
 ## Case (indices) contenant le point du plan.
 func cell_of(q: Vector2) -> Vector2i:
 	return Vector2i(roundi(q.x / net.cell), roundi(q.y / net.cell))

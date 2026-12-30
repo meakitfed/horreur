@@ -16,6 +16,8 @@ const DEFS: Array[HandAction] = [
 	preload("res://player/character/actions/defs/cook.tres"),
 	preload("res://player/character/actions/defs/barricade.tres"),
 	preload("res://player/character/actions/defs/unbarricade.tres"),
+	preload("res://player/character/actions/defs/pet.tres"),
+	preload("res://player/character/actions/defs/offer.tres"),
 ]
 
 

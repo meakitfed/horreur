@@ -6,6 +6,10 @@ extends RefCounted
 
 ## Marge de contact : un monstre collé au joueur est touché même hors du cône (m).
 const TOUCH_MARGIN := 0.35
+## Autres êtres qu'une arme peut toucher sans être des monstres (un compagnon) : Node3D avec
+## apply_hit(hit: MonsterHit) -> bool, hit_center() -> Vector3 et hit_radius() -> float. Ils ne
+## comptent ni pour le bruit, ni comme monstres.
+const OTHERS := &"weapon_target"
 
 
 ## Monstres présents (qui acceptent un coup).
@@ -19,8 +23,21 @@ static func all(tree: SceneTree) -> Array[Node3D]:
 	return out
 
 
+## Êtres du groupe OTHERS présents.
+static func others(tree: SceneTree) -> Array[Node3D]:
+	var out: Array[Node3D] = []
+	if tree == null:
+		return out
+	for n: Node in tree.get_nodes_in_group(OTHERS):
+		if n is Node3D and n.is_inside_tree() and not n.is_queued_for_deletion():
+			out.append(n as Node3D)
+	return out
+
+
 ## Centre du corps (ce que l'on vise).
 static func center_of(m: Node3D) -> Vector3:
+	if m.is_in_group(OTHERS):
+		return m.call(&"hit_center")
 	if m is Monster:
 		return m.global_position + Vector3.UP * (m as Monster).perception.body_center_height
 	if m is ProcMonster and (m as ProcMonster).animator != null:
@@ -30,18 +47,27 @@ static func center_of(m: Node3D) -> Vector3:
 
 ## Rayon approximatif du corps (m).
 static func radius_of(m: Node3D) -> float:
+	if m.is_in_group(OTHERS):
+		return m.call(&"hit_radius")
 	if m is ProcMonster and (m as ProcMonster).spec != null:
 		return maxf((m as ProcMonster).radius(), 0.3)
 	return 0.45
 
 
 ## Monstre le plus proche touché par un coup porté depuis origin vers dir (portée jusqu'à la
-## surface, cône, rien de solide entre les deux) ; null sinon.
+## surface, cône, rien de solide entre les deux) ; à défaut un autre être (OTHERS) : dans une mêlée,
+## le coup va d'abord au monstre. null sinon.
 static func pick_melee(tree: SceneTree, space: PhysicsDirectSpaceState3D, origin: Vector3, dir: Vector3,
+		reach: float, cone_degrees: float, exclude: Array[RID]) -> Node3D:
+	var m: Node3D = _nearest(all(tree), space, origin, dir, reach, cone_degrees, exclude)
+	return m if m != null else _nearest(others(tree), space, origin, dir, reach, cone_degrees, exclude)
+
+
+static func _nearest(among: Array[Node3D], space: PhysicsDirectSpaceState3D, origin: Vector3, dir: Vector3,
 		reach: float, cone_degrees: float, exclude: Array[RID]) -> Node3D:
 	var best: Node3D = null
 	var best_d: float = INF
-	for m: Node3D in all(tree):
+	for m: Node3D in among:
 		var c: Vector3 = center_of(m)
 		var r: float = radius_of(m)
 		var d: float = origin.distance_to(c)

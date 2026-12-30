@@ -14,7 +14,9 @@ extends Node3D
 ## Monstres procéduraux : PMSpawner (« ProcMonsters ») en fait apparaître pendant la partie, à
 ## partir de la sortie de la camionnette (décision de l'hôte, construits chez chacun).
 ## Survie : SurvivalGame (« Survival », survival/) ; état envoyé à chaque monde prêt.
+## Chien : CompanionGame (« Companions », companions/) ; paroles des joueurs : SpeechBus (« Speech », npc/).
 ## Solo (debug) : graine réutilisée au lancement suivant (WorldCache) ; F6 : visite des caves (CellarTour).
+## Option « Voix vers texte » : écoute permanente du joueur local (net/voice/text/).
 
 const PLAYER_SCENE: PackedScene = preload("res://player/player.tscn")
 const PAUSE_SCENE: PackedScene = preload("res://menu/pause_menu.tscn")
@@ -44,6 +46,7 @@ var _van_wait_over: bool = false
 ## Apparitions de monstres procéduraux pendant la partie.
 var _pm_spawner: PMSpawner
 var _survival: SurvivalGame
+var _companions: CompanionGame
 
 @onready var _wind: AudioStreamPlayer = $Wind
 @onready var _world: World = $World
@@ -81,6 +84,9 @@ func _ready() -> void:
 		_spawn_player(id)
 	_survival = SurvivalGame.create(_players)
 	add_child(_survival)
+	_companions = CompanionGame.create(_players, _survival)
+	add_child(_companions)
+	add_child(SpeechBus.create(_players))
 	_board_van()
 	add_child(PAUSE_SCENE.instantiate())
 	if OS.is_debug_build():
@@ -102,6 +108,11 @@ func _ready() -> void:
 		add_child(_voice)
 		if WeatherController.active != null and multiplayer.is_server():
 			WeatherController.active.preset_changed.connect(_on_weather_changed)
+	if SpeechEngine.available() and DisplayServer.get_name() != "headless":
+		var voice_text := VoiceTextOverlay.new()
+		voice_text.name = &"VoiceText"
+		voice_text.capture = _voice
+		add_child(voice_text)
 	if multiplayer.is_server():
 		_regenerate(world_seed)
 	else:
@@ -116,8 +127,8 @@ func _exit_tree() -> void:
 
 
 func _unhandled_input(event: InputEvent) -> void:
-	if event.is_action_pressed(&"regenerate_world") and not event.is_echo() and not _world.busy and _van == null and multiplayer.is_server():
-		_regenerate(randi() % 1000000)
+	if event.is_action_pressed(&"regenerate_world") and not event.is_echo() and get_viewport().gui_get_focus_owner() == null and not _world.busy and _van == null and multiplayer.is_server():
+		_regenerate(WorldLibrary.pick())
 
 
 func _is_online() -> bool:
@@ -179,6 +190,7 @@ func _rpc_world_ready(seed_value: int) -> void:
 		return
 	NetPeers.world_ready.append(id)
 	_pm_spawner.send_all_to(id)
+	_companions.send_all_to(id)  # Avant la survie : une balle peut être dans sa gueule.
 	_survival.send_all_to(id)
 	if WeatherController.active != null and WeatherController.active.target != null:
 		_rpc_weather.rpc_id(id, WeatherController.active.target.display_name)
@@ -213,6 +225,7 @@ func _generate_local(new_seed: int) -> void:
 		await get_tree().process_frame
 		await get_tree().process_frame
 	_pm_spawner.clear()
+	_companions.clear()
 	await _world.generate(new_seed)
 	if _is_solo_session():
 		WorldCache.remember(new_seed)  # Réutilisé au prochain lancement solo (debug).
@@ -247,6 +260,7 @@ func _place_at_spawn() -> void:
 	IndoorAudio.set_player_indoor(local_player, false)
 	local_player.process_mode = Node.PROCESS_MODE_INHERIT
 	_pm_spawner.start()
+	_companions.start(_world.ctx)
 
 
 # --------------------------------------------------------------------------- camionnette (intro)

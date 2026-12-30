@@ -1,0 +1,7 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://companions/dog/dog_body.tscn" id="1_body"]
+[ext_resource type="Script" path="res://companions/_base/companion.gd" id="2_companion"]
+
+[node name="Dog" instance=ExtResource("1_body")]
+script = ExtResource("2_companion")

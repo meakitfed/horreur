@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="OrderDef" format=3]
+
+[ext_resource type="Script" path="res://npc/orders/order_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"stop"
+name = "Stop"
+patterns = PackedStringArray("c est non", "cesse[srz]?(?: (?:ca|tout de suite))?(?! d)", "ca va maintenant arrete", "stop(?: it)?", "(?:t )?arrete[srz]?(?: toi)?(?: (?:ca|tout|maintenant|un peu|tout de suite|immediatement))?", "arrete[srz]? (?:de |d |tes |tout de )(?:me |te |nous |le |la |les )?(?:mordre|sauter|creuser|courir|bouger|jouer|gratter|tirer|lecher|attaquer|me suivre|tourner|fouiller|renifler|manger|bouffer|chercher|pousser|machouiller|ronger|baver|conneries|betises|faire (?:ca|le con|chier|l idiot|l andouille|des (?:betises|conneries)))", "arrete[srz]? (?:de |d )(?:me |te |nous |le |la |les )?\\w+", "(?:ca )?suffit(?: maintenant)?", "ca va suffire", "(?:l |le |la |les |lui |y )?(?:attaqu(?:e|es|er|ez)|mord[sr]?e?|touche[srz]?|saute[srz]?|chasse[srz]?|bouffe[srz]?|mange[srz]?|leche[srz]?|creuse[srz]?|gratte[srz]?|cours|poursuis|tire[srz]?)(?: (?:le|la|les|ca))? (?:pas|plus)(?: (?:a (?:ca|rien)|ca|dessus|sur \\w+|\\w+))?", "non pas ca", "^(?:(?:@+|allez|bon|oh|he|eh|et|mais|hop|alors|ok|la) )*pas ca", "pas (?:touche[srz]?|attaquer|mordre|sauter|toucher|manger|lecher|creuser)", "laisse[srz]? (?:le|la|les|ca|lui)(?: tranquilles?)?(?! (?!tranquille|putain|tout|maintenant|il|je|c|on|mon|et)\\w)", "^(?:(?:@+|allez|bon|oh|he|eh|et|mais|hop|alors|ok|la) )*laisse(?=(?: (?:@+|m(?:on|a) \\w+|maintenant|vite|tout de suite|la|oui))*$)", "laisse @+", "@+ laisse(?=(?: (?:@+|m(?:on|a) \\w+|maintenant|vite|tout de suite|la|oui))*$)", "halte", "basta", "on arrete", "(?:@+ )(?:non|no|nan|nom)(?=(?: (?:@+|m(?:on|a) \\w+|maintenant|vite|tout de suite|la|oui))*$)", "^(?:non|no|nan|nom) @+", "(?:leave (?:it|him)|enough|don t)")
+named_patterns = PackedStringArray("laisse[srz]? (?:la|le|les|mon|ma|mes|ce|cette) \\w+", "^(?:non|nan)(?=(?: (?:@+|m(?:on|a) \\w+|maintenant|vite|tout de suite|la|oui))*$)")
+loud_patterns = PackedStringArray("^(?:(?:@+|allez|bon|oh|he|eh|et|mais|hop|alors|ok|la) )*non(?=(?: (?:@+|m(?:on|a) \\w+|maintenant|vite|tout de suite|la|oui))*$)")
+excludes = PackedStringArray("stop(?:e|ez)", "suffit (?:de|que|pas)", "arrete[srz]? (?:de |d )(?:dire|raconter|parler|rire|rigoler|penser|croire)", "arrete[srz]? (?:la|le|les|l) \\w+", "arrete[srz]? ton")
+any_object = true
+priority = 3
+tone = -0.2
+examples = PackedStringArray("stop", "Stop !", "arrête", "Arrête ça Rex", "ça suffit", "n'attaque pas", "attaque pas", "mords pas", "Rex non !", "NON REX", "touche pas à ça", "pas touche", "laisse", "laisse ça", "arrêtes", "arrête de creuser", "stop it", "Rex laisse", "ne l'attaque pas", "halte", "non !", "arrête de sauter partout", "mords pas Paul", "ne le mange pas", "laisse-le tranquille", "arrête un peu", "basta")
+counter_examples = PackedStringArray("non", "non je crois pas", "arrête de dire n'importe quoi", "la voiture s'est arrêtée", "ça s'arrête jamais", "je m'arrête deux secondes", "laisse la lampe allumée", "on s'arrête là", "arrête d'aboyer", "laisse-moi tranquille", "bon ça suffit pas comme bois pour la nuit", "Paul arrête", "arrête tes bêtises Paul")

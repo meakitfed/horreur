@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="ItemDef" format=3]
+
+[ext_resource type="Script" path="res://survival/items/item_def.gd" id="1_def"]
+
+[sub_resource type="CylinderMesh" id="mesh"]
+top_radius = 0.032
+bottom_radius = 0.032
+height = 0.06
+radial_segments = 16
+rings = 1
+
+[resource]
+script = ExtResource("1_def")
+id = &"bandage"
+name = "Bandage"
+description = "Un rouleau de gaze encore propre. De quoi sauver un chien blessé (E sur lui)."
+mesh = SubResource("mesh")
+color = Color(0.86, 0.84, 0.78, 1)
+max_stack = 2
+tags = Array[StringName]([&"meds", &"bandage"])

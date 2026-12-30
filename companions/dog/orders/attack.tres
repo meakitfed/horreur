@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="OrderDef" format=3]
+
+[ext_resource type="Script" path="res://npc/orders/order_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"attack"
+name = "Attaque"
+target = 1
+patterns = PackedStringArray("sus a (?:l ennemi|lui)", "neutralise[srz]? (?:le|la|les)", "fais en (?:de la bouillie|du hachis|de la chair a pate|qu une bouchee)", "(?:plante|enfonce)[srz]? (?:lui )?(?:tes|les) (?:crocs|dents)", "mange (?:le|la)(?=(?: (?:@+|m(?:on|a) \\w+|maintenant|vite|tout de suite|la|oui))*$)", "(?:a l |a )?(?:attaque|attak)[srz]?(?: (?:le|la|les|ca|ce|cette|ces)(?: (?:monstres?|bete|creature|truc|grand maigre|maigre|saloperie|salete|machin|intrus))?)?", "(?:va |vas |va me )?(?:le |la |les |l )?(?:attaquer|mordre|bouffer|tuer|choper|croquer)", "(?:va |vas )?mor(?:d|ds|dez|ts|s|t)?(?: (?:le|la|les|ca))(?: (?:monstres?|bete|creature|truc|grand maigre|maigre|saloperie|salete|machin|intrus))?", "(?:va |vas )?mords?(?: fort)?", "(?:chope|choppe|attrape|bute|tue|defonce|croque|bouffe|pogne|creve|massacre|dechire|degomme|eclate|fume|demonte|devore|plaque|chasse|poursui[st]?|arrache|explose|tape|bouscule)[srz]?(?: (?:moi|nous))? (?:le|la|les|ca)(?: (?:monstres?|bete|creature|truc|grand maigre|maigre|saloperie|salete|machin|intrus))?", "(?:chope|choppe|attrape|bute|tue|defonce|croque|bouffe|pogne|creve|massacre|dechire|degomme|eclate|fume|demonte|devore|plaque|chasse|poursui[st]?|arrache|explose|tape|bouscule)[srz]?(?: (?:moi|nous))? (?:ce|cette) (?:monstres?|bete|creature|truc|grand maigre|maigre|saloperie|salete|machin|intrus)", "(?:saute|jette toi|fonce|tombe)[srz]? (?:lui |leur )?(?:dessus|dedans)", "(?:saute|jette toi|fonce)[srz]? (?:sur (?:le|la|lui|ce|cette)(?: (?:monstres?|bete|creature|truc|grand maigre|maigre|saloperie|salete|machin|intrus))?|(?:lui )?a la gorge)", "(?:fais|fait|regle)[srz]? (?:lui|leur) (?:la (?:peau|fete|misere)|son compte|leur compte|mal)", "(?:mets|met|regle|fous) (?:lui|leur) (?:sa|leur|la|une|son) \\w+", "(?:occupe toi|charge toi) de (?:lui|elle|ca)", "vas y sur lui", "(?:attack|bite|kill)(?: (?:him|it|them))?", "(?:sic|get)(?: (?:him|it|them|em))")
+named_patterns = PackedStringArray("(?:tue|mange|bouffe|croque|devore)(?=(?: (?:@+|m(?:on|a) \\w+|maintenant|vite|tout de suite|la|oui))*$)", "mor(?:s|t|ds|re)(?: (?:le|la|les))?(?=(?: (?:@+|m(?:on|a) \\w+|maintenant|vite|tout de suite|la|oui))*$)", "(?:chope|bute|defonce|tue|charge)[srz]?")
+excludes = PackedStringArray("attaques? (?:de|du|des|la nuit)")
+priority = 3
+precision = 0.95
+tone = -0.1
+examples = PackedStringArray("attaque", "Attaque !", "Rex attaque", "attaque-le", "mords-le", "Rex mord", "chope le", "saute-lui dessus", "Rex, bute-le !", "Rex, attaque ce monstre !", "Vas-y Rex, attaque !", "attack", "get him", "va mordre", "ATTAQUE LE REX", "Rex attaquez", "à l'attaque", "fais-lui sa fête Rex, mords-le", "saute-lui à la gorge", "fonce dessus", "déchire-le", "pogne-le", "tue ce monstre")
+counter_examples = PackedStringArray("n'attaque pas", "attaque pas", "le monstre attaque", "il nous attaque", "une attaque de monstre", "on se fait attaquer", "il est mort", "attrape la lampe qui est sur la table", "ne mords pas", "il m'a mordu", "ils attaquent la nuit", "mords pas", "Paul attaque-le")

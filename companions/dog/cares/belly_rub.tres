@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="CareEvent" format=3]
+
+[ext_resource type="Script" path="res://companions/_base/data/care_event.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"belly_rub"
+name = "Gratter le ventre"
+affection = 4.0
+trust = 3.0
+familiarity = 0.5
+care = 7.0
+fatigue = 0.35
+recovery = 60.0
+needs = Dictionary[StringName, float]({&"attention": -0.3, &"fear": -0.1})
+message = ""

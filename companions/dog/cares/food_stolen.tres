@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="CareEvent" format=3]
+
+[ext_resource type="Script" path="res://companions/_base/data/care_event.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"food_stolen"
+name = "Nourriture volée"
+affection = -8.0
+trust = -10.0
+familiarity = 0.0
+care = -6.0
+fatigue = 0.0
+recovery = 60.0
+needs = Dictionary[StringName, float]({})
+message = ""

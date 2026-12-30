@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="OrderRule" format=3]
+
+[ext_resource type="Script" path="res://companions/_base/data/order_rule.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+order = &"stay"
+behaviour = &"hold_pose"
+min_level = &"connu"
+difficulty = 0.35
+hold = 120.0
+params = {&"keep": true, &"pose": &"idle"}

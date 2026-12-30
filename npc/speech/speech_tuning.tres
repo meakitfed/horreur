@@ -1,0 +1,28 @@
+[gd_resource type="Resource" script_class="SpeechTuning" format=3]
+
+[ext_resource type="Script" path="res://npc/speech/speech_tuning.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+voice_radius = 16.0
+text_radius = 16.0
+loud_multiplier = 1.8
+whistle_radius = 90.0
+talk_noise = 0.0
+loud_noise = 14.0
+whistle_noise = 45.0
+max_chars = 160
+burst = 4
+refill_seconds = 0.8
+whistle_interval = 1.2
+host_slack = 0.75
+host_extra_burst = 1
+aim_range = 60.0
+aim_margin = 3.0
+whistle_volume_db = 4.0
+whistle_unit_size = 14.0
+echo_seconds = 2.5
+echo_fade_seconds = 0.6
+log_misheard = true
+misheard_path = "user://phrases_incomprises.txt"
+misheard_max_lines = 300

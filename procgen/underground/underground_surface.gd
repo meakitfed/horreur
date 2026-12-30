@@ -223,6 +223,20 @@ func floor_below(x: float, z: float, y_from: float, reach: float) -> float:
 	return best if best > -INF else INF
 
 
+## Résultat à garder (WorldMemo) ; les triangles de collision se déduisent des indices.
+func arrays() -> Array:
+	return [verts, normals, indices]
+
+
+func restore(a: Array) -> void:
+	verts = a[0]
+	normals = a[1]
+	indices = a[2]
+	faces.resize(indices.size())
+	for k: int in indices.size():
+		faces[k] = verts[indices[k]]
+
+
 ## Maillage (null si vide).
 func mesh(mat: Material) -> ArrayMesh:
 	if indices.is_empty():

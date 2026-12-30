@@ -31,6 +31,7 @@ func run(ctx: GenContext, out: Node3D) -> void:
 			ctx.mine_hatches[l.house_seed] = l.hatch
 		var b := UndergroundBuilder.new(n, TUNING, KIT)
 		b.terrain = ctx.height
+		b.memo = ctx.memo
 		var root: Node3D = b.build(out)
 		runtime.roots.append(root)
 		ctx.underground_roots.append(root)
@@ -38,7 +39,7 @@ func run(ctx: GenContext, out: Node3D) -> void:
 		for q: PackedVector2Array in holes:
 			ctx.ground_holes.add_quad(q)
 		ctx.nav_islands.append(b.nav_island(root, holes))
-		ctx.underground_zones.append_array(UndergroundZones.new(n, b.field).build(ctx.underground_zones.size()))
+		ctx.underground_zones.append_array(_zones(ctx, n, b.field))
 		await ctx.checkpoint()
 	runtime.water_mask = UndergroundWaterMask.build(ctx, ctx.underground)
 	runtime.map_size = ctx.map_size
@@ -47,3 +48,15 @@ func run(ctx: GenContext, out: Node3D) -> void:
 		out.add_child(runtime)
 	else:
 		runtime.free()
+
+
+## Zones d'un réseau (points d'ancrage cherchés dans le champ : relus s'ils sont déjà calculés).
+func _zones(ctx: GenContext, n: UndergroundNetwork, field: UndergroundField) -> Array[UndergroundZone]:
+	var key: String = "mine/%d/zones" % n.id
+	var out: Array[UndergroundZone] = []
+	if ctx.memo.has(key):
+		out.assign(WorldMemo.unpack(ctx.memo.fetch(key), UndergroundZone))
+		return out
+	out = UndergroundZones.new(n, field).build(ctx.underground_zones.size())
+	ctx.memo.put(key, WorldMemo.pack(out))
+	return out

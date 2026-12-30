@@ -71,6 +71,15 @@ jobs:
 
       # Pas de tests ici : ils tournent en local avant le push (voir CLAUDE.md).
 
+      # Données des 50 mondes : recalculées seulement si la génération (core/, procgen/) a changé.
+      # L'outil vérifie lui-même l'empreinte de chaque fichier ; le cache ne fait que les garder.
+      - name: Cache des mondes précalculés
+        uses: actions/cache@v4
+        with:
+          path: build/mondes
+          key: mondes-${{ env.GODOT_TAG }}-${{ hashFiles('core/**', 'procgen/**', 'tools/mondes/**') }}
+          restore-keys: mondes-${{ env.GODOT_TAG }}-
+
       - name: Version
         run: |
           proj=$(sed -n 's/^config\/version="\(.*\)"/\1/p' project.godot)
@@ -90,6 +99,9 @@ jobs:
           echo "VERSION=$ver" >> "$GITHUB_ENV"
           echo "Version publiée : $ver"
 
+      - name: Mondes précalculés
+        run: '"$GODOT" --headless --path . --fixed-fps 1000 -s res://tools/mondes/calculer.gd'
+
       - name: Export Windows
         run: |
           out="build/Horreur-v$VERSION"
@@ -97,6 +109,10 @@ jobs:
           "$GODOT" --headless --path . --export-release "Windows Desktop" "$out/Horreur.exe"
           test -f "$out/Horreur.exe"
           test -f "$out/steam_api64.dll" || cp addons/godotsteam/win64/steam_api64.dll "$out/"
+          powershell -NoProfile -ExecutionPolicy Bypass -File tools/voix/moteur/compiler.ps1 -Dest "$out/voix"
+          test -f "$out/voix/moteur_voix.exe"
+          mkdir -p "$out/mondes"
+          cp build/mondes/*.monde build/mondes/version.txt "$out/mondes/"
           cat > "$out/LISEZMOI.txt" <<EOF
           Horreur v$VERSION
           1. Lance Steam et connecte-toi.

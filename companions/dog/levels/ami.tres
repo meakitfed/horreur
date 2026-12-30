@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="BondLevel" format=3]
+
+[ext_resource type="Script" path="res://companions/_base/data/bond_level.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"ami"
+name = "Ami"
+min_affection = 40.0
+min_trust = 28.0
+min_familiarity = 35.0
+bark_chance = 0.05
+growl_chance = 0.0
+personal_space = 0.0
+allows_petting = true
+obedience = 0.75
+protects = true
+greeting = &"greet_wag"

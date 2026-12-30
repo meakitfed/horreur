@@ -116,10 +116,10 @@ func _prop(t: UndergroundDecorType, c: UndergroundNetwork.Cell, rng: RandomNumbe
 		var tilt: float = clampf(asin(clampf(gap / maxf(size.y, 0.1), 0.0, 0.42)), 0.06, 0.42)
 		var lean_up: Vector3 = (up * cos(tilt) + to_wall * sin(tilt)).normalized()
 		# Le haut doit rester dans l'air : on redresse si la paroi est plus près en haut.
-		while tilt > 0.05 and spots.field.value(base + lean_up * size.y * 0.97) >= 0.0:
+		while tilt > 0.05 and spots.value(base + lean_up * size.y * 0.97) >= 0.0:
 			tilt -= 0.04
 			lean_up = (up * cos(tilt) + to_wall * sin(tilt)).normalized()
-		if spots.field.value(base + lean_up * size.y * 0.97) >= 0.0:
+		if spots.value(base + lean_up * size.y * 0.97) >= 0.0:
 			return false
 		xf = Transform3D(_basis(lean_up, to_wall), base - up * EMBED)
 		up = lean_up

@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="OrderDef" format=3]
+
+[ext_resource type="Script" path="res://npc/orders/order_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"paw"
+name = "Donne la patte"
+patterns = PackedStringArray("donne[srz]? l autre", "(?:donne la )?patte (?:droite|gauche)", "(?:donne|file|leve|tend|passe|fais|baille|prete|montre|serre|sers|envoie|donner|tendre|lever)[srz]?(?: (?:moi|nous|lui))?(?: voir)? (?:la |ta |l autre |une |les |petite |tes )*(?:battes?|pattes?|pates?|papattes?|main|pat|papate|pince|menotte|baba?te?)", "^(?:@+ )*(?:et )?(?:la |ta |l autre |une )?(?:pattes?|papattes?)(?: (?:@+|gauche|droite))*(?=(?: (?:@+|m(?:on|a) \\w+|maintenant|vite|tout de suite|la|oui))*$)", "donne a \\w+ la (?:patte|papatte)", "(?:tope|tape) dans (?:ma|la) main", "l autre patte", "(?:tope|top|tape)(?: m en)? (?:la|cinq)", "(?:fais |fait )?(?:un )?check", "fais coucou", "(?:give (?:me )?(?:your )?)?paw", "shake(?: hands?)?", "(?:give me |high )(?:five|5)")
+named_patterns = PackedStringArray("l autre")
+any_object = true
+exclusive = true
+priority = 4
+examples = PackedStringArray("donne la patte", "Donne la pâte.", "donne-moi la patte", "Rex donne ta patte", "la patte", "l'autre patte", "lève la patte", "papatte", "tope là", "high five", "allez donne la patte mon grand", "give me your paw", "serre-moi la pince", "fais un check Rex", "tends la patte", "tu me donnes la patte ?")
+counter_examples = PackedStringArray("Rex a mal à la patte", "il s'est blessé à la patte", "donne-moi la lampe", "regarde sa patte", "il boite de la patte arrière", "les pattes du monstre sont énormes")

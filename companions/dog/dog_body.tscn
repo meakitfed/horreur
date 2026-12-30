@@ -1,0 +1,32 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://companions/dog/model/dog.glb" id="1_model"]
+[ext_resource type="Script" path="res://companions/_base/body/companion_body.gd" id="2_body"]
+[ext_resource type="Resource" path="res://companions/dog/dog_tuning.tres" id="3_tuning"]
+
+[sub_resource type="CapsuleShape3D" id="Capsule"]
+radius = 0.25
+height = 0.64
+
+[node name="Dog" type="CharacterBody3D"]
+collision_layer = 64
+floor_max_angle = 0.872665
+floor_snap_length = 0.4
+
+[node name="Collision" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.32, 0)
+shape = SubResource("Capsule")
+
+[node name="NavAgent" type="NavigationAgent3D" parent="."]
+path_desired_distance = 0.4
+target_desired_distance = 0.3
+path_height_offset = 0.3
+height = 0.8
+radius = 0.25
+path_max_distance = 4.0
+
+[node name="Model" parent="." instance=ExtResource("1_model")]
+
+[node name="Body" type="Node" parent="."]
+script = ExtResource("2_body")
+tuning = ExtResource("3_tuning")

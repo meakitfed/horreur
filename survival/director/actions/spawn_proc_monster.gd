@@ -15,6 +15,10 @@ func run(ctx: DirectorContext, who: Node3D) -> void:
 		ctx.director.spawn_proc(who, distance, pick_seed(ctx.rng))
 
 
+func needs_proc_monsters() -> bool:
+	return true
+
+
 ## Graine dont le génome passe le filtre (-1 : aléatoire, laissé au PMSpawner) ; au pire la
 ## meilleure trouvée en un nombre d'essais borné.
 func pick_seed(rng: RandomNumberGenerator) -> int:

@@ -31,7 +31,8 @@ func build(zs: Array[UndergroundZone], root: Node3D, soundscape: UndergroundSoun
 	var node := Node3D.new()
 	node.name = "Ambience"
 	root.add_child(node)
-	var spots := UndergroundDecorSpots.new(net, field, kit)
+	var spots := UndergroundSpotsMemo.new(net, field, kit)
+	spots.attach(ctx.memo)
 	var inv: Transform3D = net.transform().affine_inverse()
 	for r: Vector4 in reserved:
 		spots.take(inv * Vector3(r.x, r.y, r.z), r.w)
@@ -51,6 +52,7 @@ func build(zs: Array[UndergroundZone], root: Node3D, soundscape: UndergroundSoun
 	for k: int in sounds.placed.size():
 		if soundscape != null:
 			soundscape.add(sounds.placed[k], sounds.placed_types[k])
+	spots.save()
 	await prewarm(ctx)
 
 

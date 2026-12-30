@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="BehaviourDef" format=3]
+
+[ext_resource type="Script" path="res://companions/_base/data/behaviour_def.gd" id="1"]
+[ext_resource type="Script" path="res://companions/_base/behaviours/attack.gd" id="2"]
+
+[resource]
+script = ExtResource("1")
+id = &"attack"
+name = "Attaquer"
+logic = ExtResource("2")
+tier = 3
+weight = 1.0
+max_time = 30.0
+params = {
+&"bites": Vector2(2, 4),
+&"stun": 0.8,
+&"flee": 6.0,
+&"knockback": 1.5,
+&"wound": 30.0,
+&"wound_chance": 0.35,
+&"range": 20.0,
+&"tail": &"high",
+&"ears": -0.4,
+&"tension": 0.9
+}

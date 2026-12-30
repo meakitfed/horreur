@@ -8,6 +8,8 @@ paths:
 `MonsterLocomotion` (à dériver), `MonsterIK`, `MonsterDef` ; doc dans `_base/INTEGRATION.md`.
 `<nom>/` : scène, def `.tres`, modèle, animation, sons, `SPEC.md`. Registre : `MonsterRegistry.DEFS`.
 
+Murs : les membres du Grand Maigre butent os par os (`GrandMaigreReach`, `GrandMaigrePose.stop`) ; vérifié par `test_creature_walls`.
+
 Ajouter un monstre :
 1. Skill `monster-spec` pour la spec (`monsters/<nom>/SPEC.md`) ; coder seulement après accord.
 2. `monsters/<nom>/<nom>.tscn` : racine `Monster` (ou script dérivé qui surcharge `_state_scripts()`)

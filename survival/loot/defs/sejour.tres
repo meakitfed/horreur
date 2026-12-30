@@ -1,0 +1,115 @@
+[gd_resource type="Resource" script_class="LootTable" format=3]
+
+[ext_resource type="Script" path="res://survival/loot/loot_table.gd" id="1_table"]
+[ext_resource type="Script" path="res://survival/loot/loot_entry.gd" id="2_entry"]
+[ext_resource type="Resource" path="res://survival/items/defs/barricade/planches.tres" id="3_planches"]
+[ext_resource type="Resource" path="res://survival/items/defs/food/conserve.tres" id="4_conserve"]
+[ext_resource type="Resource" path="res://survival/items/defs/tools/rechaud.tres" id="5_rechaud"]
+[ext_resource type="Resource" path="res://survival/items/defs/meds/vaccin_digestif.tres" id="6_x"]
+[ext_resource type="Resource" path="res://survival/items/defs/pills/pilule_rouge.tres" id="7_x"]
+[ext_resource type="Resource" path="res://survival/items/defs/pills/pilule_bleue.tres" id="8_x"]
+[ext_resource type="Resource" path="res://survival/items/defs/pills/pilule_jaune.tres" id="9_x"]
+[ext_resource type="Resource" path="res://survival/items/defs/weapons/barre_de_fer.tres" id="10_x"]
+[ext_resource type="Resource" path="res://survival/items/defs/weapons/couteau.tres" id="11_x"]
+[ext_resource type="Resource" path="res://survival/items/defs/weapons/bouteille.tres" id="12_x"]
+[ext_resource type="Resource" path="res://survival/items/defs/food/croquettes.tres" id="21_x"]
+[ext_resource type="Resource" path="res://survival/items/defs/meds/bandage.tres" id="22_x"]
+[ext_resource type="Resource" path="res://survival/items/defs/toys/balle.tres" id="23_x"]
+
+[sub_resource type="Resource" id="e1"]
+script = ExtResource("2_entry")
+item = ExtResource("3_planches")
+weight = 2.0
+min_count = 1
+max_count = 2
+
+[sub_resource type="Resource" id="e2"]
+script = ExtResource("2_entry")
+item = ExtResource("4_conserve")
+weight = 1.0
+min_count = 1
+max_count = 1
+
+[sub_resource type="Resource" id="e3"]
+script = ExtResource("2_entry")
+item = ExtResource("5_rechaud")
+weight = 0.3
+min_count = 1
+max_count = 1
+
+[sub_resource type="Resource" id="e6"]
+script = ExtResource("2_entry")
+item = ExtResource("6_x")
+weight = 0.5
+min_count = 1
+max_count = 1
+
+[sub_resource type="Resource" id="e7"]
+script = ExtResource("2_entry")
+item = ExtResource("7_x")
+weight = 0.5
+min_count = 1
+max_count = 3
+
+[sub_resource type="Resource" id="e8"]
+script = ExtResource("2_entry")
+item = ExtResource("8_x")
+weight = 0.5
+min_count = 1
+max_count = 3
+
+[sub_resource type="Resource" id="e9"]
+script = ExtResource("2_entry")
+item = ExtResource("9_x")
+weight = 0.5
+min_count = 1
+max_count = 3
+
+[sub_resource type="Resource" id="e10"]
+script = ExtResource("2_entry")
+item = ExtResource("10_x")
+weight = 0.3
+min_count = 1
+max_count = 1
+
+[sub_resource type="Resource" id="e11"]
+script = ExtResource("2_entry")
+item = ExtResource("11_x")
+weight = 0.3
+min_count = 1
+max_count = 1
+
+[sub_resource type="Resource" id="e12"]
+script = ExtResource("2_entry")
+item = ExtResource("12_x")
+weight = 0.6
+min_count = 1
+max_count = 2
+
+[sub_resource type="Resource" id="e21"]
+script = ExtResource("2_entry")
+item = ExtResource("21_x")
+weight = 0.4
+min_count = 1
+max_count = 2
+
+[sub_resource type="Resource" id="e22"]
+script = ExtResource("2_entry")
+item = ExtResource("22_x")
+weight = 0.35
+min_count = 1
+max_count = 1
+
+[sub_resource type="Resource" id="e23"]
+script = ExtResource("2_entry")
+item = ExtResource("23_x")
+weight = 0.7
+min_count = 1
+max_count = 1
+
+[resource]
+script = ExtResource("1_table")
+id = &"sejour"
+room_types = Array[int]([2, 4])
+fill_chance = 0.35
+entries = Array[ExtResource("2_entry")]([SubResource("e1"), SubResource("e2"), SubResource("e3"), SubResource("e6"), SubResource("e7"), SubResource("e8"), SubResource("e9"), SubResource("e10"), SubResource("e11"), SubResource("e12"), SubResource("e21"), SubResource("e22"), SubResource("e23")])

@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="OrderDef" format=3]
+
+[ext_resource type="Script" path="res://npc/orders/order_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"call"
+name = "Appel"
+kind = 3
+patterns = PackedStringArray("^(?:@+ )tu fais quoi(?=(?: (?:@+|m(?:on|a) \\w+|maintenant|vite|tout de suite|la|oui))*$)", "ou (?:il |elle )?est (?:mon|ce) @+", "(?:t es|tu es|es tu) ou @+(?=(?: (?:@+|m(?:on|a) \\w+|maintenant|vite|tout de suite|la|oui))*$)", "^(?:(?:he|eh|oh|ohe|hep|ho|ouh|hou|mon|mais|alors|allez|coucou|salut|(?<!dis )bonjour|bonsoir|hello|allo|hey|le|petit|yo|re|dis|psst|pst|kss) )*@[@ ]*(?: (?:mon (?:chien|grand|beau)|t es la|tu es la|tu m entends|tu m ecoutes|he|ho|oh|ouh|coucou|putain|(?:mais )?(?:t es|tu es|es tu|t) (?:passe )?ou|ou (?:es tu|t es|tu es|est tu)(?: passe)?|regarde(?: moi)?|ecoute(?: moi)?))*(?=(?: (?:@+|m(?:on|a) \\w+|maintenant|vite|tout de suite|la|oui))*$)", "(?:ou|mais ou) (?:es|est) tu(?: passe)? ?@+", "(?:ou|mais ou) (?:t es|tu es)(?: passe)? @+", "(?:ohe|coucou|psst|pst|kss) (?:@+|toutou|(?:le|mon) chien)", "^(?:kss|psst|pst|tss)(?=(?: (?:@+|m(?:on|a) \\w+|maintenant|vite|tout de suite|la|oui))*$)", "^(?:mon chien|toutou)(?=(?: (?:@+|m(?:on|a) \\w+|maintenant|vite|tout de suite|la|oui))*$)", "(?:ecoute|regarde)(?: moi)? @+(?=(?: (?:@+|m(?:on|a) \\w+|maintenant|vite|tout de suite|la|oui))*$)", "(?:^@+ )(?:ecoute|regarde)(?: moi)?", "(?:reponds|tu reponds) @+", "@+ (?:tu )?reponds")
+excludes = PackedStringArray("regarde @+ (?:il|elle)")
+priority = 1
+precision = 0.95
+tone = 0.1
+examples = PackedStringArray("Rex", "Rex !", "Hé Rex", "Rex ? Rex ?", "oh Rex", "où es-tu Rex", "Rex t'es où", "mon Rex", "psst", "REX", "Rexe", "coucou Rex", "Rex regarde-moi", "ouh ouh Rex", "Rex, tu m'entends ?", "écoute-moi Rex", "bonjour Rex", "mais où t'es passé Rex")
+counter_examples = PackedStringArray("Rex assis", "où est la clé", "où t'es Paul", "Paul", "hé Paul", "regarde Rex il a trouvé un truc", "j'ai vu Rex dans la cave", "où est Rex", "le chien est où")

@@ -15,6 +15,9 @@ const DEFS: Array[GripDef] = [
 	preload("res://player/character/grip/defs/rechaud.tres"),
 	preload("res://player/character/grip/defs/pilule.tres"),
 	preload("res://player/character/grip/defs/vaccin.tres"),
+	preload("res://player/character/grip/defs/croquettes.tres"),
+	preload("res://player/character/grip/defs/bandage.tres"),
+	preload("res://player/character/grip/defs/balle.tres"),
 ]
 const CARRY_ONE: CarryPose = preload("res://player/character/grip/poses/one_hand.tres")
 const CARRY_PINCH: CarryPose = preload("res://player/character/grip/poses/pinch.tres")

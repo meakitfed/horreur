@@ -6,6 +6,15 @@ extends TestCase
 
 func run(tree: SceneTree) -> void:
 	_test_same_build()
+	# Coupés en jeu (SurvivalTuning.proc_monsters_enabled) : réactivés ici pour les tester.
+	var tuning: SurvivalTuning = SurvivalRegistry.tuning()
+	var before: bool = tuning.proc_monsters_enabled
+	tuning.proc_monsters_enabled = true
+	await _test_spawns(tree)
+	tuning.proc_monsters_enabled = before
+
+
+func _test_spawns(tree: SceneTree) -> void:
 	var main: Node3D = (load("res://main.tscn") as PackedScene).instantiate()
 	tree.root.add_child(main)
 	var world: World = main.get_node("World")

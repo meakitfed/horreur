@@ -73,6 +73,8 @@ static func setup_map(map: RID) -> void:
 
 func run(ctx: GenContext, out: Node3D) -> void:
 	setup_map(out.get_world_3d().navigation_map)
+	if NavMemo.restore(ctx, out):
+		return
 	var template: NavigationMesh = new_navmesh()
 	# Collisions découpées par enfant (une maison, un corps de végétation...) : chaque tuile ne
 	# reçoit que les morceaux qui la touchent, la cuisson ne traite pas toute la carte.
@@ -138,11 +140,7 @@ func run(ctx: GenContext, out: Node3D) -> void:
 		region.name = "Island_%s" % island.root.name
 		regions.append(region)
 		meshes.append(place_mesh(island_meshes[k], island.root.global_transform))
-		for pair: PackedVector3Array in island.links:
-			var link := NavigationLink3D.new()
-			link.start_position = pair[0]
-			link.end_position = pair[1]
-			out.add_child(link)
+		NavMemo.add_links(island, out)
 	# Cuisson en tâche de fond : on rend la main jusqu'à ce que toutes les tuiles soient prêtes.
 	while ctx.tree != null and _baking(meshes):
 		await ctx.wait_task()
@@ -153,6 +151,7 @@ func run(ctx: GenContext, out: Node3D) -> void:
 			continue
 		regions[k].navigation_mesh = meshes[k]
 		out.add_child(regions[k])
+	NavMemo.save(ctx, out)
 
 
 ## Recast laisse de rares jonctions en T (un sommet posé au milieu de l'arête d'un voisin) ; la

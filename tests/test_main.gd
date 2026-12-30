@@ -14,6 +14,11 @@ func run(tree: SceneTree) -> void:
 	await _check_player(tree, world, player, "graine initiale")
 	check(label.text.begins_with("graine %d" % world.ctx.world_seed), "label inattendu : " + label.text)
 
+	# Chien : présent après la descente, remplacé par un autre avec le monde.
+	var dogs: CompanionGame = main.get_node("Companions")
+	check(await wait_real(tree, func() -> bool: return dogs.first() != null, 20.0), "pas de chien dans la partie")
+	var dog: Companion = dogs.first()
+
 	# Touche G simulée.
 	var old_seed: int = world.ctx.world_seed
 	var ev := InputEventAction.new()
@@ -22,10 +27,13 @@ func run(tree: SceneTree) -> void:
 	main.call(&"_unhandled_input", ev)
 	await tree.process_frame
 	check(world.busy, "G n'a pas lancé de régénération")
+	await tree.process_frame
+	check(dogs.first() == null and not is_instance_valid(dog), "ancien chien gardé après G")
 	await _wait_world(tree, world)
 	check(world.ctx.world_seed != old_seed, "même graine après G")
 	await _check_player(tree, world, player, "après G")
 	check(label.text.contains(str(world.ctx.world_seed)) and label.text.contains("G :"), "label inattendu : " + label.text)
+	check(await wait_real(tree, func() -> bool: return dogs.first() != null, 20.0) and dogs.companions.size() == 1, "pas un chien et un seul après G")
 	main.queue_free()
 	await tree.process_frame
 

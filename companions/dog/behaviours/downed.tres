@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="BehaviourDef" format=3]
+
+[ext_resource type="Script" path="res://companions/_base/data/behaviour_def.gd" id="1"]
+[ext_resource type="Script" path="res://companions/_base/behaviours/downed.gd" id="2"]
+
+[resource]
+script = ExtResource("1")
+id = &"downed"
+name = "Blessé grave"
+logic = ExtResource("2")
+tier = 5
+weight = 10.0
+params = {
+&"pose": &"dead",
+&"tail": &"low",
+&"ears": -0.8
+}

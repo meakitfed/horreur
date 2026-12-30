@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="BehaviourDef" format=3]
+
+[ext_resource type="Script" path="res://companions/_base/data/behaviour_def.gd" id="1"]
+[ext_resource type="Script" path="res://companions/_base/behaviours/alert.gd" id="2"]
+
+[resource]
+script = ExtResource("1")
+id = &"alert"
+name = "Alerter"
+logic = ExtResource("2")
+tier = 4
+weight = 0.8
+cooldown = 2.0
+max_time = 14.0
+params = {
+&"hold": Vector2(2, 4)
+}

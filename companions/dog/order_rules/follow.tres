@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="OrderRule" format=3]
+
+[ext_resource type="Script" path="res://companions/_base/data/order_rule.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+order = &"follow"
+behaviour = &"follow_order"
+min_level = &"connu"
+difficulty = 0.15
+hold = 180.0
+joins = true
+defends = true
+params = {}

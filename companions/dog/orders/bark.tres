@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="OrderDef" format=3]
+
+[ext_resource type="Script" path="res://npc/orders/order_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"bark"
+name = "Aboie"
+patterns = PackedStringArray("fais toi entendre", "(?:gueule|hurle|crie|chante)[srz]? plus fort", "(?:pousse|lache) un (?:cri|aboiement|hurlement)", "(?:fais )?(?:une )?(?:petite |grosse )voix", "(?:aboi(?:e|es|s|t|er)?|aboy(?:e|er|ez)|jappe[srz]?|japper)(?: (?:plus |tres )?fort)?(?: (?:un coup|encore|contre(?: \\w+){0,2}))?", "donne[srz]? (?:de )?la voix", "(?:@+ )(?:parle|chante|crie|gueule|grogne)(?: un coup)?(?=(?: (?:@+|m(?:on|a) \\w+|maintenant|vite|tout de suite|la|oui))*$)", "(?:^|allez )(?:parle|chante|crie) (?:@+|mon (?:chien|grand))", "^(?:(?:@+|allez|bon|oh|he|eh|et|mais|hop|alors|ok|la) )*parle(?: dis)?(?=(?: (?:@+|m(?:on|a) \\w+|maintenant|vite|tout de suite|la|oui))*$)", "dis (?:quelque chose|un truc|bonjour)(?=(?: (?:@+|m(?:on|a) \\w+|maintenant|vite|tout de suite|la|oui))*$)", "hurle(?: a la (?:lune|mort))?(?=(?: (?:@+|m(?:on|a) \\w+|maintenant|vite|tout de suite|la|oui))*$)", "(?:un |des )?aboiements?", "fais (?:du |un max de )?bruit", "(?:fais )?(?:ouaf|wouf|waf|ouah|woof|wouaf)(?: (?:ouaf|wouf|waf))*", "(?:appelle|previens|alerte|reveille)[srz]? (?:les (?:autres|gars)|tout le monde)", "donne l alerte", "gueule un coup", "speak", "bark")
+named_patterns = PackedStringArray("(?:vas y )?(?:crie|gueule|hurle|chante|parle)(?: un (?:coup|peu))?(?=(?: (?:@+|m(?:on|a) \\w+|maintenant|vite|tout de suite|la|oui))*$)", "(?:donne )?la voix", "grogne[srz]?", "dis bonjour")
+excludes = PackedStringArray("(?:entends?|entendu) (?:aboyer|hurler)")
+any_object = true
+exclusive = true
+priority = 2
+examples = PackedStringArray("aboie", "Rex aboie", "aboyer", "Aboies !", "donne de la voix", "Rex parle", "aboie mon chien", "fais du bruit", "speak", "bark", "abois", "aboie fort", "jappe", "fais ouaf ouaf", "donne l'alerte", "dis quelque chose Rex", "préviens les autres")
+counter_examples = PackedStringArray("aboie pas", "arrête d'aboyer", "il aboie tout le temps", "parle plus fort", "pourquoi il aboie", "Rex n'aboie pas", "parle moins fort", "t'entends aboyer dehors")

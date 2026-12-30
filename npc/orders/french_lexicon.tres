@@ -1,0 +1,93 @@
+[gd_resource type="Resource" script_class="FrenchLexicon" format=3]
+
+[ext_resource type="Script" path="res://npc/orders/french_lexicon.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+common = "a abri ah ai aide aider aidez aie aies aille ailles ait all allaient allait aller allez allo allons allume allumer allumez alors ami amie amis and
+annee ans aout approche approcher apres araignee are argent armoire arretee arretes arriere arrive arrivee arrivent arriver arriverai as assez attache
+attaquee attaques attendre attendu au aube aucun aujourd aura auraient aurais aurait auras aurez auront aussi autant autour autre autres aux avaient
+avais avait avance avant avec avez avions avoir avons avril ayez bah balle balles bandage bandages barre barricade barricader barricades barriere bas
+batterie beau beaucoup bebe belle ben besoin bien bientot biere bizarre blesse blessee blesses bloque bloquer bloques bof boire bois boit bon bonjour
+bonne bonnes bonnet bons bonsoir bord bordel bosse bouche boue bouffe bouffer bouge bouger bougez boulot bout bouteille branche bras brise bruit bruits
+brule bug bugge bugs bureau bus ca cabane cachee caches cadavre cadenas cafe calme calmer camion camionnette camp carrement carte cartes casque casse
+cassee casser cause cave ce cela celle celui cent cents certain ces cet cette ceux chacun chaise chambre chance chaque charge charger chargeur chasse
+chat chaud chauffe chaussures chelou chemin cheminee chemise cher cherchent chercher cherchons cheval chez chope chose choses chute ciel cinq clavier
+cle clef cles cloture coffre coin coince coincee colle combien commande comme commence comment compris compte compter con conduire conduit connais
+connait connard conne connecte connexion conserve conserves content contre cool copain copine corde corps cote cou couleur couloir couloirs coup coupe
+couper courent courir cours court couru couteau couvre creuse crie crier croire crois croit croix cuisine d dalle dame danger dangereux dans de dead
+debloque debut decembre decide dedans degage dehors deja dejeuner demain demande demander demarre demarrer demi depart depeche depechez depuis derange
+dernier derniere derriere des descend descendez descendre descends desole desolee dessous dessus deteste deux devant deviens devient devrais devrait
+different difficile dimanche diner dire dis disait discord disent disparu dit dite dix doigt dois doit doivent dommage donc donne donnent donner donnez
+dont dormir dors dort dos doucement douche doute doux droit droite drole du dur eau echange echapper echarpe eclaire ecole ecoute ecoutez ecran efface
+effondre eh elle elles emmene emporte en encore endroit enfant enfants enfin enleve ennemi ennemis enorme ensemble ensuite entend entendez entendre
+entends entendu entier entre entree entrer entrez envie epaule equipe equipement es escalier escaliers espece espere essaie essaient essaye essayer
+essence essuie est et etage etaient etais etait etat ete eteindre eteins etes etions etrange etre eu euh eux exactement excellent explique explore
+explorer face facile facon faim faire fais faisait fait faites fallait famille fatigue faudra faudrait faut faute femme fenetre fenetres ferme fermee
+fermer fermes fermez feu fevrier fil fille film fils fin fini finir finis flemme flute foi fois fond font foret fort forte fou fouille fouiller fous
+franchement frappe frapper frere frigo frigorifie froid froide fromage fuit fumee fusil gagne game gants garage garcon garde gardez gare gars gateau
+gauche gele gelee genial genou genre gens gentil gere glace glacial go grand grande grange grave grenier grille gros grosse guerre gueule guys habite
+hache he hein herbe heure heures hey hier histoire homme hop hopital hors huit humain ici idee ignore il ils imagine important impossible in inquiete
+interieur internet inutile invisible ira irais irait iras iront is it j jamais jambe jambes janvier jardin je jeter jette jeu jeudi jeune joue jouer
+joueur joueurs jour journee jours juillet juin jusqu jusque juste kill l la lac lache lag lague laisse laisser laissez lait lampadaire lampe lance
+lancer laquelle le leger legumes lent les let lets leur leurs leve lieu ligne lire liste lit loin loins lol long longtemps louche loup lourd lui
+lumiere lumieres lundi lune m ma machin mai maigre main mains maintenant mais maison maisons mal malade maladie maman mange mangent manger manque
+manteau marche marchent marcher mardi mari marrant mars marteau masque matin matos mauvais mauvaise mdr me mec mecs meilleur meme menu merci mercredi
+merde mere mes met metro mets mettent mettez mettre meuble meubles meurs meurt micro midi mieux mille mince mine minuit minute minutes mis mission mode
+moi moins mois moitie moment mon monde monstre monstres montagne monte monter montez montre morceau mord mordu morsure mort morte morts mot moteur
+mouille mourir mourrait munitions mur musique my n nan ne neige neuf ni nice nickel no noel noir noire nom non nope nord normal nos notre nourriture
+nous nouveau nouvelle novembre nuit nuits nul nulle numero objectif objet objets obscurite occupe octobre oeil of oh oiseau ok okay ombre ombres on ont
+onze option options or oreille oreilles ou ouah ouais oublie oublier ouf oui oups ours out ouvert ouverte ouvre ouvrir over pain pan panique pantalon
+papa paquet par parce pareil pareille parents parfait parfois parlais parlait parle parlent parler parles parlez part partent partez parti partie
+parties partir partira partis partons partout pas passage passe passer passes passez pates pause pauvre pelle pendant pense penser perdre perds perdu
+pere personne petit petitdej petite petits peu peur peut peux piece pieces pied pieds piege pile piles pilote pis pizza placard place plafond plaisir
+plan planche planches plaque plein pleurer pleut plus plusieurs plutot poche poele poids poignee point poison poisson pompe pont portail porte porter
+portes pose poser possible pote potes pour pourquoi pourra pourrai pourrait pourras pourrez poursuit pourtant pousse pousser pouvez pouvoir prefere
+preferes premier premiere premierement prend prendre prends prenez prenons prepare preparer pres presque pret prete prevenez prevenir pris prise prix
+probleme prochain prochaine protection protege proteger puis puree putain qu qualite quand quatre que quel quelle quelles quelqu quelque quelques quete
+qui quinze quitte quoi radio ramasse ramasser rampe rapide rapidement rate recharge recharger rechauffe rechauffer recommence recule reculer recupere
+recuperer regarde regardent regarder regardez rejoindre rejoins relance relancer relou remarque remets remonte remonter rend rends rentre rentrer
+reparer repart reparti repas repere repond repondre repose reserve respire ressort ressource ressources reste restent restera resterait restons retour
+retourne retourner retrouve retrouver reussi reveille revenez revenir revenu reviens revient revoir rien rigole rigoler rire risque riviere riz roi
+ronde rouge roule route rue s sa sac sache sais sait salaud sale salle salon salut samedi sang sans sapin sapins saurait saute sauve sauver savent
+savez savoir se sec seche secondes semaine semble sens sent sentir sept septembre ser sera serai serait seras serez serieuse serieusement serieux
+seront serre serrure serveur ses seul seule seuls she si signal silence silencieux sinon six soeur soient soif soigne soigner soir soit sol soleil
+sombre sommes son sont sort sortez sortie sorties sortir sorts souffle soupe soupir souris sous souterrain souvent soyez spawn stock stuff stylo suis
+suite suivez suivre super sur sure surprise surtout surveille survie survivre t ta table tache talkie tape taper tapis tard te telecommande telephone
+tellement temps tenir tente terrain terre tes tete that the they this tiens tient tierce tir tire tirer tiroir to toi toilettes toit tombe tombee
+tomber ton toque touche toucher toujours tour tourne tourner tournez tours tous tout toute toutes traces train trainer tranquille trappe travail
+travaille traverse traverser tremble tres triche trois trop trou trouve trouver trouvez truc trucs tu tue tuer tuyau type types un une unes up urgence
+utilise utiliser va vachement vais vas vehicule vendredi venir vent venu verra verrai verras verre verrou verrouille vers vert veulent veut veux viande
+victoire vide vie viendra viendras vienne viennent vieux village ville vingt vise viser vite vitre vivant voici voient voila voir vois voisin voisine
+voit voiture voix vole voler volume vont vos votre voudrais voudrait voulais voulait voulez vouloir vous voyage voyez vrai vraiment vu waouh we wesh
+what wow y yes yeux you your zero zone zut"
+first_names = "adam adele adrien agathe agnes alain alan albert alex alexandra alexandre alexis alice alicia aline alix amandine ambre amelie anais andre andrea
+angelique anna anne annie anthony antoine antonin apolline arnaud arthur astrid aude audrey augustin aurelie aurelien aurore axel axelle baptiste
+barbara bastien beatrice benjamin benoit bernard bertrand bilal blanche brice brigitte bruno camille capucine carla carole caroline cassandra catherine
+cecile cedric celia celine charles charline charlotte chloe christelle christian christine christophe clara clarisse claude claudia clemence clement
+clementine clotilde colette coline constance corentin corinne cyril damien daniel danielle david deborah delphine denis diane didier dimitri dominique
+dorian dylan eddy edouard elena eleonore elias eliott elisa elisabeth elise ella elodie eloise elsa emeline emilie emilien emma emmanuel enzo eric
+erwan esteban estelle esther ethan etienne eugenie eva evan eve fabien fabienne fabrice farid fatima felix ferdinand fiona flavie florence florent
+florian francis franck francois francoise frederic gabin gabriel gabrielle gael gaelle gaetan gaspard gaston gauthier genevieve geoffrey georges gerard
+gilles gregoire gregory guillaume gustave guy hamza hector helene henri herve hugo hugues ibrahim ilyes imane ines ingrid irene iris isabelle ismael
+jacques jade jamal jean jeanne jennifer jeremie jeremy jerome jessica joel johan johanna jonathan jordan joseph josephine josiane judith jules julia
+julie julien juliette justin justine karim karine katia kelly kenza kevin killian laetitia laura laure laurence laurent laurie lea leila lena leo leon
+leonard leonie leopold lilian liliane lilou lina lionel lisa lise loan logan loic lola lorenzo loris lou louane louis louise luc lucas lucie lucien
+ludivine ludovic luka lydia lylou mael maelle maeva magali malik malo manon marc marceau marcel margaux margot maria marianne marie marine marion
+marius martin martine mateo matheo mathieu mathilde mathis matthias maud maurice maxence maxime mehdi melanie melina melissa mia michael michel michele
+mickael mila milo mireille mohamed monique morgan morgane mourad myriam nadia nadine naomi natacha nathalie nathan nicolas nina noa noah noe noemie
+nolan nora norbert oceane odette olivia olivier omar oriane oscar pascal patrice patricia patrick paul pauline paulo perrine philippe philippine
+pierrick quentin rachel rachid raphael raphaelle rayan raymond remi remy renaud rene richard robert robin rodolphe rodrigue romain romane romeo ryan
+sabine sabrina said salome sam samia samir samira samuel sandra sandrine sarah sasha sebastien selma serge severine simon simone sofia sofiane solene
+sonia sophie stephane stephanie suzanne sylvain sylvie tanguy tatiana theo theodore therese thibault thibaut thierry thomas tim timothee titouan tom
+tommy tony tristan ugo ulysse valentin valentine valerie vanessa veronique victor victoria vincent violette virginie vivien walid wassim wendy william
+xavier yacine yanis yann yannick yasmine yoann yohan youssef yves yvette zacharie zoe zoey"
+english = "attack back bad bang bark be bite boy come crawl dead dog don down drop easy enough fetch find five follow get girl give go good guard hands heel here high him hush is it job kill leave let lie love me ok off okay over paw play quiet roll see seek shake shoo shut sic sit slow slowly sneak speak stand stay stop them there to up wait wake watch well with yes you your"
+people = PackedStringArray("les (?:gars|mecs|amis|copains|filles|enfants|potes|gens)", "tout le monde", "mec", "meuf", "frere(?:s|rot)?", "bro", "poto", "ma?dame", "monsieur", "la team", "guys", "vieux", "chef", "cousin")
+interjections = PackedStringArray("vas y", "allez", "aller", "hop", "oh", "ho", "he", "eh", "hey", "ah", "ha", "bon", "ok", "okay", "mais", "alors", "donc", "bah", "ouais", "oui", "voila", "putain", "merde", "bordel", "vite", "maintenant", "attention", "ouf", "wesh", "allo", "dis", "dis donc", "regarde", "tiens", "m(?:on|a) (?:petite? |grande? |gros(?:se)? |beau |belle |bon |vieux |brave |tout )*(?:grande?|gros|beau|loulou|pepere|coeur|petite?|ami|pote|vieux|vieille|belle|toutou|chien|bebe|doudou|titi|poulet|gars|garcon|champion|tresor|lapin|copain|clebs|bichon|minou|cheri|cherie|amour|filou|fifille|louloute|gamin|bonhomme|brave|biquet|coco)", "tabarnak", "ostie", "criss", "caliss", "puree", "zut", "punaise", "la vache", "le clebs", "le clebard", "s il te plait", "tout de suite", "now", "please", "au secours", "a l aide", "pitie", "quoi", "compris", "d accord")
+padding = PackedStringArray("surtout", "donc", "juste", "quand meme", "carrement", "directement", "simplement", "steuplait", "steplait", "siteplait", "silteplait", "tranquillement", "gentiment", "immediatement", "franchement", "vraiment", "s te plait", "d abord")
+object_openers = PackedStringArray("(?<!viens )(?<!vient )voir", "vers", "avec", "sur", "chez", "(?<! m )(?<! me )(?<! nous )(?:aide|aider)", "trouve", "trouver", "rejoindre", "rejoins", "retrouve", "retrouver", "suis", "suivre", "suit", "protege", "proteger", "defends", "surveille", "surveiller", "garde", "garder", "cherche", "chercher", "a", "de", "d", "que", "qu", "et", "est", "sont", "pour", "par", "comme", "contre", "mords", "mordre", "attaque", "attaquer", "derriere", "(?<!passe )(?<!passes )(?<!pars )devant", "sans", "montre", "touche", "toucher", "appelle", "appelles", "appeler", "appelleras", "nomme", "baptise", "sera", "nom", "dit", "comme", "entre", "lache pas", "mords pas", "attaque pas", "touche pas", "quitte pas", "laisse pas", "reveille", "amene", "ramene", "emmene", "apporte", "comment", "si", "quand", "ni", "ou", "renifle", "sens", "fuis", "leche", "see", "to", "with", "c est", "chercher apres", "(?:va|vas|aller|cours|file)(?: vite| me| nous)? (?!(?:dormir|jouer|manger|pisser|travailler|bosser|crever) )\\w+(?:er|ir|dre|vre|ire)", "chier", "copain", "copine", "pote", "ami", "amie", "soeur", "frere", "maitre", "rejoint", "escorte", "console", "colle", "accompagne")
+story_openers = PackedStringArray("est", "etait", "sera", "sont", "a", "avait", "aura", "va", "allait", "dit", "s est", "s appelle", "s en", "n", "il", "elle", "ils", "me", "m", "nous", "se", "veut", "voulait", "peut", "dort", "dormait", "sait", "suit", "y", "on", "qui", "et moi", "les", "lui", "l a")
+corrections = PackedStringArray("non", "nan", "nope", "pardon", "plutot", "enfin", "oups", "je voulais dire", "je veux dire", "je me trompe", "erreur", "excuse")
+joiners = PackedStringArray("et puis", "et apres", "et ensuite", "et", "puis", "pis", "ensuite", "apres ca")
+requests = PackedStringArray("(?:est ce que )?tu (?:peux|veux|veux bien|voudrais|pourrais|vas|dois|devrais|saurais|sais)(?: (?:pas|bien|me|m|nous|te|t|aller))*", "(?:il )?(?:faut|faudrait) que tu?(?: (?:te|t|me|m|nous))?", "(?:moi )?je (?:veux|voudrais|aimerais) que tu(?: (?:te|t|me|m|nous))?", "(?:est ce que )?(?:veux|peux|vas|pourrais|voudrais) tu(?: (?:bien|me|m|nous|te|t))*", "tu (?:me|m|nous|te|t)", "essaye? de", "essaie de", "tu", "je (?:t ai|te) (?:dit|dis)(?: de)?", "j ai dit(?: de)?", "va(?:s)?(?= (?:te|t|me|m) )")

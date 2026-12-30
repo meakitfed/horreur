@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="CareEvent" format=3]
+
+[ext_resource type="Script" path="res://companions/_base/data/care_event.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"hit"
+name = "Frappé"
+affection = -45.0
+trust = -45.0
+familiarity = 0.0
+care = -40.0
+fatigue = 0.0
+recovery = 60.0
+needs = Dictionary[StringName, float]({&"fear": 0.7})
+message = "Il recule en gémissant, les oreilles basses."

@@ -1,6 +1,6 @@
 class_name OptionsPanel
 extends VBoxContainer
-## Réglages : mode du micro, volume général, volume des voix. Enregistrés à chaque changement.
+## Réglages : mode du micro, voix vers texte, volume général, volume des voix. Enregistrés à chaque changement.
 
 signal closed
 
@@ -20,6 +20,7 @@ func _ready() -> void:
 		Settings.mic_mode = mic.get_item_id(i) as Settings.MicMode
 		Settings.save_settings())
 	add_child(mic)
+	add_child(VoiceTextOption.new())
 
 	add_child(MenuStyle.label("Volume général"))
 	add_child(_slider(Settings.master_db, func(v: float) -> void:

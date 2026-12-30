@@ -4,7 +4,8 @@ extends Node
 ## Chez l'hôte : envoie NetConfig.STATE_RATE fois par seconde l'état visible de la créature aux pairs
 ## dont le monde est prêt (NetPeers.world_ready) : position, vitesse, état, cibles de la Locomotion,
 ## respiration, cliquetis, regard fixe, lueur des yeux, cris. Et quand elle saisit un joueur distant,
-## demande à la machine de ce joueur de jouer la séquence de capture (caméra, écran noir).
+## demande à la machine de ce joueur de jouer la séquence de capture (caméra, écran noir), puis de la finir
+## quand elle le lâche (à terme, ou plus tôt si quelqu'un l'interrompt : MonsterAttack.release()).
 ## Chez un client : applique ces états à la marionnette (Monster.is_puppet()).
 ## En solo, il n'y a personne à qui envoyer : rien ne se passe.
 
@@ -12,6 +13,8 @@ var _monster: Monster
 var _timer: float = 0.0
 ## Nombre de cris reçus (-1 : rien reçu encore).
 var _seen_screams: int = -1
+## Hôte : pair distant dont la machine joue la capture (0 : aucun).
+var _held_peer: int = 0
 
 # Dernier état reçu (marionnette).
 var _has_state: bool = false
@@ -27,6 +30,7 @@ func _ready() -> void:
 
 func _on_monster_ready() -> void:
 	_monster.attack.started.connect(_on_attack_started)
+	_monster.attack.released.connect(_on_attack_released)
 
 
 func _physics_process(delta: float) -> void:
@@ -120,7 +124,16 @@ func _on_attack_started(victim: Node3D) -> void:
 	var owner_id: int = victim.get_multiplayer_authority()
 	if owner_id == multiplayer.get_unique_id() or not NetPeers.world_ready.has(owner_id):
 		return
+	_held_peer = owner_id
 	_rpc_attack_me.rpc_id(owner_id)
+
+
+## Hôte : elle lâche sa victime ; sans ce message, une saisie interrompue irait à son terme chez elle.
+func _on_attack_released() -> void:
+	var peer: int = _held_peer
+	_held_peer = 0
+	if peer != 0 and not _monster.is_puppet() and NetPeers.world_ready.has(peer) and multiplayer.get_peers().has(peer):
+		_rpc_release_me.rpc_id(peer)
 
 
 ## Chez la victime : la marionnette joue la séquence de capture sur le joueur local.
@@ -135,3 +148,9 @@ func _rpc_attack_me() -> void:
 		eye = cam.global_position
 	_monster.face_now(me.global_position)
 	_monster.attack.start(me, eye, _monster.locomotion, _monster.audio)
+
+
+## Chez la victime : la vue et le contrôle lui sont rendus (sans effet si la séquence est déjà finie).
+@rpc("authority", "reliable")
+func _rpc_release_me() -> void:
+	_monster.attack.release()

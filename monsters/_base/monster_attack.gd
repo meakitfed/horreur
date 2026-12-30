@@ -102,6 +102,7 @@ func start(player: Node3D, eye_position: Vector3, locomotion: MonsterLocomotion,
 		audio.play_attack()
 	audio.play_scream()
 	set_process(true)
+	player.tree_exiting.connect(release, CONNECT_ONE_SHOT)  # Victime partie (déconnexion) : la saisie s'arrête là.
 	started.emit(player)
 
 
@@ -112,8 +113,10 @@ func release() -> void:
 	active = false
 	waiting_release = false
 	set_process(false)
+	if is_instance_valid(_player) and _player.tree_exiting.is_connected(release):
+		_player.tree_exiting.disconnect(release)
 	if _present:
-		if _previous_camera != null and is_instance_valid(_previous_camera):
+		if is_instance_valid(_previous_camera) and _previous_camera.is_inside_tree():
 			_previous_camera.make_current()
 		else:
 			_camera.clear_current(true)

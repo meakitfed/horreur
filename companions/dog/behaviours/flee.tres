@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="BehaviourDef" format=3]
+
+[ext_resource type="Script" path="res://companions/_base/data/behaviour_def.gd" id="1"]
+[ext_resource type="Script" path="res://companions/_base/behaviours/retreat.gd" id="2"]
+
+[resource]
+script = ExtResource("1")
+id = &"flee"
+name = "Fuir"
+logic = ExtResource("2")
+tier = 4
+weight = 1.0
+min_time = 2.0
+max_time = 25.0
+params = {
+&"from": &"threat",
+&"grit": 0.5,
+&"distance": 26.0,
+&"pace": &"run",
+&"tail": &"tucked",
+&"ears": -1.0,
+&"tension": 0.9
+}

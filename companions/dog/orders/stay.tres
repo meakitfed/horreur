@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="OrderDef" format=3]
+
+[ext_resource type="Script" path="res://npc/orders/order_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"stay"
+name = "Reste"
+patterns = PackedStringArray("pas un geste", "reste[srz]? (?:bien )?(?:dans|sur|sous|derriere|devant|pres de|pres du|a l|au) (?:(?:la|le|l|cette|ta) )?\\w+", "reste[srz]?(?: (?:la|ici|sur place|en place|ou (?:tu|t) es|tranquille|dehors|immobile|sage|sage ici|a ta place|ou tu es|en arriere|a l abri|cache|la bas|planque|pas loin))?", "on bouge plus(?=(?: (?:@+|m(?:on|a) \\w+|maintenant|vite|tout de suite|la|oui))*$)", "bou[gj](?:e|es|er|ez|ent)? (?:pas|plus|pu)(?: (?:de la|d ici|d un poil|un poil|une oreille))?", "pas boug(?:e|er|es|ez)", "(?:tu )?(?:m |nous )?atten[dst]*(?: (?:moi|nous))(?: (?:la|ici|la bas|dehors|devant|un peu|sagement))?", "tu (?:m |nous )attends", "atten[dst]* (?:la|ici|la bas)", "stay(?: here| there)?", "wait", "pas un pas(?: de plus)?", "(?:re)?vien[st]? pas", "(?:me |nous )?sui[st]? (?:(?:moi|nous) )?pas", "(?:t )?approche[srz]? (?:pas|plus)", "(?:pars|t eloigne|va|quitte|vas) (?:y )?pas(?: (?:loin|la|la bas|plus loin))?", "(?:y|la) va pas", "patiente[srz]?", "(?:immobile|fige toi|freeze)", "tu restes? (?:la|ici)", "(?:a|garde) ta place", "tiens toi tranquille", "demeure", "(?:reste |sois )sage")
+named_patterns = PackedStringArray("atten[dst]*(?: un peu)?", "(?:t en va|avance|bouge) (?:pas|plus)", "(?:descends|monte|sors|entre|rentre) pas(?: (?:la|dehors))?", "atten[dst]* (?:une seconde|deux secondes|deux minutes|une minute)", "attendez?(?: (?:moi|nous))?", "restez(?: (?:la|ici))?", "a temps")
+alone_patterns = PackedStringArray("atten[dst]*(?=(?: (?:@+|m(?:on|a) \\w+|maintenant|vite|tout de suite|la|oui))*$)")
+excludes = PackedStringArray("bouge[srz]? pas (?:ta|ton|la|le|les|tes|mon|ma)(?! patte)", "reste[srz]? (?:derriere|pres de|devant) (?:moi|nous)", "reste[srz]? (?:au pied|sur tes gardes)", "reste[nt]* (?:plus|du|de la|des|encore|que|qu|un|une|deux|trois|quatre|combien|a (?:faire|voir|manger))", "atten[dst]* (?:que|qu|de|je|j|on|il|elle|y a|c est|c|ca|les? (?:gars|autres))", "attention", "reste[srz]? pas", "monte pas le son", "va pas (?:bien|mieux|tenir|le faire)")
+any_object = true
+priority = 2
+examples = PackedStringArray("reste", "Reste là !", "reste ici mon chien", "tu bouges pas", "Ne bouge pas.", "bouge pas", "bouge plus", "Rex, bouge pas de là", "Rex pas bouger", "PAS BOUGER", "attends", "Attends-moi ici", "tu ne bouges plus", "stay", "reste tranquille", "viens pas", "Restes là", "Rex attend", "Rex restez là", "tu m'attends ici Rex", "reste sage", "ne va pas là-bas Rex", "ne pars pas", "reste là, je fais le tour", "bouge pas, je regarde")
+counter_examples = PackedStringArray("il reste deux conserves", "le reste est à la cave", "attends je cherche mes affaires", "Attends, je cherche mes affaires", "reste plus rien à manger", "on reste ici cette nuit", "je reste là", "il nous reste combien de temps", "reste pas là", "je ne bouge pas", "attends que je finisse", "reste avec moi", "j'attends", "je t'attends ici", "Marie attends-moi", "attendez-moi", "Paul bouge pas", "restez là")

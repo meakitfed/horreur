@@ -33,7 +33,7 @@ sur le navmesh, placement fixé par la graine.
 
 | `id` | Nom affiché | Comportement, perception, vitesse, dégâts | Fichier source | Statut |
 |---|---|---|---|---|
-| `grand_maigre` | Le Grand Maigre | **Apparition** : 4 exemplaires, à 20 m au moins des joueurs, 10 m entre eux, tous biomes. **Comportement** : rôde (rayon 22 m, s'arrête écouter 2–5 s, 5 %/s d'arrêt au hasard) → enquête sur un bruit → traque à 13 m (observe 6–14 s, ×2 plus vite si la lampe le fixe) → charge si le joueur approche à 6,5 m, sprinte ou si la tension est au max → saisit à 1,9 m → s'éloigne 12 s. Fouille 22 s (4 points, rayon 9 m) s'il perd le joueur (3,5 s sans le voir). **Perception** : vue 20 m (32 m lampe allumée), cône 150°, sent à 2,2 m ; ouïe sprint 22 m, marche 11 m, accroupi 3 m, murs ×0,45. **Vitesses** : rôder 1,4, enquêter 2,2, traquer 1,8, fouiller 2,6, charge 7,2, retraite 3,5 m/s. **Dégâts** : aucun PV ; saisie = écran noir, joueur figé, vue rendue après 2,5 s. Fait vaciller la lampe de 14 m à 3 m. | `monsters/grand_maigre/grand_maigre.tres` (+ `monsters/_base/monster.gd`) | ✅ en jeu |
+| `grand_maigre` | Le Grand Maigre | **Apparition** : 1 exemplaire, à 20 m au moins des joueurs, 10 m entre eux, tous biomes. **Comportement** : rôde (rayon 22 m, s'arrête écouter 2–5 s, 5 %/s d'arrêt au hasard) → enquête sur un bruit → traque à 13 m (observe 6–14 s, ×2 plus vite si la lampe le fixe) → charge si le joueur approche à 6,5 m, sprinte ou si la tension est au max → saisit à 1,9 m → s'éloigne 12 s. Fouille 22 s (4 points, rayon 9 m) s'il perd le joueur (3,5 s sans le voir). **Perception** : vue 20 m (32 m lampe allumée), cône 150°, sent à 2,2 m ; ouïe sprint 22 m, marche 11 m, accroupi 3 m, murs ×0,45. **Vitesses** : rôder 1,4, enquêter 2,2, traquer 1,8, fouiller 2,6, charge 7,2, retraite 3,5 m/s. **Dégâts** : aucun PV ; saisie = écran noir, joueur figé, vue rendue après 2,5 s. Fait vaciller la lampe de 14 m à 3 m. | `monsters/grand_maigre/grand_maigre.tres` (+ `monsters/_base/monster.gd`) | ✅ en jeu |
 
 ---
 
@@ -105,6 +105,9 @@ sautille, rampe, se tord, titube, galop.
 ## 4. Règles du directeur et des apparitions
 
 ### Apparitions des monstres procéduraux (`monsters/procedural/game/pm_spawner.gd`, réglages `survival/survival_tuning.gd`)
+
+**Coupées pour l'instant** (`proc_monsters_enabled = false` dans `survival/survival_tuning.gd`) : ni apparitions
+ambiantes, ni événements `rodeur_isole` et `vague`. Seul le Grand Maigre rôde.
 
 | `id` | Nom affiché | Règle | Fichier source | Statut |
 |---|---|---|---|---|

@@ -23,6 +23,7 @@ const MAX_PITCH: float = 1.15
 @export var full_speed: float = 7.0
 
 var _pose: GrandMaigrePose = GrandMaigrePose.new()
+var _reach: GrandMaigreReach
 var _rng := RandomNumberGenerator.new()
 var _time: float = 0.0
 var _initialized: bool = false
@@ -68,6 +69,8 @@ var _spasm_timer: float = 2.0
 func _ready() -> void:
 	super()
 	_rng.randomize()
+	if _body != null:
+		_reach = GrandMaigreReach.new(_body, ground_mask)
 	if rig == null:
 		rig = get_parent().get_node_or_null(^"Rig") as GrandMaigreRig
 
@@ -76,8 +79,9 @@ func _ready() -> void:
 func snap_feet() -> void:
 	if _body == null:
 		return
+	_reach.refresh(_excluded)
 	for i: int in 4:
-		_planted[i] = _ground_at(_body.global_transform * _home(i))
+		_planted[i] = _reach.ground_at(_body.global_transform * _home(i))
 		_stepping[i] = false
 	_initialized = true
 
@@ -108,11 +112,14 @@ func _physics_process(delta: float) -> void:
 	if not _initialized:
 		snap_feet()
 	_time += delta
+	_reach.refresh(_excluded)
 	_smooth_params(delta)
 	_probe_environment(delta)
 	_update_feet(delta)
 	_update_spasms(delta)
 	_build_pose(delta)
+	_pose.reach = _reach
+	_pose.space = rig.skeleton.global_transform
 	rig.apply_pose(_pose, _time)
 
 
@@ -147,49 +154,20 @@ func _probe_environment(delta: float) -> void:
 	_probe_timer = 0.1
 	var xf: Transform3D = _body.global_transform
 	var center: Vector3 = xf * Vector3(0.0, 1.0, -0.4)
-	var left: float = _ray_distance(center, xf * Vector3(-1.2, 1.0, -0.4), 1.2)
-	var right: float = _ray_distance(center, xf * Vector3(1.2, 1.0, -0.4), 1.2)
+	var left: float = _reach.distance(center, xf * Vector3(-1.2, 1.0, -0.4))
+	var right: float = _reach.distance(center, xf * Vector3(1.2, 1.0, -0.4))
 	var width: float = left + right
 	var target: float = clampf((2.1 - width) / 1.1, 0.0, 1.0)
 	if _squeeze_target < 0.05 and target > 0.05:
 		_roll_sign = -1.0 if left < right else 1.0
 	_squeeze_target = target
-	var ahead: float = _ray_distance(center, xf * Vector3(0.0, 1.0, -2.2), 1.8)
+	var ahead: float = _reach.distance(center, xf * Vector3(0.0, 1.0, -2.2))
 	_front_target = clampf(ahead / 1.6, 0.3, 1.0)
 	var ground_y: float = (_planted[LEG_L].y + _planted[LEG_R].y) * 0.5
-	var up: float = _ray_distance(center, center + Vector3.UP * 2.2, 2.2)
+	var up: float = _reach.distance(center, center + Vector3.UP * 2.2)
 	var ceiling: float = center.y + up - ground_y
 	_ceiling_crouch = clampf((2.0 - ceiling) / 0.8, 0.0, 0.8)
 	_rear_limit = clampf((ceiling - 2.4) / 0.6, 0.0, 1.0)
-
-
-func _ray_distance(from: Vector3, to: Vector3, max_dist: float) -> float:
-	var space: PhysicsDirectSpaceState3D = _body.get_world_3d().direct_space_state
-	var query := PhysicsRayQueryParameters3D.create(from, to, ground_mask, _exclusions())
-	var hit: Dictionary = space.intersect_ray(query)
-	if hit.is_empty():
-		return max_dist
-	var pos: Vector3 = hit[&"position"]
-	return from.distance_to(pos)
-
-
-func _exclusions() -> Array[RID]:
-	var list: Array[RID] = [_body.get_rid()]
-	list.append_array(_excluded)
-	return list
-
-
-func _ground_at(world: Vector3) -> Vector3:
-	var top_y: float = _body.global_position.y + 2.5
-	var from := Vector3(world.x, top_y, world.z)
-	var to := Vector3(world.x, _body.global_position.y - 3.0, world.z)
-	var space: PhysicsDirectSpaceState3D = _body.get_world_3d().direct_space_state
-	var query := PhysicsRayQueryParameters3D.create(from, to, ground_mask, _exclusions())
-	var hit: Dictionary = space.intersect_ray(query)
-	if hit.is_empty():
-		return Vector3(world.x, _body.global_position.y, world.z)
-	var pos: Vector3 = hit[&"position"]
-	return pos
 
 
 ## Position idéale d'un appui, en local.
@@ -237,8 +215,8 @@ func _update_feet(delta: float) -> void:
 			continue
 		var predicted: Vector3 = xf * _home(i) + vel * lead
 		var err: float = Vector2(_planted[i].x - predicted.x, _planted[i].z - predicted.z).length()
-		if err > 4.0:
-			_planted[i] = _ground_at(predicted)
+		if err > 4.0 or (err > 0.2 and _reach.cut_off(_planted[i])):
+			_planted[i] = _reach.ground_at(predicted)
 			continue
 		var threshold: float = trigger
 		if _still_time > 0.5:
@@ -260,7 +238,7 @@ func _update_feet(delta: float) -> void:
 		_step_t[best] = 0.0
 		_step_dur[best] = dur * _rng.randf_range(0.85, 1.15)
 		_from[best] = _planted[best]
-		_to[best] = _ground_at(predicted_best)
+		_to[best] = _reach.ground_at(predicted_best)
 		# Au trot, le partenaire diagonal part en même temps.
 		if max_concurrent == 2:
 			var partner: int = _diagonal(best)
@@ -270,7 +248,7 @@ func _update_feet(delta: float) -> void:
 				_step_t[partner] = 0.0
 				_step_dur[partner] = _step_dur[best]
 				_from[partner] = _planted[partner]
-				_to[partner] = _ground_at(predicted_p)
+				_to[partner] = _reach.ground_at(predicted_p)
 
 
 static func _diagonal(i: int) -> int:
@@ -340,8 +318,10 @@ func _build_pose(delta: float) -> void:
 	var chest_walk := Vector3(0.0, front_y + chest_h + breath + bob, lerpf(-0.75, -0.85, _gallop) * lerpf(0.6, 1.0, _front))
 	var hip_rear := Vector3(0.0, rear_y + 1.25, 0.25)
 	var chest_rear := Vector3(0.0, rear_y + 2.3 + breath, -0.05)
-	_pose.hip = hip_walk.lerp(hip_rear, _rear)
-	_pose.chest_top = chest_walk.lerp(chest_rear, _rear) + noise
+	_pose.core = Vector3(0.0, 0.9, 0.0)
+	var core: Vector3 = xf * _pose.core
+	_pose.hip = inv * _reach.clip(core, xf * hip_walk.lerp(hip_rear, _rear), 0.3)
+	_pose.chest_top = inv * _reach.clip(core, xf * chest_walk.lerp(chest_rear, _rear), 0.25) + noise
 	var spine_dir: Vector3 = (_pose.chest_top - _pose.hip).normalized()
 	var dorsal: Vector3 = Vector3.RIGHT.cross(spine_dir).normalized()
 	var hump: float = lerpf(lerpf(0.3, 0.12, _gallop), 0.16, _rear) + crouch * 0.08
@@ -359,6 +339,8 @@ func _build_pose(delta: float) -> void:
 		var lunge_local: Vector3 = inv * lunge_target
 		var reach: Vector3 = (lunge_local - _pose.chest_top).limit_length(1.7)
 		head_pos = head_pos.lerp(_pose.chest_top + reach, clampf(lunge_amount, 0.0, 1.0))
+	var from_chest: Vector3 = xf * _pose.chest_top
+	head_pos = inv * _reach.clip(from_chest, xf * head_pos, GrandMaigreRig.HEAD_LEN * 0.8)
 	_pose.head_pos = head_pos
 	_head_pos_world = xf * head_pos
 	_pose.neck_ctrl = (_pose.chest_top + head_pos) * 0.5 + Vector3.UP * lerpf(0.2, 0.05, _gallop) + dorsal * 0.05
@@ -393,7 +375,18 @@ func _build_pose(delta: float) -> void:
 			_pose.limb_target[i] = local_feet[i]
 			_pose.limb_end_dir[i] = Vector3(sx * 0.05, -0.9, -0.35).lerp(Vector3(0.0, -0.5, -0.8), step_phase * 0.6).normalized()
 			_pose.limb_pole[i] = Vector3(sx * 0.45 * (1.0 - _squeeze), 1.0, -0.35 - 0.3 * _rear)
+		_fit_limb(i, delta)
 	_pose.finger_spread = 0.45 + 0.15 * _alert
+
+
+## Garde le membre du bon côté des murs (épaule ou hanche -> coude ou genou -> extrémité).
+func _fit_limb(i: int, delta: float) -> void:
+	var arm: bool = i < 2
+	var end: Vector3 = _pose.limb_end_dir[i] * (GrandMaigreRig.HAND_LEN if arm else GrandMaigreRig.FOOT_LEN)
+	var lengths := Vector2(GrandMaigreRig.ARM_UP_LEN, GrandMaigreRig.ARM_LOW_LEN) if arm else Vector2(GrandMaigreRig.THIGH_LEN, GrandMaigreRig.SHIN_LEN)
+	var fitted: Array[Vector3] = _reach.fit(i, _pose.chest_top if arm else _pose.hip, _pose.limb_target[i], end, lengths, _pose.limb_pole[i], delta)
+	_pose.limb_target[i] = fitted[0]
+	_pose.limb_pole[i] = fitted[1]
 
 
 func _update_head(delta: float, inv: Transform3D) -> void:

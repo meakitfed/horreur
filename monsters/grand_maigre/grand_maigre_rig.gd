@@ -211,29 +211,32 @@ func apply_pose(p: GrandMaigrePose, time: float) -> void:
 	# Colonne : courbe de Bézier quadratique hanches -> base du cou.
 	var s_points: Array[Vector3] = []
 	for s: float in [0.0, 0.35, 0.68, 1.0]:
-		s_points.append(MonsterIK.bezier(p.hip, p.spine_ctrl, p.chest_top, s))
+		s_points.append(p.stop(p.core if s == 0.0 else s_points[-1], MonsterIK.bezier(p.hip, p.spine_ctrl, p.chest_top, s), 0.15))
 	var tan0: Vector3 = (p.spine_ctrl - p.hip).normalized()
-	var pelvis_head: Vector3 = p.hip - tan0 * PELVIS_LEN
-	_set_bone(_b_pelvis, pelvis_head, p.hip, _rolled_hint(p.hip - pelvis_head, 0.0))
+	var hip: Vector3 = s_points[0]
+	var chest_top: Vector3 = s_points[3]
+	var pelvis_head: Vector3 = p.stop(hip, hip - tan0 * PELVIS_LEN)
+	_set_bone(_b_pelvis, pelvis_head, hip, _rolled_hint(hip - pelvis_head, 0.0))
 	_set_bone(_b_spine1, s_points[0], s_points[1], _rolled_hint(s_points[1] - s_points[0], p.spine_roll * 0.33))
 	_set_bone(_b_spine2, s_points[1], s_points[2], _rolled_hint(s_points[2] - s_points[1], p.spine_roll * 0.7))
 	_set_bone(_b_chest, s_points[2], s_points[3], _rolled_hint(s_points[3] - s_points[2], p.spine_roll))
 
 	var chest_dir: Vector3 = (s_points[3] - s_points[2]).normalized()
 	var fc: Basis = _frame(chest_dir, _rolled_hint(chest_dir, p.spine_roll))
-	var pelvis_dir: Vector3 = (p.hip - pelvis_head).normalized()
+	var pelvis_dir: Vector3 = tan0
 	var fp: Basis = _frame(pelvis_dir, _hint_for(pelvis_dir))
-	var pelvis_mid: Vector3 = (pelvis_head + p.hip) * 0.5
+	var pelvis_mid: Vector3 = (pelvis_head + hip) * 0.5
 
 	# Cou et tête.
-	var n_mid: Vector3 = MonsterIK.bezier(p.chest_top, p.neck_ctrl, p.head_pos, 0.5)
-	_set_bone(_b_neck1, p.chest_top, n_mid, _hint_for(n_mid - p.chest_top))
-	_set_bone(_b_neck2, n_mid, p.head_pos, _hint_for(p.head_pos - n_mid))
+	var n_mid: Vector3 = p.stop(chest_top, MonsterIK.bezier(chest_top, p.neck_ctrl, p.head_pos, 0.5))
+	var head_pos: Vector3 = p.stop(n_mid, p.head_pos)
+	_set_bone(_b_neck1, chest_top, n_mid, _hint_for(n_mid - chest_top))
+	_set_bone(_b_neck2, n_mid, head_pos, _hint_for(head_pos - n_mid))
 	var look: Vector3 = p.head_dir.normalized()
 	var head_up: Vector3 = Vector3.UP.rotated(look, p.head_roll) if absf(look.y) < 0.98 else Vector3.BACK
-	_set_bone(_b_head, p.head_pos, p.head_pos + look * HEAD_LEN, head_up)
+	_set_bone(_b_head, head_pos, head_pos + look * HEAD_LEN, head_up)
 	var fh: Basis = _frame(look, head_up)
-	var hinge: Vector3 = p.head_pos + fh.y * 0.05 - fh.z * 0.06
+	var hinge: Vector3 = p.stop(head_pos, head_pos + fh.y * 0.05 - fh.z * 0.06)
 	var jaw_angle: float = -(0.15 + p.jaw_open * 0.95)
 	var jaw_dir: Vector3 = fh.y.rotated(fh.x, jaw_angle)
 	_set_bone(_b_jaw, hinge, hinge + jaw_dir * _rest_len[_b_jaw], fh.z.rotated(fh.x, jaw_angle))
@@ -245,11 +248,11 @@ func apply_pose(p: GrandMaigrePose, time: float) -> void:
 		var sf: float = -1.0 if limb % 2 == 0 else 1.0
 		var root: Vector3
 		if is_arm:
-			var clav_head: Vector3 = p.chest_top - chest_dir * 0.14 + fc.x * sf * 0.05
-			root = p.chest_top - chest_dir * 0.12 + fc.x * sf * 0.2
+			var clav_head: Vector3 = p.stop(s_points[2], chest_top - chest_dir * 0.14 + fc.x * sf * 0.05)
+			root = p.stop(clav_head, chest_top - chest_dir * 0.12 + fc.x * sf * 0.2)
 			_set_bone(bones[0], clav_head, root, fc.z)
 		else:
-			root = pelvis_mid + fp.x * sf * 0.17 - fp.z * 0.04
+			root = p.stop(pelvis_head, pelvis_mid + fp.x * sf * 0.17 - fp.z * 0.04)
 		var end_dir: Vector3 = p.limb_end_dir[limb].normalized()
 		var end_len: float = HAND_LEN if is_arm else FOOT_LEN
 		var l1: float = ARM_UP_LEN if is_arm else THIGH_LEN
@@ -257,21 +260,17 @@ func apply_pose(p: GrandMaigrePose, time: float) -> void:
 		var end_tip: Vector3 = p.limb_target[limb]
 		var wrist_goal: Vector3 = end_tip - end_dir * end_len
 		var pole: Vector3 = p.limb_pole[limb]
-		var elbow: Vector3 = MonsterIK.two_bone_ik(root, wrist_goal, l1, l2, pole)
-		var wrist: Vector3 = elbow + (wrist_goal - elbow).normalized() * l2
+		var elbow: Vector3 = p.stop(root, MonsterIK.two_bone_ik(root, wrist_goal, l1, l2, pole))
+		var wrist: Vector3 = p.stop(elbow, elbow + (wrist_goal - elbow).limit_length(l2))
 		_set_bone(bones[1], root, elbow, pole)
 		_set_bone(bones[2], elbow, wrist, pole)
-		var tip: Vector3 = wrist + end_dir * end_len
+		var tip: Vector3 = p.stop(wrist, wrist + end_dir * end_len)
 		var end_hint: Vector3 = Vector3.UP if absf(end_dir.y) < 0.95 else -chest_dir
 		_set_bone(bones[3], wrist, tip, end_hint)
 		if is_arm:
 			_pose_fingers(limb, tip, _frame(end_dir, end_hint), p, time)
 
-	# Écriture des poses locales.
-	for i: int in _names.size():
-		var parent: int = _parents[i]
-		var local: Transform3D = _global[i] if parent < 0 else _global[parent].affine_inverse() * _global[i]
-		skeleton.set_bone_pose(i, local)
+	GrandMaigreBones.write(skeleton, _global, _parents)
 
 
 func _pose_fingers(arm: int, knuckle: Vector3, fh: Basis, p: GrandMaigrePose, time: float) -> void:
@@ -286,9 +285,9 @@ func _pose_fingers(arm: int, knuckle: Vector3, fh: Basis, p: GrandMaigrePose, ti
 		var a2: float = lerpf(-0.9, -1.3, curl) - twitch * 0.5
 		var d1: Vector3 = base * cos(a1) + fh.z * sin(a1)
 		var d2: Vector3 = base * cos(a1 + a2) + fh.z * sin(a1 + a2)
-		var mid: Vector3 = knuckle + d1 * FINGER_LEN
+		var mid: Vector3 = p.stop(knuckle, knuckle + d1 * FINGER_LEN, 0.02)
 		_set_bone(fingers[f * 2], knuckle, mid, fh.z)
-		_set_bone(fingers[f * 2 + 1], mid, mid + d2 * FINGER_LEN, fh.z)
+		_set_bone(fingers[f * 2 + 1], mid, p.stop(mid, mid + d2 * FINGER_LEN, 0.02), fh.z)
 
 
 func _set_bone(bone: int, head: Vector3, tail: Vector3, hint: Vector3) -> void:
@@ -298,7 +297,7 @@ func _set_bone(bone: int, head: Vector3, tail: Vector3, hint: Vector3) -> void:
 		dir = _rest_tail[bone] - _rest_head[bone]
 		length = _rest_len[bone]
 	var frame: Basis = _frame(dir, hint)
-	var stretch: float = length / maxf(_rest_len[bone], 1e-4)
+	var stretch: float = maxf(length / maxf(_rest_len[bone], 1e-4), 0.15)
 	var b: Basis = frame * Basis.from_scale(Vector3(1.0, stretch, 1.0)) * _rest_frame[bone].transposed()
 	_global[bone] = Transform3D(b, head)
 

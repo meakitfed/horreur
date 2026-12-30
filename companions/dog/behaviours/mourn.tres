@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="BehaviourDef" format=3]
+
+[ext_resource type="Script" path="res://companions/_base/data/behaviour_def.gd" id="1"]
+[ext_resource type="Script" path="res://companions/_base/behaviours/mourn.gd" id="2"]
+
+[resource]
+script = ExtResource("1")
+id = &"mourn"
+name = "Pleurer son maître"
+logic = ExtResource("2")
+tier = 1
+weight = 5.0
+params = {
+&"howl": 0.35,
+&"tail": &"low",
+&"ears": -0.6
+}

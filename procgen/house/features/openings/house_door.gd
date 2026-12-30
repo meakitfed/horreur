@@ -57,6 +57,8 @@ var _visual: MultiMesh
 var _visual_index: int = -1
 var _visual_holder: Node
 var _was_moving: bool = false
+## Un obstacle l'a arrêté en s'ouvrant : E le referme au lieu d'insister.
+var _jammed: bool = false
 
 ## Prépare la porte (avant add_child). angle : ouverture initiale (radians).
 func setup(p_closed_xf: Transform3D, p_turn_sign: float, p_size: Vector3, p_hand: float, p_angle: float, p_sound_seed: int) -> void:
@@ -138,6 +140,7 @@ func is_open() -> bool:
 func open(a: float = -1.0) -> void:
 	if fixed:
 		return
+	_jammed = false
 	target = clampf(a if a >= 0.0 else open_angle, 0.0, max_angle)
 	_stiff = 14.0
 	_wake()
@@ -146,6 +149,7 @@ func open(a: float = -1.0) -> void:
 func close() -> void:
 	if fixed:
 		return
+	_jammed = false
 	target = 0.0
 	_stiff = 14.0
 	_wake()
@@ -159,20 +163,25 @@ func snap(a: float) -> void:
 	target = angle
 	speed = 0.0
 	_was_moving = false
+	_jammed = false
 	transform = pose(angle)
 	_sync_visual()
 	if _it != null:
 		_it.prompt = _prompt()
 
 
-## Bascule (interaction) : ferme si elle s'ouvre ou est ouverte, ouvre sinon.
+## Interaction : ouvre en grand un battant fermé ou entrouvert ; ne ferme que s'il est (ou va être) grand ouvert.
 func toggle() -> void:
-	net_set_open(not (target > 0.01 or (target == angle and is_open())))
+	net_set_open(wants_open())
+
+
+func wants_open() -> bool:
+	return not _jammed and target < open_angle - deg_to_rad(8.0)
 
 
 ## Réseau (NetInteract) : l'interaction envoie l'état voulu, rejoué tel quel chez tous.
 func net_route_interact(_target: Interactable) -> Array:
-	return [self, &"net_set_open", [not (target > 0.01 or (target == angle and is_open()))]]
+	return [self, &"net_set_open", [wants_open()]]
 
 
 func net_set_open(want_open: bool) -> void:
@@ -209,6 +218,7 @@ func _physics_process(dt: float) -> void:
 	if hit != null:
 		if absf(speed) > 0.6:
 			_snd.play_fx(HouseDoorSounds.BUMP, clampf(absf(speed) / 3.0, 0.2, 1.0))
+		_jammed = target > angle
 		speed = 0.0
 		target = angle
 		blocked.emit(hit)
@@ -236,12 +246,12 @@ func _on_settled() -> void:
 
 
 func _prompt() -> String:
-	return "Fermer la porte" if is_open() else "Ouvrir la porte"
+	return "Ouvrir la porte" if wants_open() else "Fermer la porte"
 
 
 func _wake() -> void:
 	if _it != null:
-		_it.prompt = "Fermer la porte" if target > 0.01 else "Ouvrir la porte"
+		_it.prompt = _prompt()
 	if not is_inside_tree():
 		angle = target
 		transform = pose(angle)

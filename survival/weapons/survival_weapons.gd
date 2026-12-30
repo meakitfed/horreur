@@ -15,6 +15,8 @@ extends Node
 signal attacked(peer: int, item_id: StringName, target: Node3D)
 ## Hôte : un monstre a été touché.
 signal monster_hit(peer: int, target: Node3D, hit: MonsterHit)
+## Hôte : un choc violent à cet endroit (coup qui porte, objet lancé qui arrive) ; target : l'être touché, ou null.
+signal impact(at: Vector3, target: Node3D)
 
 const NODE_NAME := &"Weapons"
 const FX := &"weapon_fx"
@@ -124,6 +126,8 @@ func _melee(peer: int, slot: int, stack: ItemStack, w: WeaponComponent, player: 
 	if target != null:
 		_hit(peer, target, player, origin, dir, w)
 	MonsterTargets.noise(get_tree(), at, w.noise if target != null else w.miss_noise)
+	if target != null:
+		impact.emit(at, target)
 	_wear(peer, slot, stack, w)
 	game.sync.broadcast(FX, [peer, stack.id, w.kind, origin, at, target != null, Vector3.ZERO, 0.0])
 	attacked.emit(peer, stack.id, target)
@@ -133,7 +137,8 @@ func _throw(peer: int, slot: int, stack: ItemStack, w: WeaponComponent, player: 
 	var start: Vector3 = origin + dir * 0.4
 	var vel: Vector3 = dir * w.throw_speed + Vector3.UP * w.throw_lift
 	var space: PhysicsDirectSpaceState3D = player.get_world_3d().direct_space_state
-	var path: WeaponThrow = WeaponThrow.simulate(space, start, vel, _exclude(player), MonsterTargets.all(get_tree()))
+	var path: WeaponThrow = WeaponThrow.simulate(space, start, vel, _exclude(player),
+			MonsterTargets.all(get_tree()) + MonsterTargets.others(get_tree()))
 	game.items.inventory_of(peer).remove(slot, 1)
 	game.items.inventory_changed(peer)
 	flying.append([clock + path.time, peer, stack.id, path.landing, path.monster, origin, dir])
@@ -150,13 +155,14 @@ func _land(f: Array) -> void:
 	if target != null:
 		_hit(int(f[1]), target, _player(int(f[1])), f[5] as Vector3, f[6] as Vector3, w)
 	MonsterTargets.noise(get_tree(), f[3] as Vector3, w.noise)
+	impact.emit(f[3] as Vector3, target)
 
 
 func _hit(peer: int, target: Node3D, player: Node3D, origin: Vector3, dir: Vector3, w: WeaponComponent) -> void:
 	var hit := MonsterHit.create(origin, dir, w.stun, w.flee, w.knockback)
 	hit.damage = w.damage
 	hit.attacker = player
-	if not bool(target.call(&"apply_hit", hit)):
+	if not bool(target.call(&"apply_hit", hit)) or not target.is_in_group(MonsterHit.GROUP):
 		return
 	monster_hit.emit(peer, target, hit)
 	if not game.tuning.monsters_killable:

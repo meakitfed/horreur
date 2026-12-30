@@ -133,7 +133,7 @@ func candidates(ctx: DirectorContext) -> Array[Array]:
 	if ctx.players.is_empty():
 		return out
 	for e: DirectorEvent in events:
-		if not e.allowed_at(ctx.day, ctx.sun_up):
+		if not e.allowed_at(ctx.day, ctx.sun_up) or (not tuning.proc_monsters_enabled and e.needs_proc_monsters()):
 			continue
 		if time - float(_last.get(e.id, -INF)) < e.cooldown:
 			continue
@@ -213,7 +213,7 @@ func _pilot_ambient(ctx: DirectorContext) -> void:
 	var s: PMSpawner = _spawner()
 	if s == null:
 		return
-	s.auto_spawn = tuning.ambient_spawn_in_daylight or not ctx.sun_up
+	s.auto_spawn = tuning.proc_monsters_enabled and (tuning.ambient_spawn_in_daylight or not ctx.sun_up)
 	s.spawn_interval = ambient_interval(ctx.day)
 
 
@@ -270,7 +270,7 @@ func _weather() -> WeatherController:
 ## Monstre procédural près d'un joueur (graine -1 : aléatoire). Rend l'id PMSpawner ou -1.
 func spawn_proc(who: Node3D, distance: float, seed_value: int = -1) -> int:
 	var s: PMSpawner = _spawner()
-	if s == null or who == null:
+	if s == null or who == null or not tuning.proc_monsters_enabled:
 		return -1
 	return s.spawn_near(who, distance, seed_value)
 

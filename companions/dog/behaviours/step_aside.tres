@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="BehaviourDef" format=3]
+
+[ext_resource type="Script" path="res://companions/_base/data/behaviour_def.gd" id="1"]
+[ext_resource type="Script" path="res://companions/_base/behaviours/retreat.gd" id="2"]
+
+[resource]
+script = ExtResource("1")
+id = &"step_aside"
+name = "S'écarter"
+logic = ExtResource("2")
+tier = 2
+weight = 2.2
+cooldown = 5.0
+min_time = 1.0
+max_time = 3.0
+params = {
+&"from": &"crowd",
+&"distance": 3.5,
+&"pace": &"walk",
+&"tail": &"low",
+&"ears": -0.5,
+&"tension": 0.35
+}

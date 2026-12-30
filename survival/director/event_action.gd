@@ -9,3 +9,8 @@ extends Resource
 ## À surcharger. who : joueur visé (événement PLAYER) ou joueur vivant tiré au hasard (GROUP).
 func run(_ctx: DirectorContext, _who: Node3D) -> void:
 	pass
+
+
+## Vrai si l'action fait apparaître des monstres procéduraux (SurvivalTuning.proc_monsters_enabled).
+func needs_proc_monsters() -> bool:
+	return false

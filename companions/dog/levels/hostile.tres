@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="BondLevel" format=3]
+
+[ext_resource type="Script" path="res://companions/_base/data/bond_level.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"hostile"
+name = "Hostile"
+min_affection = -100.0
+min_trust = 0.0
+min_familiarity = 0.0
+bark_chance = 0.95
+growl_chance = 0.8
+personal_space = 7.0
+allows_petting = false
+obedience = 0.0
+protects = false
+greeting = &"greet_threat"

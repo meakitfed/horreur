@@ -8,7 +8,7 @@ Démo d'horreur à la 1re personne, de nuit, glaciale, en coop Steam (4 joueurs)
 `monsters/` (`_base/` générique, `<nom>/`) · `net/` multijoueur · `weather/` · `player/` · `menu/` ·
 `main.tscn` scène de partie (G : nouvelle graine ; F6, debug : téléporte de cave en cave, `debug/`) · `intro/van/` camionnette d'attente du début de partie
 (message radio facultatif : `assets/audio/radio/mission.ogg`) · `interaction/` · `survival/` boucle de survie (ajouter objet, aliment, maladie, arme, événement… :
-`survival/AJOUTER.md`) · `audio/` · `env/` · `assets/` (CC0, sources dans `assets/CREDITS.md`) · `tests/` · `tools/`.
+`survival/AJOUTER.md`) · `companions/` chien et relation, `npc/` parole et ordres aux PNJ · `sandbox/` bac à sable (menu : tout le contenu à essayer, `docs/sandbox/`) · `audio/` · `env/` · `assets/` (CC0, sources dans `assets/CREDITS.md`) · `tests/` · `tools/`.
 Le détail d'un domaine est dans `.claude/rules/<domaine>.md`, chargé quand on touche ses fichiers.
 
 ## Règles de code
@@ -19,6 +19,8 @@ Le détail d'un domaine est dans `.claude/rules/<domaine>.md`, chargé quand on 
   auto de `core/` + `procgen/` (toute modif y régénère le monde). Génération changée ailleurs (assets,
   monstres…) : incrémenter `WorldCache.GEN_VERSION`. À la main : supprimer
   `%APPDATA%\Godot\app_userdata\Horreur\world_cache.cfg`.
+- 50 mondes livrés, précalculés au build (`core/worlds/`, `tools/mondes/calculer.gd`, refaits seulement si la
+  génération change) : détail dans `.claude/rules/procgen.md`.
 - Surfaces des pas : meta `surface` (`mud`, `wood`, `stone`) ou méthode `surface_at(point)`.
 
 ## Organisation

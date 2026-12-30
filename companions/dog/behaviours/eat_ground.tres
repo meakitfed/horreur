@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="BehaviourDef" format=3]
+
+[ext_resource type="Script" path="res://companions/_base/data/behaviour_def.gd" id="1"]
+[ext_resource type="Script" path="res://companions/_base/behaviours/eat_ground.gd" id="2"]
+
+[resource]
+script = ExtResource("1")
+id = &"eat_ground"
+name = "Manger au sol"
+logic = ExtResource("2")
+tier = 2
+weight = 2.6
+cooldown = 2.0
+max_time = 45.0
+params = {
+&"bites": 2
+}
