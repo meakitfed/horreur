@@ -66,6 +66,54 @@ func _test_limiter() -> void:
 	check(l.accept(8, Utterance.TEXT, 10.0), "un bavard prive les autres de parole")
 	check(l.accept(7, Utterance.TEXT, 10.0 + t.refill_seconds * 1.1), "la parole ne revient pas")
 	check(l.accept(7, Utterance.WHISTLE, 20.0) and not l.accept(7, Utterance.WHISTLE, 20.1), "sifflet non limité")
+	# Paquets qui se rattrapent : ce que le joueur a eu le droit d'émettre, l'hôte l'accepte.
+	var host := SpeechLimiter.new(t, true)
+	check(host.accept(7, Utterance.WHISTLE, 10.08) and host.accept(7, Utterance.WHISTLE, 10.0 + t.whistle_interval + 0.03), "sifflet permis au client, refusé par l'hôte")
+	ok = 0
+	for i: int in 50:
+		ok += int(host.accept(7, Utterance.TEXT, 10.0))
+	check(ok == t.burst + t.host_extra_burst, "hôte, rafale : %d phrases acceptées" % ok)
+
+
+## Note ce qui atteint le jeu.
+class Leak extends Node:
+	var got := PackedStringArray()
+	func _unhandled_input(event: InputEvent) -> void:
+		if event is InputEventKey and event.is_pressed():
+			got.append(event.as_text())
+
+
+## Saisie ouverte en marchant aux flèches ; rien de ce qu'on tape n'atteint le jeu.
+func _test_typing(tree: SceneTree, bus: SpeechBus) -> void:
+	var line: SpeechLine = bus.input.line
+	var arrow := InputEventKey.new()
+	arrow.keycode = KEY_UP
+	arrow.physical_keycode = KEY_UP
+	arrow.pressed = true
+	Input.parse_input_event(arrow)
+	Input.flush_buffered_events()
+	await tree.process_frame
+	check(Input.is_action_pressed(&"ui_up"), "flèche non tenue")
+	await _press(tree, KEY_ENTER)
+	var leak := Leak.new()
+	tree.root.add_child(leak)
+	await _press(tree, KEY_G, "g".unicode_at(0))
+	check(line.edit.text == "g", "flèche tenue : on ne peut pas écrire (« %s »)" % line.edit.text)
+	var ctrl_g := InputEventKey.new()
+	ctrl_g.keycode = KEY_G
+	ctrl_g.physical_keycode = KEY_G
+	ctrl_g.ctrl_pressed = true
+	ctrl_g.pressed = true
+	tree.root.push_input(ctrl_g)
+	await _press(tree, KEY_F6)
+	check(leak.got.is_empty(), "touches passées au jeu pendant la saisie : %s" % [leak.got])
+	await _press(tree, KEY_ESCAPE)
+	leak.free()
+	arrow = arrow.duplicate()
+	arrow.pressed = false
+	Input.parse_input_event(arrow)
+	Input.flush_buffered_events()
+	await tree.process_frame
 
 
 ## Scène de partie réduite : { root, players, bus } ; un mur devant le joueur.
@@ -195,6 +243,7 @@ func _test_input(tree: SceneTree) -> void:
 	check(npc.said.size() == 3 and npc.said[2].kind == Utterance.WHISTLE, "B ne siffle pas")
 	check(not player.find_children("*", "AudioStreamPlayer3D", false, false).filter(
 		func(a: AudioStreamPlayer3D) -> bool: return a.stream == WhistleSound.stream()).is_empty(), "sifflet inaudible")
+	await _test_typing(tree, bus)
 	# Mort pendant la saisie : elle se ferme sans rendre les commandes.
 	await _press(tree, KEY_ENTER)
 	player.remove_from_group(&"player")
@@ -237,6 +286,7 @@ func _test_network(tree: SceneTree) -> void:
 		remote.say("Rex, assis", Utterance.TEXT)
 		check(await wait_real(tree, func() -> bool: return npc.said.size() == 1, 3.0), "phrase du client perdue")
 		check(npc.said.size() == 1 and npc.said[0].peer == id and npc.orders[0].id == &"sit", "phrase du client mal attribuée")
+		await _test_privacy(tree, remote, npc)
 		remote.say("", Utterance.WHISTLE)
 		check(await wait_real(tree, func() -> bool: return whistles.size() == 2, 3.0), "sifflet du client non entendu chez l'hôte")
 		host.say("", Utterance.WHISTLE)
@@ -248,7 +298,7 @@ func _test_network(tree: SceneTree) -> void:
 		for i: int in 40:
 			remote._rpc_say.rpc_id(1, "Rex viens", Utterance.TEXT, Vector3.INF, "")
 		await wait_real(tree, func() -> bool: return false, 0.3)
-		check(npc.said.size() > before and npc.said.size() - before <= host.tuning.burst + 1, "inondation : %d phrases passées" % (npc.said.size() - before))
+		check(npc.said.size() > before and npc.said.size() - before <= host.tuning.burst + host.tuning.host_extra_burst + 1, "inondation : %d phrases passées" % (npc.said.size() - before))
 		check(decided.is_empty() and npc_far.said.is_empty(), "parole entendue hors de l'hôte ou hors de portée")
 	NetPeers.loaded = loaded
 	host.get_parent().queue_free()
@@ -258,3 +308,25 @@ func _test_network(tree: SceneTree) -> void:
 	server.close()
 	tree.set_multiplayer(null, ^"/root/ParoleHote")
 	tree.set_multiplayer(null, ^"/root/ParoleClient")
+
+
+## Écoute permanente, micro fermé aux autres : seule une phrase qui nomme un PNJ proche quitte la machine du client.
+func _test_privacy(tree: SceneTree, remote: SpeechBus, npc: Npc) -> void:
+	var mode: Settings.MicMode = Settings.mic_mode
+	Settings.mic_mode = Settings.MicMode.PUSH_TO_TALK
+	var ears: Npc = _npc(remote.get_parent(), Vector3(4, 0, 0))  # Sa marionnette chez le client.
+	var input: SpeechInput = remote.input
+	var before: int = npc.said.size()
+	input._open_ms = -100000
+	input._on_phrase_said("je te rappelle ce soir")
+	await wait_real(tree, func() -> bool: return false, 0.3)
+	check(npc.said.size() == before, "phrase privée envoyée à l'hôte")
+	input._on_phrase_said("Rex couché")
+	check(await wait_real(tree, func() -> bool: return npc.said.size() == before + 1, 3.0), "phrase au chien retenue")
+	input._on_text(1, "on", false, 0)
+	input._open_ms = Time.get_ticks_msec()  # V tenue pendant qu'il parle.
+	input._on_phrase_said("on y va")
+	check(await wait_real(tree, func() -> bool: return npc.said.size() == before + 2, 3.0), "phrase dite à tous retenue")
+	Settings.mic_mode = mode
+	ears.free()
+	await wait_real(tree, func() -> bool: return false, 1.7)  # La réserve de phrases se remplit.

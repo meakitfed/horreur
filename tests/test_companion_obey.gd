@@ -8,6 +8,7 @@ func run(tree: SceneTree) -> void:
 	await _open_brain(tree)
 	await _test_heed()
 	await _test_orders()
+	await _test_brief()
 	await _test_refusal()
 	await _test_talk()
 	await _test_search_and_fetch()
@@ -73,7 +74,7 @@ func _test_orders() -> void:
 	check(_body.animator.get_pose() == &"belly" and dog.mind.obedience.learned(&"play_dead") > tricks, "ne fait pas le mort : %s" % dog.activity())
 	_say("Rex chut", p)
 	await _run(0.5)
-	check(dog.mind.silent > 30.0 and dog.mind.order == null, "chut sans effet")
+	check(dog.mind.silent > 30.0 and dog.mind.order != null and dog.mind.order.id == &"play_dead", "chut sans effet, ou efface l'ordre en cours")
 	_say("Rex va-t'en", p)
 	await _run(8.0)
 	check(dog.global_position.distance_to(p.global_position) > 10.0, "va-t'en ignoré")
@@ -88,6 +89,34 @@ func _test_orders() -> void:
 	p.global_position += Vector3(4, 0, 0)
 	await _run(2.0)
 	check(_body.mover.pace == &"crawl", "ne rampe pas")
+	_clear_players()
+
+
+## Un ordre bref ne fait qu'interrompre l'ordre durable, qui garde le temps qui lui restait.
+func _test_brief() -> void:
+	await _new_dog(25)
+	var p: Node3D = _player(2, Vector3(0, 0, 4))
+	_make_master(2)
+	_say("Rex assis", p)
+	await _run(1.0)
+	_say("Rex reste", p)
+	await _run(2.0)
+	var left: float = dog.mind.order_time
+	for brief: String in ["Rex chut", "Rex aboie", "Rex donne la patte"]:
+		_say(brief, p)
+		await _run(6.0)
+		check(dog.mind.order != null and dog.mind.order.id == &"stay" and dog.activity() == &"hold_pose", "« %s » fait oublier « reste » : %s" % [brief, dog.activity()])
+	check(dog.mind.order_time < left and dog.mind.order_time > left - 20.0, "durée de « reste » : %.0f s puis %.0f s" % [left, dog.mind.order_time])
+	p.global_position = Vector3(0, 0, 15)
+	await _run(4.0)
+	check(_flat(Vector3.ZERO) < 2.0, "quitte son poste après un ordre bref")
+	_say("Rex aboie", p)
+	_say("Rex viens", p)
+	await _run(1.0)
+	check(dog.mind.order != null and dog.mind.order.id == &"come", "un nouvel ordre durable ne remplace pas l'ancien")
+	dog.hurt(5.0, null)
+	await _run(0.5)
+	check(dog.mind.order == null, "blessé, il garde ses ordres")
 	_clear_players()
 
 

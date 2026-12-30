@@ -20,6 +20,7 @@ func run(_tree: SceneTree) -> void:
 	_test_intentions()
 	_test_targets()
 	_test_speed()
+	_test_traps()
 
 
 func _parse(text: String, who: PackedStringArray = names) -> Array[Order]:
@@ -161,3 +162,22 @@ func _test_speed() -> void:
 	var ms: float = (Time.get_ticks_usec() - t0) / 20000.0
 	print("   analyse d'une phrase longue : %.2f ms" % ms)
 	check(ms < 25.0, "analyse trop lente : %.1f ms" % ms)
+
+
+## Phrases d'un client malveillant, faites pour affoler une expression régulière : l'hôte les analyse aussi vite.
+func _test_traps() -> void:
+	var starts: PackedStringArray = ["ton nom", "toi c'est", "je te baptise", "tu t'appelles", "Rex", "bon chien", "va chercher", "c'est"]
+	var loops: PackedStringArray = ["a non", "et plutot", "plutot non b", "c'est maintenant", "mon la", "assis", "bon alors", "un gros petit", "@", "va te"]
+	var worst: float = 0.0
+	var which: String = ""
+	for start: String in starts:
+		for loop: String in loops:
+			var text: String = (start + (" " + loop).repeat(60)).left(154) + " zz qq"
+			var t0: int = Time.get_ticks_usec()
+			_parse(text, names_and_calls)
+			var ms: float = (Time.get_ticks_usec() - t0) / 1000.0
+			if ms > worst:
+				worst = ms
+				which = text
+	print("   phrase piégée la plus lente : %.1f ms" % worst)
+	check(worst < 40.0, "analyse de %.0f ms : « %s »" % [worst, which])

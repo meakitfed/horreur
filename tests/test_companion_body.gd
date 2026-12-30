@@ -11,6 +11,7 @@ func run(tree: SceneTree) -> void:
 	await _add_navmesh()
 	await _check_travel()
 	await _check_door()
+	await _check_stoop()
 	await _check_push()
 	await _check_slope()
 	await _check_remote()
@@ -136,6 +137,34 @@ func _check_door() -> void:
 	door.transform = door.pose(door.angle)
 	check(await _arrive(700) and not _body.blocked_by_door(), "porte ouverte : pas passé")
 	door.queue_free()
+	# Battant sorti d'un gond : personne ne l'ouvrira, il passe.
+	var loose := HouseDoor.new()
+	loose.setup(Transform3D(Basis.IDENTITY, Vector3(-1.5, 0, -3)), 1.0, Vector3(3.0, 2.0, 0.04), 1.0, 0.0, 1)
+	loose.setup_fixed(loose.transform)
+	_world.add_child(loose)
+	_body.teleport(Vector3.ZERO, 0.0)
+	_body.go_to(Vector3(0, 0, -6), &"trot", 0.4)
+	check(await _arrive(700) and not _body.blocked_by_door(), "battant sorti d'un gond : pas passé")
+	loose.queue_free()
+
+
+## Le navmesh monte sur un palier plus haut que son pas : il s'y hisse au lieu de piétiner contre le bord.
+func _check_stoop() -> void:
+	var step: StaticBody3D = _box(Vector3(4, 0.6, 4), Transform3D(Basis.IDENTITY, Vector3(-30, 0.3, 3)))
+	var nm: NavigationMesh = NavigationStep.new_navmesh()
+	nm.vertices = PackedVector3Array([Vector3(-31.5, 0, 10), Vector3(-28.5, 0, 10), Vector3(-31.5, 0, 5.4), Vector3(-28.5, 0, 5.4),
+			Vector3(-31.5, 0.6, 4.6), Vector3(-28.5, 0.6, 4.6), Vector3(-31.5, 0.6, 1.5), Vector3(-28.5, 0.6, 1.5)])
+	for poly: PackedInt32Array in [PackedInt32Array([2, 3, 1, 0]), PackedInt32Array([4, 5, 3, 2]), PackedInt32Array([6, 7, 5, 4])]:
+		nm.add_polygon(poly)
+	var region := NavigationRegion3D.new()
+	region.navigation_mesh = nm
+	_world.add_child(region)
+	await wait_real(_tree, func() -> bool: return _body.closest_point(Vector3(-30, 0, 9)).distance_to(Vector3(-30, 0, 9)) < 0.5, 10.0)
+	_body.teleport(Vector3(-30, 0, 9), 0.0)
+	_body.go_to(Vector3(-30, 0.6, 2.5), &"walk", 0.4)
+	check(await _arrive(1800) and _dog.global_position.y > 0.5, "bloqué au pied du palier : %s" % _dog.global_position)
+	step.free()
+	region.free()
 
 
 ## Un joueur sur son chemin ne l'arrête pas ; collé à lui, il s'écarte.

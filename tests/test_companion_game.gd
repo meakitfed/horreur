@@ -146,6 +146,8 @@ func _test_follow() -> void:
 	var from: Vector3 = _dog.global_position
 	var walked: float = 0.0
 	var worst: float = 0.0
+	var cost: int = 0
+	var steps: int = 0
 	var i: int = 1
 	var at: Vector3 = path[0]
 	while walked < 40.0 and i < path.size():
@@ -157,8 +159,13 @@ func _test_follow() -> void:
 		if at.is_equal_approx(path[i]):
 			i += 1
 		worst = maxf(worst, _dog.global_position.distance_to(at))
+		cost += _dog.body.usec + _dog.brain_usec
+		steps += 1
 	var close: bool = await _run(8.0, func() -> bool: return _dog.global_position.distance_to(at) < 7.0)
 	print("    suivi sur %.0f m : au plus à %.1f m, parti de %.0f m" % [walked, worst, from.distance_to(_dog.global_position)])
+	var each: float = cost / 1000.0 / maxi(steps, 1)
+	print("    corps et cerveau en marche, vrai navmesh : %.2f ms par image physique" % each)
+	check(each < 0.5, "chien trop cher : %.2f ms par image (TEC-4)" % each)
 	check(walked >= 39.9, "chemin trop court : %.0f m" % walked)
 	check(close and worst < 22.0, "ne suit pas : %.1f m à la fin, %.1f m au pire (%s)" % [_dog.global_position.distance_to(at), worst, _dog.activity()])
 
@@ -173,6 +180,10 @@ func _test_sit() -> void:
 			break
 	check(ok, "« assis » jamais obéi : %s" % _dog.activity())
 	_dog.mind.clear_order()
+	# Un choc d'arme près de lui, au calme (CMP-9).
+	_game.weapons.impact.emit(_dog.global_position + Vector3(2, 0, 0), null)
+	check(await _run(0.6, func() -> bool: return _dog.activity() == &"startle"), "un coup à 2 m ne le fait pas sursauter : %s" % _dog.activity())
+	await _run(3.0, func() -> bool: return _dog.activity() != &"startle")
 
 
 ## DAN-1 : senti à 15 m ; son corps pointe la menace, il gronde.

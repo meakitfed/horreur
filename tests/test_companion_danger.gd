@@ -22,23 +22,6 @@ func run(tree: SceneTree) -> void:
 	await _test_remote_release(tree)
 
 
-func _beast(at: Vector3) -> Beast:
-	var b := Beast.new()
-	_world.add_child(b)
-	b.global_position = at
-	return b
-
-
-## Un vrai Monster immobile, cerveau arrêté : le test pose son état.
-func _monster(at: Vector3) -> Monster:
-	var m: Monster = MONSTER.instantiate() as Monster
-	_world.add_child(m)
-	m.global_position = at
-	m.set_physics_process(false)
-	m.perception.set_physics_process(false)
-	return m
-
-
 ## DAN-1 : senti sans ligne de vue, alerte par degrés, le corps pointe la menace.
 func _test_alert() -> void:
 	await _new_dog(5)

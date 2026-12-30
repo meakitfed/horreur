@@ -149,3 +149,20 @@ func _say(text: String, who: Node3D, obey: bool = true, aim := Vector3.INF) -> v
 		dog.mind.accept(orders[0], DEF.order_rule(orders[0].id))
 	else:
 		dog.listener.hear(u)
+
+
+func _beast(at: Vector3) -> Beast:
+	var b := Beast.new()
+	_world.add_child(b)
+	b.global_position = at
+	return b
+
+
+## Un vrai Monster immobile, cerveau arrêté : le test pose son état.
+func _monster(at: Vector3) -> Monster:
+	var m: Monster = MONSTER.instantiate() as Monster
+	_world.add_child(m)
+	m.global_position = at
+	m.set_physics_process(false)
+	m.perception.set_physics_process(false)
+	return m

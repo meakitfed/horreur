@@ -36,7 +36,7 @@ func _test_data() -> void:
 			check(DEF.tuning.clips.has(c) or DEF.tuning.micro_gestures.has(c), "%s : geste inconnu %s" % [b.id, c])
 	for r: OrderRule in DEF.order_rules:
 		var b: BehaviourDef = ids.get(r.behaviour)
-		check(b != null and b.tier == BehaviourDef.Tier.ORDER, "ordre %s sans comportement" % r.order)
+		check(r.behaviour == &"" or (b != null and b.tier == BehaviourDef.Tier.ORDER), "ordre %s sans comportement" % r.order)
 	for l: BondLevel in DEF.levels:
 		check(ids.has(l.greeting) and (ids[l.greeting] as BehaviourDef).tier == BehaviourDef.Tier.SOCIAL, "accueil absent : %s" % l.greeting)
 	for def: OrderDef in ORDERS.orders:
@@ -164,14 +164,16 @@ func _test_whims() -> void:
 	_clear_players()
 
 
-## Aliment au sol : mangé, au bénéfice de qui l'a posé ; un inconnu trop près l'en empêche.
+## Aliment au sol : mangé, au bénéfice de qui l'a posé ; un inconnu qui s'agite tout près l'en empêche (immobile, non).
 func _test_ground_food() -> void:
 	await _new_dog(51)
 	var p: Node3D = _player(2, Vector3(0, 0, 7))
 	_bond(2, &"inconnu")
 	dog.mind.needs.add(&"hunger", 0.4)
 	dog.offer_ground_food("", Vector3(0, 0, 6.5), 2)
-	check(not await _run(3.0, _doing([&"eat_ground"])), "vient manger aux pieds d'un inconnu")
+	check(not await _run(3.0, func() -> bool:
+		p.global_position.x = sin(dog.mind.clock() * 3.0) * 0.6
+		return dog.activity() == &"eat_ground"), "vient manger aux pieds d'un inconnu qui s'agite")
 	p.global_position = Vector3(0, 0, 14)
 	var trust: float = dog.mind.bonds.state(2).trust
 	check(await _run(30.0, func() -> bool: return dog.mind.bonds.state(2).trust > trust + 5.0), "ne mange pas (%s)" % dog.activity())
@@ -229,6 +231,13 @@ func _test_door_and_startle() -> void:
 	check(await _run(2.0, _doing([&"follow"])), "porte ouverte, il ne passe pas : %s" % dog.activity())
 	dog.startle(Vector3(5, 0, 0), 0.9)
 	check(await _run(0.5, _doing([&"startle"])), "ne sursaute pas")
+	# Un coup tout près (arme sur un meuble, objet lancé) ; au loin, rien.
+	await _new_dog(83)
+	await _run(1.0)
+	dog.hear_blow(Vector3(9, 0, 0))
+	check(not await _run(0.5, _doing([&"startle"])), "sursaute pour un coup lointain")
+	dog.hear_blow(Vector3(2, 0, 0))
+	check(await _run(0.5, _doing([&"startle"])), "un coup à 2 m ne lui fait rien")
 	# Un inconnu qui lui court dessus.
 	_clear_players()
 	await _new_dog(82)
