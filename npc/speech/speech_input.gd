@@ -1,7 +1,8 @@
 class_name SpeechInput
 extends Node
 ## Les trois façons de parler du joueur local, une seule chaîne (SpeechBus.say) :
-## - la voix : phrases de VoiceText, si l'option est active ;
+## - la voix : phrases de VoiceText, si l'option est active. L'écoute est permanente, pas l'envoi : chez un client, une
+##   phrase ne part que si son micro était ouvert aux autres pendant qu'il parlait, ou s'il nomme un PNJ à portée ;
 ## - Entrée (action « speak ») : ligne de saisie, qui fige le joueur tant qu'elle est ouverte ;
 ## - B (action « whistle ») : sifflet.
 
@@ -10,6 +11,9 @@ var line: SpeechLine
 
 ## Joueur figé par la saisie, à libérer ensuite.
 var _held: Node3D
+## Dernier instant (ms) où les autres pouvaient l'entendre, et début de la phrase en cours (-1 : aucune).
+var _open_ms: int = -100000
+var _phrase_ms: int = -1
 
 
 func _init() -> void:
@@ -23,6 +27,7 @@ func _ready() -> void:
 	add_child(line)
 	var voice: VoiceText = _voice_text()
 	if voice != null:
+		voice.text_received.connect(_on_text)
 		voice.phrase_said.connect(_on_phrase_said)
 
 
@@ -70,6 +75,8 @@ func _unhandled_input(event: InputEvent) -> void:
 
 
 func _process(_delta: float) -> void:
+	if Settings.mic_mode == Settings.MicMode.OPEN or Input.is_action_pressed(&"push_to_talk"):
+		_open_ms = Time.get_ticks_msec()
 	# Mort ou écran de fin pendant la saisie.
 	if line.is_open() and (local_player() == null or (Input.mouse_mode != Input.MOUSE_MODE_CAPTURED and not _headless())):
 		close()
@@ -82,7 +89,32 @@ func _on_submitted(text: String) -> void:
 
 
 func _on_phrase_said(text: String) -> void:
-	bus.say(text, Utterance.VOICE)
+	var from: int = _phrase_ms if _phrase_ms >= 0 else Time.get_ticks_msec()
+	_phrase_ms = -1
+	if NetPeers.is_host(self) or _open_ms >= from - bus.tuning.phrase_lead_ms or _names_listener(text):
+		bus.say(text, Utterance.VOICE)
+
+
+## Premier texte provisoire : la phrase vient de commencer. Relié avant phrase_said, qui suit le texte définitif.
+func _on_text(_phrase: int, text: String, final: bool, _ms: int) -> void:
+	if final and text.is_empty():
+		_phrase_ms = -1  # Un bruit, pas une phrase.
+	elif not final and _phrase_ms < 0:
+		_phrase_ms = Time.get_ticks_msec()
+
+
+## Il s'adresse par son nom à un PNJ qui peut l'entendre.
+func _names_listener(text: String) -> bool:
+	var player: Node3D = local_player()
+	if player == null:
+		return false
+	var clean: String = TextNormalizer.clean(text)
+	for n: Node in get_tree().get_nodes_in_group(NpcListener.GROUP):
+		var l: NpcListener = n as NpcListener
+		if l != null and l.position_of().distance_to(player.global_position) <= bus.tuning.voice_radius * l.hearing \
+				and FuzzyName.find(clean, l.names).x >= 0:
+			return true
+	return false
 
 
 ## Écoute partagée ; en headless ou sans moteur de voix, seulement si elle existe déjà.

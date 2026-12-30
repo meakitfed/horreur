@@ -46,7 +46,11 @@ func tick(delta: float) -> bool:
 	if approach > 0.0 and not travel(at, p(&"pace", &"trot"), approach, delta):
 		return true
 	if back > 0.0 and flat(at) < back:
-		body.go_to(away_from(at, 4.0) if body.arrived() else body.mover.target, &"trot", 0.5)
+		if body.arrived():
+			var away: Vector3 = away_from(at, 4.0)
+			if not away.is_finite():
+				return true
+			body.go_to(away, &"trot", 0.5)
 	else:
 		body.halt()
 		body.face(at)

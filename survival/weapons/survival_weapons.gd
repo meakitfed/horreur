@@ -15,6 +15,8 @@ extends Node
 signal attacked(peer: int, item_id: StringName, target: Node3D)
 ## Hôte : un monstre a été touché.
 signal monster_hit(peer: int, target: Node3D, hit: MonsterHit)
+## Hôte : un choc violent à cet endroit (coup qui porte, objet lancé qui arrive) ; target : l'être touché, ou null.
+signal impact(at: Vector3, target: Node3D)
 
 const NODE_NAME := &"Weapons"
 const FX := &"weapon_fx"
@@ -124,6 +126,8 @@ func _melee(peer: int, slot: int, stack: ItemStack, w: WeaponComponent, player: 
 	if target != null:
 		_hit(peer, target, player, origin, dir, w)
 	MonsterTargets.noise(get_tree(), at, w.noise if target != null else w.miss_noise)
+	if target != null:
+		impact.emit(at, target)
 	_wear(peer, slot, stack, w)
 	game.sync.broadcast(FX, [peer, stack.id, w.kind, origin, at, target != null, Vector3.ZERO, 0.0])
 	attacked.emit(peer, stack.id, target)
@@ -151,6 +155,7 @@ func _land(f: Array) -> void:
 	if target != null:
 		_hit(int(f[1]), target, _player(int(f[1])), f[5] as Vector3, f[6] as Vector3, w)
 	MonsterTargets.noise(get_tree(), f[3] as Vector3, w.noise)
+	impact.emit(f[3] as Vector3, target)
 
 
 func _hit(peer: int, target: Node3D, player: Node3D, origin: Vector3, dir: Vector3, w: WeaponComponent) -> void:

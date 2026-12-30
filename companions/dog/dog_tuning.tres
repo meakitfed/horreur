@@ -210,6 +210,7 @@ sounds = Dictionary[StringName, ExtResource("sound")]({
 &"yelp": SubResource("son_yelp"),
 &"pant": SubResource("son_pant")
 })
+scent_keep = 1.2
 think_rate = 5.0
 score_noise = 0.15
 switch_margin = 0.25
@@ -236,9 +237,14 @@ bark_interval = Vector2(1.1, 2.6)
 growl_interval = Vector2(1.2, 4.0)
 master_bark = 0.25
 threat_fear = 0.08
+fear_ceiling = Vector2(1.15, 0.75)
+hush_ceiling = 0.15
+fear_relief = Vector2(0.4, 1.0)
 hush_fear = 0.02
 startle_fear = 0.25
 thunder_range = 1500.0
+blow_range = 7.0
+blow_cooldown = 6.0
 protected_cooldown = 20.0
 meal_nutrition = 25.0
 treat_nutrition = 10.0
@@ -253,6 +259,7 @@ sacrifice_imminent = 6.0
 sacrifice_chance = Vector2(0.45, 0.97)
 lost_time = 6.0
 stuck_rescue_time = 25.0
+rescue_from = 5.0
 rejoin_distance = Vector2(12.0, 20.0)
 spawn_distance = Vector2(30, 55)
 witness_range = 40.0

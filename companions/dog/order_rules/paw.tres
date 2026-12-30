@@ -9,4 +9,5 @@ behaviour = &"trick"
 min_level = &"ami"
 difficulty = 0.3
 hold = 6.0
+brief = true
 params = {&"clip": &"paw"}

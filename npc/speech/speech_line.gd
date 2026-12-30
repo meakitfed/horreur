@@ -51,6 +51,7 @@ func open() -> void:
 	edit.visible = true
 	echo.visible = false
 	edit.grab_focus()
+	edit.edit()  # Une flèche tenue (il marche) empêche le focus seul d'ouvrir la saisie.
 
 
 func close() -> void:
@@ -90,6 +91,12 @@ func _input(event: InputEvent) -> void:
 		if not key.echo:
 			submitted.emit(edit.text)
 	elif key.keycode == KEY_TAB:
+		get_viewport().set_input_as_handled()
+
+
+## Ce que la saisie n'a pas pris (Ctrl+G, F6, flèches…) ne doit pas atteindre le jeu.
+func _shortcut_input(event: InputEvent) -> void:
+	if event is InputEventKey and is_open():
 		get_viewport().set_input_as_handled()
 
 

@@ -56,6 +56,9 @@ func _mood(current: Behaviour) -> void:
 ## Le comportement d'abord ; puis la menace ; puis qui lui parle ; puis son maître, de temps en temps.
 func _look(current: Behaviour) -> void:
 	var body: CompanionBody = _mind.companion.body
+	if _mind.glance > 0.0 and _mind.watched() != null:
+		body.look_at_point(_mind.watched().global_position + Vector3.UP * HEAD, 1.0)
+		return
 	if current != null and current.gaze.is_finite():
 		body.look_at_point(current.gaze, 1.0)
 		return

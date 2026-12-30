@@ -18,6 +18,8 @@ var beaten: bool = false
 var drawn: bool = false
 var accepted: bool = false
 var last := Vector3.INF
+## Branché sur le début de saisie du monstre ; à débrancher quand il est oublié.
+var on_grab := Callable()
 
 
 func alive() -> bool:

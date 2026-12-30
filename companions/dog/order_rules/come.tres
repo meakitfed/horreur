@@ -9,4 +9,5 @@ behaviour = &"come"
 min_level = &"inconnu"
 difficulty = 0.1
 hold = 12.0
+joins = true
 params = {}

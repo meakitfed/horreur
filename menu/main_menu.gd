@@ -2,6 +2,8 @@ extends Control
 ## Menu d'entrée (scène principale du jeu). Pages : accueil, personnage (CharacterPicker), rejoindre
 ## (lobbies des amis Steam), lobby (joueurs, choix du personnage, lancer la partie), options. Toute la session réseau est dans l'autoload Net.
 
+const SANDBOX_SCENE := "res://sandbox/sandbox.tscn"
+
 var _net: Node
 var _page: Control
 var _status: Label
@@ -79,6 +81,7 @@ func _show_home() -> void:
 	join.disabled = not steam_ok
 	box.add_child(join)
 	box.add_child(MenuStyle.button("Jouer seul", func() -> void: _net.call(&"start_solo", WorldCache.solo_seed(WorldLibrary.pick()))))
+	box.add_child(MenuStyle.button("Bac à sable", _open_sandbox))
 	var who: String = CharacterRoster.get_def(CharacterChoice.mine)["name"]
 	box.add_child(MenuStyle.button("Personnage : %s" % who, _show_character))
 	if bool(_net.get(&"dev_enet")):
@@ -88,6 +91,15 @@ func _show_home() -> void:
 	box.add_child(MenuStyle.button("Quitter", func() -> void: get_tree().quit()))
 	_add_status(box)
 	host.grab_focus.call_deferred()
+
+
+## Bac à sable : seul, sans session ni monde généré. in_game : la pause sait revenir au menu, et le personnage est connu.
+func _open_sandbox() -> void:
+	_net.call(&"leave", false)
+	var roster: Dictionary[int, String] = {1: str(_net.call(&"my_name"))}
+	_net.set(&"roster", roster)
+	_net.set(&"in_game", true)
+	get_tree().change_scene_to_file.call_deferred(SANDBOX_SCENE)
 
 
 func _show_character() -> void:

@@ -20,6 +20,14 @@ extends Resource
 @export var burst: int = 4
 @export var refill_seconds: float = 0.8
 @export var whistle_interval: float = 1.2
+## Indulgence de l'hôte (les paquets n'arrivent pas à intervalle régulier) : délais multipliés par ça, et phrases
+## d'affilée en plus. Le joueur local garde la limite stricte.
+@export_range(0.1, 1.0) var host_slack: float = 0.75
+@export var host_extra_burst: int = 1
+
+@export_group("Vie privée")
+## Le texte d'une phrase apparaît ce temps (ms) après son début : micro ouvert depuis lors, elle peut partir.
+@export var phrase_lead_ms: int = 1500
 
 @export_group("Visée")
 @export var aim_range: float = 60.0

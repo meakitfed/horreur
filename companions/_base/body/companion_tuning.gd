@@ -112,6 +112,8 @@ extends Resource
 @export_group("Sens (cerveau)")
 ## Il sent un monstre jusqu'à cette distance (m), sans ligne de vue.
 @export var scent_range: float = 34.0
+## Un monstre déjà senti l'est encore jusqu'à cette part de la distance, puis il l'oublie.
+@export var scent_keep: float = 1.2
 @export var sight_range: float = 24.0
 ## Distances (m) d'alerte, de grognement, de danger immédiat.
 @export var alert_range: float = 30.0
@@ -167,9 +169,17 @@ extends Resource
 @export_range(0.0, 1.0) var master_bark: float = 0.25
 ## Peur gagnée par seconde sous une menace, et en se taisant (« chut »).
 @export var threat_fear: float = 0.08
+## Peur où s'arrête une menace de pleine pression, pour un courage de 0 puis de 1 ; ajout en se taisant.
+@export var fear_ceiling := Vector2(1.15, 0.75)
+@export var hush_ceiling: float = 0.15
+## Danger passé : peur des monstres oubliée par minute, seul puis près de son maître.
+@export var fear_relief := Vector2(0.4, 1.0)
 @export var hush_fear: float = 0.02
 @export var startle_fear: float = 0.25
 @export var thunder_range: float = 1500.0
+## Coup d'arme ou objet lancé près de lui : portée (m) du sursaut, pas plus souvent que ça (s).
+@export var blow_range: float = 7.0
+@export var blow_cooldown: float = 6.0
 @export var protected_cooldown: float = 20.0
 
 @export_group("Nourriture (cerveau)")
@@ -210,6 +220,8 @@ extends Resource
 ## Perdu ou coincé depuis ce temps (s), il réapparaît à cette distance (m) de lui, là où personne ne le voit.
 @export var lost_time: float = 6.0
 @export var stuck_rescue_time: float = 25.0
+## Coincé plus près que ça (m) de lui, il n'est pas déplacé ; derrière une porte, il faut être plus loin que rejoin_distance.x.
+@export var rescue_from: float = 5.0
 @export var rejoin_distance := Vector2(12.0, 20.0)
 ## Au-delà (m), un joueur ne le remarque pas.
 @export var witness_range: float = 40.0

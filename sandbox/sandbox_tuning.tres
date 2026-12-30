@@ -1,0 +1,27 @@
+[gd_resource type="Resource" script_class="SandboxTuning" format=3]
+
+[ext_resource type="Script" path="res://sandbox/sandbox_tuning.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+hall_width = 7.0
+wall_height = 3.4
+ground_size = 96.0
+light_energy = 2.4
+respawn_seconds = 2.0
+category_names = Dictionary[String, String]({
+"barricade": "Barricade",
+"food": "Nourriture",
+"meds": "Soins",
+"pills": "Pilules",
+"tools": "Outils",
+"toys": "Jouets",
+"weapons": "Armes"
+})
+house_seed = 8
+need_names = Dictionary[StringName, String]({
+&"attention": "Envie d'attention",
+&"energy": "Énergie",
+&"fear": "Peur",
+&"hunger": "Faim"
+})

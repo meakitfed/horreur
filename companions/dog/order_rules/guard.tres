@@ -9,4 +9,5 @@ behaviour = &"guard"
 min_level = &"ami"
 difficulty = 0.45
 hold = 240.0
+defends = true
 params = {}

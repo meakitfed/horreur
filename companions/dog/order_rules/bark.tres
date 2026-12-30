@@ -9,4 +9,5 @@ behaviour = &"trick"
 min_level = &"connu"
 difficulty = 0.3
 hold = 4.0
+brief = true
 params = {&"sound": &"bark"}

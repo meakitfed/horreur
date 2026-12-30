@@ -9,4 +9,5 @@ behaviour = &"trick"
 min_level = &"ami"
 difficulty = 0.55
 hold = 12.0
+brief = true
 params = {&"pose": &"belly"}

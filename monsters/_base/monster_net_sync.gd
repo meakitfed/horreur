@@ -132,7 +132,7 @@ func _on_attack_started(victim: Node3D) -> void:
 func _on_attack_released() -> void:
 	var peer: int = _held_peer
 	_held_peer = 0
-	if peer != 0 and not _monster.is_puppet() and NetPeers.world_ready.has(peer):
+	if peer != 0 and not _monster.is_puppet() and NetPeers.world_ready.has(peer) and multiplayer.get_peers().has(peer):
 		_rpc_release_me.rpc_id(peer)
 
 

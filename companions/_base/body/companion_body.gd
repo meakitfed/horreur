@@ -18,6 +18,8 @@ const SLOPE_CHECK := 0.05
 const LOD_CHECK := 0.25
 ## Au-delà (m), un corps distant a été téléporté : pas de vitesse à en tirer.
 const JUMP := 3.0
+## Hauteur (m) gagnée d'un coup que le modèle rattrape en douceur (marche, perron) ; au-delà, il saute.
+const CLIMB := 1.3
 
 @export var tuning: CompanionTuning
 
@@ -34,6 +36,8 @@ var modifier: CompanionPoseModifier
 var skeleton: Skeleton3D
 ## Essoufflement 0..1 : monte au galop, retombe lentement.
 var exertion: float = 0.0
+## Coût (µs) de la dernière image physique, pour les mesures.
+var usec: int = 0
 
 var _model: Node3D
 var _crawling: bool = false
@@ -175,6 +179,11 @@ func is_stuck() -> bool:
 	return mover.is_stuck()
 
 
+## À l'arrêt parce que son chemin finissait loin de la cible (morceau de navmesh isolé).
+func cut_off() -> bool:
+	return mover.cut_off and not mover.moving
+
+
 ## Faux sans navmesh, ou si le chemin s'arrête loin de la cible.
 func target_reachable() -> bool:
 	return mover.target_reachable()
@@ -188,6 +197,10 @@ func speed() -> float:
 ## Point du navmesh le plus proche.
 func closest_point(point: Vector3) -> Vector3:
 	return mover.closest_point(point)
+
+
+func path_between(from: Vector3, to: Vector3) -> PackedVector3Array:
+	return mover.path_between(from, to)
 
 
 func teleport(point: Vector3, yaw: float) -> void:
@@ -233,6 +246,7 @@ func _on_gesture(id: StringName) -> void:
 
 
 func _physics_process(delta: float) -> void:
+	var t0: int = Time.get_ticks_usec()
 	mover.watch_others(delta)
 	if remote:
 		_measure(delta)
@@ -245,6 +259,7 @@ func _physics_process(delta: float) -> void:
 	if _slope_in <= 0.0:
 		_slope_in = SLOPE_CHECK
 		_probe_slope()
+	usec = Time.get_ticks_usec() - t0
 
 
 func _process(delta: float) -> void:
@@ -313,7 +328,7 @@ func _breathe(delta: float) -> void:
 ## Marches et bosses : le modèle rattrape la hauteur du corps au lieu de sauter.
 func _smooth_height(delta: float) -> void:
 	var y: float = root.global_position.y
-	if absf(_shown_y - y) > 0.5:
+	if absf(_shown_y - y) > CLIMB:
 		_shown_y = y
 	_shown_y = lerpf(y, _shown_y, exp(-14.0 * delta))
 	_model.position.y = _shown_y - y

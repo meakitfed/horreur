@@ -126,6 +126,7 @@ Touche E = interagir (invite affichée au centre de l'écran quand on vise).
 | `camionnette` | (aucune invite) | — | Début de partie. | Les joueurs attendent dans la camionnette ; la radio grésille et diffuse le message de mission s'il existe ; descente automatique quand la radio a fini et que le monde est prêt. | `intro/van/van_intro.gd` | ✅ en jeu |
 | `nouvelle_graine` | — | G | Hôte, après la camionnette. | Régénère tout le monde avec une autre des 50 graines livrées (outil de développement). | `main.gd` | ✅ en jeu |
 | `meteo_debug` | — | F1 | — | Panneau de réglage de la météo (outil de développement). | `weather/hud/weather_hud.gd` | ✅ en jeu |
+| `bac_a_sable` | Texte du bouton visé | E | Bac à sable (menu principal), seul. | Boutons et leviers : essayer objets, monstres, chien, états, atelier, ciel et événements (rempli depuis les registres). | `sandbox/sandbox_control.gd` | ✅ en jeu |
 | `voix_texte` | — | — | Option « Voix vers texte » (modèle de 640 Mo téléchargé à la première activation), Steam connecté. | Écoute en permanence le joueur pendant la partie et transcrit sur son PC (essai, sans effet sur le jeu) ; texte affiché si « Afficher ce que je dis » est coché. | `net/voice/text/voice_text.gd` | ✅ en jeu |
 
 Critères de maison sûre (affichés dans « Barricader (n/3 critères) », registre `CRITERIA`) :

@@ -8,10 +8,8 @@ extends RefCounted
 const REACH_HEIGHT := 1.2
 ## Au repos, le sol est revérifié à cet intervalle (s).
 const REST_CHECK := 0.25
-## Relevé des joueurs et des monstres à ne pas gêner (s) ; relevé des portes (s).
+## Relevé des joueurs et des monstres à ne pas gêner (s).
 const OTHERS_CHECK := 1.0
-const DOOR_CHECK := 0.1
-const DOOR_EYE := 0.45
 ## Sans progrès depuis ce temps (s), il longe l'obstacle au pas, corps de travers s'il le faut.
 const SNAG_TIME := 0.5
 ## Longueur (m) du museau et de la croupe devant et derrière son centre ; relevé des murs (s) et rappel (1/s).
@@ -19,6 +17,11 @@ const NOSE := 0.62
 const RUMP := 0.5
 const WALL_CHECK := 0.05
 const WALL_FORCE := 6.0
+## Navmesh revérifié au plus à cet intervalle (ms) : la recherche parcourt tous ses polygones.
+const NAV_CHECK_MS := 1000
+## Accroché au bord d'une rampe : hauteur (m) qu'il peut gagner en s'y hissant, au moins et au plus, et avancées (m) essayées.
+const HOIST := Vector2(0.25, 1.2)
+const HOIST_REACH: Array[float] = [0.0, 0.25, 0.5, 0.75]
 
 var root: CharacterBody3D
 var nav: NavigationAgent3D
@@ -31,8 +34,15 @@ var turn_rate: float = 0.0
 var moving: bool = false
 var target := Vector3.ZERO
 var pace: StringName = &"walk"
+var doors: CompanionDoors
 ## Porte fermée qui l'arrête (null : aucune).
-var door: Node3D
+var door: Node3D:
+	get:
+		return doors.door if is_instance_valid(doors.door) else null
+	set(value):
+		doors.door = value
+## Le dernier chemin s'arrêtait loin de sa cible : elle est sur un autre morceau du navmesh.
+var cut_off: bool = false
 ## Corps qui ne comptent pas comme du décor (lui, joueurs, monstres), pour les rayons.
 var ignored: Array[RID] = []
 
@@ -47,17 +57,21 @@ var _stuck: float = 0.0
 var _wall := Vector3.ZERO
 var _rest: float = 0.0
 var _others_in: float = 0.0
-var _door_in: float = 0.0
 var _players: Array[Node3D] = []
-var _open_doors: Array[PhysicsBody3D] = []
 var _wall_push := Vector3.ZERO
 var _wall_in: float = 0.0
+var _next := Vector3.ZERO
+var _nav_ok: bool = false
+var _nav_map := RID()
+var _nav_iteration: int = 0
+var _nav_checked: int = 0
 
 
 func _init(p_root: CharacterBody3D, p_nav: NavigationAgent3D, p_tuning: CompanionTuning) -> void:
 	root = p_root
 	nav = p_nav
 	tuning = p_tuning
+	doors = CompanionDoors.new(root, tuning)
 
 
 ## Vrai si le déplacement commence ou continue ; faux s'il y est déjà.
@@ -68,6 +82,7 @@ func go_to(point: Vector3, p_pace: StringName, stop: float) -> bool:
 	if _at(point):
 		target = point
 		moving = false
+		cut_off = false
 		return false
 	if not moving or target.distance_to(point) > tuning.repath_distance:
 		nav.target_position = point
@@ -100,12 +115,27 @@ func target_reachable() -> bool:
 
 func nav_ready() -> bool:
 	var map: RID = nav.get_navigation_map()
-	return map.is_valid() and NavigationServer3D.map_get_iteration_id(map) > 0 \
-			and NavigationServer3D.map_get_closest_point_owner(map, root.global_position).is_valid()
+	var iteration: int = NavigationServer3D.map_get_iteration_id(map) if map.is_valid() else 0
+	if iteration == 0:
+		_nav_ok = false
+		return false
+	var now: int = Time.get_ticks_msec()
+	if _nav_ok and map == _nav_map and (iteration == _nav_iteration or now - _nav_checked < NAV_CHECK_MS):
+		return true
+	_nav_map = map
+	_nav_iteration = iteration
+	_nav_checked = now
+	_nav_ok = NavigationServer3D.map_get_closest_point_owner(map, root.global_position).is_valid()
+	return _nav_ok
 
 
 func closest_point(point: Vector3) -> Vector3:
 	return NavigationServer3D.map_get_closest_point(nav.get_navigation_map(), point) if nav_ready() else point
+
+
+## Chemin d'un point à un autre ; il s'arrête au plus près si rien ne les relie.
+func path_between(from: Vector3, to: Vector3) -> PackedVector3Array:
+	return NavigationServer3D.map_get_path(nav.get_navigation_map(), from, to, true, nav.navigation_layers) if nav_ready() else PackedVector3Array()
 
 
 func teleport(point: Vector3, yaw: float) -> void:
@@ -116,13 +146,14 @@ func teleport(point: Vector3, yaw: float) -> void:
 	_drive = 0.0
 	turn_rate = 0.0
 	door = null
+	cut_off = false
 	halt()
 
 
 ## Une image physique. rooted : le corps ne peut ni avancer ni tourner ; seated : assis ou couché.
 func step(delta: float, rooted: bool, seated: bool) -> void:
-	_watch_doors(delta)
 	var heading: Vector3 = _heading() if moving else Vector3.ZERO
+	doors.watch(delta, moving, heading, ignored)
 	var held: bool = rooted or seated
 	var want_yaw: float = root.rotation.y
 	if heading != Vector3.ZERO:
@@ -156,12 +187,14 @@ func _heading() -> Vector3:
 		return Vector3.ZERO
 	if _at(target):
 		moving = false
+		cut_off = false
 		return Vector3.ZERO
-	var next: Vector3 = nav.get_next_path_position()
+	_next = nav.get_next_path_position()
 	if nav.is_navigation_finished():
 		moving = false
+		cut_off = not nav.is_target_reachable()
 		return Vector3.ZERO
-	var dir: Vector3 = next - root.global_position
+	var dir: Vector3 = _next - root.global_position
 	dir.y = 0.0
 	if dir.length() < 0.01:
 		return Vector3.ZERO
@@ -217,10 +250,35 @@ func _slide(angle: float, push: Vector3, delta: float) -> void:
 	if root.is_on_wall():
 		_wall = root.get_wall_normal()
 		_wall.y = 0.0
+	if moving and _snagged():
+		_hoist()
 	var real: Vector3 = root.get_real_velocity()
 	speed = Vector2(real.x, real.z).length()
 	# Contre un mur, l'élan retombe (les pattes ne galopent pas sur place).
 	_drive = minf(_drive, speed + push.length() + maxf(tuning.acceleration * 0.12, 0.2))
+
+
+## Petit, il bute contre le bord d'une rampe de perron ou passe dessous au lieu de monter dessus : accroché alors que
+## son chemin continue plus haut, il s'y hisse, au premier appui trouvé dans cette direction.
+func _hoist() -> void:
+	var here: Vector3 = root.global_position
+	var rise: float = _next.y - here.y
+	if rise < HOIST.x or rise > HOIST.y or (_wall == Vector3.ZERO and _wall_push == Vector3.ZERO):
+		return
+	var ahead: Vector3 = _next - here
+	ahead.y = 0.0
+	var space: PhysicsDirectSpaceState3D = root.get_world_3d().direct_space_state
+	for reach: float in HOIST_REACH:
+		var top: Vector3 = here + ahead.limit_length(reach) + Vector3.UP * (rise + 0.4)
+		var hit: Dictionary = space.intersect_ray(PhysicsRayQueryParameters3D.create(top, top + Vector3.DOWN * (rise + 0.4 - HOIST.x), root.collision_mask, ignored))
+		if hit.is_empty() or (hit.normal as Vector3).y < 0.6:
+			continue
+		var at := Transform3D(root.global_basis, (hit.position as Vector3) + Vector3.UP * 0.1)
+		if not root.test_move(at, Vector3.ZERO):
+			root.global_position = at.origin
+			root.velocity = Vector3.ZERO
+			_reset_stuck()
+			return
 
 
 ## Il cède la place aux joueurs trop près ; en marche, il les contourne sans ralentir.
@@ -254,11 +312,8 @@ func _feel_walls(delta: float) -> void:
 	_wall_in = WALL_CHECK
 	_wall_push = Vector3.ZERO
 	var space: PhysicsDirectSpaceState3D = root.get_world_3d().direct_space_state
-	var skip: Array[RID] = ignored.duplicate()
-	for d: PhysicsBody3D in _open_doors:
-		if is_instance_valid(d):
-			skip.append(d.get_rid())
-	var from: Vector3 = root.global_position + Vector3.UP * DOOR_EYE
+	var skip: Array[RID] = ignored + doors.open_rids()
+	var from: Vector3 = root.global_position + Vector3.UP * CompanionDoors.EYE
 	for reach: float in [-NOSE, RUMP] as Array[float]:
 		var q := PhysicsRayQueryParameters3D.create(from, from + root.global_basis.z * reach, root.collision_mask, skip)
 		var hit: Dictionary = space.intersect_ray(q)
@@ -308,59 +363,3 @@ func _ignore(n: Node) -> void:
 	if n is PhysicsBody3D and n != root:
 		root.add_collision_exception_with(n)
 		ignored.append((n as PhysicsBody3D).get_rid())
-
-
-## Porte devant lui : assez ouverte, il passe à travers le battant ; sinon elle est notée dans door.
-func _watch_doors(delta: float) -> void:
-	_door_in -= delta
-	if _door_in > 0.0:
-		return
-	_door_in = DOOR_CHECK
-	for i: int in range(_open_doors.size() - 1, -1, -1):
-		var v: Variant = _open_doors[i]
-		if not is_instance_valid(v):
-			_open_doors.remove_at(i)
-			continue
-		var d: PhysicsBody3D = v
-		if not _passable(d) and d.global_position.distance_to(root.global_position) > 1.6:
-			root.remove_collision_exception_with(d)
-			_open_doors.remove_at(i)
-	if door != null and (not is_instance_valid(door) or _passable(door)
-			or door.global_position.distance_to(root.global_position) > 2.2):
-		door = null
-	if not moving:
-		return
-	var dir: Vector3 = -root.global_basis.z
-	var path: Vector3 = _heading()
-	if path != Vector3.ZERO:
-		dir = path
-	var from: Vector3 = root.global_position + Vector3.UP * DOOR_EYE
-	var q := PhysicsRayQueryParameters3D.create(from, from + dir * tuning.door_reach, root.collision_mask, ignored)
-	var hit: Dictionary = root.get_world_3d().direct_space_state.intersect_ray(q)
-	var found: Node3D = _door_of(hit.get("collider") as Node3D)
-	for i: int in root.get_slide_collision_count():
-		if found == null:
-			found = _door_of(root.get_slide_collision(i).get_collider() as Node3D)
-	if found == null:
-		if hit.is_empty():
-			door = null
-		return
-	if _passable(found):
-		var body: PhysicsBody3D = found as PhysicsBody3D
-		if body != null and not _open_doors.has(body):
-			_open_doors.append(body)
-			root.add_collision_exception_with(body)
-	else:
-		door = found
-
-
-## Battant de maison, ou planches d'une barricade ; null pour le reste.
-static func _door_of(n: Node3D) -> Node3D:
-	if n is HouseDoor or (n != null and n.get_parent() is FrontDoor):
-		return n
-	return null
-
-
-func _passable(n: Node3D) -> bool:
-	var leaf: HouseDoor = n as HouseDoor
-	return leaf != null and leaf.angle >= deg_to_rad(tuning.door_open_angle)

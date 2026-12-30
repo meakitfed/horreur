@@ -13,12 +13,15 @@ var personality: Personality
 var obedience: Obedience
 var threats: ThreatSense
 var people: PeopleSense
+var strain: Strain
 
 ## Ordre en vigueur (null : aucun), sa règle, secondes restantes ; change de numéro à chaque ordre accepté.
 var order: Order
 var rule: OrderRule
 var order_time: float = 0.0
 var order_serial: int = 0
+## Ordre donné alors qu'un monstre l'inquiétait déjà.
+var order_in_danger: bool = false
 ## Ordre refusé à montrer (null : aucun).
 var refusal: Order
 var health: float
@@ -33,6 +36,8 @@ var toy: Node3D
 var silent: float = 0.0
 ## Secondes de contentement après un soin.
 var pleased: float = 0.0
+## Secondes pendant lesquelles il quitte même un danger des yeux pour qui lui parle (watched).
+var glance: float = 0.0
 ## Secondes de tranquillité (ni menace, ni maître en marche, ni ordre).
 var calm: float = 0.0
 ## Aliments au sol proposés : {key, point, peer}.
@@ -53,6 +58,8 @@ var saved_peer: int = 0
 ## Noms des joueurs : pair -> nom ; à défaut Net.roster.
 var names_of: Callable
 
+## Ordre durable mis de côté par un ordre bref : [ordre, règle, secondes restantes] ; vide : aucun.
+var _shelved: Array = []
 var _watched: Node3D
 var _watch_time: float = 0.0
 var _protected_at: float = -INF
@@ -72,7 +79,13 @@ func _init(p_companion: Companion) -> void:
 	obedience = Obedience.new(def)
 	threats = ThreatSense.new(self)
 	people = PeopleSense.new(self)
+	strain = Strain.new(self)
 	health = tuning.health
+
+
+## Secondes depuis son arrivée.
+func clock() -> float:
+	return _clock
 
 
 func position() -> Vector3:
@@ -164,12 +177,13 @@ func tick(delta: float) -> void:
 		home = position()
 	silent = maxf(silent - delta, 0.0)
 	pleased = maxf(pleased - delta, 0.0)
+	glance = maxf(glance - delta, 0.0)
 	hurt_time = maxf(hurt_time - delta, 0.0)
 	_watch_time = maxf(_watch_time - delta, 0.0)
 	if order != null:
 		order_time -= delta
 		if order_time <= 0.0:
-			clear_order()
+			end_order()
 	if downed > 0.0:
 		downed -= delta
 		if downed <= 0.0:
@@ -186,7 +200,7 @@ func sense(delta: float) -> void:
 	bonds.tick(delta, people.near())
 	masters.tick(delta, bonds, available())
 	needs.tick(delta, companion.body.animator.level() >= 2)
-	_strain(delta)
+	strain.tick(delta)
 	startled = maxf(startled - delta, 0.0)
 	if threats.level() > 1:
 		refusal = null  # Plus le moment de bâiller.
@@ -203,18 +217,6 @@ func sense(delta: float) -> void:
 		health = minf(health + tuning.heal_per_minute * delta / 60.0, tuning.health)
 
 
-## Galoper fatigue ; un danger fait peur, moins s'il est courageux ou près de son maître.
-func _strain(delta: float) -> void:
-	if companion.body.speed() > tuning.run_from:
-		needs.add(&"energy", -tuning.run_fatigue * delta)
-	if threats.level() < 2:
-		return
-	var fear: float = threats.pressure() * (1.2 - personality.get_trait(&"courage")) * tuning.threat_fear
-	if near_leader(6.0):
-		fear *= 0.6
-	needs.add(&"fear", (fear + (tuning.hush_fear if silent > 0.0 else 0.0)) * delta)
-
-
 func near_leader(meters: float) -> bool:
 	var l: Node3D = leader()
 	return l != null and distance_to(l) < meters
@@ -223,39 +225,77 @@ func near_leader(meters: float) -> bool:
 # --------------------------------------------------------------------------- ordres
 
 func accept(p_order: Order, p_rule: OrderRule) -> void:
+	refusal = null
+	var time: float = p_rule.hold * lerpf(0.75, 1.15, personality.get_trait(&"obedience"))
+	if p_rule.behaviour == &"":
+		silent = time
+		companion.body.hush()
+		_accomplish(p_order)
+		return
+	if not p_rule.brief:
+		_shelved.clear()
+	elif order != null and not rule.brief:
+		_shelved = [order, rule, order_time]
+	_take(p_order, p_rule, time)
+	order_in_danger = threats.level() > 1
+
+
+func _take(p_order: Order, p_rule: OrderRule, time: float) -> void:
 	order = p_order
 	rule = p_rule
-	order_time = p_rule.hold * lerpf(0.75, 1.15, personality.get_trait(&"obedience"))
+	order_time = time
 	order_serial += 1
-	refusal = null
 
 
 ## L'ordre est accompli (une seule fois par ordre) : il apprend, et la relation y gagne.
 func fulfil() -> void:
-	if order == null or order.has_meta(&"done"):
+	if order != null:
+		_accomplish(order)
+
+
+func _accomplish(o: Order) -> void:
+	if o.has_meta(&"done"):
 		return
-	order.set_meta(&"done", true)
-	obedience.note_obeyed(order.id)
-	companion.apply_care(order.utterance.peer, &"order_done")
+	o.set_meta(&"done", true)
+	obedience.note_obeyed(o.id)
+	companion.apply_care(o.utterance.peer, &"order_done")
 
 
+## L'ordre est fini : celui qu'un ordre bref avait mis de côté reprend.
+func end_order() -> void:
+	if _shelved.is_empty():
+		clear_order()
+		return
+	var before: Array = _shelved
+	_shelved = []
+	_take(before[0] as Order, before[1] as OrderRule, float(before[2]))
+
+
+## Plus aucun ordre (blessé, mort).
 func clear_order() -> void:
+	_shelved.clear()
 	order = null
 	rule = null
 	order_time = 0.0
+	order_in_danger = false
 
 
-## Tenue sous la menace, 0..1 : courage, confiance en celui qui a donné l'ordre.
-func nerve() -> float:
-	if order == null:
+## Tenue sous la menace, 0..1 : courage, confiance en celui qui a donné l'ordre (à défaut, l'ordre en cours).
+func nerve(of: Order = order) -> float:
+	if of == null:
 		return 0.0
-	var trust: float = bonds.state(order.utterance.peer).trust / 100.0
+	var trust: float = bonds.state(of.utterance.peer).trust / 100.0
 	return clampf(personality.get_trait(&"courage") * 0.55 + trust * 0.6 - needs.get_need(&"fear") * 0.25, 0.0, 1.0)
 
 
 ## Vrai si l'ordre en cours tient malgré la menace actuelle.
-func holds_order() -> bool:
-	return order != null and nerve() >= threats.pressure()
+func holds_order(of: Order = order) -> bool:
+	return of != null and nerve(of) >= threats.pressure()
+
+
+## Vrai si un ordre l'empêche de s'interposer ou de faire diversion.
+func order_forbids_defence() -> bool:
+	return holds_order() and (order_in_danger or not rule.defends)
 
 
 ## Hardiesse face à une menace, 0..1.

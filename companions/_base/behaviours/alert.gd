@@ -9,7 +9,7 @@ var _level: int = 0
 func score() -> float:
 	var level: int = mind.threats.level()
 	if active:
-		return 0.0 if level == 0 else (1.0 if level < 3 else 0.4)  # Danger immédiat : place à l'action.
+		return 0.0 if level == 0 or (mind.order_in_danger and mind.holds_order()) else (1.0 if level < 3 else 0.4)  # Danger immédiat : place à l'action.
 	if level <= mind.threats.acknowledged or (mind.order != null and (level < 2 or mind.holds_order())):
 		return 0.0
 	return 0.4 + level * 0.15

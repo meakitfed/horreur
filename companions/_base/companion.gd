@@ -38,6 +38,8 @@ var _desk: OrderDesk
 var _expression: CompanionExpression
 var _rescue: CompanionRescue
 var _slow: float = 0.0
+## Instant à partir duquel un coup le fait de nouveau sursauter.
+var _blow_at: float = 0.0
 
 
 static func create(p_def: CompanionDef, p_players: Node = null, p_survival: SurvivalGame = null) -> Companion:
@@ -208,6 +210,15 @@ func startle(point: Vector3, strength: float) -> void:
 		mind.startle(point, strength)
 
 
+## Coup d'arme ou objet qui tombe tout près. Face à un monstre, il a mieux à faire que sursauter.
+func hear_blow(at: Vector3) -> void:
+	var near: float = 1.0 - at.distance_to(global_position) / def.tuning.blow_range
+	if near <= 0.0 or mind.threats.level() > 1 or mind.clock() < _blow_at:
+		return
+	_blow_at = mind.clock() + def.tuning.blow_cooldown
+	startle(at, lerpf(0.35, 0.8, near))
+
+
 ## Branche le tonnerre (WeatherController), facultatif.
 func bind_weather(weather: WeatherController) -> void:
 	weather.lightning_struck.connect(_on_lightning)
@@ -253,6 +264,7 @@ func _notification(what: int) -> void:
 	if mind != null:
 		mind.threats = null
 		mind.people = null
+		mind.strain = null
 
 
 func _on_lightning(distance: float, direction: Vector3) -> void:

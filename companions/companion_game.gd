@@ -39,6 +39,9 @@ static func create(p_players: Node, p_survival: SurvivalGame) -> CompanionGame:
 
 func _ready() -> void:
 	survival.run.ended.connect(func(_won: bool, _day: int) -> void: _stop())
+	if NetPeers.is_host(self):
+		survival.weapons.impact.connect(_on_impact)
+		OrderParser.warm_up(def.order_set)  # Pendant l'intro : la première phrase ne coûte plus rien.
 
 
 ## Le compagnon de la partie (null : pas encore là).
@@ -130,6 +133,13 @@ func _build(id: int, kind: CompanionDef, dog_name: String, at: Vector3, yaw: flo
 		_stop()
 	spawned.emit(c)
 	return c
+
+
+## Un coup ou un objet lancé près d'eux les fait sursauter (CMP-9) ; celui qui l'a reçu réagit autrement.
+func _on_impact(at: Vector3, target: Node3D) -> void:
+	for c: Companion in companions.values():
+		if target == null or not c.is_ancestor_of(target):
+			c.hear_blow(at)
 
 
 ## Partie finie : plus de cerveau, de voix ni d'envois.

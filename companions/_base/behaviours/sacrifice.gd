@@ -54,11 +54,11 @@ func tick(delta: float) -> bool:
 	var at: Vector3 = _threat.node.global_position
 	gaze = MonsterTargets.center_of(_threat.node)
 	var contact: float = mind.tuning.sacrifice_contact + MonsterTargets.radius_of(_threat.node) * 0.5
-	if not _leapt and flat(at) < contact + 1.8:
+	if not _leapt and touches(at, contact + 1.8):
 		_leapt = true
 		body.play(&"attack")
 		body.speak(&"snarl")
-	if flat(at) > contact:
+	if not touches(at, contact):  # Un étage plus bas n'est pas au contact : il prend l'escalier.
 		body.go_to(at, &"run", contact * 0.9)
 		return true
 	strike(_threat)

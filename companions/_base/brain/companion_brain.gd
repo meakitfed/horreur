@@ -34,7 +34,7 @@ func tick(delta: float) -> void:
 	var over: bool = current.def.max_time > 0.0 and _time >= current.def.max_time
 	if over or not current.tick(delta):
 		if current.def.tier == BehaviourDef.Tier.ORDER and current is OrderBehaviour and _serial == _mind.order_serial:
-			_mind.clear_order()
+			_mind.end_order()
 		_stop()
 		think()
 
@@ -72,6 +72,11 @@ func think() -> void:
 func interrupt() -> void:
 	_stop()
 	think()
+
+
+## Un danger ou une blessure décide pour lui en ce moment.
+func in_danger() -> bool:
+	return current != null and current.def.tier >= BehaviourDef.Tier.DANGER
 
 
 func find(id: StringName) -> Behaviour:

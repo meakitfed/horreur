@@ -39,7 +39,7 @@ func _init() -> void:
 
 
 func _ready() -> void:
-	_limiter = SpeechLimiter.new(tuning)
+	_limiter = SpeechLimiter.new(tuning, true)
 	_local_limiter = SpeechLimiter.new(tuning)
 	if players == null and get_parent() != null:
 		players = get_parent().get_node_or_null(^"Players")

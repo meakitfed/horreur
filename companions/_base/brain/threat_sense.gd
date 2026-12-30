@@ -56,7 +56,7 @@ func tick(delta: float) -> void:
 	for m: Node3D in MonsterTargets.all(_mind.companion.get_tree()):
 		var id: int = m.get_instance_id()
 		var distance: float = m.global_position.distance_to(_mind.position())
-		if distance > _mind.tuning.scent_range and not _threats.has(id):
+		if distance > _mind.tuning.scent_range * (_mind.tuning.scent_keep if _threats.has(id) else 1.0):
 			continue
 		here[id] = true
 		if not _threats.has(id):
@@ -71,7 +71,7 @@ func tick(delta: float) -> void:
 			_worst = t
 	for id: int in _threats.keys():
 		if not here.has(id):
-			_threats.erase(id)
+			_forget(id)
 	_quiet = _quiet + delta if _worst == null else 0.0
 	_since_shown += delta
 	if _quiet > CALM_AFTER:
@@ -85,9 +85,18 @@ func _meet(m: Node3D) -> Threat:
 	var t := Threat.new()
 	t.node = m
 	if m is Monster:
-		var attack: MonsterAttack = (m as Monster).attack
-		attack.started.connect(_on_grab.bind(t))
+		t.on_grab = _on_grab.bind(t)
+		(m as Monster).attack.started.connect(t.on_grab)
 	return t
+
+
+## Parti ou trop loin : il n'y pense plus.
+func _forget(id: int) -> void:
+	var t: Threat = _threats[id]
+	if is_instance_valid(t.node) and t.on_grab.is_valid() and (t.node as Monster).attack.started.is_connected(t.on_grab):
+		(t.node as Monster).attack.started.disconnect(t.on_grab)
+	t.on_grab = Callable()  # Il tient la menace qui le tient.
+	_threats.erase(id)
 
 
 ## Une saisie commence : il le sait tout de suite, sans attendre son prochain passage.

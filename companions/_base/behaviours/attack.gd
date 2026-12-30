@@ -7,11 +7,14 @@ extends OrderBehaviour
 var _target: Node3D
 var _bites: int = 0
 var _back: float = 0.0
+var _dodging: bool = false
 
 
 func score() -> float:
 	if def.tier == BehaviourDef.Tier.ORDER:
 		return super()
+	if mind.order_forbids_defence():
+		return 0.0
 	if active:
 		return 1.0 if _valid() else 0.0
 	var t: Threat = mind.threats.worst()
@@ -26,6 +29,7 @@ func score() -> float:
 func enter() -> void:
 	_bites = roundi(span(&"bites", Vector2(1.0, 3.0)))
 	_back = 0.0
+	_dodging = false
 	_target = _aimed() if def.tier == BehaviourDef.Tier.ORDER else mind.threats.worst().node
 
 
@@ -36,10 +40,15 @@ func tick(delta: float) -> bool:
 	gaze = MonsterTargets.center_of(_target)
 	if _back > 0.0:
 		_back -= delta
+		if _dodging:
+			var away: Vector3 = away_from(at, 4.0)
+			if away.is_finite():
+				_dodging = false
+				body.go_to(away, &"run", 0.5)
 		return _bites > 0 or _back > 0.0
 	if not travel(at, &"run", mind.tuning.sacrifice_contact + MonsterTargets.radius_of(_target) * 0.5, delta):
 		return true
-	if flat(at) > mind.tuning.sacrifice_contact + 1.5:
+	if not touches(at, mind.tuning.sacrifice_contact + 1.5):
 		return false
 	_bite(at)
 	return true
@@ -54,7 +63,8 @@ func _bite(at: Vector3) -> void:
 	_target.call(&"apply_hit", hit)
 	mind.fulfil()
 	_back = 1.6
-	body.go_to(away_from(at, 4.0), &"run", 0.5)
+	_dodging = true
+	body.halt()
 	if mind.rng.randf() < pf(&"wound_chance", 0.35):
 		mind.companion.hurt(pf(&"wound", 30.0), _target)
 

@@ -71,13 +71,29 @@ func chance(o: Order) -> float:
 ## Obéit, ou refuse visiblement. Rend vrai s'il obéit.
 func answer(o: Order) -> bool:
 	_mind.obedience.note_asked(o.id)
-	var obeyed: bool = _mind.rng.randf() < chance(o)
+	var rule: OrderRule = _mind.def.order_rule(o.id)
+	var obeyed: bool = _mind.rng.randf() < chance(o) and not _overwhelmed(o, rule)
 	if obeyed:
-		_mind.accept(o, _mind.def.order_rule(o.id))
+		_mind.accept(o, rule)
+	elif _mind.threats.level() > 1:
+		_refuse_in_danger(o)
 	else:
 		_mind.refusal = o
 	_mind.companion.order_answered.emit(o.utterance.peer, o.id, obeyed)
 	return obeyed
+
+
+## Le danger décide déjà pour lui et il n'a pas le cran de tenir l'ordre : l'accepter resterait sans effet visible.
+func _overwhelmed(o: Order, rule: OrderRule) -> bool:
+	return rule != null and rule.behaviour != &"" and _mind.companion.brain.in_danger() and not _mind.holds_order(o)
+
+
+## Pas le moment de bâiller : un regard, un gémissement, et il reste à ce qui le menace.
+func _refuse_in_danger(o: Order) -> void:
+	_mind.watch(o.utterance.speaker, 1.5)
+	_mind.glance = 1.5
+	if _mind.silent <= 0.0:
+		_mind.companion.body.speak(&"whine")
 
 
 ## Paroles sans ordre : relation, humeur, apprentissage, nom.

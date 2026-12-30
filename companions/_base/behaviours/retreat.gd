@@ -31,9 +31,13 @@ func tick(delta: float) -> bool:
 		return false
 	var wanted: float = pf(&"distance", 8.0)
 	_again -= delta
-	if flat(from) < wanted and (not _spot.is_finite() or _again <= 0.0):
-		_again = 1.0
-		_spot = away_from(from, maxf(wanted - flat(from) + 2.0, 3.0))
+	if flat(from) < wanted and _again <= 0.0:
+		var away: Vector3 = away_from(from, maxf(wanted - flat(from) + 2.0, 3.0))
+		if away.is_finite():
+			_again = 1.0
+			_spot = away
+		elif not _spot.is_finite():
+			return true  # Il cherche encore par où.
 	if bool(p(&"whine", false)):
 		whine(delta, 2.5, 6.0)
 	if _spot.is_finite() and not travel(_spot, p(&"pace", &"trot"), 0.6, delta):

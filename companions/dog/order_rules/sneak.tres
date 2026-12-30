@@ -9,4 +9,6 @@ behaviour = &"sneak"
 min_level = &"ami"
 difficulty = 0.5
 hold = 90.0
+joins = true
+defends = true
 params = {}

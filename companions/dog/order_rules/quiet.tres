@@ -5,7 +5,7 @@
 [resource]
 script = ExtResource("1")
 order = &"quiet"
-behaviour = &"quiet"
+behaviour = &""
 min_level = &"connu"
 difficulty = 0.35
 hold = 60.0

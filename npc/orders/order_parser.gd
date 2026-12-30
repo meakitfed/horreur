@@ -56,6 +56,12 @@ static func parse(u: Utterance, set: OrderSet, names: PackedStringArray, players
 	return out
 
 
+## Prépare lexique, exemples et motifs (une centaine de ms, gardés ensuite) : à appeler pendant un chargement.
+static func warm_up(set: OrderSet) -> void:
+	for text: String in ["%s, assis !" % set.example_name, "%s, machin bidule truc" % set.example_name, "on va par où maintenant ?"]:
+		parse(Utterance.create(text), set, PackedStringArray([set.example_name]))
+
+
 ## Un prénom seul entre virgules vaut pour la proposition d'à côté. Rend vrai si un joueur est interpellé.
 static func _spread_people(clauses: Array[SpeechClauses.Clause], called: bool) -> bool:
 	var any: bool = false

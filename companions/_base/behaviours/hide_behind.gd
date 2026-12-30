@@ -16,7 +16,7 @@ func tick(delta: float) -> bool:
 	var at: Vector3 = t.node.global_position
 	var spot: Vector3 = leader.global_position + flat_dir(at, leader.global_position) * pf(&"behind", 1.3)
 	gaze = MonsterTargets.center_of(t.node)
-	if travel(body.closest_point(spot), &"run" if flat(spot) > 4.0 else &"trot", 0.5, delta):
+	if travel(ground(spot), &"run" if flat(spot) > 4.0 else &"trot", 0.5, delta):
 		body.face(at)
 		whine(delta, 3.0, 7.0)
 	return true

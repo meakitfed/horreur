@@ -9,6 +9,12 @@ extends RefCounted
 
 ## Un chemin qui ne va pas jusqu'à la cible est redemandé après ce temps (s).
 const RETRY := 3.0
+## Un point qui suit quelqu'un n'est ramené au sol praticable qu'à cet intervalle (s) : la recherche est chère.
+const GROUND_CHECK := 0.25
+## Directions (degrés) essayées pour s'éloigner d'un danger, de la plus franche à la moins bonne.
+const ESCAPES: Array[float] = [0.0, 40.0, -40.0, 80.0, -80.0, 130.0, -130.0]
+## Part de la distance demandée qu'il faut gagner pour s'en contenter.
+const GOOD_ESCAPE := 0.6
 
 var def: BehaviourDef
 var mind: CompanionMind
@@ -22,12 +28,20 @@ var _whine_in: float = 0.0
 ## Dernière cible demandée par travel(), et temps (s) depuis.
 var _goal := Vector3.INF
 var _goal_age: float = 0.0
+var _ground := Vector3.INF
+var _ground_at: float = 0.0
+## Recherche en cours de away_from : direction suivante, meilleur point et son éloignement.
+var _escape: int = 0
+var _escape_point := Vector3.INF
+var _escape_gain: float = -INF
 
 
 ## Appelé par le cerveau juste avant enter().
 func reset() -> void:
 	gaze = Vector3.INF
 	_goal = Vector3.INF
+	_ground = Vector3.INF
+	_escape = 0
 	_whine_in = mind.rng.randf_range(0.5, 1.5)
 
 
@@ -99,6 +113,11 @@ func friend(range_max: float) -> Node3D:
 	return best.node if best != null else null
 
 
+## À moins de reach mètres d'un point, au même étage.
+func touches(point: Vector3, reach: float) -> bool:
+	return flat(point) <= reach and absf(point.y - mind.position().y) < CompanionMover.REACH_HEIGHT
+
+
 ## Distance horizontale à un point.
 func flat(point: Vector3) -> float:
 	var d: Vector3 = point - mind.position()
@@ -144,21 +163,34 @@ func whine(delta: float, every_min: float, every_max: float) -> void:
 			body.speak(&"whine")
 
 
-## Point praticable à l'opposé d'un danger, le plus dégagé parmi quelques directions.
+## Sol praticable le plus proche d'un point qui bouge, à appeler à chaque image.
+func ground(point: Vector3) -> Vector3:
+	if not _ground.is_finite() or mind.clock() >= _ground_at:
+		_ground_at = mind.clock() + GROUND_CHECK
+		_ground = body.closest_point(point)
+	return _ground
+
+
+## Point praticable à l'opposé d'un danger. Une seule direction par appel (la recherche est chère) : INF tant qu'il
+## cherche, à rappeler à l'image suivante ; la première assez bonne, sinon la meilleure de toutes.
 func away_from(danger: Vector3, distance: float) -> Vector3:
 	var here: Vector3 = mind.position()
 	var dir: Vector3 = flat_dir(danger, here)
 	if dir == Vector3.ZERO:
 		dir = mind.companion.global_basis.z
-	var best: Vector3 = here
-	var best_d: float = -INF
-	for degrees: float in ([0.0, 40.0, -40.0, 80.0, -80.0, 130.0, -130.0] as Array[float]):
-		var at: Vector3 = body.closest_point(here + dir.rotated(Vector3.UP, deg_to_rad(degrees)) * distance)
-		var d: float = at.distance_to(danger) - absf(degrees) * 0.01
-		if d > best_d:
-			best_d = d
-			best = at
-	return best
+	if _escape == 0:
+		_escape_point = here
+		_escape_gain = -INF
+	var at: Vector3 = body.closest_point(here + dir.rotated(Vector3.UP, deg_to_rad(ESCAPES[_escape])) * distance)
+	var gain: float = at.distance_to(danger) - here.distance_to(danger)
+	if gain > _escape_gain:
+		_escape_gain = gain
+		_escape_point = at
+	_escape += 1
+	if gain < distance * GOOD_ESCAPE and _escape < ESCAPES.size():
+		return Vector3.INF
+	_escape = 0
+	return _escape_point
 
 
 ## Attente partagée par les gestes : durée tirée entre les bornes du paramètre (Vector2).

@@ -9,4 +9,5 @@ behaviour = &"drop"
 min_level = &"connu"
 difficulty = 0.3
 hold = 5.0
+brief = true
 params = {}

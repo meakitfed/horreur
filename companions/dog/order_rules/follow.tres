@@ -9,4 +9,6 @@ behaviour = &"follow_order"
 min_level = &"connu"
 difficulty = 0.15
 hold = 180.0
+joins = true
+defends = true
 params = {}
