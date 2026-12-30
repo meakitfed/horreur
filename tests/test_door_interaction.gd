@@ -74,6 +74,14 @@ func _check_player_does_not_push(tree: SceneTree, s: int) -> void:
 	Interactable.request(it, walker)
 	await physics_frames(tree, 240)
 	check(door.angle < deg_to_rad(1.0), "porte non refermée par l'interaction (%.0f°)" % rad_to_deg(door.angle))
+	# Entrouverte : E l'ouvre en grand ; grande ouverte : E la ferme.
+	for part: float in [0.1, 0.5, 0.8]:
+		door.snap(door.open_angle * part)
+		check(door.net_route_interact(it)[2] == [true] and it.prompt == "Ouvrir la porte", "entrouverte à %.0f %% : E ne l'ouvre pas" % (part * 100.0))
+	Interactable.request(it, walker)
+	await physics_frames(tree, 240)
+	check(door.angle > door.open_angle - deg_to_rad(5.0), "entrouverte, pas ouverte en grand (%.0f°)" % rad_to_deg(door.angle))
+	check(it.prompt == "Fermer la porte" and door.net_route_interact(it)[2] == [false], "grande ouverte : E ne la ferme pas")
 	scene.queue_free()
 	await tree.process_frame
 

@@ -13,8 +13,8 @@ Trois workflows, l'un après l'autre. Fichiers disjoints entre agents d'un même
 - [x] **T6 Assemblage et réseau** (`companion_game.gd`, `companion_sync.gd`, `main.gd`) : § 6 et 7. `tests/test_companion_game.gd`, `tests/test_companion_net.gd`.
 
 ## W3 — Relecture
-- [ ] **T7** Relecture contradictoire (spec, réseau, robustesse), corrections, `docs/CATALOGUE.md`, `.claude/rules/companions.md`, `CLAUDE.md`.
-- [ ] **T8 Compréhension élargie** (`npc/orders/`, `companions/dog/orders/`), quatre couches :
+- [x] **T7** Relecture contradictoire (spec, réseau, robustesse), corrections, `docs/CATALOGUE.md`, `.claude/rules/companions.md`, `CLAUDE.md`.
+- [x] **T8 Compréhension élargie** (`npc/orders/`, `companions/dog/orders/`), quatre couches :
   1. motifs, comme aujourd'hui (rapides, précis) ;
   2. si aucun motif ne répond et que la phrase est adressée au chien : phrase d'exemple la plus proche (mots communs, racines, son des mots), avec une confiance plus basse ;
   3. toujours incompris : le chien réagit quand même (regarde, penche la tête), jamais de silence ;

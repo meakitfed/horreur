@@ -118,6 +118,8 @@ func _physics_process(delta: float) -> void:
 	_update_feet(delta)
 	_update_spasms(delta)
 	_build_pose(delta)
+	_pose.reach = _reach
+	_pose.space = rig.skeleton.global_transform
 	rig.apply_pose(_pose, _time)
 
 
@@ -316,7 +318,8 @@ func _build_pose(delta: float) -> void:
 	var chest_walk := Vector3(0.0, front_y + chest_h + breath + bob, lerpf(-0.75, -0.85, _gallop) * lerpf(0.6, 1.0, _front))
 	var hip_rear := Vector3(0.0, rear_y + 1.25, 0.25)
 	var chest_rear := Vector3(0.0, rear_y + 2.3 + breath, -0.05)
-	var core: Vector3 = xf * Vector3(0.0, rear_y + 0.9, 0.0)
+	_pose.core = Vector3(0.0, 0.9, 0.0)
+	var core: Vector3 = xf * _pose.core
 	_pose.hip = inv * _reach.clip(core, xf * hip_walk.lerp(hip_rear, _rear), 0.3)
 	_pose.chest_top = inv * _reach.clip(core, xf * chest_walk.lerp(chest_rear, _rear), 0.25) + noise
 	var spine_dir: Vector3 = (_pose.chest_top - _pose.hip).normalized()

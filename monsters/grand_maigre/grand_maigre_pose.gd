@@ -50,3 +50,15 @@ var finger_spread: float = 0.45
 
 static func make_default() -> GrandMaigrePose:
 	return GrandMaigrePose.new()
+
+
+## Milieu du corps (repère du squelette) : toujours du bon côté des murs, départ de la chaîne des os.
+var core := Vector3(0.0, 0.9, 0.0)
+## Bute les os contre les murs (null : aucun mur, dans l'éditeur ou une visionneuse).
+var reach: GrandMaigreReach
+var space := Transform3D.IDENTITY
+
+
+## Bout d'un os parti de from : il s'arrête avant le mur au lieu de le traverser.
+func stop(from: Vector3, to: Vector3, margin: float = 0.06) -> Vector3:
+	return space.affine_inverse() * reach.clip(space * from, space * to, margin) if reach != null else to

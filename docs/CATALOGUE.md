@@ -95,7 +95,7 @@ Touche E = interagir (invite affichée au centre de l'écran quand on vise).
 
 | `id` | Invite affichée | Touche | Conditions | Résultat | Fichier source | Statut |
 |---|---|---|---|---|---|---|
-| `porte` | « Ouvrir la porte » / « Fermer la porte » | E | Viser une porte de maison. Bloquée si une barricade est posée. | Le battant s'ouvre ou se ferme (grincement, loquet). | `procgen/house/features/openings/house_door.gd` | ✅ en jeu |
+| `porte` | « Ouvrir la porte » / « Fermer la porte » | E | Viser une porte de maison. Bloquée si une barricade est posée. | Entrouvert, le battant s'ouvre en grand ; grand ouvert, il se ferme (grincement, loquet). | `procgen/house/features/openings/house_door.gd` | ✅ en jeu |
 | `interrupteur` | « Allumer » / « Éteindre » | E | Viser un interrupteur de maison. | Allume ou éteint les lampes du circuit (clic). | `procgen/house/features/lighting/lighting_runtime.gd` | ✅ en jeu |
 | `commande_mine` | « Abaisser le levier », « Fermer le sectionneur », « Démarrer le groupe électrogène »… | E | Viser la commande d'un circuit de mine (section 6). | Allume ou éteint les luminaires du circuit (salle et galeries câblées), pour tous les joueurs. | `procgen/underground/lights/mine_lights_runtime.gd` | ✅ en jeu |
 | `ramasser` | « Ramasser <objet> » | E | Objet au sol à 3,5 m au plus, place dans l'inventaire (8 cases). | L'objet passe dans l'inventaire. | `survival/items/pickup.gd` | ✅ en jeu |

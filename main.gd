@@ -127,7 +127,7 @@ func _exit_tree() -> void:
 
 
 func _unhandled_input(event: InputEvent) -> void:
-	if event.is_action_pressed(&"regenerate_world") and not event.is_echo() and not _world.busy and _van == null and multiplayer.is_server():
+	if event.is_action_pressed(&"regenerate_world") and not event.is_echo() and get_viewport().gui_get_focus_owner() == null and not _world.busy and _van == null and multiplayer.is_server():
 		_regenerate(WorldLibrary.pick())
 
 

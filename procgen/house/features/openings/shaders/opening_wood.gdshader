@@ -38,15 +38,18 @@ void fragment() {
 	float n2 = texture(wear_noise, wp * 4.7 + vec2(0.31, 0.17)).r;
 	float n = n1 * 0.72 + n2 * 0.28;
 	float bottom = 1.0 - smoothstep(0.0, swell_height, obj_pos.y);
-	// Jamais d'îlots de peinture : une couche continue, amincie, percée de fines éraflures dans le fil.
+	// Jamais d'îlots de peinture : une couche passée qui s'use dans le veinage du bois, par zones douces.
+	const vec3 LUMA = vec3(0.299, 0.587, 0.114);
 	float wear = clamp(chip + bottom * swell * 0.3, 0.0, 1.0);
-	float streak = texture(wear_noise, vec2(wp.x * 9.0, wp.y * 0.55)).r * 0.65 + texture(wear_noise, vec2(wp.x * 23.0, wp.y * 1.7)).r * 0.35;
-	float scratch = smoothstep(0.78 - 0.24 * wear, 0.9 - 0.18 * wear, streak) * wear;
-	float grain = dot(wood, vec3(0.299, 0.587, 0.114));
-	float painted = paint_amount * (1.0 - 0.7 * scratch) * (1.0 - 0.22 * wear);
-	// La peinture jaunit et s'assombrit avec l'âge ; le veinage se devine dessous.
-	vec3 aged = paint_color * mix(vec3(0.86), vec3(0.5, 0.46, 0.39), wear * 0.8);
-	vec3 paint = aged * (0.9 + 0.1 * n) * (0.8 + 0.4 * smoothstep(0.0, 0.5, grain));
+	float mean_grain = max(dot(textureLod(albedo_tex, uv, 9.0).rgb * wood_tint, LUMA), 0.001);
+	float grain = clamp(dot(wood, LUMA) / mean_grain - 1.0, -0.6, 0.6);
+	float zone = texture(wear_noise, vec2(wp.x * 0.31 + 0.13, wp.y * 0.23 + 0.4)).r * 0.6
+			+ texture(wear_noise, vec2(wp.x * 1.9, wp.y * 0.37 + 0.2)).r * 0.4;
+	float rub = smoothstep(0.95 - 0.45 * wear, 1.3 - 0.45 * wear, zone + 0.22 * n2 - 0.35 * grain + 0.12 * bottom);
+	float painted = paint_amount * (1.0 - 0.18 * wear) * (1.0 - 0.8 * rub * min(1.0, wear * 1.4)) * (1.0 + 0.18 * wear * min(grain, 0.0));
+	// Elle jaunit et s'assombrit avec l'âge ; le veinage se lit dessous.
+	vec3 aged = paint_color * mix(vec3(0.86), vec3(0.46, 0.42, 0.35), wear * 0.8);
+	vec3 paint = aged * (0.82 + 0.3 * n) * (1.0 + 0.45 * grain);
 	vec3 col = mix(wood, paint, painted);
 	float g = grime * (0.35 + 0.65 * bottom) * (0.55 + 0.45 * n2);
 	col *= 1.0 - g * 0.45;
